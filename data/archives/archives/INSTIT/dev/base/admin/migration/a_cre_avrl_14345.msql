@@ -1,0 +1,106 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_avrl_14345.msql-arc   1.1   07 Jul 2020 15:28:18   mojardak  $ */
+use ADMIN
+go
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+alter table avrl disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+use ADMIN
+go
+
+if  exists (select * from sysindexes where name = 'avrl_c')
+        drop index avrl.avrl_c
+go
+if  exists (select * from sysindexes where name = 'avrl_nc1')
+        drop index avrl.avrl_nc1
+go
+if  exists (select * from sysindexes where name = 'avrl_nc2')
+        drop index avrl.avrl_nc2
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+alter table avrl modify aqtcvvd   aqtcvvd_ty     ,
+                 	aqtcavd   aqtcavd_ty     ,
+                 	aqtcavb   aqtcavb_ty     ,
+                 	aqtcvvb   aqtcvvb_ty     ,
+                 	aqtfa     aqtfa_ty     ,
+               		aqtfv     aqtfv_ty       
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : avrl (NUMERO : 1)"
+create unique clustered index avrl_c on avrl (aidvrl) 
+go
+print "*******************"
+print "CREATE INDEX BIS"
+print "*******************"
+/*** 0 *** PVCS :  $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_avrl_14345.msql-arc   1.1   07 Jul 2020 15:28:18   mojardak  $ ***/ 
+use ADMIN
+go
+
+go
+
+create unique index avrl_nc1 on avrl (azidvrl)
+go
+
+go
+
+create unique index avrl_nc2 on avrl (aidlig,adtvlo)
+go
+
+print "********************"
+print "ENABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table avrl enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avrl to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avrl' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avrl et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'avrl'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avrl non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

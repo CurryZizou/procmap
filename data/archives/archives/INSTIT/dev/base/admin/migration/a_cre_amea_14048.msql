@@ -1,0 +1,122 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_amea_14048.msql-arc   1.3   27 Sep 2019 16:00:14   olcoulomb  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..amea en amea_sav'
+print '*********************************'
+
+exec sp_rename amea, amea_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..amea_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "amea_upd_tg" and type = "TR")
+        drop trigger amea_upd_tg
+go
+if exists (select * from sysobjects where name = "amea_ins_tg" and type = "TR")
+        drop trigger amea_ins_tg
+go
+if exists (select * from sysobjects where name = "amea_del_tg" and type = "TR")
+        drop trigger amea_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amtbscr_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'amtbscr_ty')
+exec sp_droptype amtbscr_ty
+exec sp_addtype amtbscr_ty,'money'
+go
+print "*** DATATYPE : amtamlr_ty (NUMERO : 16)"
+if exists (select * from systypes where name = 'amtamlr_ty')
+exec sp_droptype amtamlr_ty
+exec sp_addtype amtamlr_ty,'money'
+go
+print "*** DATATYPE : amtamlc_ty (NUMERO : 17)"
+if exists (select * from systypes where name = 'amtamlc_ty')
+exec sp_droptype amtamlc_ty
+exec sp_addtype amtamlc_ty,'money'
+go
+print "*** DATATYPE : amtbscc_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'amtbscc_ty')
+exec sp_droptype amtbscc_ty
+exec sp_addtype amtbscc_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amea (NUMERO : 1)"
+create table amea (
+         aidmea    aidmea_ty      ,
+         aidlig    aidlig_ty      ,
+         adtamo    adate_ty       ,
+         aidmado   aidmad_ty      ,
+         aidmad    aidmad_ty      ,
+         azidmea   azidmea_ty     ,
+         aidcma    aidcma_ty      ,
+         xidsfte   xidsft_ty      ,
+         amtamoc   amtamoc_ty     ,
+         amtamor   amtamor_ty     ,
+         amtamnc   amtamnc_ty     ,
+         amtamnr   amtamnr_ty     ,
+         amtamac   amtamac_ty     ,
+         amtamar   amtamar_ty     ,
+         amtbscc   amtbscc_ty     ,
+         amtbscr   amtbscr_ty     ,
+         amtamlr   amtamlr_ty     ,
+         amtamlc   amtamlc_ty     ,
+         ridmamv   ridmam_ty      ,
+         ridmamr   ridmam_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amea (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amea' and sysobjects.type='U')
+        execute sp_dropkey primary, amea
+execute sp_primarykey amea, aidmea
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amea to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amea' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amea et 14048 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14048
+	and nom_tab = 'amea'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amea non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

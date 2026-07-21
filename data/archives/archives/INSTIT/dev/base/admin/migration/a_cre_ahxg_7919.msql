@@ -1,0 +1,63 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ahxg_7919.msvl   1.0   01 Dec 2009 10:30:52   idmn  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN 
+go
+
+/*==============================================================*/
+/* Table :   ahxg	                                        */
+/*==============================================================*/
+create table ahxg (
+
+	iidrpt 	char(9)		null , /* type de l'extraction */
+	aidlot 	char(7)		null , /* lot de portefeuilles traité */
+	date 	smalldatetime	null , /* date de valorisation */
+	date_d	datetime	null , /* date de début du traitement */
+	date_f	datetime	null , /* date de fin du traitement */
+	iidstj  char(1)   	null   /* statut du job */
+
+)
+go
+
+create unique clustered index ahxg_c1  on ahxg  (iidrpt, aidlot, date_d )
+go
+
+grant all on  ahxg to PUBLIC  
+go  
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ahxg to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ahxg' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ahxg et 7919 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7919
+	and nom_tab = 'ahxg'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ahxg non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

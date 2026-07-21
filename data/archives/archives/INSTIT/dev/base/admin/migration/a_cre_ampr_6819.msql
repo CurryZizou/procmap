@@ -1,0 +1,124 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ampr_6819.msvl   1.0   30 Aug 2007 12:35:44   icpe  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidmpr_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidmpr_ty')
+exec sp_droptype aidmpr_ty
+exec sp_addtype aidmpr_ty,'char(13)'
+go
+print "*** DATATYPE : aidprt_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'aidprt_ty')
+exec sp_droptype aidprt_ty
+exec sp_addtype aidprt_ty,'char(7)'
+go
+print "*** DATATYPE : adate_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'adate_ty')
+exec sp_droptype adate_ty
+exec sp_addtype adate_ty,'smalldatetime'
+go
+print "*** DATATYPE : anoges_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'anoges_ty')
+exec sp_droptype anoges_ty
+exec sp_addtype anoges_ty,'smallint'
+go
+print "*** DATATYPE : amtpsnc_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'amtpsnc_ty')
+exec sp_droptype amtpsnc_ty
+exec sp_addtype amtpsnc_ty,'money'
+go
+print "*** DATATYPE : amtpsnr_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'amtpsnr_ty')
+exec sp_droptype amtpsnr_ty
+exec sp_addtype amtpsnr_ty,'money'
+go
+print "*** DATATYPE : amtprnc_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'amtprnc_ty')
+exec sp_droptype amtprnc_ty
+exec sp_addtype amtprnc_ty,'money'
+go
+print "*** DATATYPE : amtprnr_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'amtprnr_ty')
+exec sp_droptype amtprnr_ty
+exec sp_addtype amtprnr_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ampr (NUMERO : 1)"
+create table ampr (
+         aidmpr    aidmpr_ty      ,
+         aidprt    aidprt_ty      ,
+         adtges    adate_ty       ,
+         anoges    anoges_ty      ,
+         amtpsnc   amtpsnc_ty     ,
+         amtpsnr   amtpsnr_ty     ,
+         amtprnc   amtprnc_ty     ,
+         amtprnr   amtprnr_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ampr (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'ampr_c')
+    drop index ampr.ampr_c
+create unique clustered index ampr_c on ampr (aidmpr)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ampr (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ampr' and sysobjects.type='U')
+        execute sp_dropkey primary, ampr
+execute sp_primarykey ampr, aidmpr
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ampr to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ampr' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ampr et 6819 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6819
+	and nom_tab = 'ampr'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ampr non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

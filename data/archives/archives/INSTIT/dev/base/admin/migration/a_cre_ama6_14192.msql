@@ -1,0 +1,91 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ama6_14192.msql-arc   1.0   31 Jan 2020 16:05:24   colavoux  $ */
+use ADMIN
+go
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table ama6 disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : ama6 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ama6_c')
+        drop index ama6.ama6_c 
+go
+print "*** INDEX : ama6 (NUMERO : 2)"
+if  exists (select * from sysindexes where name = 'ama6_nc1')
+        drop index ama6.ama6_nc1 
+go
+
+print "*******************"
+print "ALTER  TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ama6 (NUMERO : 1)"
+
+alter table ama6 modify adttme rdtter_ty
+go
+
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ama6 enable trigger
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+print "*** INDEX : ama6 (NUMERO : 1)"
+if not exists (select * from sysindexes where name = 'ama6_c')
+	create unique clustered index ama6_c on ama6 (aidma6) with sorted_data
+go
+print "*******************"
+print "CREATE INDEX BIS"
+print "*******************"
+use ADMIN
+go
+
+if not exists (select * from sysindexes where name = 'ama6_nc1')
+	create index ama6_nc1 on ama6 (aidlig)
+go
+
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ama6' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ama6 et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'ama6'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ama6 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,73 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_amtsh_11742.msql-arc   1.0   25 Feb 2016 09:00:40   isbahrini  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name= 'amtsh' and type = 'U')
+        drop table amtsh
+go
+
+/*** 0 ********************************************************************/
+/*** 0 *** PRODUIT  : CHORUS                                              */
+/*** 0 *** FONCTION : TABLE DE STOCKAGE  DES HISTO. DE AMTS               */
+/*** 0 *** PROGRAMME: amtsh.tpe                                           */
+/*** 0 *** DATE CRE : 02/02/2016                                          */
+/*** 0 ********************************************************************/
+
+create table amtsh
+(
+        acdrep          char(15)        null,   /* COMPTE RENDU OU REJET          */
+        acdtrt          char(5)         null,   /* CODE DE TRAITEMENT             */
+        adttrt          smalldatetime   null,   /* DATE DE TRAITEMENT             */
+        aisprt          char(7)         null,   /* code portefeuille              */ 
+        allprt          char(30)        null,   /* libelle du portefeuille        */
+        acecma          char(3)         null,   /* CODE MVT ADMIN. EXTERNE        */
+        acecev          char(15)        null,   /* code externe  valeur           */
+        adtng           smalldatetime   null,   /* DATE DE NEGOCIATION            */
+        amsfpai         money           null,   /* Montant sous/rachat devise paiement */
+        xlgmsg          char(60)        null,   /* libelle de l'erreur            */
+        anuwfc          tinyint         null,   /* Numero de Workflow             */
+        anucycl         tinyint         null    /* Numero du cycle de Workflow    */
+)
+go
+
+grant all on amtsh to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amtsh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amtsh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amtsh et 11742 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11742
+	and nom_tab = 'amtsh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amtsh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,590 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acr4_5596.msvl   1.0   18 Oct 2005 16:25:50   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='acr4' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..acr4'
+	print '*********************************'
+
+	drop table acr4
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amtaifc_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'amtaifc_ty')
+exec sp_droptype amtaifc_ty
+exec sp_addtype amtaifc_ty,'money'
+go
+print "*** DATATYPE : atxiftc_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'atxiftc_ty')
+exec sp_droptype atxiftc_ty
+exec sp_addtype atxiftc_ty,'float'
+go
+print "*** DATATYPE : amtaifr_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'amtaifr_ty')
+exec sp_droptype amtaifr_ty
+exec sp_addtype amtaifr_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acr4 (NUMERO : 1)"
+create table acr4 (
+         aidcr4    aidcri_ty      ,
+         asnires   asnires_ty     ,
+         adnires   adnires_ty     ,
+         adfires   adfires_ty     ,
+         adfnres   adfnres_ty     ,
+         anbpart   anbpart_ty     ,
+         amtaifr   amtaifr_ty     ,
+         amtaifc   amtaifc_ty     ,
+         atxiftc   atxiftc_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acr4 (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'acr4_c')
+    drop index acr4.acr4_c
+create unique clustered index acr4_c on acr4 (aidcr4)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acr4 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr4' and sysobjects.type='U')
+        execute sp_dropkey primary, acr4
+execute sp_primarykey acr4, aidcr4
+go
+print "*******************"
+print "CREATE PROC majins"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acr4_ins' and type = 'P')
+drop proc acr4_ins
+go
+create proc acr4_ins
+    @aidcr4 char(18) = null ,
+    @asnires money = $0 ,
+    @adnires money = $0 ,
+    @adfires money = $0 ,
+    @adfnres money = $0 ,
+    @anbpart money = $0 , @anbpart_c char(25) = null ,
+    @amtaifr money = $0 , @amtaifr_c char(25) = null ,
+    @amtaifc money = $0 , @amtaifc_c char(25) = null ,
+    @atxiftc float = 0 , @atxiftc_c char(29) = null ,
+    @insner tinyint = 0
+as
+declare @val char(60), @status int
+if @anbpart_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@anbpart_c , @sortiemo=@anbpart out
+    if @status != 0 goto finano
+end
+if @amtaifr_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@amtaifr_c , @sortiemo=@amtaifr out
+    if @status != 0 goto finano
+end
+if @amtaifc_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@amtaifc_c , @sortiemo=@amtaifc out
+    if @status != 0 goto finano
+end
+if @atxiftc_c is not null
+begin
+    exec @status = UTILS..xflo_cv2 @entreech=@atxiftc_c , @sortiefl=@atxiftc out
+    if @status != 0 goto finano
+end
+if exists (select * from acr4 where aidcr4 = @aidcr4)
+begin select @status = 2 goto finano end
+insert acr4 (aidcr4 ,
+        asnires ,
+        adnires ,
+        adfires ,
+        adfnres ,
+        anbpart ,
+        amtaifr ,
+        amtaifc ,
+        atxiftc)
+    values (@aidcr4 ,
+        @asnires ,
+        @adnires ,
+        @adfires ,
+        @adfnres ,
+        @anbpart ,
+        @amtaifr ,
+        @amtaifc ,
+        @atxiftc)
+return
+finano:
+if not (@insner = 1 and @status = 2)
+begin
+    select @val=convert(char(60),@aidcr4)
+    exec UTILS..xmaj_err @status, 'ins', 'acr4', 'aidcr4', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majupd"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acr4_upd' and type = 'P')
+drop proc acr4_upd
+go
+create proc acr4_upd
+    @ts char(24) = null ,
+    @aidcr4 char(18) = null ,
+    @asnires money = null ,
+    @adnires money = null ,
+    @adfires money = null ,
+    @adfnres money = null ,
+    @anbpart money = null , @anbpart_c char(25) = null ,
+    @amtaifr money = null , @amtaifr_c char(25) = null ,
+    @amtaifc money = null , @amtaifc_c char(25) = null ,
+    @atxiftc float = null , @atxiftc_c char(29) = null ,
+    @updint tinyint = 0 , @updner tinyint = 0 ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8) ,
+        @status int ,
+        @asnires_old money ,
+        @adnires_old money ,
+        @adfires_old money ,
+        @adfnres_old money ,
+        @anbpart_old money ,
+        @amtaifr_old money ,
+        @amtaifc_old money ,
+        @atxiftc_old float
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+if @anbpart_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@anbpart_c , @sortiemo=@anbpart out
+    if @status != 0 goto finano
+end
+if @amtaifr_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@amtaifr_c , @sortiemo=@amtaifr out
+    if @status != 0 goto finano
+end
+if @amtaifc_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@amtaifc_c , @sortiemo=@amtaifc out
+    if @status != 0 goto finano
+end
+if @atxiftc_c is not null
+begin
+    exec @status = UTILS..xflo_cv2 @entreech=@atxiftc_c , @sortiefl=@atxiftc out
+    if @status != 0 goto finano
+end
+select @timestamp_ctr=timestamp ,
+       @asnires_old=asnires ,
+       @adnires_old=adnires ,
+       @adfires_old=adfires ,
+       @adfnres_old=adfnres ,
+       @anbpart_old=anbpart ,
+       @amtaifr_old=amtaifr ,
+       @amtaifc_old=amtaifc ,
+       @atxiftc_old=atxiftc
+    from acr4
+    where aidcr4 = @aidcr4
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts = '' goto suit
+if @timestamp is null
+begin
+     exec @status = UTILS..timestamp_cv2 @ts, @timestamp out
+     if @status != 0 goto finano
+end
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+suit:
+if @asnires is null select @asnires = @asnires_old
+if @adnires is null select @adnires = @adnires_old
+if @adfires is null select @adfires = @adfires_old
+if @adfnres is null select @adfnres = @adfnres_old
+if @anbpart is null select @anbpart = @anbpart_old
+if @amtaifr is null select @amtaifr = @amtaifr_old
+if @amtaifc is null select @amtaifc = @amtaifc_old
+if @atxiftc is null select @atxiftc = @atxiftc_old
+update acr4
+    set
+        asnires = @asnires ,
+        adnires = @adnires ,
+        adfires = @adfires ,
+        adfnres = @adfnres ,
+        anbpart = @anbpart ,
+        amtaifr = @amtaifr ,
+        amtaifc = @amtaifc ,
+        atxiftc = @atxiftc
+    where aidcr4 = @aidcr4 and timestamp = @timestamp_ctr
+if @@rowcount != 1 begin select @status = 3 goto finano end
+return
+finano:
+if not (@updner = 1 and @status = 3)
+begin
+    select @val=convert(char(60),@aidcr4)
+    exec UTILS..xmaj_err @status, 'upd', 'acr4', 'aidcr4', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majdel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acr4_del' and type = 'P')
+drop proc acr4_del
+go
+create proc acr4_del
+    @ts char(24) = null ,
+    @aidcr4 char(18) = null ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8),
+        @ts_ctr char(24),
+        @status int
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+select @timestamp_ctr=timestamp from acr4 holdlock
+       where aidcr4 = @aidcr4
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts='' goto suit
+if @timestamp is not null
+begin
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+end
+else
+begin
+exec @status = UTILS..timestamp_cv @timestamp_ctr, @ts_ctr out
+if @status != 0 goto finano
+if (@ts != @ts_ctr)
+begin select @status = 3 goto finano end
+end
+suit:
+delete acr4 where aidcr4 = @aidcr4
+return
+finano:
+select @val=convert(char(60),@aidcr4)
+exec UTILS..xmaj_err @status, 'del', 'acr4', 'aidcr4', @val
+return @status
+go
+print "*******************"
+print "CREATE PROC sel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acr4_sel' and type = 'P')
+drop proc acr4_sel
+go
+create proc acr4_sel
+    @ts char(24) = null out ,
+    @aidcr4 char(18) = null ,
+    @asnires money = null out ,
+    @adnires money = null out ,
+    @adfires money = null out ,
+    @adfnres money = null out ,
+    @anbpart money = null out ,
+    @amtaifr money = null out ,
+    @amtaifc money = null out ,
+    @atxiftc float = null out ,
+    @timestamp varbinary(8) = null out ,
+    @selint tinyint = 0 , @selner tinyint = 0 ,
+    @stdt int = 103
+as
+declare @val char(60) ,
+        @anbpart_c char(25) ,
+        @amtaifr_c char(25) ,
+        @amtaifc_c char(25) ,
+        @atxiftc_c char(29) ,
+        @status int
+select @timestamp=timestamp, @ts=null ,
+       @asnires=asnires ,
+       @adnires=adnires ,
+       @adfires=adfires ,
+       @adfnres=adfnres ,
+       @anbpart=anbpart ,
+       @amtaifr=amtaifr ,
+       @amtaifc=amtaifc ,
+       @atxiftc=atxiftc
+    from acr4
+    where aidcr4 = @aidcr4
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @selint != 1
+begin
+exec @status = UTILS..timestamp_cv @timestamp, @ts out
+if @status != 0 goto finano
+if @selint != 2
+begin
+if @stdt is null
+begin
+exec @status = UTILS..xzstdt_get @stdt out
+if @status != 0 goto finano
+end
+exec @status = UTILS..xmon_cv1 @entreemo=@anbpart , @sortiech=@anbpart_c out
+if @status != 0 goto finano
+exec @status = UTILS..xmon_cv1 @entreemo=@amtaifr , @sortiech=@amtaifr_c out
+if @status != 0 goto finano
+exec @status = UTILS..xmon_cv1 @entreemo=@amtaifc , @sortiech=@amtaifc_c out
+if @status != 0 goto finano
+exec @status = UTILS..xflo_cv1 @entreefl=@atxiftc , @sortiech=@atxiftc_c out
+if @status != 0 goto finano
+select acr4_aidcr4 = @aidcr4 ,
+    acr4_anbpart = @anbpart ,
+    acr4_anbpart_c = @anbpart_c ,
+    acr4_amtaifr = @amtaifr ,
+    acr4_amtaifr_c = @amtaifr_c ,
+    acr4_amtaifc = @amtaifc ,
+    acr4_amtaifc_c = @amtaifc_c ,
+    acr4_atxiftc = @atxiftc ,
+    acr4_atxiftc_c = @atxiftc_c ,
+    acr4_told = @ts
+end
+end
+return
+finano:
+if not (@selner = 1 and @status = 1)
+begin
+    select @val=convert(char(60),@aidcr4)
+    exec UTILS..xmaj_err @status, 'sel', 'acr4', 'aidcr4', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC trs"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acr4_trs' and type = 'P')
+drop proc acr4_trs
+go
+create proc acr4_trs
+    @sft char(1) = null ,
+    @ts char(24) = null ,
+    @aidcr4 char(18) = null ,
+    @asnires money = null ,
+    @adnires money = null ,
+    @adfires money = null ,
+    @adfnres money = null ,
+    @anbpart money = null , @anbpart_c char(25) = null ,
+    @amtaifr money = null , @amtaifr_c char(25) = null ,
+    @amtaifc money = null , @amtaifc_c char(25) = null ,
+    @atxiftc float = null , @atxiftc_c char(29) = null
+as
+declare @status int
+begin tran
+if @sft = 'C'
+begin
+    exec @status = acr4_ins @aidcr4=@aidcr4 ,
+        @asnires=@asnires ,
+        @adnires=@adnires ,
+        @adfires=@adfires ,
+        @adfnres=@adfnres ,
+        @anbpart=@anbpart , @anbpart_c=@anbpart_c ,
+        @amtaifr=@amtaifr , @amtaifr_c=@amtaifr_c ,
+        @amtaifc=@amtaifc , @amtaifc_c=@amtaifc_c ,
+        @atxiftc=@atxiftc , @atxiftc_c=@atxiftc_c
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'M'
+begin
+    exec @status = acr4_upd @ts=@ts, @aidcr4=@aidcr4 ,
+        @asnires=@asnires ,
+        @adnires=@adnires ,
+        @adfires=@adfires ,
+        @adfnres=@adfnres ,
+        @anbpart=@anbpart , @anbpart_c=@anbpart_c ,
+        @amtaifr=@amtaifr , @amtaifr_c=@amtaifr_c ,
+        @amtaifc=@amtaifc , @amtaifc_c=@amtaifc_c ,
+        @atxiftc=@atxiftc , @atxiftc_c=@atxiftc_c
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'A'
+begin
+    exec @status = acr4_del @ts=@ts, @aidcr4=@aidcr4
+    if @status != 0 goto finano
+    goto fin
+end
+fin:
+commit tran
+return
+finano:
+rollback tran
+return @status
+go
+print "*******************"
+print "CREATE PROC vks"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acr4_vks_apt' and type = 'P')
+drop proc acr4_vks_apt
+go
+create proc acr4_vks_apt
+@aidcr4 aidcri_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcr4=upper(@aidcr4)
+if @debbla = 0
+begin
+select ' ' = aidcr4
+    from acr4
+where aidcr4 like rtrim(@aidcr4) + '%'
+ and aidcr4 != ' '
+end
+else
+begin
+select ' ' = aidcr4
+    from acr4
+where aidcr4 like rtrim(@aidcr4) + '%'
+end
+return
+go
+print "*******************"
+print "CREATE PROC lss"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acr4_lss_apt' and type = 'P')
+drop proc acr4_lss_apt
+go
+create proc acr4_lss_apt
+    @rowdeb int = 0 ,
+    @rowcount int = 0
+as
+declare @stdt int ,
+        @status int ,
+        @aidcr4 char(18) ,
+        @aidcr4_w char(18) ,
+        @i int ,
+        @j int
+select @i = 0, @j = 0
+exec @status = UTILS..xzstdt_get @stdt out
+if @status != 0 goto finano
+select @aidcr4_w = ''
+if @rowdeb > 0
+begin
+    set rowcount 1
+    restart:
+    select @aidcr4=aidcr4 from acr4 where aidcr4 > @aidcr4_w
+    if @@rowcount = 0 goto fin
+    select @i = @i + 1
+    select @aidcr4_w = @aidcr4
+    if @i < @rowdeb goto restart
+end
+if @rowcount = 20 begin set rowcount 20 goto suit end
+if @rowcount = 19 begin set rowcount 19 goto suit end
+if @rowcount = 18 begin set rowcount 18 goto suit end
+if @rowcount = 17 begin set rowcount 17 goto suit end
+if @rowcount = 16 begin set rowcount 16 goto suit end
+if @rowcount = 15 begin set rowcount 15 goto suit end
+if @rowcount = 14 begin set rowcount 14 goto suit end
+if @rowcount = 13 begin set rowcount 13 goto suit end
+if @rowcount = 12 begin set rowcount 12 goto suit end
+if @rowcount = 11 begin set rowcount 11 goto suit end
+if @rowcount = 10 begin set rowcount 10 goto suit end
+if @rowcount = 9 begin set rowcount 9 goto suit end
+if @rowcount = 8 begin set rowcount 8 goto suit end
+if @rowcount = 7 begin set rowcount 7 goto suit end
+if @rowcount = 6 begin set rowcount 6 goto suit end
+if @rowcount = 5 begin set rowcount 5 goto suit end
+if @rowcount = 4 begin set rowcount 4 goto suit end
+if @rowcount = 3 begin set rowcount 3 goto suit end
+if @rowcount = 2 begin set rowcount 2 goto suit end
+if @rowcount = 1 begin set rowcount 1 goto suit end
+if @rowcount = 0 begin set rowcount 0 goto suit end
+select @status = 4
+goto finano
+suit:
+select acr4_aidcr4 = aidcr4 ,
+    acr4_asnires = asnires ,
+    acr4_adnires = adnires ,
+    acr4_adfires = adfires ,
+    acr4_adfnres = adfnres ,
+    acr4_anbpart = anbpart ,
+    acr4_amtaifr = amtaifr ,
+    acr4_amtaifc = amtaifc ,
+    acr4_atxiftc = atxiftc
+    from acr4
+    where aidcr4 > @aidcr4_w
+select @j = @@rowcount
+set rowcount 0
+fin:
+select acr4_rowcount = @j
+return
+finano:
+select acr4_rowcount = 0
+return @status
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acr4 to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT EXEC'
+print '*********************************'
+
+grant exec on acr4_ins to public
+grant exec on acr4_upd to public
+grant exec on acr4_del to public
+grant exec on acr4_sel to public
+grant exec on acr4_trs to public
+grant exec on acr4_vks_apt to public
+grant exec on acr4_lss_apt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acr4' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour acr4 et 5596 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5596
+	and nom_tab = 'acr4'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acr4 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

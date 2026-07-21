@@ -1,0 +1,67 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_avn5_10496.msvl   1.2   06 Nov 2014 17:44:44   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name= 'avn5' and type = 'U')
+        drop table avn5
+go
+/***************************************************************************/
+/* table de stockage des sicavisations (AVNI) traites par VNI automatisee  */
+/***************************************************************************/
+
+create table avn5 
+(	
+	aidvn5		char(27)		null,
+	aidprt		char(7)			null,
+	adtvlo		smalldatetime		null,
+	anolance	smallint		null,
+	aidhvi		char(13)		null,
+	typtra		char(1)			null,
+	anbpart		money			null,
+	amtvlnr		numeric(34,16)		null,
+	aidvvl		char(1)			null,
+	xdtcre		smalldatetime		null,
+	xdtmaj		smalldatetime		null,
+	xidutim		char(5)      	 	null
+)
+go
+create unique clustered index avn5c on avn5 (aidvn5)
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avn5 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avn5' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avn5 et 10496 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10496
+	and nom_tab = 'avn5'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avn5 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

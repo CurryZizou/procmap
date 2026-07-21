@@ -1,0 +1,27 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_ini_axpv_13311.msql-arc   1.0   12 Jun 2018 17:40:52   domimita  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='axpv' and no_int_da = 13311 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..axpv et 13311 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		13311,
+		'axpv',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

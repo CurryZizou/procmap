@@ -1,0 +1,8 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/aprtw.inv   1.1   04 Jul 2006 16:44:06   clx  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'aprtwc')
+        drop index aprtw.aprtwc
+go
+create unique nonclustered index aprtwc on aprtw (aidprtw )
+go

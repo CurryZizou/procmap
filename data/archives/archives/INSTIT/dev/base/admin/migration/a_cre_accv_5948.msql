@@ -1,0 +1,121 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_accv_5948.msvl   1.0   21 Apr 2006 16:10:06   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidccv_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidccv_ty')
+exec sp_droptype aidccv_ty
+exec sp_addtype aidccv_ty,'char(11)'
+go
+print "*** DATATYPE : amtsltj_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'amtsltj_ty')
+exec sp_droptype amtsltj_ty
+exec sp_addtype amtsltj_ty,'money'
+go
+print "*** DATATYPE : amtsltv_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'amtsltv_ty')
+exec sp_droptype amtsltv_ty
+exec sp_addtype amtsltv_ty,'money'
+go
+print "*** DATATYPE : amtvbpj_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'amtvbpj_ty')
+exec sp_droptype amtvbpj_ty
+exec sp_addtype amtvbpj_ty,'money'
+go
+print "*** DATATYPE : amtvbpv_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'amtvbpv_ty')
+exec sp_droptype amtvbpv_ty
+exec sp_addtype amtvbpv_ty,'money'
+go
+print "*** DATATYPE : atxpcta_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'atxpcta_ty')
+exec sp_droptype atxpcta_ty
+exec sp_addtype atxpcta_ty,'float'
+go
+print "*** DATATYPE : atxpctc_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'atxpctc_ty')
+exec sp_droptype atxpctc_ty
+exec sp_addtype atxpctc_ty,'float'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : accv (NUMERO : 1)"
+create table accv (
+         aidccv    aidccv_ty      ,
+         aidprt    aidprt_ty      ,
+         adtccv    adate_ty       ,
+         acirej    acirej_ty      ,
+         amtsltj   amtsltj_ty     ,
+         amtsltv   amtsltv_ty     ,
+         amtvbpj   amtvbpj_ty     ,
+         amtvbpv   amtvbpv_ty     ,
+         atxpcta   atxpcta_ty     ,
+         atxpctc   atxpctc_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : accv (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'accv_c')
+    drop index accv.accv_c
+create unique clustered index accv_c on accv (aidccv)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : accv (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='accv' and sysobjects.type='U')
+        execute sp_dropkey primary, accv
+execute sp_primarykey accv, aidccv
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on accv to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='accv' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..accv et 5948 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5948
+	and nom_tab = 'accv'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : accv non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

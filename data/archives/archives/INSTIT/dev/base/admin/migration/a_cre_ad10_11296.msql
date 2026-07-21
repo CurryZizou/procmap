@@ -1,0 +1,105 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ad10' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ad10'
+	print '*********************************'
+
+	drop table ad10
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : btcleqv_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'btcleqv_ty')
+exec sp_droptype btcleqv_ty
+exec sp_addtype btcleqv_ty,'char(2)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad10 (NUMERO : 1)"
+create table ad10 (
+         aidd10    aidd10_ty      ,
+         aide15    aide15_ty      ,
+         aide051   aide05_ty      ,
+         aide052   aide05_ty      ,
+         ridori1   ridori_ty      ,
+         rcepla1   rcepla1_ty     ,
+         aqtcol    aqtcol_ty      ,
+         ridori2   ridori_ty      ,
+         rcepla2   rcepla_ty      ,
+         aqtcouv   aqtcouv_ty     ,
+         bidtcl    bidtcl_ty      ,
+         blltcl    blltcl_ty      ,
+         adtdpe    adate_ty       ,
+         adtfpe    adate_ty       ,
+         aid01la   xid01_ty       ,
+         btcleqv   btcleqv_ty     ,
+         adtpal    adate_ty       ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad10 (NUMERO : 1)"
+create unique clustered index ad10_c on ad10 (aidd10)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad10 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad10' and sysobjects.type='U')
+        execute sp_dropkey primary, ad10
+execute sp_primarykey ad10, aidd10
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad10 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad10' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad10 et 11296 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11296
+	and nom_tab = 'ad10'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad10 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

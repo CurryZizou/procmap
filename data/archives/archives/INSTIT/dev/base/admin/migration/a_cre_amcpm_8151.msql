@@ -1,0 +1,97 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_amcpm_8151.msvl   1.0   26 Apr 2010 12:17:34   emc  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidmcpm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidmcpm_ty')
+exec sp_droptype aidmcpm_ty
+exec sp_addtype aidmcpm_ty,'char(5)'
+go
+print "*** DATATYPE : alcmcp_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcmcp_ty')
+exec sp_droptype alcmcp_ty
+exec sp_addtype alcmcp_ty,'char(15)'
+go
+print "*** DATATYPE : algmcp_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'algmcp_ty')
+exec sp_droptype algmcp_ty
+exec sp_addtype algmcp_ty,'varchar(150)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amcpm (NUMERO : 1)"
+create table amcpm (
+         aidmcpm   aidmcpm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidmcp    aidmcp_ty      ,
+         alcmcp    alcmcp_ty      ,
+         algmcp    algmcp_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amcpm (NUMERO : 1)"
+create unique clustered index amcpm_c on amcpm (aidmcpm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amcpm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amcpm' and sysobjects.type='U')
+        execute sp_dropkey primary, amcpm
+execute sp_primarykey amcpm, aidmcpm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amcpm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amcpm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amcpm et 8151 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8151
+	and nom_tab = 'amcpm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amcpm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

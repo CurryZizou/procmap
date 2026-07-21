@@ -1,0 +1,90 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_axpv_13311.msql-arc   1.0   12 Jun 2018 17:41:04   domimita  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidxpv_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidxpv_ty')
+exec sp_droptype aidxpv_ty
+exec sp_addtype aidxpv_ty,'char(7)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : axpv (NUMERO : 1)"
+create table axpv (
+         aidxpv    aidxpv_ty      ,
+         aidpcv    aidpcv_ty      ,
+         ridval    ridval_ty      ,
+         azlibex   azlibex_ty     ,
+         aid01ex   xid01_ty       ,
+         aid01tp   xid01_ty       ,
+         adtfclu   adate_ty       ,
+         btxpmv    btxpmv_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : axpv (NUMERO : 1)"
+create unique clustered index axpv_c on axpv (aidxpv)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : axpv (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='axpv' and sysobjects.type='U')
+        execute sp_dropkey primary, axpv
+execute sp_primarykey axpv, aidxpv
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on axpv to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='axpv' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..axpv et 13311 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13311
+	and nom_tab = 'axpv'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : axpv non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,73 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_avn2_10496.msvl   1.3   06 Nov 2014 17:44:38   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name= 'avn2' and type = 'U')
+        drop table avn2
+go
+/***************************************************************************/
+/* table de stockage des souscriptions rachats traites par VNI automatisee */
+/***************************************************************************/
+
+create table avn2 
+(
+        aidvn2          char(26)        null,
+        aidprt          char(7)         null,
+        adtvlo          smalldatetime   null,
+        anolance        smallint        null,
+	aidmsr		char(13) 	null,	
+        typtra		char(1)		null,
+	aidtsr		char(1)		null,
+	adtvl		smalldatetime	null,
+	adtng		smalldatetime	null,
+	adtval		smalldatetime	null,
+	ridintf		char(4)		null,
+	anbpart		money		null,
+	amthref		money		null,
+	amtfref		money		null,
+        xdtcre          smalldatetime   null,
+	xdtmaj		smalldatetime   null,
+        xidutim         char(5)         null
+
+)
+go
+create unique clustered index avn2c on avn2 (aidvn2)
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avn2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avn2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avn2 et 10496 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10496
+	and nom_tab = 'avn2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avn2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

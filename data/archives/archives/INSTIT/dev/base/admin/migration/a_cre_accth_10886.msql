@@ -1,0 +1,76 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT : CHORUS GESTION                                       */
+/*** 0 *** FONCTION : TABLE HISTORIQUE ACCT (RPD)                         */
+/*** 0 *** PROGRAMME : accth.tpe                                          */
+/*** 0 *** TITRE    : procedure de creation table acth pour traitement    */
+/*** 0 ***             dans AFLH des etets de rejet de RPD                */
+/*** 0 *** AUTEUR   : DA:10886                                            */
+/*** 0 *** DATE CRE : 05/03/2015                                          */
+/*** 0 *** DATE MAJ :                                                     */
+/*** 0 ********************************************************************/
+use ADMIN
+go
+if exists (select * from sysobjects where name='accth' and type='U')
+	drop table accth
+go
+create table accth
+(
+    atyrep          char(15)        null,    /* compte rendu ou rejet*/
+    atytrt          char(5)         NULL,    /*libellé traitement */
+    adttrt          smalldatetime   NULL,    /* date traitement*/
+    aliberr         varchar(30)     NULL,    /* type erreur*/
+    alibrec         varchar(30)     NULL,    /* statut*/
+    azcptdp         char(12)        NULL,    /* compte titres*/
+    ainscope        char(1)         NULL,    
+    aidprt          char(7)         NULL,    /* code portefeuille */
+    allprt          varchar(30)     NULL,    /* libelle portefeuille */
+    ridintd         char(4)         NULL,    /* intermediaire */
+    rceval          char(15)        NULL,    /* code valeur */
+    rllgvl          char(30)        NULL,    /* libelle valeur */
+    adtarr          smalldatetime   NULL,    /* date de situation */
+    aqtetitre       money           NULL,    /* quantite titres*/
+    avbotitre       money           NULL     /* valeur boursiere */
+)
+go
+grant all on accth to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on accth to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='accth' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..accth et 10886 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10886
+	and nom_tab = 'accth'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : accth non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

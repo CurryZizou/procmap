@@ -1,0 +1,27 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_ini_atwf_13773.msql-arc   1.0   27 May 2019 13:54:06   rekribeche  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='atwf' and no_int_da = 13773 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..atwf et 13773 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		13773,
+		'atwf',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

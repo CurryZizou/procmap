@@ -1,0 +1,95 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_agrp_8142.msvl   1.0   19 Apr 2010 17:34:26   emc  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..agrp en agrp_sav'
+print '*********************************'
+
+exec sp_rename agrp, agrp_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..agrp_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "agrp_upd_tg" and type = "TR")
+        drop trigger agrp_upd_tg
+go
+if exists (select * from sysobjects where name = "agrp_ins_tg" and type = "TR")
+        drop trigger agrp_ins_tg
+go
+if exists (select * from sysobjects where name = "agrp_del_tg" and type = "TR")
+        drop trigger agrp_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : agrp (NUMERO : 1)"
+create table agrp (
+         aidgrp    aidgrp_ty      ,
+         allgrp    allgrp_ty      ,
+         alcgrp    alcgrp_ty      ,
+         aidtgp    aidtgp_ty      ,
+         aidcedg   xidced_ty      ,
+         riddevg   riddev_ty      ,
+         aidsge    aidsge_ty      ,
+         allden    allden_ty      ,
+         anosir    anosir_ty      ,
+         anodss    anodss_ty      ,
+         aidnac    aidnac_ty      ,
+         aidfju    aidfju_ty      ,
+         anornm    anornm_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : agrp (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agrp' and sysobjects.type='U')
+        execute sp_dropkey primary, agrp
+execute sp_primarykey agrp, aidgrp
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on agrp to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='agrp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..agrp et 8142 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8142
+	and nom_tab = 'agrp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : agrp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,76 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aatvh_15002.msql-arc   1.0   12 Jul 2021 16:05:50   olcoulomb  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name= 'aatvh' and type = 'U')
+        drop table aatvh
+go
+/*==============================================================*/
+/* TABLE PAIEMENT TVA INTRACOM. HISTORISEE                      */
+/*==============================================================*/
+create table aatvh (
+	aidatvh	char(22)	null, /* CLE PAIEMENT TVA HISTORISEE    */
+	aidprt 	char(7)		null, /* CLE APRT                       */
+	aidcls 	char(2)		null, /* CLE CATEGORIE DE CLASSE        */
+	aidcla 	char(1)		null, /* CLASSE OPCVM-PART A/B          */
+	aidnfr 	char(2)		null, /* CODE NATURE DE FR.GESTION      */
+	adtatv 	smalldatetime	null, /* DATE PAIEMENT TVA INTRACOM.    */
+	adtatvh	smalldatetime	null, /* DATE HISTORISATION AATV        */
+	anogesh	smallint	null, /* NO D'ORDRE HISTORISATION       */
+	azidtvh	char(22)	null, /* CLE INVERSE AATVH              */
+	xidsfte char(1)		null, /* CODE SS FONCTION MVT EFFECTUE  */
+	ridintb	char( 4)	null, /* INTERMEDIAIRE BQE TVA INTRACOM */
+	adtvatd	smalldatetime	null, /* DATE VALEUR PAIE. TVA INTRACOM */
+	riddevr	smallint	null, /* DEVISE PAIEMENT TVA INTRACOM.  */
+	amtcrtv	money		null, /* MT. CUMUL REPORT TVA           */
+	amtcruv	money		null, /* MT. CUMUL REPORT TVA AUT.DEV   */
+	amtprtv	money		null, /* MT. PAYE REPORT TVA            */
+	amtpruv	money		null, /* MT. PAYE REPORT TVA AUT.DEV    */
+	adtcta 	smalldatetime	null, /* DATE COMPTABLE                 */
+	xidutim	char(5)		null  /* CODE UTILISATEUR CREATION/MAJ  */
+)
+go
+create unique clustered index aatvh_c on aatvh (aidatvh)
+go
+create nonclustered index aatvh_nc1 on aatvh (azidtvh)
+go
+grant all on aatvh to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aatvh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aatvh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aatvh et 15002 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 15002
+	and nom_tab = 'aatvh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aatvh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,170 @@
+#!/bin/csh -bf
+
+##############################################
+# Modification d'une table existante
+# Renvoie :
+#  0 si modification OK
+#  1 si modification NOK
+#  2 si modification deja traitee
+#  3 si modification OK mais avec messages d'erreur
+##############################################
+
+if ( $#argv != 3 ) then
+        echo "usage : `basename $0` <rep> <serveur> <dbo>"
+        exit 1
+endif
+
+set v_rep = $1
+
+setenv DSQUERY $2
+
+set v_dbo = $3
+
+if ( ! -d ${v_rep} ) then
+        echo "ERREUR : repertoire non trouve ${v_rep}"
+        exit 1
+endif
+
+set f_ini = a_ini_amep_7339.msql
+
+if ( ! -f ${v_rep}/${f_ini} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_ini
+	exit 1
+endif
+
+set f_cre = a_cre_amep_7339.msql
+
+if ( ! -f ${v_rep}/${f_cre} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_cre
+	exit 1
+endif
+
+set f_rec = a_rec_amep_7339.msql
+
+if ( ! -f ${v_rep}/${f_rec} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_rec
+	exit 1
+endif
+
+if ( `grep 'valeur par defaut' ${v_rep}/$f_rec | wc -l` != 0 ) then
+	echo "ERREUR : les valeurs par defaut doivent etre renseignees dans " ${v_rep}/$f_rec
+	exit 1
+endif
+
+echo ""
+echo "--------------- `date` DEBUT MIGRATION amep pour la DA 7339 sur ${DSQUERY}" 
+
+#===========================================================================================
+# l'installation de la table pour la DA a-t'elle ete deja traitee (table UTILS..xins) ?
+# renvoie :
+# 	0 = premiere fois
+# 	2 = script cre deja lance : les table_sav et table ont deja creees 
+# 	3 = script rec deja lance et bien termine : la table a deja creee et rechargee
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/verifie_install.csh 7339 amep MOD ADMIN
+set v_reprise = $status
+
+if ( $v_reprise == 3 ) then
+        exit 2
+endif
+
+#===========================================================================================
+# la table ADMIN..amep doit exister
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/existe_table.csh ADMIN amep
+if ( $status == 1 ) then
+	echo ERREUR 
+	exit 1
+endif
+
+set f_tmp =  $PRD_TMP/a_maj_amep_7339_$$.tmp
+if ( -f ${f_tmp} ) then
+       	rm -f  ${f_tmp}
+endif
+
+if ( $v_reprise == 0 ) then
+
+	echo "------------------ Initialisation : ${v_rep}/$f_ini" 
+	isquc -U$v_dbo  < ${v_rep}/$f_ini |& tee -a $f_tmp
+
+	set f_bcp =  $PRD_TMP/a_maj_amep_7339_$DSQUERY.bcp
+
+	if ( ! -f ${f_bcp} && ! -f ${f_bcp}.Z ) then
+		echo "------------------ Sauvegarde par bcp de la table amep : $f_bcp"
+	
+		$SYBASE/bin/bcp ADMIN..amep out $f_bcp -n -U$ISQ_USER -P$ISQ_PASSWORD 
+
+		compress $f_bcp
+	endif
+ 
+	#===========================================================================================
+	# la table ADMIN..amep_sav ne doit pas exister
+	#===========================================================================================
+	echo "------------------ Controles du contexte : "
+
+	$ETC_TAB/existe_table.csh ADMIN amep_sav
+	if ( $status == 0 ) then
+		echo ERREUR 
+       		rm -f  ${f_tmp}
+		exit 1
+	endif
+
+
+#============================================================================================
+# controles specifiques : la colonne amtpnr ne doit pas exister dans la table ADMIN..amep
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN amep amtpnr
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtpnc ne doit pas exister dans la table ADMIN..amep
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN amep amtpnc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+
+	echo "------------------ Creation de la table : ${v_rep}/$f_cre" 
+
+	isquc -U$v_dbo  < ${v_rep}/$f_cre |& tee $f_tmp
+
+	if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+        	rm -f  ${f_tmp}
+        	exit 1
+	endif
+endif
+
+echo "------------------ Rechargement de la table : ${v_rep}/$f_rec" 
+
+isquc -U$v_dbo  < ${v_rep}/$f_rec |& tee -a $f_tmp
+
+if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+       	rm -f  ${f_tmp}
+       	exit 1
+endif
+
+echo "--------------- `date` FIN MIGRATION amep pour la DA 7339" 
+echo ""
+ 
+echo "penser a detruire la table ADMIN..amep_sav"
+
+if ( `grep Msg ${f_tmp} | wc -l` != 0 ) then
+        echo "WARNING : des messages d'erreur ont ete generes"
+        rm -f ${f_tmp}
+        exit 3
+endif
+
+rm -f ${f_tmp}
+exit 0
+

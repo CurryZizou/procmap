@@ -1,0 +1,9 @@
+apsx *------------------------*TABLE DES EXCEPTIONS PAR SCEN.*
+     *1*aidpsx *char      *  8*CLE TABLE DES EXCEP. PAR SCEN.*
+     *2*aidpsc *int       *   *CLE SCENARIO                  *
+     *3*ridgob *int       *   *CI OBLIG. TCN TP              *
+     * *aid01ex*char      *  1*EXCLUSION O/N                 *
+     * *azlibex*varchar   *255*COMMENTAIRES EXCLUSION        *
+     * *xidutim*char      *  5*CODE UTILISATEUR CREATION/MAJ *
+     * *xdtcre *smalldate *   *DATE DE CREATION              *
+     * *xdtmaj *smalldate *   *DATE MISE A JOUR              *

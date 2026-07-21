@@ -1,0 +1,276 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ae36_12117.msql-arc   1.0   21 Jul 2016 15:44:26   mabellalouna  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ae36' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ae36'
+	print '*********************************'
+
+	drop table ae36
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : apmvtr1_ty (NUMERO : 142)"
+if exists (select * from systypes where name = 'apmvtr1_ty')
+exec sp_droptype apmvtr1_ty
+exec sp_addtype apmvtr1_ty,'money'
+go
+print "*** DATATYPE : aprefcg_ty (NUMERO : 143)"
+if exists (select * from systypes where name = 'aprefcg_ty')
+exec sp_droptype aprefcg_ty
+exec sp_addtype aprefcg_ty,'money'
+go
+print "*** DATATYPE : aprsfcg_ty (NUMERO : 144)"
+if exists (select * from systypes where name = 'aprsfcg_ty')
+exec sp_droptype aprsfcg_ty
+exec sp_addtype aprsfcg_ty,'money'
+go
+print "*** DATATYPE : apmv100_ty (NUMERO : 145)"
+if exists (select * from systypes where name = 'apmv100_ty')
+exec sp_droptype apmv100_ty
+exec sp_addtype apmv100_ty,'money'
+go
+print "*** DATATYPE : apmv110_ty (NUMERO : 146)"
+if exists (select * from systypes where name = 'apmv110_ty')
+exec sp_droptype apmv110_ty
+exec sp_addtype apmv110_ty,'money'
+go
+print "*** DATATYPE : aprx1_ty (NUMERO : 139)"
+if exists (select * from systypes where name = 'aprx1_ty')
+exec sp_droptype aprx1_ty
+exec sp_addtype aprx1_ty,'money'
+go
+print "*** DATATYPE : apmvtr_ty (NUMERO : 141)"
+if exists (select * from systypes where name = 'apmvtr_ty')
+exec sp_droptype apmvtr_ty
+exec sp_addtype apmvtr_ty,'money'
+go
+print "*** DATATYPE : amtinc1_ty"
+if exists (select * from systypes where name = 'amtinc1_ty')
+exec sp_droptype amtinc1_ty
+exec sp_addtype amtinc1_ty,'money'
+go
+print "*** DATATYPE : acpvb1_ty "
+if exists (select * from systypes where name = 'acpvb1_ty')
+exec sp_droptype acpvb1_ty
+exec sp_addtype acpvb1_ty,'money'
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae36 (NUMERO : 1)"
+create table ae36 (
+         aide36    aide36_ty      ,
+         aide15    aide15_ty      ,
+         aide05    aide05_ty      ,
+         anopr     anopr_ty       ,
+         adtsit    adate_ty       ,
+         acinsit   acinsit_ty     ,
+         rdtvddc   rdate_ty       ,
+         rdtvdfc   rdate_ty       ,
+         azdurct   azdurct_ty     ,
+         aprajc1   aprajc1_ty     ,
+         aprajc2   aprajc2_ty     ,
+         aprajc3   aprajc3_ty     ,
+         aprajc4   aprajc4_ty     ,
+         aprapc1   aprapc1_ty     ,
+         aprapc2   aprapc2_ty     ,
+         aprapc3   aprapc3_ty     ,
+         amtcaec   amtcaec_ty     ,
+         amtcasc   amtcasc_ty     ,
+         apvlc1    apvlc1_ty      ,
+         apvlc2    apvlc2_ty      ,
+         amvlc1    amvlc1_ty      ,
+         amvlc2    amvlc2_ty      ,
+         apvcc1    apvcc1_ty      ,
+         apvcc2    apvcc2_ty      ,
+         amvcc1    amvcc1_ty      ,
+         amvcc2    amvcc2_ty      ,
+         asuc1     asuc1_ty       ,
+         asuc2     asuc2_ty       ,
+         asuc3     asuc3_ty       ,
+         adec1     adec1_ty       ,
+         adec2     adec2_ty       ,
+         adec3     adec3_ty       ,
+         arcpc     arcpc_ty       ,
+         arcdc     arcdc_ty       ,
+         amnefc6   amnefc6_ty     ,
+         amnefc7   amnefc7_ty     ,
+         amnsfc7   amnsfc7_ty     ,
+         aprefc7   aprefc7_ty     ,
+         aprsfc7   aprsfc7_ty     ,
+         aprefcd   aprefcd_ty     ,
+         aprsfcd   aprsfcd_ty     ,
+         aprefct   aprefct_ty     ,
+         aprsfct   aprsfct_ty     ,
+         aprepc    aprepc_ty      ,
+         aprspc    aprspc_ty      ,
+         amtjint   amtjint_ty     ,
+         asuresp   asuresp_ty     ,
+         aderesp   aderesp_ty     ,
+         acpvbp    acpvbp_ty      ,
+         amtincp   amtincp_ty     ,
+         asuresf   asuresf_ty     ,
+         aderesf   aderesf_ty     ,
+         acpvbf    acpvbf_ty      ,
+         amtincf   amtincf_ty     ,
+         ridtin    ridtin_ty      ,
+         bcdati    bcdati_ty      ,
+         bllati    bllati_ty      ,
+         bcdpmv    bcdpmv_ty      ,
+         bllpmv    bllpmv_ty      ,
+         bcdpmr    bcdpmr_ty      ,
+         bllpmr    bllpmr_ty      ,
+         bcdcre    bcdcre_ty      ,
+         bllcre    bllcre_ty      ,
+         bidcti    bidcti_ty      ,
+         bllcti    bllcti_ty      ,
+         bidssg    bidssg_ty      ,
+         bllssg    bllssg_ty      ,
+         acdmopt   acdmopt_ty     ,
+         bid01rc   xid01_ty       ,
+         amtinec   amtinec_ty     ,
+         aprxs     aprxs_ty       ,
+         amtrevp   amtrevp_ty     ,
+         amtindp   amtindp_ty     ,
+         acpvb     acpvb_ty       ,
+         acpvbp1   acpvbp1_ty     ,
+         ridval    ridval_ty      ,
+         amtpsn    amtpsn_ty      ,
+         amtprn    amtprn_ty      ,
+         aidocrs   aidocr_ty      ,
+         ridmexs   ridmex_ty      ,
+         ridtcus   ridtcu_ty      ,
+         rdtoros   rdate_ty       ,
+         amtavta   amtavta_ty     ,
+         amtvipa   amtvipa_ty     ,
+         amtvina   amtvina_ty     ,
+         amtifta   amtifta_ty     ,
+         amtavtv   amtavtv_ty     ,
+         amtvipv   amtvipv_ty     ,
+         amtvinv   amtvinv_ty     ,
+         amtiftv   amtiftv_ty     ,
+         amtava1   amtava1_ty     ,
+         amtvpa1   amtvpa1_ty     ,
+         amtvna1   amtvna1_ty     ,
+         amtifa1   amtifa1_ty     ,
+         amtavv1   amtavv1_ty     ,
+         amtvpv1   amtvpv1_ty     ,
+         amtvnv1   amtvnv1_ty     ,
+         amtifv1   amtifv1_ty     ,
+         atypmvt   atypmvt_ty     ,
+         adfic     adfic_ty       ,
+         adfinc    adfinc_ty      ,
+         amtdrcr   amtdrcr_ty     ,
+         amtdrrr   amtdrrr_ty     ,
+         bidetr    bidetr_ty      ,
+         avoltot   avoltot_ty     ,
+         acaptot   acaptot_ty     ,
+         amtpin    amtpin_ty      ,
+         amtinct   amtinct_ty     ,
+         amtnot    amtnot_ty      ,
+         aqti      aqti_ty        ,
+         apruhc    apruhc_ty      ,
+         aposift   aposift_ty     ,
+         aprxnc    aprxnc_ty      ,
+         adtngi    adate_ty       ,
+         adtddi    adate_ty       ,
+         amtddi    amtddi_ty      ,
+         rcedevb   rcedevb_ty     ,
+         adtngf    adate_ty       ,
+         aidcma    aidcma_ty      ,
+         apvcc     apvcc_ty       ,
+         amvcc     amvcc_ty       ,
+         apvcl     apvcl_ty       ,
+         amvcl     amvcl_ty       ,
+         aposeqv   aposeqv_ty     ,
+         amtvb1    amtvb1_ty      ,
+         acpvb1    acpvb1_ty      ,
+         amtinc1   amtinc1_ty     ,
+         amtpnr1   amtpnr1_ty     ,
+         amtpnr2   amtpnr2_ty     ,
+         amtpnr3   amtpnr3_ty     ,
+         amtpnr4   amtpnr4_ty     ,
+         amtpnra   amtpnra_ty     ,
+         amtswi1   amtswi1_ty     ,
+         amtswi2   amtswi2_ty     ,
+         amtswi3   amtswi3_ty     ,
+         amtswi4   amtswi4_ty     ,
+         amtswia   amtswia_ty     ,
+         amtswo1   amtswo1_ty     ,
+         amtswo2   amtswo2_ty     ,
+         amtswo3   amtswo3_ty     ,
+         amtswo4   amtswo4_ty     ,
+         amtswoa   amtswoa_ty     ,
+         aprx1     aprx1_ty       ,
+         aqtres1   aqtres1_ty     ,
+         apmvtr    apmvtr_ty      ,
+         apmvtr1   apmvtr1_ty     ,
+         aprefcg   aprefcg_ty     ,
+         aprsfcg   aprsfcg_ty     ,
+         apmv100   apmv100_ty     ,
+         apmv110   apmv110_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae36 (NUMERO : 1)"
+create unique clustered index ae36_c on ae36 (aide36)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae36 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae36' and sysobjects.type='U')
+        execute sp_dropkey primary, ae36
+execute sp_primarykey ae36, aide36
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae36 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae36' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae36 et 12117 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12117
+	and nom_tab = 'ae36'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae36 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

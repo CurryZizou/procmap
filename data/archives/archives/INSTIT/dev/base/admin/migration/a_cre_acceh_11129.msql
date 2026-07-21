@@ -1,0 +1,100 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..acceh en acceh_sav'
+print '*********************************'
+
+exec sp_rename acceh, acceh_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..acceh_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "acceh_upd_tg" and type = "TR")
+        drop trigger acceh_upd_tg
+go
+if exists (select * from sysobjects where name = "acceh_ins_tg" and type = "TR")
+        drop trigger acceh_ins_tg
+go
+if exists (select * from sysobjects where name = "acceh_del_tg" and type = "TR")
+        drop trigger acceh_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT : CHORUS GESTION                                       */
+/*** 0 *** FONCTION : TABLE HISTORIQUE ACCE (RPB)                         */
+/*** 0 *** PROGRAMME : acceh.tpe                                          */
+/*** 0 *** TITRE    : procedure de creation table aceh pour traitement    */
+/*** 0 ***             dans AFLH des etets de rejet de RPB                */
+/*** 0 *** AUTEUR   : DA:10886                                            */
+/*** 0 *** DATE CRE : 05/03/2015                                          */
+/*** 0 *** DATE MAJ :                                                     */
+/*** 0 ********************************************************************/
+use ADMIN
+go
+if exists (select * from sysobjects where name='acceh' and type='U')
+	drop table acceh
+go
+create table acceh 
+(
+    atyrep          char(15)        null,    /* compte rendu ou rejet*/    
+    atytrt          char(5)         null,    /* libelle traitement */
+    adttrt          smalldatetime   null,    /* date traitement*/
+    aliberr         varchar(150)    null,    /* type erreur */
+    alibrec         varchar(30)     null,    /* Statut*/
+    acodbqe         char(5)         null,    /* code banque */
+    anumcpt         char(11)        null,    /* numero compte */
+    ainscope        char(1)         null,    
+    aidprt          char(7)         null,    /* code portefeuille*/
+    ridintz         char(4)         null,    /* intermediaire */
+    rcedevz         char(3)         null,    /* Devise */
+    amttdeb         money           null,    /* ancien solde */
+    amttfin         money           null,    /* nouveau solde */
+    adatdeb         smalldatetime   null,    /* date ancien solde */
+    adatfin         smalldatetime   null,    /* date nouveau solde */
+    amttope         money           null,    /* cumul operations*/
+    allprt          varchar(30)     null,    /* libelle portefeuille */
+    anuwfc          tinyint         null,    /* Numero de Workflow            */
+    anucycl         tinyint         null     /* Numero du cycle de Workflow   */
+)
+go
+grant all on acceh to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acceh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acceh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acceh et 11129 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11129
+	and nom_tab = 'acceh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acceh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

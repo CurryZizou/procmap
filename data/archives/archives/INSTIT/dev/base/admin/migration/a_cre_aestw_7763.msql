@@ -1,0 +1,70 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aestw_7763.msvl   1.1   21 Jul 2009 12:12:50   emc  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT : CHORUS GESTION                                       */
+/*** 0 *** FONCTION : TABLE TRAITEMENT AEST/ACCV                          */
+/*** 0 *** PROGRAMME : aestw.tpe                                          */
+/*** 0 *** TITRE    : procedure de creation table aestw pour traitement   */
+/*** 0 ***             dans la partie AEST et ACCV du workflow            */
+/*** 0 ***             des soldes de tresorerie                           */
+/*** 0 *** AUTEUR   : EMC                                                 */
+/*** 0 *** DATE CRE : 21/07/2009                                          */
+/*** 0 *** DATE MAJ :                                                     */
+/*** 0 ********************************************************************/
+use ADMIN
+go
+if exists (select * from sysobjects where name='aestw' and type='U')
+	drop table aestw
+go
+create table aestw 
+(
+        aidprt     char(7)		,
+        adtest     smalldatetime	,
+	disponet_v money		,
+	dispotot_v money		,
+	disponet_j money		,
+	dispotot_j money	
+)
+go
+create unique clustered index aestw_c on aestw (aidprt, adtest)
+go
+grant select on aestw to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aestw to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aestw' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aestw et 7763 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7763
+	and nom_tab = 'aestw'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aestw non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

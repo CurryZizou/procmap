@@ -1,0 +1,17 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/avrl.inv   1.0   01/27/98 16:58:54   opvcs  $ ***/ 
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'avrl_nc1')
+	drop index avrl.avrl_nc1
+go
+
+create unique index avrl_nc1 on avrl (azidvrl)
+go
+
+if exists (select * from sysindexes where name = 'avrl_nc2')
+	drop index avrl.avrl_nc2
+go
+
+create unique index avrl_nc2 on avrl (aidlig,adtvlo)
+go

@@ -1,0 +1,187 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_awv2_7783.msvl   1.1   27 Aug 2009 11:51:02   ihdo  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='awv2' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..awv2'
+	print '*********************************'
+
+	drop table awv2
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : awv2 (NUMERO : 1)"
+create table awv2 (
+         aidwv2    aidwv2_ty      ,
+         aidlig    aidlig_ty      ,
+         azidmel   azidmel_ty     ,
+         ridgvl    ridgvl_ty      ,
+         ridval    ridval_ty      ,
+         aidtrp    aidtrp_ty      ,
+         adtvald   adate_ty       ,
+         rmtcoud   rmtcoud_ty     ,
+         aqtcvvd   aqtcvvd_ty     ,
+         aqtcavd   aqtcavd_ty     ,
+         amtvcvd   amtvcvd_ty     ,
+         amtvcad   amtvcad_ty     ,
+         ridvall   ridval_ty      ,
+         ridgvll   ridgvl_ty      ,
+         ridvaln   ridval_ty      ,
+         ridgvln   ridgvl_ty      ,
+         aidcecv   xidcec_ty      ,
+         aidcevv   xidcev_ty      ,
+         aidocrv   aidocr_ty      ,
+         acdopcp   acdopcp_ty     ,
+         aidnat    aidnat_ty      ,
+         aidalg    aidalg_ty      ,
+         bidgri    bidgri_ty      ,
+         ridtcuv   ridtcu_ty      ,
+         atxmacv   atxmacv_ty     ,
+         azmpcv    azmpcv_ty      ,
+         rdtorov   rdate_ty       ,
+         anbjant   anbjant_ty     ,
+         adtech    adate_ty       ,
+         aid01db   xid01_ty       ,
+         adtech1   adate_ty       ,
+         adtech2   adate_ty       ,
+         ridmexv   ridmex_ty      ,
+         rmtcouv   rmtcouv_ty     ,
+         rtxccnv   rtxccnv_ty     ,
+         rtxicnv   rtxicnv_ty     ,
+         aidocp    aidocp_ty      ,
+         bidtcr    bidtcr_ty      ,
+         bnobra    bnobra_ty      ,
+         rnbbca    rnbbca_ty      ,
+         bid011b   xid01_ty       ,
+         bid01db   xid01_ty       ,
+         ridmca    ridmca_ty      ,
+         ridcnv    ridcnv_ty      ,
+         bdt1tmb   bdate_ty       ,
+         bcecmo    bcecmo_ty      ,
+         rid01ia   xid01_ty       ,
+         amtrbt    amtrbt_ty      ,
+         aidtcac   aidtca_ty      ,
+         aid01li   xid01_ty       ,
+         riddevc   riddev_ty      ,
+         riddevz   riddev_ty      ,
+         anojou1   anojou1_ty     ,
+         anojou2   anojou2_ty     ,
+         anove     anove_ty       ,
+         rnbdic    rnbdic_ty      ,
+         rnbdin    rnbdin_ty      ,
+         ridtin    ridtin_ty      ,
+         ridmcp    ridmcp_ty      ,
+         ridmvi    ridmvi_ty      ,
+         rmtnom    rmtnom_ty      ,
+         aprxar    aprxar_ty      ,
+         aprxvr    aprxvr_ty      ,
+         aprxac    aprxac_ty      ,
+         aprxvc    aprxvc_ty      ,
+         aqtcavb   aqtcavb_ty     ,
+         aqtcvvb   aqtcvvb_ty     ,
+         amtvbra   amtvbra_ty     ,
+         acpvbra   acpvbra_ty     ,
+         amtpmra   amtpmra_ty     ,
+         amtvbrv   amtvbrv_ty     ,
+         acpvbrv   acpvbrv_ty     ,
+         amtvbca   amtvbca_ty     ,
+         acpvbca   acpvbca_ty     ,
+         amtpmca   amtpmca_ty     ,
+         amtvbcv   amtvbcv_ty     ,
+         acpvbcv   acpvbcv_ty     ,
+         rnbcfm    rnbcfm_ty      ,
+         rnbqoj    rnbqoj_ty      ,
+         rmtpxx    rmtpxx_ty      ,
+         ridsso    ridsso_ty      ,
+         ridvals   ridval_ty      ,
+         ridgvls   ridgvl_ty      ,
+         aidocrs   aidocr_ty      ,
+         ridmexs   ridmex_ty      ,
+         rmtcous   rmtcous_ty     ,
+         rdtoros   rdate_ty       ,
+         ridtcus   ridtcu_ty      ,
+         ridtins   ridtin_ty      ,
+         ridmcps   ridmcp_ty      ,
+         amteccv   amteccv_ty     ,
+         amtecrv   amtecrv_ty     ,
+         abrresr   abrresr_ty     ,
+         abrresc   abrresc_ty     ,
+         aqtfa     aqtfa_ty       ,
+         aqtfv     aqtfv_ty       ,
+         aprfca    aprfca_ty      ,
+         aprfra    aprfra_ty      ,
+         aprfcv    aprfcv_ty      ,
+         aprfrv    aprfrv_ty      ,
+         amtincc   amtincc_ty     ,
+         amtincr   amtincr_ty     ,
+         ridvalj   ridval_ty      ,
+         ridorij   ridori_ty      ,
+         ridtvl    ridtvl_ty      ,
+         ridtbo    ridtbo_ty      ,
+         rnbcris   rnbcris_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : awv2 (NUMERO : 1)"
+create unique clustered index awv2_c on awv2 (aidwv2)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : awv2 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv2' and sysobjects.type='U')
+        execute sp_dropkey primary, awv2
+execute sp_primarykey awv2, aidwv2
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on awv2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awv2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awv2 et 7783 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7783
+	and nom_tab = 'awv2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awv2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

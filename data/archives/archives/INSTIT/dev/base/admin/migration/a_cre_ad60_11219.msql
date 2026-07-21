@@ -1,0 +1,114 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ad60' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ad60'
+	print '*********************************'
+
+	drop table ad60
+end
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+if exists (select 1 from sysindexes
+    where id = object_id('ad60')
+    and name = 'ad60_c'
+    and indid > 0
+    and indid < 255)
+drop index ad60.ad60_c
+go
+
+
+if exists (select 1 from sysobjects where id = object_id('ad60') and type = 'U')
+        drop table ad60
+go
+
+/*** 0 ********************************************************************/
+/*** 0 *** PRODUIT  : CHORUS                                              */
+/*** 0 *** FONCTION : TABLE DES ENTETE FORMAT TRANSPARISATION             */
+/*** 0 *** PROGRAMME: ad60.tpe                                            */
+/*** 0 *** DAXXXXX                                                        */
+/*** 0 ********************************************************************/
+
+/* REMARQUE: la table ad60 ne contient pas de colonne aidd60              */
+/* car il faut qu'il y ait une isostructure avec la table M_TRANSPA_CARAC */
+
+create table ad60
+(
+    aidhif    int             not null,     /* NUMERO INFOCENTRE              */
+    bidetr    int             not null,     /* CI ENTETE TRANSPA. OPC         */
+    anoidm    int             not null,     /* NUMERO IDENTIFIANT DATAMART    */
+    bidftr    int             null    ,     /* ID FICHIER TRANSPARISATION     */
+    bliftr    varchar(255)    null    ,     /* NOM FICHIER DE TRANSPARISATION */
+    bidttr    char(3)         null    ,     /* TYPE DE TRANSPA. (ENR\AGR)     */
+    bceopc    char(15)        null    ,     /* CD OPC TRANSPARISE             */
+    bdtitg    smalldatetime   null    ,     /* DATE D'INTEGRATION             */
+    bdtvlo    date            null    ,     /* DATE VALORISATION OPC          */
+    bcdtco    char(9)         null    ,     /* TYPE DE CODIF OPC              */
+    bliopc    varchar(255)    null    ,     /* LIBELLE GEANT OPC              */
+    rcedevp   char(3)         null    ,     /* CE DEV OPC                     */
+    bmtano    numeric(21,9)   null    ,     /* ACTIF NET OPC                  */
+    bnparo    numeric(21,9)   null    ,     /* NB PARTS OPC                   */
+    bmtvlu    numeric(21,9)   null    ,     /* VL UNITAIRE OPC                */
+    bdtrpg    date            null    ,     /* REPORTING DATE                 */
+    btxcash   numeric(21,9)   null    ,     /* % CASH                         */
+    bmtpmd    numeric(21,9)   null    ,     /* PORTFOLIO  MODIFIED DURATION   */
+    bcdcsd    char(1)         null    ,     /* COMPLETE SCR DELIVERY          */
+    bnbmpv    tinyint         null    ,     /* NB MOIS PER. VALIDITE OPC      */
+    xidutim   char(5)         null    ,     /* CODE UTILISATEUR CREATION/MAJ  */
+    xdtmaj    smalldatetime   null          /* DATE DE MISE A JOUR            */
+)
+go
+
+/*==============================================================*/
+/* Index: ad60                                                  */
+/*==============================================================*/
+create unique clustered index ad60_c on ad60 (
+   aidhif ASC ,
+   bidetr ASC
+)
+go
+
+
+grant all on ad60 to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad60 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad60' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad60 et 11219 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11219
+	and nom_tab = 'ad60'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad60 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

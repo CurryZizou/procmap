@@ -1,0 +1,89 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..artdh en artdh_sav'
+print '*********************************'
+
+exec sp_rename artdh, artdh_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..artdh_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "artdh_upd_tg" and type = "TR")
+        drop trigger artdh_upd_tg
+go
+if exists (select * from sysobjects where name = "artdh_ins_tg" and type = "TR")
+        drop trigger artdh_ins_tg
+go
+if exists (select * from sysobjects where name = "artdh_del_tg" and type = "TR")
+        drop trigger artdh_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name= 'artdh' and type = 'U')
+        drop table artdh 
+go
+create table artdh (
+        adttrt smalldatetime null      , /* DATE DE TRAITEMENT            */
+	acdtrt char(5)       null      , /* TYPE DE TRAITEMENT            */
+        acdrep char(15)      null      , /* COMPTE RENDU OU REJET         */
+        adtarr smalldatetime null      , /* DATE DE RAPROCHEMENT          */
+        aidprt char(7)       null      , /* CLE APRT                      */
+        allprt varchar(30)   null      , /* LIBELLE LONG DU PORTEFEUILLE  */
+        ridintz char(4)      null      , /* CODE DEPOSITAIRE              */
+        allpos  char(8)      null      , /* POSITION                      */
+        rceval  char(15)     null      , /* CODE EXTERNE VALEUR           */ 
+        ridori  char(1)      null      , /* ORIGINE CARAC VAL             */
+        rcepla  char(5)      null      , /* CE PLACE DE COTATION          */
+        rlcgvl  char(18)     null      , /* LIBELLE COURT VALEUR          */
+        aqtchor money        null      , /* QTE CHORUS                    */
+        aqtdepo money        null      , /* QTE DEPOSITAIRE               */
+        aqtdiff money        null      , /* ECART QTE                     */
+        azcptdp char(12)     null      , /* COMPTE TITRES DEPOSITAIRE     */
+        anuwfc  tinyint      null      , /* Numero de Workflow            */
+        anucycl tinyint      null        /* Numero du cycle de Workflow   */
+)
+go
+
+grant all on artdh to PUBLIC
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on artdh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='artdh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..artdh et 11129 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11129
+	and nom_tab = 'artdh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : artdh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

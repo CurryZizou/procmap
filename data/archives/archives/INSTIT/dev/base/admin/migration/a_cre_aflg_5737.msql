@@ -1,0 +1,147 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aflg_5737.msvl   1.0   06 Jan 2006 17:34:30   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidflg_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidflg_ty')
+exec sp_droptype aidflg_ty
+exec sp_addtype aidflg_ty,'char(11)'
+go
+print "*** DATATYPE : acdamte_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'acdamte_ty')
+exec sp_droptype acdamte_ty
+exec sp_addtype acdamte_ty,'char(2)'
+go
+print "*** DATATYPE : acdarpb_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'acdarpb_ty')
+exec sp_droptype acdarpb_ty
+exec sp_addtype acdarpb_ty,'char(2)'
+go
+print "*** DATATYPE : acdarpd_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'acdarpd_ty')
+exec sp_droptype acdarpd_ty
+exec sp_addtype acdarpd_ty,'char(2)'
+go
+print "*** DATATYPE : acdaccv_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'acdaccv_ty')
+exec sp_droptype acdaccv_ty
+exec sp_addtype acdaccv_ty,'char(2)'
+go
+print "*** DATATYPE : acdarvb_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'acdarvb_ty')
+exec sp_droptype acdarvb_ty
+exec sp_addtype acdarvb_ty,'char(2)'
+go
+print "*** DATATYPE : acdaffv_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'acdaffv_ty')
+exec sp_droptype acdaffv_ty
+exec sp_addtype acdaffv_ty,'char(2)'
+go
+print "*** DATATYPE : acdfomf_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'acdfomf_ty')
+exec sp_droptype acdfomf_ty
+exec sp_addtype acdfomf_ty,'char(2)'
+go
+print "*** DATATYPE : aliflag_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'aliflag_ty')
+exec sp_droptype aliflag_ty
+exec sp_addtype aliflag_ty,'varchar(255)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aflg (NUMERO : 1)"
+create table aflg (
+         aidflg    aidflg_ty      ,
+         aidprt    aidprt_ty      ,
+         adttrfl   adate_ty       ,
+         acdamte   acdamte_ty     ,
+         xidutie   xiduti_ty      ,
+         xdtmaje   xdate_ty       ,
+         acdarpb   acdarpb_ty     ,
+         xidutif   xiduti_ty      ,
+         xdtmajf   xdate_ty       ,
+         acdarpd   acdarpd_ty     ,
+         xidutig   xiduti_ty      ,
+         xdtmajg   xdate_ty       ,
+         acdaccv   acdaccv_ty     ,
+         xidutih   xiduti_ty      ,
+         xdtmajh   xdate_ty       ,
+         acdarvb   acdarvb_ty     ,
+         xidutii   xiduti_ty      ,
+         xdtmaji   xdate_ty       ,
+         acdaffv   acdaffv_ty     ,
+         acdfomf   acdfomf_ty     ,
+         xidutij   xiduti_ty      ,
+         xdtmajj   xdate_ty       ,
+         aliflag   aliflag_ty     ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aflg (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'aflg_c')
+    drop index aflg.aflg_c
+create unique clustered index aflg_c on aflg (aidflg)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aflg (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflg' and sysobjects.type='U')
+        execute sp_dropkey primary, aflg
+execute sp_primarykey aflg, aidflg
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aflg to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aflg' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aflg et 5737 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5737
+	and nom_tab = 'aflg'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aflg non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

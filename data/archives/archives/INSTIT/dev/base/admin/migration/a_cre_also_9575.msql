@@ -1,0 +1,89 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_also_9575.msvl   1.0   07 Feb 2013 16:35:02   prei2  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidlso_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidlso_ty')
+exec sp_droptype aidlso_ty
+exec sp_addtype aidlso_ty,'char(12)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : also (NUMERO : 1)"
+create table also (
+         aidlso    aidlig_ty      ,
+         aid01so   xid01_ty       ,
+         aidtpa    aidtpa_ty      ,
+         aidva1    aidva1_ty      ,
+         aidva2    aidva2_ty      ,
+         aidva3    aidva3_ty      ,
+         aidsut    aidsut_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : also (NUMERO : 1)"
+create unique clustered index also_c on also (aidlso)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : also (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='also' and sysobjects.type='U')
+        execute sp_dropkey primary, also
+execute sp_primarykey also, aidlso
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on also to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='also' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..also et 9575 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9575
+	and nom_tab = 'also'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : also non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

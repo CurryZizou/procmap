@@ -1,0 +1,97 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arcnm_12430.msql-arc   1.0   24 Jan 2017 11:12:06   isbahrini  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrcnm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrcnm_ty')
+exec sp_droptype aidrcnm_ty
+exec sp_addtype aidrcnm_ty,'char(5)'
+go
+print "*** DATATYPE : alcrcn_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcrcn_ty')
+exec sp_droptype alcrcn_ty
+exec sp_addtype alcrcn_ty,'char(15)'
+go
+print "*** DATATYPE : allrcn_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'allrcn_ty')
+exec sp_droptype allrcn_ty
+exec sp_addtype allrcn_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arcnm (NUMERO : 1)"
+create table arcnm (
+         aidrcnm   aidrcnm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidrcn    aidrcn_ty      ,
+         alcrcn    alcrcn_ty      ,
+         allrcn    allrcn_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arcnm (NUMERO : 1)"
+create unique clustered index arcnm_c on arcnm (aidrcnm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arcnm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arcnm' and sysobjects.type='U')
+        execute sp_dropkey primary, arcnm
+execute sp_primarykey arcnm, aidrcnm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arcnm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arcnm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arcnm et 12430 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12430
+	and nom_tab = 'arcnm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arcnm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

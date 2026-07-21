@@ -1,0 +1,10 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/amei.inv   1.0   01/27/98 16:48:26   opvcs  $ ***/ 
+use ADMIN
+go
+/* Index utile pour l'annulation de la cristallisation */
+if exists (select * from sysindexes where name = 'amei_nc1')
+	drop index amei.amei_nc1
+go
+
+create nonclustered index amei_nc1 on amei(aidcri)
+go

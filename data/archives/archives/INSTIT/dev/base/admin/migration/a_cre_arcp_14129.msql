@@ -1,0 +1,224 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arcp_14129.msql-arc   1.1   25 Oct 2019 19:14:22   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrcp_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrcp_ty')
+exec sp_droptype aidrcp_ty
+exec sp_addtype aidrcp_ty,'char(19)'
+go
+print "*** DATATYPE : anurcp_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'anurcp_ty')
+exec sp_droptype anurcp_ty
+exec sp_addtype anurcp_ty,'smallint'
+go
+print "*** DATATYPE : rcdtxf_ty (NUMERO : 27)"
+if exists (select * from systypes where name = 'rcdtxf_ty')
+exec sp_droptype rcdtxf_ty
+exec sp_addtype rcdtxf_ty,'tinyint'
+go
+print "*** DATATYPE : rtxvalf_ty (NUMERO : 28)"
+if exists (select * from systypes where name = 'rtxvalf_ty')
+exec sp_droptype rtxvalf_ty
+exec sp_addtype rtxvalf_ty,'float'
+go
+print "*** DATATYPE : rtxvalv_ty (NUMERO : 29)"
+if exists (select * from systypes where name = 'rtxvalv_ty')
+exec sp_droptype rtxvalv_ty
+exec sp_addtype rtxvalv_ty,'float'
+go
+print "*** DATATYPE : atxacp_ty (NUMERO : 34)"
+if exists (select * from systypes where name = 'atxacp_ty')
+exec sp_droptype atxacp_ty
+exec sp_addtype atxacp_ty,'float'
+go
+print "*** DATATYPE : atxacpc_ty (NUMERO : 35)"
+if exists (select * from systypes where name = 'atxacpc_ty')
+exec sp_droptype atxacpc_ty
+exec sp_addtype atxacpc_ty,'float'
+go
+print "*** DATATYPE : amtpmv1_ty (NUMERO : 37)"
+if exists (select * from systypes where name = 'amtpmv1_ty')
+exec sp_droptype amtpmv1_ty
+exec sp_addtype amtpmv1_ty,'money'
+go
+print "*** DATATYPE : amtpmv2_ty (NUMERO : 38)"
+if exists (select * from systypes where name = 'amtpmv2_ty')
+exec sp_droptype amtpmv2_ty
+exec sp_addtype amtpmv2_ty,'money'
+go
+print "*** DATATYPE : avac_ty (NUMERO : 39)"
+if exists (select * from systypes where name = 'avac_ty')
+exec sp_droptype avac_ty
+exec sp_addtype avac_ty,'money'
+go
+print "*** DATATYPE : avacpr_ty (NUMERO : 40)"
+if exists (select * from systypes where name = 'avacpr_ty')
+exec sp_droptype avacpr_ty
+exec sp_addtype avacpr_ty,'money'
+go
+print "*** DATATYPE : atxsei1_ty (NUMERO : 44)"
+if exists (select * from systypes where name = 'atxsei1_ty')
+exec sp_droptype atxsei1_ty
+exec sp_addtype atxsei1_ty,'float'
+go
+print "*** DATATYPE : atxeca1_ty (NUMERO : 45)"
+if exists (select * from systypes where name = 'atxeca1_ty')
+exec sp_droptype atxeca1_ty
+exec sp_addtype atxeca1_ty,'money'
+go
+print "*** DATATYPE : atxsei2_ty (NUMERO : 46)"
+if exists (select * from systypes where name = 'atxsei2_ty')
+exec sp_droptype atxsei2_ty
+exec sp_addtype atxsei2_ty,'float'
+go
+print "*** DATATYPE : atxeca2_ty (NUMERO : 47)"
+if exists (select * from systypes where name = 'atxeca2_ty')
+exec sp_droptype atxeca2_ty
+exec sp_addtype atxeca2_ty,'money'
+go
+print "*** DATATYPE : atxsei3_ty (NUMERO : 48)"
+if exists (select * from systypes where name = 'atxsei3_ty')
+exec sp_droptype atxsei3_ty
+exec sp_addtype atxsei3_ty,'float'
+go
+print "*** DATATYPE : atxeca3_ty (NUMERO : 49)"
+if exists (select * from systypes where name = 'atxeca3_ty')
+exec sp_droptype atxeca3_ty
+exec sp_addtype atxeca3_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arcp (NUMERO : 1)"
+create table arcp (
+         aidrcp    aidrcp_ty      ,
+         adtclo    adate_ty       ,
+         aidtcn    aidtcn_ty      ,
+         aidprt    aidprt_ty      ,
+         ridval    ridval_ty      ,
+         anurcp    anurcp_ty      ,
+         aidmel    aidmel_ty      ,
+         acetcn    acetcn_ty      ,
+         allprt    allprt_ty      ,
+         aidlot    aidlot_ty      ,
+         alllot    alllot_ty      ,
+         rcedevp   rcedevp_ty     ,
+         rceval    rceval_ty      ,
+         ridori    ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         rcedev    rcedev_ty      ,
+         rllgvl    rllgvl_ty      ,
+         adtdeb    adate_ty       ,
+         adtfin    adate_ty       ,
+         ridtvl    ridtvl_ty      ,
+         rlltvl    rlltvl_ty      ,
+         ridtob    ridtob_ty      ,
+         ridtch    ridtch_ty      ,
+         ridnix    ridnix_ty      ,
+         rcdtaux   rcdtaux_ty     ,
+         rtxnom    rtxnom_ty      ,
+         rdtter    rdate_ty       ,
+         rdtterf   rdate_ty       ,
+         rdtpcal   rdate_ty       ,
+         rdtecho   rdate_ty       ,
+         rmtnome   rmtnome_ty     ,
+         rcdtxf    rcdtxf_ty      ,
+         rtxvalf   rtxvalf_ty     ,
+         rtxvalv   rtxvalv_ty     ,
+         aidtcac   aidtca_ty      ,
+         alltca    alltca_ty      ,
+         aidcmac   aidcma_ty      ,
+         adtngc    adate_ty       ,
+         aidcmav   aidcma_ty      ,
+         adtngv    adate_ty       ,
+         aqtaff    aqtaff_ty      ,
+         atxacp    atxacp_ty      ,
+         atxacpc   atxacpc_ty     ,
+         aprxvr    aprxvr_ty      ,
+         amtpmv1   amtpmv1_ty     ,
+         amtpmv2   amtpmv2_ty     ,
+         avac      avac_ty        ,
+         avacpr    avacpr_ty      ,
+         arcpc     arcpc_ty       ,
+         adfin     adfin_ty       ,
+         adfi      adfi_ty        ,
+         atxsei1   atxsei1_ty     ,
+         atxeca1   atxeca1_ty     ,
+         atxsei2   atxsei2_ty     ,
+         atxeca2   atxeca2_ty     ,
+         atxsei3   atxsei3_ty     ,
+         atxeca3   atxeca3_ty     ,
+         xllcom    xllcom_ty      ,
+         ridtin    ridtin_ty      ,
+         ridvalc   ridval_ty      ,
+         rcevalc   rcevalc_ty     ,
+         rllgvlc   rllgvlc_ty     ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arcp (NUMERO : 1)"
+create unique clustered index arcp_c on arcp (aidrcp)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arcp (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arcp' and sysobjects.type='U')
+        execute sp_dropkey primary, arcp
+execute sp_primarykey arcp, aidrcp
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arcp to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arcp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arcp et 14129 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14129
+	and nom_tab = 'arcp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arcp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

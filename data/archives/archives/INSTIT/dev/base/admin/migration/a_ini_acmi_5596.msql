@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_acmi_5596.msvl   1.0   18 Oct 2005 16:26:00   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='acmi' and no_int_da = 5596 )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour acmi et 5596 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		5596,
+		'acmi',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

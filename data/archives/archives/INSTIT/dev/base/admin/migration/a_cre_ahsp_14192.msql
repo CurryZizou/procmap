@@ -1,0 +1,78 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ahsp_14192.msql-arc   1.0   31 Jan 2020 16:04:30   colavoux  $ */
+use ADMIN
+go
+
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table ahsp disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : ahsp (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ahsp_c')
+        drop index ahsp.ahsp_c 
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ahsp (NUMERO : 1)"
+
+alter table ahsp modify adtechy rdtech_ty, adtechz rdtech_ty
+go
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ahsp enable trigger
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ahsp (NUMERO : 1)"
+if not exists (select * from sysindexes where name = 'ahsp_c')
+	create unique clustered index ahsp_c on ahsp (aidhsp) with sorted_data
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ahsp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ahsp et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'ahsp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ahsp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

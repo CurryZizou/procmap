@@ -1,0 +1,105 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad20_10144.msvl   1.0   03 Mar 2014 11:54:02   bli  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ad20 en ad20_sav'
+print '*********************************'
+
+exec sp_rename ad20, ad20_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ad20_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ad20_upd_tg" and type = "TR")
+        drop trigger ad20_upd_tg
+go
+if exists (select * from sysobjects where name = "ad20_ins_tg" and type = "TR")
+        drop trigger ad20_ins_tg
+go
+if exists (select * from sysobjects where name = "ad20_del_tg" and type = "TR")
+        drop trigger ad20_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : rcepay1_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'rcepay1_ty')
+exec sp_droptype rcepay1_ty
+exec sp_addtype rcepay1_ty,'char(3)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad20 (NUMERO : 1)"
+create table ad20 (
+         aidd20    aidd20_ty      ,
+         rcepay1   rcepay1_ty     ,
+         rcepay2   rcepay2_ty     ,
+         rcepay3   rcepay3_ty     ,
+         rllpay    rllpay_ty      ,
+         rcedev    rcedev_ty      ,
+         rnbdccp   rnbdccp_ty     ,
+         rnbdip    rnbdip_ty      ,
+         rce01oc   rce01oc_ty     ,
+         rdtdgoc   rdate_ty       ,
+         rdtfgoc   rdate_ty       ,
+         rce01ue   rce01ue_ty     ,
+         rdtdgue   rdate_ty       ,
+         rdtfgue   rdate_ty       ,
+         rceieee   rceieee_ty     ,
+         rdtdgee   rdate_ty       ,
+         rdtfgee   rdate_ty       ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad20 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad20' and sysobjects.type='U')
+        execute sp_dropkey primary, ad20
+execute sp_primarykey ad20, aidd20
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad20 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad20' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad20 et 10144 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10144
+	and nom_tab = 'ad20'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad20 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

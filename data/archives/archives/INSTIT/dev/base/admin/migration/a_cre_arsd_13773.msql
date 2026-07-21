@@ -1,0 +1,107 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arsd_13773.msql-arc   1.0   24 May 2019 15:38:12   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrsd_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrsd_ty')
+exec sp_droptype aidrsd_ty
+exec sp_addtype aidrsd_ty,'char(20)'
+go
+print "*** DATATYPE : anursd_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'anursd_ty')
+exec sp_droptype anursd_ty
+exec sp_addtype anursd_ty,'tinyint'
+go
+if exists (select * from systypes where name = 'iidlan_ty')
+exec sp_droptype iidlan_ty
+exec sp_addtype iidlan_ty,'int'
+go
+print "*** DATATYPE : iidglr_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'iidglr_ty')
+exec sp_droptype iidglr_ty
+exec sp_addtype iidglr_ty,'char(10)'
+go
+print "*** DATATYPE : illglr_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'illglr_ty')
+exec sp_droptype illglr_ty
+exec sp_addtype illglr_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arsd (NUMERO : 1)"
+create table arsd (
+         aidrsd    aidrsd_ty      ,
+         aidflc    aidflc_ty      ,
+         anursd    anursd_ty      ,
+         iidlan    iidlan_ty      ,
+         aidglr    iidglr_ty      ,
+         allglr    illglr_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arsd (NUMERO : 1)"
+create unique clustered index arsd_c on arsd (aidrsd)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arsd (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arsd' and sysobjects.type='U')
+        execute sp_dropkey primary, arsd
+execute sp_primarykey arsd, aidrsd
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arsd to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arsd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arsd et 13773 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13773
+	and nom_tab = 'arsd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arsd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,89 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_amcr_12055.msql-arc   1.0   18 Jan 2017 15:37:34   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidmcr_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidmcr_ty')
+exec sp_droptype aidmcr_ty
+exec sp_addtype aidmcr_ty,'char(6)'
+go
+print "*** DATATYPE : allmcr_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'allmcr_ty')
+exec sp_droptype allmcr_ty
+exec sp_addtype allmcr_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amcr (NUMERO : 1)"
+create table amcr (
+         aidmcr    aidmcr_ty      ,
+         allmcr    allmcr_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amcr (NUMERO : 1)"
+create unique clustered index amcr_c on amcr (aidmcr)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amcr (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amcr' and sysobjects.type='U')
+        execute sp_dropkey primary, amcr
+execute sp_primarykey amcr, aidmcr
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amcr to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amcr' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amcr et 12055 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12055
+	and nom_tab = 'amcr'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amcr non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

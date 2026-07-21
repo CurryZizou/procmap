@@ -1,0 +1,107 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad61_9651.msvl   1.0   14 May 2013 16:15:18   prei2  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ad61' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ad61'
+	print '*********************************'
+
+	drop table ad61
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : biddtr_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'biddtr_ty')
+exec sp_droptype biddtr_ty
+exec sp_addtype biddtr_ty,'int'
+go
+print "*** DATATYPE : aidd61_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd61_ty')
+exec sp_droptype aidd61_ty
+exec sp_addtype aidd61_ty,'char(12)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad61 (NUMERO : 1)"
+create table ad61 (
+         aidd61    aidd61_ty      ,
+         aidhif    aidhif_ty      ,
+         bidetr    bidetr_ty      ,
+         biddtr    biddtr_ty      ,
+         adtfin    adate_ty       ,
+         bcevld    bcevld_ty      ,
+         blgdet    blgdet_ty      ,
+         bcdcic    bcdcic_ty      ,
+         bcedee    bcedee_ty      ,
+         blgeme    blgeme_ty      ,
+         bcpaye    bcpaye_ty      ,
+         bcdeme    bcdeme_ty      ,
+         blgpac    blgpac_ty      ,
+         bcpayc    bcpayc_ty      ,
+         bcectp    bcectp_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad61 (NUMERO : 1)"
+create unique clustered index ad61_c on ad61 (aidd61)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad61 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad61' and sysobjects.type='U')
+        execute sp_dropkey primary, ad61
+execute sp_primarykey ad61, aidd61
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad61 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad61' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad61 et 9651 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9651
+	and nom_tab = 'ad61'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad61 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

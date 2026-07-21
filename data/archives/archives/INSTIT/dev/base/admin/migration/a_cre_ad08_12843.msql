@@ -1,0 +1,312 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ad08_12843.msql-arc   1.0   30 Aug 2017 15:45:30   itelachkhem  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ad08' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ad08'
+	print '*********************************'
+
+	drop table ad08
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : bcdd38_ty (NUMERO : 66)"
+if exists (select * from systypes where name = 'bcdd38_ty')
+exec sp_droptype bcdd38_ty
+exec sp_addtype bcdd38_ty,'char(4)'
+go
+print "*** DATATYPE : blgd38_ty (NUMERO : 67)"
+if exists (select * from systypes where name = 'blgd38_ty')
+exec sp_droptype blgd38_ty
+exec sp_addtype blgd38_ty,'varchar(50)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad08 (NUMERO : 1)"
+create table ad08 (
+         aidd08    aidd08_ty      ,
+         bcdd01    bcdd01_ty      ,
+         blgd01    blgd01_ty      ,
+         bdtdv01   bdate_ty       ,
+         bdtfv01   bdate_ty       ,
+         xidut01   xiduti_ty      ,
+         xdtmj01   xdate_ty       ,
+         bcdd02    bcdd02_ty      ,
+         blgd02    blgd02_ty      ,
+         bdtdv02   bdate_ty       ,
+         bdtfv02   bdate_ty       ,
+         xidut02   xiduti_ty      ,
+         xdtmj02   xdate_ty       ,
+         bcdd03    bcdd03_ty      ,
+         bdtdv03   bdate_ty       ,
+         bdtfv03   bdate_ty       ,
+         xidut03   xiduti_ty      ,
+         xdtmj03   xdate_ty       ,
+         bcdd04    bcdd04_ty      ,
+         blgd04    blgd04_ty      ,
+         bdtdv04   bdate_ty       ,
+         bdtfv04   bdate_ty       ,
+         xidut04   xiduti_ty      ,
+         xdtmj04   xdate_ty       ,
+         bcdd05    bcdd05_ty      ,
+         bdtdv05   bdate_ty       ,
+         bdtfv05   bdate_ty       ,
+         xidut05   xiduti_ty      ,
+         xdtmj05   xdate_ty       ,
+         bcdd06    bcdd06_ty      ,
+         bdtdv06   bdate_ty       ,
+         bdtfv06   bdate_ty       ,
+         xidut06   xiduti_ty      ,
+         xdtmj06   xdate_ty       ,
+         bcdd07    bcdd07_ty      ,
+         blgd07    blgd07_ty      ,
+         bdtdv07   bdate_ty       ,
+         bdtfv07   bdate_ty       ,
+         xidut07   xiduti_ty      ,
+         xdtmj07   xdate_ty       ,
+         bcdd08    bcdd08_ty      ,
+         blgd08    blgd08_ty      ,
+         bdtdv08   bdate_ty       ,
+         bdtfv08   bdate_ty       ,
+         xidut08   xiduti_ty      ,
+         xdtmj08   xdate_ty       ,
+         bcdd09    bcdd09_ty      ,
+         blgd09    blgd09_ty      ,
+         bdtdv09   bdate_ty       ,
+         bdtfv09   bdate_ty       ,
+         xidut09   xiduti_ty      ,
+         xdtmj09   xdate_ty       ,
+         bcdd10    bcdd10_ty      ,
+         blgd10    blgd10_ty      ,
+         bdtdv10   bdate_ty       ,
+         bdtfv10   bdate_ty       ,
+         xidut10   xiduti_ty      ,
+         xdtmj10   xdate_ty       ,
+         bcdd11    bcdd11_ty      ,
+         blgd11    blgd11_ty      ,
+         bdtdv11   bdate_ty       ,
+         bdtfv11   bdate_ty       ,
+         xidut11   xiduti_ty      ,
+         xdtmj11   xdate_ty       ,
+         bcdd12    bcdd12_ty      ,
+         blgd12    blgd12_ty      ,
+         bdtdv12   bdate_ty       ,
+         bdtfv12   bdate_ty       ,
+         xidut12   xiduti_ty      ,
+         xdtmj12   xdate_ty       ,
+         bcdd13    bcdd13_ty      ,
+         bdtdv13   bdate_ty       ,
+         bdtfv13   bdate_ty       ,
+         xidut13   xiduti_ty      ,
+         xdtmj13   xdate_ty       ,
+         bcdd14    bcdd14_ty      ,
+         bdtdv14   bdate_ty       ,
+         bdtfv14   bdate_ty       ,
+         xidut14   xiduti_ty      ,
+         xdtmj14   xdate_ty       ,
+         bcdd15    bcdd15_ty      ,
+         blgd15    blgd15_ty      ,
+         bdtdv15   bdate_ty       ,
+         bdtfv15   bdate_ty       ,
+         xidut15   xiduti_ty      ,
+         xdtmj15   xdate_ty       ,
+         bcdd16    bcdd16_ty      ,
+         blgd16    blgd16_ty      ,
+         bdtdv16   bdate_ty       ,
+         bdtfv16   bdate_ty       ,
+         xidut16   xiduti_ty      ,
+         xdtmj16   xdate_ty       ,
+         bcdd17    bcdd17_ty      ,
+         blgd17    blgd17_ty      ,
+         bdtdv17   bdate_ty       ,
+         bdtfv17   bdate_ty       ,
+         xidut17   xiduti_ty      ,
+         xdtmj17   xdate_ty       ,
+         bcdd18    bcdd18_ty      ,
+         blgd18    blgd18_ty      ,
+         bdtdv18   bdate_ty       ,
+         bdtfv18   bdate_ty       ,
+         xidut18   xiduti_ty      ,
+         xdtmj18   xdate_ty       ,
+         bcdd19    bcdd19_ty      ,
+         blgd19    blgd19_ty      ,
+         bdtdv19   bdate_ty       ,
+         bdtfv19   bdate_ty       ,
+         xidut19   xiduti_ty      ,
+         xdtmj19   xdate_ty       ,
+         bcdd20    bcdd20_ty      ,
+         bdtdv20   bdate_ty       ,
+         bdtfv20   bdate_ty       ,
+         xidut20   xiduti_ty      ,
+         xdtmj20   xdate_ty       ,
+         bcdd21    bcdd21_ty      ,
+         blgd21    blgd21_ty      ,
+         bdtdv21   bdate_ty       ,
+         bdtfv21   bdate_ty       ,
+         xidut21   xiduti_ty      ,
+         xdtmj21   xdate_ty       ,
+         bcdd22    bcdd22_ty      ,
+         blgd22    blgd22_ty      ,
+         bdtdv22   bdate_ty       ,
+         bdtfv22   bdate_ty       ,
+         xidut22   xiduti_ty      ,
+         xdtmj22   xdate_ty       ,
+         bcdd23    bcdd23_ty      ,
+         bdtdv23   bdate_ty       ,
+         bdtfv23   bdate_ty       ,
+         xidut23   xiduti_ty      ,
+         xdtmj23   xdate_ty       ,
+         bcdd24    bcdd24_ty      ,
+         bdtdv24   bdate_ty       ,
+         bdtfv24   bdate_ty       ,
+         xidut24   xiduti_ty      ,
+         xdtmj24   xdate_ty       ,
+         bcdd25    bcdd25_ty      ,
+         bdtdv25   bdate_ty       ,
+         bdtfv25   bdate_ty       ,
+         xidut25   xiduti_ty      ,
+         xdtmj25   xdate_ty       ,
+         bcdd26    bcdd26_ty      ,
+         bdtdv26   bdate_ty       ,
+         bdtfv26   bdate_ty       ,
+         xidut26   xiduti_ty      ,
+         xdtmj26   xdate_ty       ,
+         bcdd27    bcdd27_ty      ,
+         blgd27    blgd27_ty      ,
+         bdtdv27   bdate_ty       ,
+         bdtfv27   bdate_ty       ,
+         xidut27   xiduti_ty      ,
+         xdtmj27   xdate_ty       ,
+         bcdd28    bcdd28_ty      ,
+         blgd28    blgd28_ty      ,
+         bdtdv28   bdate_ty       ,
+         bdtfv28   bdate_ty       ,
+         xidut28   xiduti_ty      ,
+         xdtmj28   xdate_ty       ,
+         bcdd29    bcdd29_ty      ,
+         bdtdv29   bdate_ty       ,
+         bdtfv29   bdate_ty       ,
+         xidut29   xiduti_ty      ,
+         xdtmj29   xdate_ty       ,
+         bcdd30    bcdd30_ty      ,
+         bdtdv30   bdate_ty       ,
+         bdtfv30   bdate_ty       ,
+         xidut30   xiduti_ty      ,
+         xdtmj30   xdate_ty       ,
+         bcdd31    bcdd31_ty      ,
+         blgd31    blgd31_ty      ,
+         bdtdv31   bdate_ty       ,
+         bdtfv31   bdate_ty       ,
+         xidut31   xiduti_ty      ,
+         xdtmj31   xdate_ty       ,
+         bcdd32    bcdd32_ty      ,
+         bdtdv32   bdate_ty       ,
+         bdtfv32   bdate_ty       ,
+         xidut32   xiduti_ty      ,
+         xdtmj32   xdate_ty       ,
+         bcdd33    bcdd33_ty      ,
+         blgd33    blgd33_ty      ,
+         bdtdv33   bdate_ty       ,
+         bdtfv33   bdate_ty       ,
+         xidut33   xiduti_ty      ,
+         xdtmj33   xdate_ty       ,
+         bcdd34    bcdd34_ty      ,
+         blgd34    blgd34_ty      ,
+         bdtdv34   bdate_ty       ,
+         bdtfv34   bdate_ty       ,
+         xidut34   xiduti_ty      ,
+         xdtmj34   xdate_ty       ,
+         bcdd35    bcdd35_ty      ,
+         blgd35    blgd35_ty      ,
+         bdtdv35   bdate_ty       ,
+         bdtfv35   bdate_ty       ,
+         xidut35   xiduti_ty      ,
+         xdtmj35   xdate_ty       ,
+         bcdd36    bcdd36_ty      ,
+         blgd36    blgd36_ty      ,
+         bdtdv36   bdate_ty       ,
+         bdtfv36   bdate_ty       ,
+         xidut36   xiduti_ty      ,
+         xdtmj36   xdate_ty       ,
+         bcdd37    bcdd37_ty      ,
+         blgd37    blgd37_ty      ,
+         bdtdv37   bdate_ty       ,
+         bdtfv37   bdate_ty       ,
+         xidut37   xiduti_ty      ,
+         xdtmj37   xdate_ty       ,
+         bcdd38    bcdd38_ty      ,
+         blgd38    blgd38_ty      ,
+         bdtdv38   bdate_ty       ,
+         bdtfv38   bdate_ty       ,
+         xidut38   xiduti_ty      ,
+         xdtmj38   xdate_ty       ,
+         acdcas2   acdcas2_ty     ,
+         bd01eqv   bd01eqv_ty     ,
+         bd18eqv   bd18eqv_ty     ,
+         bd22eqv   bd22eqv_ty     ,
+         bd31eqv   bd31eqv_ty     ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad08 (NUMERO : 1)"
+create unique clustered index ad08_c on ad08 (aidd08)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad08 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad08' and sysobjects.type='U')
+        execute sp_dropkey primary, ad08
+execute sp_primarykey ad08, aidd08
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad08 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad08' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad08 et 12843 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12843
+	and nom_tab = 'ad08'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad08 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,191 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_awv4_6032.msvl   1.1   20 Jun 2006 09:58:52   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='awv4' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..awv4'
+	print '*********************************'
+
+	drop table awv4
+end
+go
+print "*******************"
+print "SP_DROPTYPE"
+print "*******************"
+if exists (select * from systypes where name = 'ridse1_ty')
+exec sp_droptype ridse1_ty
+go
+if exists (select * from systypes where name = 'ridse1m_ty')
+exec sp_droptype ridse1m_ty
+go
+
+if exists (select * from systypes where name = 'ridse2_ty')
+exec sp_droptype ridse2_ty
+go
+if exists (select * from systypes where name = 'ridse2m_ty')
+exec sp_droptype ridse2m_ty
+go
+
+if exists (select * from systypes where name = 'ridse3_ty')
+exec sp_droptype ridse3_ty
+go
+if exists (select * from systypes where name = 'ridse3m_ty')
+exec sp_droptype ridse3m_ty
+go
+
+if exists (select * from systypes where name = 'bidfg2m_ty')
+exec sp_droptype bidfg2m_ty
+go
+if exists (select * from systypes where name = 'bidvd2m_ty')
+exec sp_droptype bidvd2m_ty
+go
+if exists (select * from systypes where name = 'bidve2m_ty')
+exec sp_droptype bidve2m_ty
+go
+
+if exists (select * from systypes where name = 'rlssso_ty')
+exec sp_droptype rlssso_ty
+go
+
+if exists (select * from systypes where name = 'ridcod_ty')
+exec sp_droptype ridcod_ty
+go
+
+if exists (select * from systypes where name = 'ridnov_ty')
+exec sp_droptype ridnov_ty
+go
+
+if exists (select * from systypes where name = 'ridvtx_ty')
+exec sp_droptype ridvtx_ty
+go
+
+if exists (select * from systypes where name = 'rtxrs_ty')
+exec sp_rename rtxrs_ty, rtxrs_ty_sav
+go
+
+if exists (select * from systypes where name = 'rznot_ty')
+exec sp_rename rznot_ty, rznot_ty_sav
+go
+
+/*****************************************************/
+/* Changement de type de donnees ADMIN               */
+/*****************************************************/
+
+if exists (select * from systypes where name = 'rlcdev_ty')
+exec sp_rename rlcdev_ty, rlcdev_ty_sav
+go
+exec sp_addtype rlcdev_ty,'varchar(18)'
+go
+
+if exists (select * from systypes where name = 'rlcpay_ty')
+exec sp_rename rlcpay_ty, rlcpay_ty_sav
+go
+exec sp_addtype rlcpay_ty,'varchar(18)'
+go
+
+if exists (select * from systypes where name = 'rlcpla_ty')
+exec sp_rename rlcpla_ty, rlcpla_ty_sav
+go
+exec sp_addtype rlcpla_ty,'varchar(18)'
+go
+
+if exists (select * from systypes where name = 'rlcttx_ty')
+exec sp_rename rlcttx_ty, rlcttx_ty_sav
+go
+exec sp_addtype rlcttx_ty,'varchar(18)'
+go
+
+if exists (select * from systypes where name = 'rlsgso_ty')
+exec sp_rename rlsgso_ty, rlsgso_ty_sav
+go
+exec sp_addtype rlsgso_ty,'varchar(10)'
+go
+
+
+if exists (select * from systypes where name = 'rlssso_ty')
+exec sp_rename rlssso_ty, rlssso_ty_sav
+go
+exec sp_addtype rlssso_ty,'varchar(10)'
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : awv4 (NUMERO : 1)"
+create table awv4 (
+         aidwv4    aidwv4_ty      ,
+         aidprt    aidprt_ty      ,
+         rcegvl    rcegvl_ty      ,
+         ridorie   ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         rlcgvl    rlcgvl_ty      ,
+         acetrp    acetrp_ty      ,
+         anowv3    anowv3_ty      ,
+         azcol     azcol_ty       ,
+         azcco     azcco_ty       ,
+         xidmsg    xidmsg_ty      ,
+         xlgmsg    xlgmsg_ty      ,
+         adtvlo    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : awv4 (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'awv4_c')
+    drop index awv4.awv4_c
+create unique clustered index awv4_c on awv4 (aidwv4)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : awv4 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv4' and sysobjects.type='U')
+        execute sp_dropkey primary, awv4
+execute sp_primarykey awv4, aidwv4
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on awv4 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awv4' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awv4 et 6032 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6032
+	and nom_tab = 'awv4'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awv4 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

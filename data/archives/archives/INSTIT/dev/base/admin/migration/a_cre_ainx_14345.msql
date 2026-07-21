@@ -1,0 +1,73 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ainx_14345.msql-arc   1.2   08 Jul 2020 13:46:42   mojardak  $ */
+use ADMIN
+go
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+alter table ainx disable trigger
+go
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+use ADMIN
+go
+
+if  exists (select * from sysindexes where name = 'ainx_c')
+        drop index ainx.ainx_c
+go
+
+print "*******************"
+print "MODIFY TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ainx modify	aqtcvb  numeric(26,09),
+			aqtcavb	numeric(26,09),
+			aqtcvvb	numeric(26,09)
+go
+create unique clustered index ainx_c on ainx (aidinx) with sorted_data
+go
+print "********************"
+print "ENABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table ainx enable trigger
+go
+
+grant select on ainx to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ainx to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ainx' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ainx et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'ainx'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ainx non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

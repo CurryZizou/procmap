@@ -1,0 +1,126 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acr2_7097.msvl   1.0   28 Feb 2008 16:56:14   clx  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..acr2 en acr2_sav'
+print '*********************************'
+
+exec sp_rename acr2, acr2_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..acr2_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "acr2_upd_tg" and type = "TR")
+        drop trigger acr2_upd_tg
+go
+if exists (select * from sysobjects where name = "acr2_ins_tg" and type = "TR")
+        drop trigger acr2_ins_tg
+go
+if exists (select * from sysobjects where name = "acr2_del_tg" and type = "TR")
+        drop trigger acr2_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acr2 (NUMERO : 1)"
+create table acr2 (
+         aidcr2    aidcri_ty      ,
+         azdurct   azdurct_ty     ,
+         aprajc1   aprajc1_ty     ,
+         aprajc2   aprajc2_ty     ,
+         aprajc3   aprajc3_ty     ,
+         aprajc4   aprajc4_ty     ,
+         aprapc1   aprapc1_ty     ,
+         aprapc2   aprapc2_ty     ,
+         aprapc3   aprapc3_ty     ,
+         amtcaec   amtcaec_ty     ,
+         amtcasc   amtcasc_ty     ,
+         apvlc1    apvlc1_ty      ,
+         apvlc2    apvlc2_ty      ,
+         amvlc1    amvlc1_ty      ,
+         amvlc2    amvlc2_ty      ,
+         apvcc1    apvcc1_ty      ,
+         apvcc2    apvcc2_ty      ,
+         amvcc1    amvcc1_ty      ,
+         amvcc2    amvcc2_ty      ,
+         asuc1     asuc1_ty       ,
+         asuc2     asuc2_ty       ,
+         asuc3     asuc3_ty       ,
+         adec1     adec1_ty       ,
+         adec2     adec2_ty       ,
+         adec3     adec3_ty       ,
+         arcpc     arcpc_ty       ,
+         arcdc     arcdc_ty       ,
+         amnefc6   amnefc6_ty     ,
+         amnefc7   amnefc7_ty     ,
+         amnsfc7   amnsfc7_ty     ,
+         aprefc7   aprefc7_ty     ,
+         aprsfc7   aprsfc7_ty     ,
+         aprefcd   aprefcd_ty     ,
+         aprsfcd   aprsfcd_ty     ,
+         aprefct   aprefct_ty     ,
+         aprsfct   aprsfct_ty     ,
+         amtjint   amtjint_ty     ,
+         asuresf   asuresf_ty     ,
+         aderesf   aderesf_ty     ,
+         acpvbf    acpvbf_ty      ,
+         amtincf   amtincf_ty     ,
+         acdmopt   acdmopt_ty     ,
+         bid01rc   xid01_ty       ,
+         amtinec   amtinec_ty     ,
+         aprxs     aprxs_ty       ,
+         adfic     adfic_ty       ,
+         adfinc    adfinc_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acr2 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr2' and sysobjects.type='U')
+        execute sp_dropkey primary, acr2
+execute sp_primarykey acr2, aidcr2
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acr2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acr2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acr2 et 7097 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7097
+	and nom_tab = 'acr2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acr2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

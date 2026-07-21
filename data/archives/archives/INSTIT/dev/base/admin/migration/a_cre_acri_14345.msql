@@ -1,0 +1,75 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_acri_14345.msql-arc   1.1   07 Jul 2020 15:35:48   mojardak  $ */
+use ADMIN
+go
+
+select * into EXTRA..acri_admin_sav from ADMIN..acri where 1 = 2
+go
+
+print "*******************"
+print "DESACTIVATION TRIGGER"
+print "*******************"
+alter table acri disable trigger
+go
+
+print "*******************"
+print "SUPPRESSION INDEX"
+print "*******************"
+
+if  exists (select * from sysindexes where name = 'acri_c')
+        drop index acri.acri_c
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table acri modify aqtca	aqtca_ty	,
+                        aqtcv	aqtcv_ty	,
+			aqtcaa	aqtcaa_ty,
+			aqtcva  aqtcva_ty,
+			aqtc	aqtc_ty,
+			aqtcven aqtcven_ty
+go 
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+create unique clustered index acri_c on acri (aidcri)  with sorted_data
+go
+
+print "*******************"
+print "ACTIVATION TRIGGER"
+print "*******************"
+alter table acri enable trigger
+go
+
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acri' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acri et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'acri'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acri non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

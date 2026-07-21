@@ -1,0 +1,383 @@
+use ADMIN
+go
+if exists(select * from sysobjects where name = 'asli_sel_02' and type = 'P')
+        drop proc asli_sel_02
+go
+
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT   : CHORUS GESTION                                     */
+/*** 0 *** FONCTION  :                                                    */
+/*** 0 *** PROGRAMME :                                                    */
+/*** 0 *** TITRE     : asli_sel_02.src                                    */
+/*** 0 *** DATE CRE  :                                                    */
+/*** 0 ********************************************************************/
+create proc asli_sel_02
+	@aidsli		aidsli_ty	= null	, 
+	@aidlig 	aidlig_ty	= null	,
+	@aidprt		aidprt_ty   = null 	,
+	@ridval		ridval_ty   = null 	,
+	@rceval 	rceval_ty	= null 	,
+	@ridori		ridori_ty	= null 	,
+	@rcepla		rcepla_ty	= null	,
+	@ridpla 	ridpla_ty	= null	, 
+	@xidcev		xidcev_ty	= null 	,
+	@xidclg		xidclg_ty	= null 	,	
+	@bdtpal		rdate_ty 	= null	,
+	@xspe_decim	char(1)		= null	,
+	@ridtino 	ridtin_ty	= null	, 
+	@aidtrp 	aidtrp_ty	= null	,
+	@anopr		anopr_ty	= null	, 
+	@anbdqt 	anbdqt_ty	= 4		out 
+
+include debut
+/* IG : $ig$ */
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/src/asli_sel_02.src-arc   1.5   11 Sep 2020 16:22:06   moabbes  $ */
+	@ridgvl int		,
+	@ridtin ridtin_ty	,
+	@riddev riddev_ty	,
+	@ridmcp ridmcp_ty	,
+	@status int		
+
+select @prg = 'asli_sel_02'
+
+if ((@ridtino is not null) and (@ridtino not in ("05", "06")))
+begin
+	select @anbdqt = 4
+	return
+end
+
+if @xspe_decim is null
+begin 
+	exec @status = UTILS..xspe_sel  
+		@xidspe = "DECIM_OPC"	,
+		@selint = 1		,
+		@selner = 1		,
+		@xid01sf= @xspe_decim out
+	
+	if @status != 0
+		select @xspe_decim = '0'
+end
+/*RECUPERATION DE DECIMALES */
+if ( @xspe_decim = '1')
+begin 
+	if ((@aidsli is NULL) and (@aidlig is NULL)) 
+	begin
+		if ((@ridval is NULL) and (@rceval is NULL))
+		begin
+			select @anbdqt = 4
+			return
+		end
+
+		if @xidclg is NULL
+		begin
+			exec @status = UTILS..xzstdt_get @xidclg = @xidclg out
+			if @status != 0 
+			begin
+				select @err = 1 
+				goto finerr 
+			end
+		end
+
+		/* par defaut : code type valeur */
+		if @xidcev is null
+			select @xidcev = xidceve from UTILS..xetb where xidetb = '001'
+	
+		if ( @bdtpal is NULL )
+			select @bdtpal=getdate()
+
+		if (@ridval is NULL)
+		begin 
+			if (@rcepla is not NULL )
+			begin 
+				exec  @status = REFEB..bval_sel_02 	
+					@type         = '2'			,
+					@bval_rcevalv = @rceval			,
+					@bval_ridoriv = @ridori			,
+					@bval_rcepla  = @rcepla 		,
+					@bval_xidcev  = @xidcev 		,
+					@ridtino      = @ridtino	out	,
+					@bval_ridval  = @ridval		out
+				if @status != 0
+				begin 
+					select @err = 2
+					goto finerr 
+				end
+
+			end
+			else 
+			begin
+				if (@ridpla is not NULL )
+				begin
+					select 	@ridval = ridval	,
+						@ridtin = ridtin	,
+						@ridmcp = ridmcp	,
+						@riddev = riddev
+					from REFEB..bval
+					where xidclg = @xidclg
+					and   rcevalv= @rceval
+					and   ridoriv= @ridori
+					and   ridplav= @ridpla
+					and   @bdtpal  between rdtvddb and rdtvdfb
+					and   xidcev = @xidcev
+					
+					if @@rowcount = 0
+					begin 
+						select @err = 3 
+						goto finerr 
+					end
+					
+					select @ridtino = ridtin from REFEB..btin where ridting = @ridtin
+					
+					if @@rowcount = 0
+					begin
+						select @err = 4 
+						goto finerr 
+					end
+				end
+				else 
+				begin
+					select  @ridval = ridval	,
+						@ridtin = ridtin	,
+						@ridmcp = ridmcp 	,
+						@riddev = riddev
+					from REFEB..bval
+					where xidclg = @xidclg
+					and   rcevalv= @rceval					
+					and   @bdtpal  between rdtvddb and rdtvdfb
+					and   xidcev = @xidcev
+					
+					if @@rowcount = 0
+					begin
+						select @err = 5 
+						goto finerr 
+					end
+
+					select @ridtino = ridtin from REFEB..btin where ridting = @ridtin
+					
+					if @@rowcount = 0
+					begin 
+						select @err = 6 
+						goto finerr 
+					end
+				end 
+			end
+		end 
+		if (@ridtino is null)
+		begin
+			exec  @status =  REFEB..bval_sel_02 
+				@type		= '3'		,
+				@bval_ridval	= @ridval	,
+				@bval_xidcev	= @xidcev	,
+				@bval_xidclg	= @xidclg	,
+				@bdtpal		= @bdtpal	,
+				@ridtino	= @ridtino	out	
+				
+			if @status != 0
+			begin 
+				select @err = 7 
+				goto finerr 
+			end
+		end  
+		
+		if ((@ridtino = '05') or (@ridtino = '06'))
+		begin
+			if (@aidprt is NULL)
+			begin
+				if @xidclg is NULL
+				begin
+					exec @status = UTILS..xzstdt_get @xidclg = @xidclg out
+					if @status != 0 
+					begin 
+						select @err = 8 
+						goto finerr 
+					end
+				end
+
+			
+				if @xidcev is null
+				begin
+					select @xidcev = xidceve from UTILS..xetb where xidetb = '001'
+					if @@rowcount = 0
+					begin 
+						select @err = 9 
+						goto finerr 
+					end
+				end 
+				
+				select	@ridgvl = ridgvl ,
+					@ridmcp = ridmcp ,
+					@riddev = riddev
+				from REFEB..bval 
+				where ridval	= @ridval  
+				and xidclg	= @xidclg 
+				and xidcev 	= @xidcev
+				
+				if @@rowcount = 0
+				begin 
+					select @err = 10 
+					goto finerr 
+				end
+				
+				if(@ridmcp ='1')
+				begin
+					if @ridtino = '05'
+					begin
+						select @anbdqt = rnbdi from REFER..rgsi where ridgsi = @ridgvl
+						if @@rowcount = 0
+						begin 
+							select @err = 11 
+							goto finerr 
+						end	
+					end
+						if @ridtino = '06'
+					begin
+						select @anbdqt = rnbdi from REFER..rtrf where ridtrf = @ridgvl
+						if @@rowcount = 0
+						begin 
+							select @err = 12 
+							goto finerr 
+						end
+					end
+				end
+				else 
+				begin
+					exec @status = REFEB..beid_sel_03
+						@riddev = @riddev	, 
+						@selint = 1		,
+						@selner = 1		,
+						@rnbdi  = @anbdqt	out	
+					if @status !=0
+					begin
+							select @err = 13
+							goto finerr
+					end
+
+				end
+			end
+			else
+			begin 
+				if (@aidtrp is NULL )
+        				select @aidtrp = '1'
+				
+				select @aidlig = @aidprt + convert(char(4), dbo.intToBinary( @ridval)) + @aidtrp
+				
+				if (@anopr is NULL)
+				begin
+					exec @status = ADMIN..alig_sel	
+						@aidlig  = @aidlig	,
+						@selint  = 1		,
+						@selner  = 1		,
+						@anbdqt	 = @anbdqt	out	
+					if @status != 0
+					begin 
+						select @err = 14 
+						goto finerr 
+					end
+				end
+				else 
+				begin
+					exec  @status = ADMIN..asli_sel	
+						@aidlig  = @aidlig	,	 
+						@anopr   = @anopr	,
+						@selint  = 1		,
+						@selner  = 1		,
+						@anbdqt  = @anbdqt out
+					if @status != 0
+					begin 
+						select @err = 15 
+						goto finerr 
+					end
+				end 
+			end
+		end 
+	end 
+	else
+		if (@aidsli is not NULL)
+		begin 
+			if (@ridtino is null)
+			begin
+				select @ridval = dbo.binaryToInt(substring(@aidsli,8,4))
+				exec @status = REFEB..bval_sel_02 
+					@type         = '3'		,
+					@bval_ridval  = @ridval 	,
+					@ridtino      = @ridtino 	out
+				if @status != 0
+				begin
+					select @err = 16
+					goto finerr 
+				end
+
+			end  
+			if ((@ridtino = '05') or (@ridtino = '06'))
+			begin
+				select @anbdqt = anbdqt from ADMIN..asli where aidsli = @aidsli
+				if @@rowcount = 0
+				begin 
+					select @err = 17 
+					goto finerr 
+				end
+			end
+		end 
+		else 
+		if (@aidlig is not NULL)
+		begin
+			if (@ridtino is null)
+			begin
+				select @ridval = dbo.binaryToInt(substring(@aidlig,8,4))
+				exec @status = REFEB..bval_sel_02
+					@type         = '3'		,
+					@bval_ridval  = @ridval 	,
+					@ridtino      = @ridtino out
+				if @status != 0
+				begin 
+					select @err = 18 
+					goto finerr 
+				end
+
+			end  			
+			if ((@ridtino = '05') or (@ridtino = '06'))
+			begin 
+				if (@anopr is NULL)
+				begin
+					exec @status = ADMIN..alig_sel	
+						@aidlig  = @aidlig	,
+						@anbdqt	 = @anbdqt out	,
+						@selint  = 1		,
+						@selner  = 1
+					if @status != 0
+					begin 
+						select @err = 19 
+						goto finerr 
+					end
+				end
+				else 
+				begin
+					exec @status =  ADMIN..asli_sel	
+						@aidlig  = @aidlig	,
+						@anopr   = @anopr	,
+						@anbdqt  = @anbdqt out	,
+						@selint  = 1		,
+						@selner  = 1
+					if @status != 0
+					begin 
+						select @err = 20 
+						goto finerr 
+					end
+				end 
+			end 
+		end 
+		else 
+		begin 
+			select @anbdqt= 4
+			return 
+		end
+end 			
+else 	
+begin
+	select @anbdqt= 4
+	return 
+end
+
+include fin
+go
+

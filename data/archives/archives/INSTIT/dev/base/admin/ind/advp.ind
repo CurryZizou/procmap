@@ -1,0 +1,25 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/advp.inv   1.1   28 Aug 2013 17:45:34   clx  $ */
+use ADMIN
+go
+if exists ( select * from sysindexes where name = 'advp_nc2' )
+	drop index advp.advp_nc2
+go
+create index advp_nc2 on advp( aiddvpo )
+go
+
+if exists ( select * from sysindexes where name = 'advp_nc3' )
+	drop index advp.advp_nc3
+go
+create unique index advp_nc3 on advp( aidlig, adtdet, adtges, anoged )
+go
+
+if exists ( select * from sysindexes where name = 'advp_nc4' )
+	drop index advp.advp_nc4
+go
+create unique index advp_nc4 on advp( aidlig, adtges, anoged )
+
+if exists ( select * from sysindexes where name = 'advp_nc5' )
+	drop index advp.advp_nc5
+go
+create index advp_nc5 on advp( bidtie )
+go

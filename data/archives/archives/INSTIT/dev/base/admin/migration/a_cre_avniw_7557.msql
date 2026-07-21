@@ -1,0 +1,67 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_avniw_7557.msvl   1.0   20 Feb 2009 16:48:36   emc  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT : CHORUS GESTION                                       */
+/*** 0 *** FONCTION : TABLE TRAITEMENT ACCV/AVVL                          */
+/*** 0 *** PROGRAMME : avniw.tpe                                          */
+/*** 0 *** TITRE    : procedure de creation table avniw pour traitement   */
+/*** 0 ***             dans la partie ACCV et AVVL du workflow des VNI    */
+/*** 0 *** AUTEUR   : EMC                                                 */
+/*** 0 *** DATE CRE : 17/02/2009                                          */
+/*** 0 *** DATE MAJ :                                                     */
+/*** 0 ********************************************************************/
+use ADMIN
+go
+if exists (select * from sysobjects where name='avniw' and type='U')
+	drop table avniw
+go
+create table avniw 
+(
+	aidprt   char(7),
+	aidvvlp  char(1),
+	adtvl    smalldatetime,
+	status   int
+)
+go
+create unique clustered index avniw_c on avniw (aidprt, aidvvlp)
+go
+grant select on avniw to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avniw to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avniw' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avniw et 7557 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7557
+	and nom_tab = 'avniw'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avniw non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,98 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_arpo_5853.msvl   1.0   23 Mar 2006 15:32:46   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name = 'arpo' and type = 'U')
+        drop table arpo
+go
+
+
+create table arpo
+/*	description du traitement d'un rapprochement				*/
+(
+		/*      nom du traitement, type de lot  			*/
+	aidrpo		char(4),	
+		/*      nom interne de la zone     				*/
+	acdzon		char(15),
+		/*	format de la zone dans #apao_vw_01	*/
+		/*	C = caracteres				*/
+		/*	D = smalldatetime			*/
+		/*	M = money				*/
+		/*	I = int					*/
+	acdfma		char(1),
+		/*	numero d'ordre pour la présentation	*/
+		/*	<= 200 : choix du client		*/
+		/*	> 200  : par programme			*/
+	anordr		tinyint,
+		/*      nom externe de la zone pour messages                    */
+		/*	et regroupement du traitement des erreurs		*/
+	alczon		char(25),	
+		/*	operateur de comparaison        			*/
+		/*	= >= > < <= <> <=>=					*/
+		/*	"=" :  bloquant						*/
+		/*	" " :  non-bloquant sans autre precision		*/
+		/*	U   : participe a la recherche de cle unique		*/
+		/*		 ( non parametrable )				*/
+	acdcomp		char(4),
+		/*	type de seuil						*/
+		/*	% = en pourcentage, A = absolu				*/
+	acdseui		char(1),
+		/*	seuil unique ou minimal					*/
+	amtseub		float,
+		/*	seuil maximal						*/
+	amtseuh		float,
+		/*	type de valeur pour laquelle s'applique cette zone	*/
+		/*	( pouvant etre tronquee a moins de 5 caracteres )	*/
+	acdtvl		char(5),
+		/*	numero de regle particuliere a appliquer sur cette zone	*/
+		/*   	ne pouvant se traiter avec les operateurs		*/
+	anoreg		int
+)
+go
+
+create unique 		index arpo_nc1 on arpo( aidrpo, acdzon )
+create unique clustered	index arpo_c   on arpo( aidrpo, anordr )
+create unique 		index arpo_nc2 on arpo( aidrpo, alczon )
+go
+
+grant	all on arpo to public
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arpo to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arpo' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arpo et 5853 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5853
+	and nom_tab = 'arpo'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arpo non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

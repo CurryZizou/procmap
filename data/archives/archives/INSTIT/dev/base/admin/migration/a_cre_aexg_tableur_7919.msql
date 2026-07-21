@@ -1,0 +1,74 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aexg_tableur_7919.msvl   1.0   08 Dec 2009 09:56:30   idmn  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN 
+go
+
+/*==============================================================*/
+/* Table : aexg_tableur                                       */
+/*==============================================================*/
+create table aexg_tableur (
+   ident        numeric(10)     identity,
+   rceval	char(15)	not null,
+   ridori	char(1)		not null,
+   rcepla	char(5)		not null,
+   champ1	char(20)	null	,
+   champ2	char(20)	null	,
+   champ3	char(20)	null	,
+   champ4	char(20)	null	,
+   champ5	char(20)	null	,
+   champ6	char(20)	null	,
+   champ7	char(20)	null	,
+   champ8	char(20)	null	,
+   champ9	char(20)	null	,
+   champ10	char(20)	null	,
+   timestamp
+
+)
+go
+
+/*==============================================================*/
+/* Index : aexg_tableur                                         */
+/*==============================================================*/
+create unique clustered index aexg_tableur_c1  on aexg_tableur  (ident)
+go
+
+grant all on  aexg_tableur to PUBLIC
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aexg_tableur to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aexg_tableur' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aexg_tableur et 7919 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7919
+	and nom_tab = 'aexg_tableur'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aexg_tableur non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

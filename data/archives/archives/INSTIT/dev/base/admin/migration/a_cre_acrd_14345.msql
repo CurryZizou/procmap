@@ -1,0 +1,88 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_acrd_14345.msql-arc   1.2   08 Jul 2020 13:44:54   mojardak  $ */
+use ADMIN
+go
+
+print "*******************"
+print "DISABLE TRIGGER"
+print "*******************"
+
+alter table acrd disable trigger
+go
+
+
+print "*******************"
+print "DROP INDEX"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = '#acrd_c')
+        drop index acrd.#acrd_c
+go
+
+if exists (select * from sysindexes where name = '#acrd_c1')
+        drop index acrd.#acrd_c1
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+alter table acrd
+modify aqtost numeric(26,09), aqtdet numeric(26,09)
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+create unique clustered index #acrd_c on acrd (aidcrd) with sorted_data
+go
+create index #acrd_c1 on acrd (adtdet)
+go
+grant all on acrd to public
+go
+
+print "*******************"
+print "ENABLE TRIGGER"
+print "*******************"
+use ADMIN
+go
+alter table acrd enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acrd to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acrd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acrd et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'acrd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acrd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

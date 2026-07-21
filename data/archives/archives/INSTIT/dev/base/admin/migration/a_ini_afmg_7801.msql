@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_afmg_7801.msvl   1.0   19 Aug 2009 10:28:58   ihdo  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='afmg' and no_int_da = 7801 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..afmg et 7801 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		7801,
+		'afmg',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

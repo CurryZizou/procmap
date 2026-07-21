@@ -1,0 +1,13 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/advt.inv   1.0   01/27/98 16:37:14   opvcs  $ ***/ 
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'advt_c')
+	drop index advt.advt_c
+go
+if exists (select * from sysindexes where name = 'advt_c2')
+	drop index advt.advt_c2
+go
+create clustered index advt_c on advt (aisprt, aisord)
+go
+create unique index advt_c2 on advt (aiddvt)
+go

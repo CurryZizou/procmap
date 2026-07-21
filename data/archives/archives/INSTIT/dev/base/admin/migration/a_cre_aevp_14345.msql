@@ -1,0 +1,100 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aevp_14345.msql-arc   1.1   07 Jul 2020 15:25:32   mojardak  $ */
+use ADMIN
+go
+
+print "*******************"
+print "DISABLE TRIGGER"
+print "*******************"
+
+alter table aevp disable trigger
+go
+
+print "*******************"
+print "DROP INDEX"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'aevp_c')
+        drop index aevp.aevp_c
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aqtev_ty, aqtev_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqtev_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'aqtev_ty')
+exec sp_droptype aqtev_ty
+exec sp_addtype aqtev_ty,'numeric(26,09)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+alter table aevp
+modify aqtev aqtev_ty
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aevp (NUMERO : 1)"
+create unique clustered index aevp_c on aevp (aidevp) with sorted_data
+go
+
+print "*******************"
+print "ENABLE TRIGGER"
+print "*******************"
+use ADMIN
+go
+alter table aevp enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aevp to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aevp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aevp et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'aevp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aevp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

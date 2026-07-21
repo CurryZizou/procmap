@@ -1,0 +1,99 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_actmm_5876.msvl   1.1   23 Mar 2006 14:59:34   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidctmm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidctmm_ty')
+exec sp_droptype aidctmm_ty
+exec sp_addtype aidctmm_ty,'char(13)'
+go
+print "*** DATATYPE : alcctm_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcctm_ty')
+exec sp_droptype alcctm_ty
+exec sp_addtype alcctm_ty,'char(18)'
+go
+print "*** DATATYPE : allctm_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'allctm_ty')
+exec sp_droptype allctm_ty
+exec sp_addtype allctm_ty,'varchar(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : actmm (NUMERO : 1)"
+create table actmm (
+         aidctmm   aidctmm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidctm    aidctm_ty      ,
+         alcctm    alcctm_ty      ,
+         allctm    allctm_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : actmm (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'actmm_c')
+    drop index actmm.actmm_c
+create unique clustered index actmm_c on actmm (aidctmm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : actmm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actmm' and sysobjects.type='U')
+        execute sp_dropkey primary, actmm
+execute sp_primarykey actmm, aidctmm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on actmm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='actmm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..actmm et 5876 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5876
+	and nom_tab = 'actmm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : actmm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,103 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_advo_12837.msql-arc   1.1   14 Aug 2017 15:59:14   colavoux  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..advo en advo_sav'
+print '*********************************'
+
+exec sp_rename advo, advo_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..advo_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "advo_upd_tg" and type = "TR")
+        drop trigger advo_upd_tg
+go
+if exists (select * from sysobjects where name = "advo_ins_tg" and type = "TR")
+        drop trigger advo_ins_tg
+go
+if exists (select * from sysobjects where name = "advo_del_tg" and type = "TR")
+        drop trigger advo_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amsdvbc_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'amsdvbc_ty')
+exec sp_droptype amsdvbc_ty
+exec sp_addtype amsdvbc_ty,'char(20)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : advo (NUMERO : 1)"
+create table advo (
+         aiddvo    aiddvo_ty      ,
+         aiddvt    aiddvt_ty      ,
+         bcdcre    bcdcre_ty      ,
+         amsdvnc   amsdvnc_ty     ,
+         amsdvac   amsdvac_ty     ,
+         atsdva    atsdva_ty      ,
+         amsdpnc   amsdpnc_ty     ,
+         amsdpnr   amsdpnr_ty     ,
+         amsdpac   amsdpac_ty     ,
+         amsdpar   amsdpar_ty     ,
+         atscotr   atscotr_ty     ,
+         atspair   atspair_ty     ,
+         atsrefc   atsrefc_ty     ,
+         atsreff   atsreff_ty     ,
+         amsdvbc   amsdvbc_ty     ,
+         bid01br   xid01_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : advo (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='advo' and sysobjects.type='U')
+        execute sp_dropkey primary, advo
+execute sp_primarykey advo, aiddvo
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on advo to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='advo' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..advo et 12837 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12837
+	and nom_tab = 'advo'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : advo non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,80 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aloc_13773.msql-arc   1.0   19 Apr 2019 10:21:12   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aloc (NUMERO : 1)"
+create table aloc (
+         aidloc    aidlot_ty      ,
+         aidmcl    aidmcr_ty      ,
+         anuwfc    anuwfc_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aloc (NUMERO : 1)"
+create unique clustered index aloc_c on aloc (aidloc)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aloc (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aloc' and sysobjects.type='U')
+        execute sp_dropkey primary, aloc
+execute sp_primarykey aloc, aidloc
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aloc to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aloc' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aloc et 13773 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13773
+	and nom_tab = 'aloc'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aloc non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

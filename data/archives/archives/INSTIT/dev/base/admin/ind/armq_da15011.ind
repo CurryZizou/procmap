@@ -1,0 +1,8 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/armq_da15011.ind-arc   1.0   27 Jul 2021 11:05:26   jovalognes  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'armq_nc1')
+        drop index armq.armq_nc1
+go
+create index armq_nc1 on armq (adtflg)
+go

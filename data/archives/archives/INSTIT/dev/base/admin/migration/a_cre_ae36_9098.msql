@@ -1,0 +1,180 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ae36_9098.msvl   1.0   17 Oct 2011 14:16:24   clx  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ae36 en ae36_sav'
+print '*********************************'
+
+exec sp_rename ae36, ae36_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ae36_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ae36_upd_tg" and type = "TR")
+        drop trigger ae36_upd_tg
+go
+if exists (select * from sysobjects where name = "ae36_ins_tg" and type = "TR")
+        drop trigger ae36_ins_tg
+go
+if exists (select * from sysobjects where name = "ae36_del_tg" and type = "TR")
+        drop trigger ae36_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae36 (NUMERO : 1)"
+create table ae36 (
+         aide36    aide36_ty      ,
+         aide15    aide15_ty      ,
+         aide05    aide05_ty      ,
+         anopr     anopr_ty       ,
+         adtsit    adate_ty       ,
+         acinsit   acinsit_ty     ,
+         rdtvddc   rdate_ty       ,
+         rdtvdfc   rdate_ty       ,
+         azdurct   azdurct_ty     ,
+         aprajc1   aprajc1_ty     ,
+         aprajc2   aprajc2_ty     ,
+         aprajc3   aprajc3_ty     ,
+         aprajc4   aprajc4_ty     ,
+         aprapc1   aprapc1_ty     ,
+         aprapc2   aprapc2_ty     ,
+         aprapc3   aprapc3_ty     ,
+         amtcaec   amtcaec_ty     ,
+         amtcasc   amtcasc_ty     ,
+         apvlc1    apvlc1_ty      ,
+         apvlc2    apvlc2_ty      ,
+         amvlc1    amvlc1_ty      ,
+         amvlc2    amvlc2_ty      ,
+         apvcc1    apvcc1_ty      ,
+         apvcc2    apvcc2_ty      ,
+         amvcc1    amvcc1_ty      ,
+         amvcc2    amvcc2_ty      ,
+         asuc1     asuc1_ty       ,
+         asuc2     asuc2_ty       ,
+         asuc3     asuc3_ty       ,
+         adec1     adec1_ty       ,
+         adec2     adec2_ty       ,
+         adec3     adec3_ty       ,
+         arcpc     arcpc_ty       ,
+         arcdc     arcdc_ty       ,
+         amnefc6   amnefc6_ty     ,
+         amnefc7   amnefc7_ty     ,
+         amnsfc7   amnsfc7_ty     ,
+         aprefc7   aprefc7_ty     ,
+         aprsfc7   aprsfc7_ty     ,
+         aprefcd   aprefcd_ty     ,
+         aprsfcd   aprsfcd_ty     ,
+         aprefct   aprefct_ty     ,
+         aprsfct   aprsfct_ty     ,
+         aprepc    aprepc_ty      ,
+         aprspc    aprspc_ty      ,
+         amtjint   amtjint_ty     ,
+         asuresp   asuresp_ty     ,
+         aderesp   aderesp_ty     ,
+         acpvbp    acpvbp_ty      ,
+         amtincp   amtincp_ty     ,
+         asuresf   asuresf_ty     ,
+         aderesf   aderesf_ty     ,
+         acpvbf    acpvbf_ty      ,
+         amtincf   amtincf_ty     ,
+         ridtin    ridtin_ty      ,
+         bcdati    bcdati_ty      ,
+         bllati    bllati_ty      ,
+         bcdpmv    bcdpmv_ty      ,
+         bllpmv    bllpmv_ty      ,
+         bcdpmr    bcdpmr_ty      ,
+         bllpmr    bllpmr_ty      ,
+         bcdcre    bcdcre_ty      ,
+         bllcre    bllcre_ty      ,
+         bidcti    bidcti_ty      ,
+         bllcti    bllcti_ty      ,
+         bidssg    bidssg_ty      ,
+         bllssg    bllssg_ty      ,
+         acdmopt   acdmopt_ty     ,
+         bid01rc   xid01_ty       ,
+         amtinec   amtinec_ty     ,
+         aprxs     aprxs_ty       ,
+         amtrevp   amtrevp_ty     ,
+         amtindp   amtindp_ty     ,
+         acpvb     acpvb_ty       ,
+         acpvbp1   acpvbp1_ty     ,
+         ridval    ridval_ty      ,
+         amtpsn    amtpsn_ty      ,
+         amtprn    amtprn_ty      ,
+         aidocrs   aidocr_ty      ,
+         ridmexs   ridmex_ty      ,
+         ridtcus   ridtcu_ty      ,
+         rdtoros   rdate_ty       ,
+         amtavta   amtavta_ty     ,
+         amtvipa   amtvipa_ty     ,
+         amtvina   amtvina_ty     ,
+         amtifta   amtifta_ty     ,
+         amtavtv   amtavtv_ty     ,
+         amtvipv   amtvipv_ty     ,
+         amtvinv   amtvinv_ty     ,
+         amtiftv   amtiftv_ty     ,
+         amtava1   amtava1_ty     ,
+         amtvpa1   amtvpa1_ty     ,
+         amtvna1   amtvna1_ty     ,
+         amtifa1   amtifa1_ty     ,
+         amtavv1   amtavv1_ty     ,
+         amtvpv1   amtvpv1_ty     ,
+         amtvnv1   amtvnv1_ty     ,
+         amtifv1   amtifv1_ty     ,
+         atypmvt   atypmvt_ty     ,
+         adfic     adfic_ty       ,
+         adfinc    adfinc_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae36 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae36' and sysobjects.type='U')
+        execute sp_dropkey primary, ae36
+execute sp_primarykey ae36, aide36
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae36 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae36' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae36 et 9098 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9098
+	and nom_tab = 'ae36'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae36 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

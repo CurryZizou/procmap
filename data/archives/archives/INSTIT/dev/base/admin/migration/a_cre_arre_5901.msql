@@ -1,0 +1,158 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_arre_5901.msvl   1.0   30 Mar 2006 10:16:06   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrre_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrre_ty')
+exec sp_droptype aidrre_ty
+exec sp_addtype aidrre_ty,'char(21)'
+go
+print "*** DATATYPE : amtrcsd_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'amtrcsd_ty')
+exec sp_droptype amtrcsd_ty
+exec sp_addtype amtrcsd_ty,'money'
+go
+print "*** DATATYPE : amtrcsf_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'amtrcsf_ty')
+exec sp_droptype amtrcsf_ty
+exec sp_addtype amtrcsf_ty,'money'
+go
+print "*** DATATYPE : amtrbsd_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'amtrbsd_ty')
+exec sp_droptype amtrbsd_ty
+exec sp_addtype amtrbsd_ty,'money'
+go
+print "*** DATATYPE : amtrbsf_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'amtrbsf_ty')
+exec sp_droptype amtrbsf_ty
+exec sp_addtype amtrbsf_ty,'money'
+go
+print "*** DATATYPE : amtrcsn_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'amtrcsn_ty')
+exec sp_droptype amtrcsn_ty
+exec sp_addtype amtrcsn_ty,'money'
+go
+print "*** DATATYPE : amtrcsr_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'amtrcsr_ty')
+exec sp_droptype amtrcsr_ty
+exec sp_addtype amtrcsr_ty,'money'
+go
+print "*** DATATYPE : amtrcmn_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'amtrcmn_ty')
+exec sp_droptype amtrcmn_ty
+exec sp_addtype amtrcmn_ty,'money'
+go
+print "*** DATATYPE : amtrcmr_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'amtrcmr_ty')
+exec sp_droptype amtrcmr_ty
+exec sp_addtype amtrcmr_ty,'money'
+go
+print "*** DATATYPE : amtrbsn_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'amtrbsn_ty')
+exec sp_droptype amtrbsn_ty
+exec sp_addtype amtrbsn_ty,'money'
+go
+print "*** DATATYPE : amtrbsr_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'amtrbsr_ty')
+exec sp_droptype amtrbsr_ty
+exec sp_addtype amtrbsr_ty,'money'
+go
+print "*** DATATYPE : amtrbmn_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'amtrbmn_ty')
+exec sp_droptype amtrbmn_ty
+exec sp_addtype amtrbmn_ty,'money'
+go
+print "*** DATATYPE : amtrbmr_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'amtrbmr_ty')
+exec sp_droptype amtrbmr_ty
+exec sp_addtype amtrbmr_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arre (NUMERO : 1)"
+create table arre (
+         aidrre    aidrre_ty      ,
+         aidpcb    aidpcb_ty      ,
+         adtrap    adate_ty       ,
+         adtsdeb   adate_ty       ,
+         adtsfin   adate_ty       ,
+         amtrcsd   amtrcsd_ty     ,
+         amtrcsf   amtrcsf_ty     ,
+         amtrbsd   amtrbsd_ty     ,
+         amtrbsf   amtrbsf_ty     ,
+         amtrcsn   amtrcsn_ty     ,
+         amtrcsr   amtrcsr_ty     ,
+         amtrcmn   amtrcmn_ty     ,
+         amtrcmr   amtrcmr_ty     ,
+         amtrbsn   amtrbsn_ty     ,
+         amtrbsr   amtrbsr_ty     ,
+         amtrbmn   amtrbmn_ty     ,
+         amtrbmr   amtrbmr_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arre (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'arre_c')
+    drop index arre.arre_c
+create unique clustered index arre_c on arre (aidrre)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arre (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arre' and sysobjects.type='U')
+        execute sp_dropkey primary, arre
+execute sp_primarykey arre, aidrre
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arre to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arre' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arre et 5901 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5901
+	and nom_tab = 'arre'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arre non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

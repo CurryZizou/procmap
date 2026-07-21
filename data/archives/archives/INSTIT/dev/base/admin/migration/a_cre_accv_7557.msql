@@ -1,0 +1,116 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_accv_7557.msvl   1.0   16 Feb 2009 14:38:40   emc  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..accv en accv_sav'
+print '*********************************'
+
+exec sp_rename accv, accv_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..accv_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "accv_upd_tg" and type = "TR")
+        drop trigger accv_upd_tg
+go
+if exists (select * from sysobjects where name = "accv_ins_tg" and type = "TR")
+        drop trigger accv_ins_tg
+go
+if exists (select * from sysobjects where name = "accv_del_tg" and type = "TR")
+        drop trigger accv_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amtvniv_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'amtvniv_ty')
+exec sp_droptype amtvniv_ty
+exec sp_addtype amtvniv_ty,'money'
+go
+print "*** DATATYPE : atxvnia_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'atxvnia_ty')
+exec sp_droptype atxvnia_ty
+exec sp_addtype atxvnia_ty,'float'
+go
+print "*** DATATYPE : atxvnic_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'atxvnic_ty')
+exec sp_droptype atxvnic_ty
+exec sp_addtype atxvnic_ty,'float'
+go
+print "*** DATATYPE : amtvnij_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'amtvnij_ty')
+exec sp_droptype amtvnij_ty
+exec sp_addtype amtvnij_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : accv (NUMERO : 1)"
+create table accv (
+         aidccv    aidccv_ty      ,
+         aidprt    aidprt_ty      ,
+         adtccv    adate_ty       ,
+         acirej    acirej_ty      ,
+         amtsltj   amtsltj_ty     ,
+         amtsltv   amtsltv_ty     ,
+         amtvbpj   amtvbpj_ty     ,
+         amtvbpv   amtvbpv_ty     ,
+         atxpcta   atxpcta_ty     ,
+         atxpctc   atxpctc_ty     ,
+         amtvnij   amtvnij_ty     ,
+         amtvniv   amtvniv_ty     ,
+         atxvnia   atxvnia_ty     ,
+         atxvnic   atxvnic_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : accv (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='accv' and sysobjects.type='U')
+        execute sp_dropkey primary, accv
+execute sp_primarykey accv, aidccv
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on accv to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='accv' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..accv et 7557 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7557
+	and nom_tab = 'accv'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : accv non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

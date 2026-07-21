@@ -1,0 +1,21 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/ammg.inv   1.2   14 Oct 2003 16:50:04   gd  $ ***/ 
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'ammg_nc2')
+    drop index ammg.ammg_nc2
+go
+create nonclustered index ammg_nc2 on ammg (azmvtc)
+go
+
+if exists (select * from sysindexes where name = 'ammg_nc3')
+    drop index ammg.ammg_nc3
+go
+create nonclustered index ammg_nc3 on ammg (aidlig1,acismvt)
+go
+
+if exists (select * from sysindexes where name = 'ammg_nc4')
+    drop index ammg.ammg_nc4
+go
+create index ammg_nc4 on ammg (aidlig2)
+go
+

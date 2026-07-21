@@ -1,0 +1,132 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arcr_13773.msql-arc   1.2   18 Jun 2019 11:52:02   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrcr_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrcr_ty')
+exec sp_droptype aidrcr_ty
+exec sp_addtype aidrcr_ty,'char(15)'
+go
+print "*** DATATYPE : rcevall_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'rcevall_ty')
+exec sp_droptype rcevall_ty
+exec sp_addtype rcevall_ty,'char(15)'
+go
+print "*** DATATYPE : rceplal_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'rceplal_ty')
+exec sp_droptype rceplal_ty
+exec sp_addtype rceplal_ty,'char(5)'
+go
+print "*** DATATYPE : rllgvll_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'rllgvll_ty')
+exec sp_droptype rllgvll_ty
+exec sp_addtype rllgvll_ty,'varchar(32)'
+go
+print "*** DATATYPE : rmtcouc_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'rmtcouc_ty')
+exec sp_droptype rmtcouc_ty
+exec sp_addtype rmtcouc_ty,'float'
+go
+print "*** DATATYPE : rmtcouo_ty (NUMERO : 17)"
+if exists (select * from systypes where name = 'rmtcouo_ty')
+exec sp_droptype rmtcouo_ty
+exec sp_addtype rmtcouo_ty,'float'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arcr (NUMERO : 1)"
+create table arcr (
+         aidrcr    aidrcr_ty      ,
+         adtclo    adate_ty       ,
+         aidprt    aidprt_ty      ,
+         ridval    ridval_ty      ,
+         xidcev    xidcev_ty      ,
+         allprt    allprt_ty      ,
+         rceval    rceval_ty      ,
+         ridori    ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         rllgvl    rllgvl_ty      ,
+         rcevall   rcevall_ty     ,
+         ridoril   ridori_ty      ,
+         rceplal   rceplal_ty     ,
+         rllgvll   rllgvll_ty     ,
+         aidoco    aidoco_ty      ,
+         rmtcouc   rmtcouc_ty     ,
+         rdtoroc   rdate_ty       ,
+         rmtcouo   rmtcouo_ty     ,
+         rdtoroo   rdate_ty       ,
+         ridtcu    ridtcu_ty      ,
+         ridmexv   ridmex_ty      ,
+         rlcmex    rlcmex_ty      ,
+         xllcom    xllcom_ty      ,
+         rlctin    rlctin_ty      ,
+         aidlot    aidlot_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arcr (NUMERO : 1)"
+create unique clustered index arcr_c on arcr (aidrcr)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arcr (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arcr' and sysobjects.type='U')
+        execute sp_dropkey primary, arcr
+execute sp_primarykey arcr, aidrcr
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arcr to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arcr' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arcr et 13773 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13773
+	and nom_tab = 'arcr'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arcr non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

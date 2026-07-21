@@ -1,0 +1,10 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'aprb_nc1')
+        drop index aprb.aprb_nc1
+go
+
+create index aprb_nc1 on aprb(anuwfc)
+go
+

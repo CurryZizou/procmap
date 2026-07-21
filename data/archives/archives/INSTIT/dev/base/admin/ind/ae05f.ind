@@ -1,0 +1,8 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/ae05f.inv   1.0   20 Jun 2014 14:49:56   oc  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'ae05f_nc1')
+	drop index ae05f.ae05f_nc1
+go
+create unique index ae05f_nc1 on ae05f ( ridval )
+go

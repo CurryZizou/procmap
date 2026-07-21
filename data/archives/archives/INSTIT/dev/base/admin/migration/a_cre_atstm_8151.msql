@@ -1,0 +1,97 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_atstm_8151.msvl   1.0   26 Apr 2010 12:19:12   emc  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidtstm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidtstm_ty')
+exec sp_droptype aidtstm_ty
+exec sp_addtype aidtstm_ty,'char(4)'
+go
+print "*** DATATYPE : alctst_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alctst_ty')
+exec sp_droptype alctst_ty
+exec sp_addtype alctst_ty,'char(15)'
+go
+print "*** DATATYPE : alltst_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'alltst_ty')
+exec sp_droptype alltst_ty
+exec sp_addtype alltst_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : atstm (NUMERO : 1)"
+create table atstm (
+         aidtstm   aidtstm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidtst    aidtst_ty      ,
+         alctst    alctst_ty      ,
+         alltst    alltst_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : atstm (NUMERO : 1)"
+create unique clustered index atstm_c on atstm (aidtstm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : atstm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atstm' and sysobjects.type='U')
+        execute sp_dropkey primary, atstm
+execute sp_primarykey atstm, aidtstm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on atstm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='atstm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..atstm et 8151 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8151
+	and nom_tab = 'atstm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : atstm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

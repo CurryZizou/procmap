@@ -1,0 +1,72 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aexg_01_7919.msvl   1.0   08 Dec 2009 09:56:18   idmn  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN 
+go
+
+/*==============================================================*/
+/* Table : aexg_01	                                        */
+/*==============================================================*/
+create table aexg_01 (
+   rceval	char(15)	not null,
+   ridori	char(1)		not null,
+   rcepla	char(5)		not null,
+   xdtcre	smalldatetime	not null,
+   champ1	char(20)	null	,
+   champ2	char(20)	null	,
+   champ3	char(20)	null	,
+   champ4	char(20)	null	,
+   champ5	char(20)	null	,
+   champ6	char(20)	null	,
+   champ7	char(20)	null	,
+   champ8	char(20)	null	,
+   champ9	char(20)	null	,
+   champ10	char(20)	null	
+
+)
+go
+
+/*==============================================================*/
+/* Index : aexg_01	                                        */
+/*==============================================================*/
+create unique clustered index aexg_01_c1  on aexg_01  (rceval,ridori,rcepla,xdtcre)
+go
+grant all on  aexg_01 to PUBLIC  
+go                                    
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aexg_01 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aexg_01' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aexg_01 et 7919 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7919
+	and nom_tab = 'aexg_01'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aexg_01 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

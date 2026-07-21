@@ -1,0 +1,121 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_awme_14345.msql-arc   1.1   07 Jul 2020 15:18:36   mojardak  $ */
+use ADMIN
+go
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table awme disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : awme (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'awme_c')
+        drop index awme.awme_c
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aqti1_ty, aqti1_ty_sav
+go
+exec sp_rename aqti2_ty, aqti2_ty_sav
+go
+exec sp_rename aqtu1_ty, aqtu1_ty_sav
+go
+exec sp_rename aqtve_ty, aqtve_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqti2_ty (NUMERO : 43)"
+if exists (select * from systypes where name = 'aqti2_ty')
+exec sp_droptype aqti2_ty
+exec sp_addtype aqti2_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqti1_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'aqti1_ty')
+exec sp_droptype aqti1_ty
+exec sp_addtype aqti1_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqtu1_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'aqtu1_ty')
+exec sp_droptype aqtu1_ty
+exec sp_addtype aqtu1_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqtve_ty (NUMERO : 29)"
+if exists (select * from systypes where name = 'aqtve_ty')
+exec sp_droptype aqtve_ty
+exec sp_addtype aqtve_ty,'numeric(26,09)'
+go
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table awme modify aqti1     aqti1_ty      ,
+                        aqtu1     aqtu1_ty      ,
+                        aqtve     aqtve_ty      ,
+                        aqti2     aqti2_ty      ,
+                        aqtres    aqtres_ty     ,
+                        aqtaf     aqtaf_ty
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : awme (NUMERO : 1)"
+create unique clustered index awme_c on awme (aidwme) with sorted_data
+go
+
+print "********************"
+print "ENABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table awme enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on awme to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awme' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awme et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'awme'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awme non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

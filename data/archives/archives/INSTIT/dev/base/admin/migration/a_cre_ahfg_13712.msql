@@ -1,0 +1,119 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ahfg_13712.msql-arc   1.0   19 Mar 2019 10:58:04   mothabet  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ahfg en ahfg_sav'
+print '*********************************'
+
+exec sp_rename ahfg, ahfg_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ahfg_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ahfg_upd_tg" and type = "TR")
+        drop trigger ahfg_upd_tg
+go
+if exists (select * from sysobjects where name = "ahfg_ins_tg" and type = "TR")
+        drop trigger ahfg_ins_tg
+go
+if exists (select * from sysobjects where name = "ahfg_del_tg" and type = "TR")
+        drop trigger ahfg_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ahfg (NUMERO : 1)"
+create table ahfg (
+         aidhfg    aidhfg_ty      ,
+         aidprt    aidprt_ty      ,
+         aidcls    aidcls_ty      ,
+         aidcla    aidcla_ty      ,
+         aidnfr    aidnfr_ty      ,
+         aidbtx    aidbtx_ty      ,
+         adtifg    adate_ty       ,
+         azidhfg   azidhfg_ty     ,
+         adtvlor   adate_ty       ,
+         ridintp   ridint_ty      ,
+         amtfrtt   amtfrtt_ty     ,
+         amtfrut   amtfrut_ty     ,
+         amtfgtv   amtfgtv_ty     ,
+         amtfguv   amtfguv_ty     ,
+         amtfctt   amtfctt_ty     ,
+         amtfcut   amtfcut_ty     ,
+         amtfctv   amtfctv_ty     ,
+         amtfcuv   amtfcuv_ty     ,
+         amtfjtt   amtfjtt_ty     ,
+         amtfjut   amtfjut_ty     ,
+         amtfjtv   amtfjtv_ty     ,
+         amtfjuv   amtfjuv_ty     ,
+         atxfrje   atxfrje_ty     ,
+         amtactf   amtactf_ty     ,
+         atxperf   atxperf_ty     ,
+         anbprof   anbprof_ty     ,
+         aid01dr   xid01_ty       ,
+         riddevk   riddev_ty      ,
+         amtrrtv   amtrrtv_ty     ,
+         amtrruv   amtrruv_ty     ,
+         amtcrtv   amtcrtv_ty     ,
+         amtcruv   amtcruv_ty     ,
+         adtcta    adate_ty       ,
+         atxffg    atxffg_ty      ,
+         ridindg   ridind_ty      ,
+         amtffg    amtffg_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ahfg (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahfg' and sysobjects.type='U')
+        execute sp_dropkey primary, ahfg
+execute sp_primarykey ahfg, aidhfg
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ahfg to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ahfg' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ahfg et 13712 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13712
+	and nom_tab = 'ahfg'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ahfg non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

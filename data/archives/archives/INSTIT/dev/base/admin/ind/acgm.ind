@@ -1,0 +1,18 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/acgm.inv   1.0   18 Mar 2010 14:45:54   prei2  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'acgm_nc')
+drop index acgm.acgm_nc
+go
+create index acgm_nc on acgm (bidmrl)
+go
+if exists (select * from sysindexes where name = 'acgm_nc1')
+drop index acgm.acgm_nc1
+go
+create index acgm_nc1 on acgm (azrtckt)
+go
+if exists (select * from sysindexes where name = 'acgm_nc2')
+drop index acgm.acgm_nc2
+go
+create index acgm_nc2 on acgm (azrord)
+go

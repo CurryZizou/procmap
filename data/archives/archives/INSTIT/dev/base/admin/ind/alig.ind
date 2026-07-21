@@ -1,0 +1,19 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/alig.inv   1.0   01/27/98 16:41:46   opvcs  $ ***/ 
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'alig_nc2')
+	drop index alig.alig_nc2
+go
+
+create index alig_nc2 on alig(aidprt)
+go
+
+
+
+/* CREATION LE 01/12/94 PAR C.KUSTER POUR SUPPRIMER LES SCAN DANS AREP */
+if exists (select * from sysindexes where name = 'alig_nc3')
+	drop index alig.alig_nc3
+go
+
+create index alig_nc3 on alig(ridval)
+go

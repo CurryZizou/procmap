@@ -1,0 +1,87 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_axpp_13311.msql-arc   1.0   13 Jun 2018 10:28:00   domimita  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidxpp_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidxpp_ty')
+exec sp_droptype aidxpp_ty
+exec sp_addtype aidxpp_ty,'char(14)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : axpp (NUMERO : 1)"
+create table axpp (
+         aidxpp    aidxpp_ty      ,
+         aidxpv    aidxpv_ty      ,
+         aidprt    aidprt_ty      ,
+         btxpmv    btxpmv_ty      ,
+         azlibex   azlibex_ty     ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : axpp (NUMERO : 1)"
+create unique clustered index axpp_c on axpp (aidxpp)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : axpp (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='axpp' and sysobjects.type='U')
+        execute sp_dropkey primary, axpp
+execute sp_primarykey axpp, aidxpp
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on axpp to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='axpp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..axpp et 13311 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13311
+	and nom_tab = 'axpp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : axpp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

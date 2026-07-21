@@ -1,0 +1,90 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aaff_14345.msql-arc   1.2   30 Jun 2020 10:17:42   mojardak  $ */
+use ADMIN
+go
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+alter table aaff disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+use ADMIN
+go
+
+if  exists (select * from sysindexes where name = 'aaff_c')
+        drop index aaff.aaff_c
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aqtaff_ty, aqtaff_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqtaff_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'aqtaff_ty')
+exec sp_droptype aqtaff_ty
+exec sp_addtype aqtaff_ty,'numeric(26,09)'
+go
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+print "*** TABLE : aaff (NUMERO : 1)"
+alter table aaff modify aqtaff aqtaff_ty 
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aaff (NUMERO : 1)"
+create unique clustered index aaff_c on aaff (aidaff) with sorted_data
+go
+print "********************"
+print "ENABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table aaff enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aaff to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aaff' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aaff et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'aaff'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aaff non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

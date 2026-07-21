@@ -1,0 +1,117 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acgm_6918.msvl   1.1   25 Oct 2007 16:03:52   tf  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='acgm' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..acgm'
+	print '*********************************'
+
+	drop table acgm
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : acdflbo_ty (NUMERO : 23)"
+if exists (select * from systypes where name = 'acdflbo_ty')
+exec sp_droptype acdflbo_ty
+exec sp_addtype acdflbo_ty,'char(1)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acgm (NUMERO : 1)"
+create table acgm (
+         aidcgm    aidcgm_ty      ,
+         atxfrf    atxfrf_ty      ,
+         atxcpn    atxcpn_ty      ,
+         aidnar    aidnar_ty      ,
+         anoarb    anoarb_ty      ,
+         atxspr    atxspr_ty      ,
+         azbchk1   azbchk1_ty     ,
+         azval1    azval1_ty      ,
+         azbchk2   azbchk2_ty     ,
+         azval2    azval2_ty      ,
+         bidsrl    bidsrl_ty      ,
+         bcdcir    bcdcir_ty      ,
+         azcom1    azcom1_ty      ,
+         azcom2    azcom2_ty      ,
+         azcom3    azcom3_ty      ,
+         azcom4    azcom4_ty      ,
+         azcom5    azcom5_ty      ,
+         azcom6    azcom6_ty      ,
+         azutim    azutim_ty      ,
+         adtxsa    adate_ty       ,
+         adtrsa    adate_ty       ,
+         aidsra    aidsra_ty      ,
+         adtxec    adate_ty       ,
+         adtexe    adate_ty       ,
+         adtpass   adate_ty       ,
+         ridplan   ridpla_ty      ,
+         acdflbo   acdflbo_ty     ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acgm (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'acgm_c')
+    drop index acgm.acgm_c
+create unique clustered index acgm_c on acgm (aidcgm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acgm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acgm' and sysobjects.type='U')
+        execute sp_dropkey primary, acgm
+execute sp_primarykey acgm, aidcgm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acgm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acgm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acgm et 6918 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6918
+	and nom_tab = 'acgm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acgm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

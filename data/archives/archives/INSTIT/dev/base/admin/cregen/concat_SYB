@@ -1,0 +1,13 @@
+#!/usr/bin/sh -a
+
+\rm *syb
+
+cp ./SYB_part1/*syb .
+
+for file in *.syb
+do
+        echo "concatenation de "$file
+        cat ./SYB_part2/$file >> ./$file
+        echo "--------------------------------------"
+done
+

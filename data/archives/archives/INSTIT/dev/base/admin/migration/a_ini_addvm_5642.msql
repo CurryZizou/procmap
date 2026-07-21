@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_addvm_5642.msvl   1.0   15 Nov 2005 14:57:46   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='addvm' and no_int_da = 5642 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..addvm et 5642 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		5642,
+		'addvm',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

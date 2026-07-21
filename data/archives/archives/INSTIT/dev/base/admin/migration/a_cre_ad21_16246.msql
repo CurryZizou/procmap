@@ -1,0 +1,112 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ad21_16246.msql-arc   1.0   14 Oct 2025 16:39:32   sabenelheni  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ad21' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ad21'
+	print '*********************************'
+
+	drop table ad21
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : rleimic_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'rleimic_ty')
+exec sp_droptype rleimic_ty
+exec sp_addtype rleimic_ty,'char(30)'
+go
+print "*** DATATYPE : ropmic_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'ropmic_ty')
+exec sp_droptype ropmic_ty
+exec sp_addtype ropmic_ty,'char(4)'
+go
+print "*** DATATYPE : rtypmic_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'rtypmic_ty')
+exec sp_droptype rtypmic_ty
+exec sp_addtype rtypmic_ty,'char(4)'
+go
+print "*** DATATYPE : rmccmic_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'rmccmic_ty')
+exec sp_droptype rmccmic_ty
+exec sp_addtype rmccmic_ty,'char(4)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad21 (NUMERO : 1)"
+create table ad21 (
+         aidd21    aidd21_ty      ,
+         aidd20    aidd20_ty      ,
+         rzacr     rzacr_ty       ,
+         rdemic    rdemic_ty      ,
+         rce01mr   rce01mr_ty     ,
+         rzville   rzville_ty     ,
+         rcepay2   rcepay2_ty     ,
+         ropmic    ropmic_ty      ,
+         rtypmic   rtypmic_ty     ,
+         rmccmic   rmccmic_ty     ,
+         rleimic   rleimic_ty     ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad21 (NUMERO : 1)"
+create unique clustered index ad21_c on ad21 (aidd21)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad21 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad21' and sysobjects.type='U')
+        execute sp_dropkey primary, ad21
+execute sp_primarykey ad21, aidd21
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad21 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad21' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad21 et 16246 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 16246
+	and nom_tab = 'ad21'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad21 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,72 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_avn4_10496.msvl   1.1   17 Sep 2014 16:50:20   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name= 'avn4' and type = 'U')
+        drop table avn4
+go
+/***************************************************************************/
+/* table de stockage des prov de frais  (AHFG) traites par VNI automatisee */
+/***************************************************************************/
+
+create table avn4 
+(
+        aidvn4          char(30)        null,
+        aidprt          char(7)         null,
+        adtvlo          smalldatetime   null,
+        anolance        smallint        null,
+	aidhfg		char(17)	null,
+        typtra		char(1)		null,
+        aidnfr          char(2)         null,
+        aidbtx          char(1)         null,
+        adtifg          smalldatetime   null,
+        anbprof         smallint        null,
+        amtfrtt         money           null,
+        amtfrut         money           null,
+        riddevk         smallint        null,
+        amtfctt         money           null,
+	xdtcre		smalldatetime	null,
+	xdtmaj		smalldatetime	null,
+	xidutim		char(5)		null
+)
+go
+create unique clustered index avn4c on avn4 (aidvn4)
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avn4 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avn4' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avn4 et 10496 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10496
+	and nom_tab = 'avn4'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avn4 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

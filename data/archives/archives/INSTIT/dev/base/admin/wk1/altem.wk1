@@ -1,0 +1,10 @@
+altem*------------------------*TABLE-M LT EQUITY INVESTMENT  *
+     *1*aidltem*char      *  5*CLE ALTEM                     *
+     *2*xidclg *char      *  3*CODE LANGUE                   *
+     *3*aidlte *char      *  2*LONG-TERM EQUITY INVESTMENT   *
+     * *alclte *char      * 15*LIBELLE COURT LT EQUITY INVEST*
+     * *alllte *varchar   * 30*LIBELLE LONG  LT EQUITY INVEST*
+     * *alglte *varchar   *150*LIBELLE GEANT LT EQUITY INVEST*
+     * *xidutim*char      *  5*CODE UTILISATEUR CREATION/MAJ *
+     * *xdtcre *smalldate *   *DATE DE CREATION              *
+     * *xdtmaj *smalldate *   *DATE DE MISE A JOUR           *

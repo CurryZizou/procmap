@@ -1,0 +1,84 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aspt_8877.msvl   1.0   17 Jun 2011 14:51:26   prei2  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidspt_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidspt_ty')
+exec sp_droptype aidspt_ty
+exec sp_addtype aidspt_ty,'char(7)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aspt (NUMERO : 1)"
+create table aspt (
+         aidspt    aidspt_ty      ,
+         adtsup    adate_ty       ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aspt (NUMERO : 1)"
+create unique clustered index aspt_c on aspt (aidspt)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aspt (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aspt' and sysobjects.type='U')
+        execute sp_dropkey primary, aspt
+execute sp_primarykey aspt, aidspt
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aspt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aspt' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aspt et 8877 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8877
+	and nom_tab = 'aspt'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aspt non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

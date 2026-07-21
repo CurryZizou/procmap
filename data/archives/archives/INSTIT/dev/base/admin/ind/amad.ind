@@ -1,0 +1,15 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/amad.inv   1.1   28 Aug 2013 17:45:42   clx  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'amad_nc2')
+	drop index amad.amad_nc2
+go
+
+create index amad_nc2 on amad(aidmado)
+
+if exists (select * from sysindexes where name = 'amad_nc3')
+	drop index amad.amad_nc3
+go
+
+create index amad_nc3 on amad(bidtie)
+go

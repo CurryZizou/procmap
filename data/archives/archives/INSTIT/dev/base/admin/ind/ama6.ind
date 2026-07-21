@@ -1,0 +1,10 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/ama6.inv   1.0   19 Jul 2010 17:47:36   emc  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'ama6_nc1')
+        drop index ama6.ama6_nc1
+go
+
+create index ama6_nc1 on ama6 (aidlig)
+go
+

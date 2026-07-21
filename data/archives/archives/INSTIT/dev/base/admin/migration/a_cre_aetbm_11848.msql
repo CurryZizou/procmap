@@ -1,0 +1,97 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aetbm_11848.msql-arc   1.0   17 Mar 2016 17:28:50   isbahrini  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidetbm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidetbm_ty')
+exec sp_droptype aidetbm_ty
+exec sp_addtype aidetbm_ty,'char(13)'
+go
+print "*** DATATYPE : alcetb_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcetb_ty')
+exec sp_droptype alcetb_ty
+exec sp_addtype alcetb_ty,'char(15)'
+go
+print "*** DATATYPE : alletb_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'alletb_ty')
+exec sp_droptype alletb_ty
+exec sp_addtype alletb_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aetbm (NUMERO : 1)"
+create table aetbm (
+         aidetbm   aidetbm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidetb    aidetb_ty      ,
+         alcetb    alcetb_ty      ,
+         alletb    alletb_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aetbm (NUMERO : 1)"
+create unique clustered index aetbm_c on aetbm (aidetbm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aetbm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aetbm' and sysobjects.type='U')
+        execute sp_dropkey primary, aetbm
+execute sp_primarykey aetbm, aidetbm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aetbm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aetbm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aetbm et 11848 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11848
+	and nom_tab = 'aetbm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aetbm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

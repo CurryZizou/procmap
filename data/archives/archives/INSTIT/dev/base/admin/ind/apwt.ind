@@ -1,0 +1,8 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/apwt.ind-arc   1.1   20 Mar 2019 17:30:18   cavalentin  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'apwt_nc1')
+	drop index apwt.apwt_nc1
+go
+create unique index apwt_nc1 on apwt( aidlot )
+go

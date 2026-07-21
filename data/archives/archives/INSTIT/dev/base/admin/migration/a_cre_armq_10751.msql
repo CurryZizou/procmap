@@ -1,0 +1,54 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN 
+go
+
+/*==============================================================*/
+/* Table :   armq = Remarque par portefeuille (Workflow)        */
+/*==============================================================*/
+
+create table armq (
+	aidprt		char(7)		null, /* Portefeuille */
+	remarque 	char(255)	null  /* Remarque     */
+)
+go
+create unique clustered index armqc on armq (aidprt)
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on armq to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='armq' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..armq et 10751 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10751
+	and nom_tab = 'armq'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : armq non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

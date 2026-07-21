@@ -1,0 +1,256 @@
+use REFEB
+go
+if exists (select * from sysobjects where name='beid_sel_03' and type='P')
+	drop proc beid_sel_03
+go
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT   : CHORUS REFERENTIEL LOCAL   			  */
+/*** 0 *** FONCTION  : REID             				  */
+/*** 0 *** PROGRAMME : R 						  */
+/*** 0 *** TITRE     : beid_sel_03					  */
+/*** 0 *** AUTEUR    : Referentiel/JV 					  */
+/*** 0 *** DATE DERNIERE MAJ : OCT 91 					  */
+/*** 0 *** DATE DERNIERE MAJ : 29/05/1995 (L. Marzin)			  */
+/*** 0 ********************************************************************/
+
+/*** 2 ********************************************************************/
+/*** 2 *** Commentaires : langue de l'utilisateur) et le nb de decim      */
+/*** 2 ***  		 						  */ 
+/*** 2 ***  		                                                  */
+/*** 2 ***								  */
+/*** 2 *** Nota Bene :                                            	  */
+/*** 2 ***                                                            	  */ 
+/*** 2 ***                                                                */
+/*** 2 ********************************************************************/
+create proc beid_sel_03
+     @xidced  char(1)       = null out     ,  /* Type du c.e. devise 	*/
+     @rcedev  char(3)       = null out     ,  /* Code externe devise 	*/
+     @riddev  riddev_ty     = null out     ,  /* Code interne devise 	*/
+     @rdtreq  smalldatetime = null         ,  /* Date de la requete  	*/
+     @rlldev  char(32)      = null out     ,  /* Lib.lg de la devise 	*/
+     @rlcdev  char(18)      = null out     ,  /* Lib.lc de la devise 	*/
+     @rlsdev  char(10)      = null out     ,  /* Lib.ls de la devise 	*/
+     @rnbdi   tinyint       = null out     ,  /* Nbre de decimal dev    */
+     @cptcol  int           = 0            ,  /* Rowcount personnel  	*/
+     @valo    char(1)       ='N'	   ,  /* Si 'O' nous sommes en valo */
+     @selint  tinyint       = 0            ,  /* Var. sel. chorus    	*/
+     @ridinf  char(8)       = null         ,  /* Borne inferieure	*/
+     @ridsup  char(8)       = null         ,  /* Borne superieure	*/
+     @rdtinf  smalldatetime = '19000101'   ,  /* Date borne inferieure	*/
+     @rdtsup  smalldatetime = '20501231'   ,  /* Date borne superieure	*/
+     @flag    int           = null         ,  /* 0 Rech ci 1 Rech ce	*/
+     @selner  tinyint       = 0            ,  /* flag pour erreur apt	*/
+     @convert char(8)       = null            /* Convert pour erreur	*/
+
+as
+/* IG : $ig$ */
+/* PVCS : $Header:   /inst/arch/base/refeb/src/beid_sel_03.srv   1.1   09 Sep 2011 13:24:26   clx  $ */
+declare @status int,
+	@err tinyint ,
+	@xidclg xidclg_ty,
+	@flagced char(1)
+
+if (@rcedev = '000') select @rcedev = '   '
+select @flagced = 'n'
+
+/* MISE A JOUR DU FLAG SELON RECHERCHE CI OU CE				*/
+
+if (@riddev is null) 
+	select @flag = 0
+else
+	select @flag = 1
+
+/* RECHERCHE DU TYPE CE DE LA DEVISE			 		*/
+
+if (@xidced is null)
+begin
+	select @flagced = 'o'
+	select @xidced = xidcede from UTILS..xetb where xidetb = '001'
+	if (@@rowcount = 0)
+	begin
+		select @err = 1
+		goto finano
+	end
+end
+
+/* CHARGEMENT DE LA DATE SI NON PASSEE EN PARAMETRE 			*/
+
+if (@rdtreq is null) select @rdtreq = getdate ()
+
+/* RECHERCHE DU CODE INTERNE OU EXTERNE				 	*/
+
+if (@flag = 0)
+begin
+	select @ridinf = @xidced + @rcedev + 
+			 convert(char(4), dbo.smalldatetimeToBinary( @rdtinf)),
+
+		@ridsup = @xidced + @rcedev + 
+			 convert(char(4), dbo.smalldatetimeToBinary( @rdtsup))
+
+	select @riddev = riddev from REFER..reid
+		where rideid between @ridinf and @ridsup 
+		and   (@rdtreq between rdtvddd and rdtvdfd)
+	select @cptcol = @@rowcount
+	if @cptcol=0 and @flagced='o'
+	begin
+		set rowcount 1
+		select @riddev = riddev, @xidced=xidced from REFER..reid
+			where rcedev = @rcedev
+			and   (@rdtreq between rdtvddd and rdtvdfd)
+		select @cptcol = @@rowcount
+		set rowcount 0
+	end
+end
+else
+begin
+	select @rcedev = rcedev from REFER..reid (2)
+		where xidced = @xidced
+		and   riddev = @riddev
+		and   (@rdtreq between rdtvddd and rdtvdfd)
+	select @cptcol = @@rowcount
+	if @cptcol = 0 and @flagced='o'
+	begin
+		set rowcount 1
+		select @rcedev = rcedev, @xidced=xidced from REFER..reid
+			where riddev = @riddev
+			and   (@rdtreq between rdtvddd and rdtvdfd)
+		select @cptcol = @@rowcount
+		set rowcount 0
+	end
+end
+
+/* SAUVEGARDE DU @@ROWCOUNT DU SELECT PRINCIPAL 			*/
+
+
+/* CODE INTERNE OU EXTERNE NON TROUVE					*/
+
+if (@cptcol = 0) and @selner != 1
+begin
+
+	/* 1 - RECHERCHE SI ERREUR SUR XIDCED 				*/
+	if not exists (select * from UTILS..xced where xidced = @xidced)
+	begin
+		select @err = 2
+		goto finano
+	end
+
+	/* 2 - RECHERCHE SI ERREUR SUR RCEDEV 				*/
+	if (@flag = 0)
+	begin
+		if @flagced = 'n' 
+		begin
+			if not exists (select * from REFER..reid 
+				where xidced = @xidced and   rcedev = @rcedev)
+			begin
+				select @err = 3
+				goto finano
+			end
+		end
+		else
+		begin
+			if not exists (select * from REFER..reid 
+				where rcedev = @rcedev)
+			begin
+				select @err = 3
+				goto finano
+			end
+		end
+	end
+
+	/* 3 - RECHERCHE SI ERREUR SUR RIDDEV 				*/
+	if (@flag = 1)
+	begin
+		if not exists (select * from REFER..rdev where riddev = @riddev)
+		begin
+		select @err = 4,
+		       @convert = convert(char(8),@riddev)
+			goto finano
+		end
+	end
+
+	/* 5 - ERREUR SUR LA DATE 			 		*/
+	select @err = 5
+	goto finano
+end
+else if (@cptcol = 0) 
+	goto finano
+
+/* PROBLEME AU NIVEAU DE LA BASE 					*/
+
+if (@cptcol != 1) 
+begin 
+	select @convert = convert(char(8),@riddev),
+		@err = 6
+	goto finano
+end
+
+/* RECHERCHE DU NOMBRE DE DECIMALES DE LA DEVISE			*/
+
+select @rnbdi = rnbdi from REFER..rdev where riddev = @riddev
+if @@rowcount = 0
+begin
+	select	@convert = convert(char(4),@rnbdi),
+		@err = 8
+	goto finano
+end
+
+/* RECHERCHE DU LIBELLE DE RIDVAL 					*/
+
+if @valo = 'N'
+begin
+	select @xidclg = xidclg from UTILS..xuti
+		 where xiduti = suser_name()
+	select 	@rlldev = rlldev,
+		@rlcdev = rlcdev,
+		@rlsdev = rlsdev
+	from REFER..rdevm 
+		where riddevm = @xidclg + 
+				convert(char(2), dbo.smallintToBinary(@riddev))
+                           
+	if (@@rowcount = 0) 
+	begin 
+		select @err = 7
+		goto finano
+	end 
+end
+/* TEST VARIABLE DE SELECTION CHORUS 					*/
+
+if (@selint != 1)
+begin
+	if (@flag = 0)
+		select 	rdev_riddev = @riddev , rdevm_rlldev = @rlldev , 
+		       	rdevm_rlcdev = @rlcdev, rdevm_rlsdev = @rlsdev,
+			rdev_rnbdi = @rnbdi
+	else
+		select 	reid_rcedev = @rcedev , rdevm_rlldev = @rlldev , 
+		       	rdevm_rlcdev = @rlcdev, rdevm_rlsdev = @rlsdev,
+			rdev_rnbdi = @rnbdi
+end
+return 
+finano:
+if @err = 6
+	select @status  = 7999
+else
+	select @status  = 1
+if @selner != 1 
+begin
+	if @err=1 /* type ce devise  dans xetb */ 
+	 exec UTILS..xmaj_err @status, 'sel','xetb','xidcede',@xidced 
+	else if @err=2  /* type ce devise  dans xced */
+	 exec UTILS..xmaj_err @status, 'sel', 'xced', 'xidced', @xidced
+	else if @err=3  /* Ce Devise  */
+	 exec UTILS..xmaj_err @status, 'sel', 'reid','rcedev', @rcedev
+	else if @err=4  /* Ci Devise  */
+	 exec UTILS..xmaj_err @status, 'sel','rdev','riddev', @convert
+	else if @err=5  /* Date de requete */
+	 exec UTILS..xmaj_err @status, 'sel', 'reid', 'rdtreq', @rdtreq
+	else if @err=6  /* Probleme base */
+	 exec UTILS..xmaj_err @status, 'sel', 'reid', 'riddev', @convert
+	else if @err=7  /* libelle Devise*/
+	 exec UTILS..xmaj_err @status, 'sel', 'rdevm', 'rlldev', @rlldev
+	else if @err = 8  /* nb dec. devise */
+	 exec UTILS..xmaj_err @status, 'sel', 'rdev', 'rnbdi', @convert
+end
+
+return @status
+go

@@ -1,0 +1,108 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_arrd_5901.msvl   1.0   30 Mar 2006 10:16:14   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrrd_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrrd_ty')
+exec sp_droptype aidrrd_ty
+exec sp_addtype aidrrd_ty,'char(23)'
+go
+print "*** DATATYPE : anorrd_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'anorrd_ty')
+exec sp_droptype anorrd_ty
+exec sp_addtype anorrd_ty,'smallint'
+go
+print "*** DATATYPE : aciper_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'aciper_ty')
+exec sp_droptype aciper_ty
+exec sp_addtype aciper_ty,'char(1)'
+go
+print "*** DATATYPE : azrrb_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'azrrb_ty')
+exec sp_droptype azrrb_ty
+exec sp_addtype azrrb_ty,'char(23)'
+go
+print "*** DATATYPE : azmtn_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'azmtn_ty')
+exec sp_droptype azmtn_ty
+exec sp_addtype azmtn_ty,'char(44)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arrd (NUMERO : 1)"
+create table arrd (
+         aidrrd    aidrrd_ty      ,
+         aidrre    aidrre_ty      ,
+         anorrd    anorrd_ty      ,
+         acirej    acirej_ty      ,
+         aciper    aciper_ty      ,
+         azrrb     azrrb_ty       ,
+         azmtn     azmtn_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arrd (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'arrd_c')
+    drop index arrd.arrd_c
+create unique clustered index arrd_c on arrd (aidrrd)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arrd (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arrd' and sysobjects.type='U')
+        execute sp_dropkey primary, arrd
+execute sp_primarykey arrd, aidrrd
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arrd to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arrd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arrd et 5901 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5901
+	and nom_tab = 'arrd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arrd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

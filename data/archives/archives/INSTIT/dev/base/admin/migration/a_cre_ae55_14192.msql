@@ -1,0 +1,81 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ae55_14192.msql-arc   1.0   03 Feb 2020 15:52:44   colavoux  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table ae55 disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+print "*** INDEX : ae55 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ae55_c')
+        drop index ae55.ae55_c 
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+alter table ae55 modify rdtcoi rdtcoi_ty
+go
+
+
+
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ae55 enable trigger
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae55 (NUMERO : 1)"
+if not exists (select * from sysindexes where name = 'ae55_c')
+	create unique clustered index ae55_c on ae55 (aide55) with sorted_data
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae55' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae55 et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'ae55'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae55 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

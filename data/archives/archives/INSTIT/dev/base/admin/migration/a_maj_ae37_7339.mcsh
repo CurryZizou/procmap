@@ -1,0 +1,332 @@
+#!/bin/csh -bf
+
+##############################################
+# Modification d'une table existante
+# Renvoie :
+#  0 si modification OK
+#  1 si modification NOK
+#  2 si modification deja traitee
+#  3 si modification OK mais avec messages d'erreur
+##############################################
+
+if ( $#argv != 3 ) then
+        echo "usage : `basename $0` <rep> <serveur> <dbo>"
+        exit 1
+endif
+
+set v_rep = $1
+
+setenv DSQUERY $2
+
+set v_dbo = $3
+
+if ( ! -d ${v_rep} ) then
+        echo "ERREUR : repertoire non trouve ${v_rep}"
+        exit 1
+endif
+
+set f_ini = a_ini_ae37_7339.msql
+
+if ( ! -f ${v_rep}/${f_ini} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_ini
+	exit 1
+endif
+
+set f_cre = a_cre_ae37_7339.msql
+
+if ( ! -f ${v_rep}/${f_cre} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_cre
+	exit 1
+endif
+
+set f_rec = a_rec_ae37_7339.msql
+
+if ( ! -f ${v_rep}/${f_rec} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_rec
+	exit 1
+endif
+
+if ( `grep 'valeur par defaut' ${v_rep}/$f_rec | wc -l` != 0 ) then
+	echo "ERREUR : les valeurs par defaut doivent etre renseignees dans " ${v_rep}/$f_rec
+	exit 1
+endif
+
+echo ""
+echo "--------------- `date` DEBUT MIGRATION ae37 pour la DA 7339 sur ${DSQUERY}" 
+
+#===========================================================================================
+# l'installation de la table pour la DA a-t'elle ete deja traitee (table UTILS..xins) ?
+# renvoie :
+# 	0 = premiere fois
+# 	2 = script cre deja lance : les table_sav et table ont deja creees 
+# 	3 = script rec deja lance et bien termine : la table a deja creee et rechargee
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/verifie_install.csh 7339 ae37 MOD ADMIN
+set v_reprise = $status
+
+if ( $v_reprise == 3 ) then
+        exit 2
+endif
+
+#===========================================================================================
+# la table ADMIN..ae37 doit exister
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/existe_table.csh ADMIN ae37
+if ( $status == 1 ) then
+	echo ERREUR 
+	exit 1
+endif
+
+set f_tmp =  $PRD_TMP/a_maj_ae37_7339_$$.tmp
+if ( -f ${f_tmp} ) then
+       	rm -f  ${f_tmp}
+endif
+
+if ( $v_reprise == 0 ) then
+
+	echo "------------------ Initialisation : ${v_rep}/$f_ini" 
+	isquc -U$v_dbo  < ${v_rep}/$f_ini |& tee -a $f_tmp
+
+	set f_bcp =  $PRD_TMP/a_maj_ae37_7339_$DSQUERY.bcp
+
+	if ( ! -f ${f_bcp} && ! -f ${f_bcp}.Z ) then
+		echo "------------------ Sauvegarde par bcp de la table ae37 : $f_bcp"
+	
+		$SYBASE/bin/bcp ADMIN..ae37 out $f_bcp -n -U$ISQ_USER -P$ISQ_PASSWORD 
+
+		compress $f_bcp
+	endif
+ 
+	#===========================================================================================
+	# la table ADMIN..ae37_sav ne doit pas exister
+	#===========================================================================================
+	echo "------------------ Controles du contexte : "
+
+	$ETC_TAB/existe_table.csh ADMIN ae37_sav
+	if ( $status == 0 ) then
+		echo ERREUR 
+       		rm -f  ${f_tmp}
+		exit 1
+	endif
+
+
+#============================================================================================
+# controles specifiques : la colonne apvccoa ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 apvccoa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvcloa ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 apvcloa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvccoa ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 amvccoa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvcloa ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 amvcloa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvccsa ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 apvccsa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvclsa ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 apvclsa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvccsa ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 amvccsa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvclsa ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 amvclsa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexvca ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 apexvca
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexvla ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 apexvla
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexvca ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 anexvca
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexvla ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 anexvla
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexaca ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 apexaca
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexala ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 apexala
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexaca ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 anexaca
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexala ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 anexala
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbt ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 amtvbt
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxt ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 aprxt
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdet ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 amtdet
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aidaci ne doit pas exister dans la table ADMIN..ae37
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ae37 aidaci
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+
+	echo "------------------ Creation de la table : ${v_rep}/$f_cre" 
+
+	isquc -U$v_dbo  < ${v_rep}/$f_cre |& tee $f_tmp
+
+	if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+        	rm -f  ${f_tmp}
+        	exit 1
+	endif
+endif
+
+echo "------------------ Rechargement de la table : ${v_rep}/$f_rec" 
+
+isquc -U$v_dbo  < ${v_rep}/$f_rec |& tee -a $f_tmp
+
+if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+       	rm -f  ${f_tmp}
+       	exit 1
+endif
+
+echo "--------------- `date` FIN MIGRATION ae37 pour la DA 7339" 
+echo ""
+ 
+echo "penser a detruire la table ADMIN..ae37_sav"
+
+if ( `grep Msg ${f_tmp} | wc -l` != 0 ) then
+        echo "WARNING : des messages d'erreur ont ete generes"
+        rm -f ${f_tmp}
+        exit 3
+endif
+
+rm -f ${f_tmp}
+exit 0
+

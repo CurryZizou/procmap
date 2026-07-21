@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_ad28f_10350.msvl   1.0   18 Jun 2014 18:32:40   oc  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='ad28f' and no_int_da = 10350 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..ad28f et 10350 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		10350,
+		'ad28f',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

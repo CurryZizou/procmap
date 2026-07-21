@@ -1,0 +1,475 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acmi_5596.msvl   1.0   18 Oct 2005 16:26:00   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='acmi' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..acmi'
+	print '*********************************'
+
+	drop table acmi
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : acimcit_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'acimcit_ty')
+exec sp_droptype acimcit_ty
+exec sp_addtype acimcit_ty,'tinyint'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acmi (NUMERO : 1)"
+create table acmi (
+         aidcmi    cidpla_ty      ,
+         acimcsd   acimcsd_ty     ,
+         acimcrc   acimcrc_ty     ,
+         acimcic   acimcic_ty     ,
+         acimcif   acimcif_ty     ,
+         acimcit   acimcit_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acmi (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'acmi_c')
+    drop index acmi.acmi_c
+create unique clustered index acmi_c on acmi (aidcmi)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acmi (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acmi' and sysobjects.type='U')
+        execute sp_dropkey primary, acmi
+execute sp_primarykey acmi, aidcmi
+go
+print "*******************"
+print "CREATE PROC majins"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acmi_ins' and type = 'P')
+drop proc acmi_ins
+go
+create proc acmi_ins
+    @aidcmi char(2) = null ,
+    @acimcsd tinyint = 0 ,
+    @acimcrc tinyint = 0 ,
+    @acimcic tinyint = 0 ,
+    @acimcif tinyint = 0 ,
+    @acimcit tinyint = 0 ,
+    @insner tinyint = 0
+as
+declare @val char(60), @status int
+if exists (select * from acmi where aidcmi = @aidcmi)
+begin select @status = 2 goto finano end
+insert acmi (aidcmi ,
+        acimcsd ,
+        acimcrc ,
+        acimcic ,
+        acimcif ,
+        acimcit)
+    values (@aidcmi ,
+        @acimcsd ,
+        @acimcrc ,
+        @acimcic ,
+        @acimcif ,
+        @acimcit)
+return
+finano:
+if not (@insner = 1 and @status = 2)
+begin
+    select @val=convert(char(60),@aidcmi)
+    exec UTILS..xmaj_err @status, 'ins', 'acmi', 'aidcmi', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majupd"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acmi_upd' and type = 'P')
+drop proc acmi_upd
+go
+create proc acmi_upd
+    @ts char(24) = null ,
+    @aidcmi char(2) = null ,
+    @acimcsd tinyint = null ,
+    @acimcrc tinyint = null ,
+    @acimcic tinyint = null ,
+    @acimcif tinyint = null ,
+    @acimcit tinyint = null ,
+    @updint tinyint = 0 , @updner tinyint = 0 ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8) ,
+        @status int ,
+        @acimcsd_old tinyint ,
+        @acimcrc_old tinyint ,
+        @acimcic_old tinyint ,
+        @acimcif_old tinyint ,
+        @acimcit_old tinyint
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+select @timestamp_ctr=timestamp ,
+       @acimcsd_old=acimcsd ,
+       @acimcrc_old=acimcrc ,
+       @acimcic_old=acimcic ,
+       @acimcif_old=acimcif ,
+       @acimcit_old=acimcit
+    from acmi
+    where aidcmi = @aidcmi
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts = '' goto suit
+if @timestamp is null
+begin
+     exec @status = UTILS..timestamp_cv2 @ts, @timestamp out
+     if @status != 0 goto finano
+end
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+suit:
+if @acimcsd is null select @acimcsd = @acimcsd_old
+if @acimcrc is null select @acimcrc = @acimcrc_old
+if @acimcic is null select @acimcic = @acimcic_old
+if @acimcif is null select @acimcif = @acimcif_old
+if @acimcit is null select @acimcit = @acimcit_old
+update acmi
+    set
+        acimcsd = @acimcsd ,
+        acimcrc = @acimcrc ,
+        acimcic = @acimcic ,
+        acimcif = @acimcif ,
+        acimcit = @acimcit
+    where aidcmi = @aidcmi and timestamp = @timestamp_ctr
+if @@rowcount != 1 begin select @status = 3 goto finano end
+return
+finano:
+if not (@updner = 1 and @status = 3)
+begin
+    select @val=convert(char(60),@aidcmi)
+    exec UTILS..xmaj_err @status, 'upd', 'acmi', 'aidcmi', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majdel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acmi_del' and type = 'P')
+drop proc acmi_del
+go
+create proc acmi_del
+    @ts char(24) = null ,
+    @aidcmi char(2) = null ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8),
+        @ts_ctr char(24),
+        @status int
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+select @timestamp_ctr=timestamp from acmi holdlock
+       where aidcmi = @aidcmi
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts='' goto suit
+if @timestamp is not null
+begin
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+end
+else
+begin
+exec @status = UTILS..timestamp_cv @timestamp_ctr, @ts_ctr out
+if @status != 0 goto finano
+if (@ts != @ts_ctr)
+begin select @status = 3 goto finano end
+end
+suit:
+delete acmi where aidcmi = @aidcmi
+return
+finano:
+select @val=convert(char(60),@aidcmi)
+exec UTILS..xmaj_err @status, 'del', 'acmi', 'aidcmi', @val
+return @status
+go
+print "*******************"
+print "CREATE PROC sel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acmi_sel' and type = 'P')
+drop proc acmi_sel
+go
+create proc acmi_sel
+    @ts char(24) = null out ,
+    @aidcmi char(2) = null ,
+    @acimcsd tinyint = null out ,
+    @acimcrc tinyint = null out ,
+    @acimcic tinyint = null out ,
+    @acimcif tinyint = null out ,
+    @acimcit tinyint = null out ,
+    @timestamp varbinary(8) = null out ,
+    @selint tinyint = 0 , @selner tinyint = 0 ,
+    @stdt int = 103
+as
+declare @val char(60) ,
+        @status int
+select @timestamp=timestamp, @ts=null ,
+       @acimcsd=acimcsd ,
+       @acimcrc=acimcrc ,
+       @acimcic=acimcic ,
+       @acimcif=acimcif ,
+       @acimcit=acimcit
+    from acmi
+    where aidcmi = @aidcmi
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @selint != 1
+begin
+exec @status = UTILS..timestamp_cv @timestamp, @ts out
+if @status != 0 goto finano
+if @selint != 2
+begin
+if @stdt is null
+begin
+exec @status = UTILS..xzstdt_get @stdt out
+if @status != 0 goto finano
+end
+select acmi_aidcmi = @aidcmi ,
+    acmi_told = @ts
+end
+end
+return
+finano:
+if not (@selner = 1 and @status = 1)
+begin
+    select @val=convert(char(60),@aidcmi)
+    exec UTILS..xmaj_err @status, 'sel', 'acmi', 'aidcmi', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC trs"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acmi_trs' and type = 'P')
+drop proc acmi_trs
+go
+create proc acmi_trs
+    @sft char(1) = null ,
+    @ts char(24) = null ,
+    @aidcmi char(2) = null ,
+    @acimcsd tinyint = null ,
+    @acimcrc tinyint = null ,
+    @acimcic tinyint = null ,
+    @acimcif tinyint = null ,
+    @acimcit tinyint = null
+as
+declare @status int
+begin tran
+if @sft = 'C'
+begin
+    exec @status = acmi_ins @aidcmi=@aidcmi ,
+        @acimcsd=@acimcsd ,
+        @acimcrc=@acimcrc ,
+        @acimcic=@acimcic ,
+        @acimcif=@acimcif ,
+        @acimcit=@acimcit
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'M'
+begin
+    exec @status = acmi_upd @ts=@ts, @aidcmi=@aidcmi ,
+        @acimcsd=@acimcsd ,
+        @acimcrc=@acimcrc ,
+        @acimcic=@acimcic ,
+        @acimcif=@acimcif ,
+        @acimcit=@acimcit
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'A'
+begin
+    exec @status = acmi_del @ts=@ts, @aidcmi=@aidcmi
+    if @status != 0 goto finano
+    goto fin
+end
+fin:
+commit tran
+return
+finano:
+rollback tran
+return @status
+go
+print "*******************"
+print "CREATE PROC vks"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acmi_vks_apt' and type = 'P')
+drop proc acmi_vks_apt
+go
+create proc acmi_vks_apt
+@aidcmi cidpla_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcmi=upper(@aidcmi)
+if @debbla = 0
+begin
+select ' ' = aidcmi
+    from acmi
+where aidcmi like rtrim(@aidcmi) + '%'
+ and aidcmi != ' '
+end
+else
+begin
+select ' ' = aidcmi
+    from acmi
+where aidcmi like rtrim(@aidcmi) + '%'
+end
+return
+go
+print "*******************"
+print "CREATE PROC lss"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'acmi_lss_apt' and type = 'P')
+drop proc acmi_lss_apt
+go
+create proc acmi_lss_apt
+    @rowdeb int = 0 ,
+    @rowcount int = 0
+as
+declare @stdt int ,
+        @status int ,
+        @aidcmi char(2) ,
+        @aidcmi_w char(2) ,
+        @i int ,
+        @j int
+select @i = 0, @j = 0
+exec @status = UTILS..xzstdt_get @stdt out
+if @status != 0 goto finano
+select @aidcmi_w = ''
+if @rowdeb > 0
+begin
+    set rowcount 1
+    restart:
+    select @aidcmi=aidcmi from acmi where aidcmi > @aidcmi_w
+    if @@rowcount = 0 goto fin
+    select @i = @i + 1
+    select @aidcmi_w = @aidcmi
+    if @i < @rowdeb goto restart
+end
+if @rowcount = 20 begin set rowcount 20 goto suit end
+if @rowcount = 19 begin set rowcount 19 goto suit end
+if @rowcount = 18 begin set rowcount 18 goto suit end
+if @rowcount = 17 begin set rowcount 17 goto suit end
+if @rowcount = 16 begin set rowcount 16 goto suit end
+if @rowcount = 15 begin set rowcount 15 goto suit end
+if @rowcount = 14 begin set rowcount 14 goto suit end
+if @rowcount = 13 begin set rowcount 13 goto suit end
+if @rowcount = 12 begin set rowcount 12 goto suit end
+if @rowcount = 11 begin set rowcount 11 goto suit end
+if @rowcount = 10 begin set rowcount 10 goto suit end
+if @rowcount = 9 begin set rowcount 9 goto suit end
+if @rowcount = 8 begin set rowcount 8 goto suit end
+if @rowcount = 7 begin set rowcount 7 goto suit end
+if @rowcount = 6 begin set rowcount 6 goto suit end
+if @rowcount = 5 begin set rowcount 5 goto suit end
+if @rowcount = 4 begin set rowcount 4 goto suit end
+if @rowcount = 3 begin set rowcount 3 goto suit end
+if @rowcount = 2 begin set rowcount 2 goto suit end
+if @rowcount = 1 begin set rowcount 1 goto suit end
+if @rowcount = 0 begin set rowcount 0 goto suit end
+select @status = 4
+goto finano
+suit:
+select acmi_aidcmi = aidcmi ,
+    acmi_acimcsd = acimcsd ,
+    acmi_acimcrc = acimcrc ,
+    acmi_acimcic = acimcic ,
+    acmi_acimcif = acimcif ,
+    acmi_acimcit = acimcit
+    from acmi
+    where aidcmi > @aidcmi_w
+select @j = @@rowcount
+set rowcount 0
+fin:
+select acmi_rowcount = @j
+return
+finano:
+select acmi_rowcount = 0
+return @status
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acmi to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT EXEC'
+print '*********************************'
+
+grant exec on acmi_ins to public
+grant exec on acmi_upd to public
+grant exec on acmi_del to public
+grant exec on acmi_sel to public
+grant exec on acmi_trs to public
+grant exec on acmi_vks_apt to public
+grant exec on acmi_lss_apt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acmi' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour acmi et 5596 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5596
+	and nom_tab = 'acmi'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acmi non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,10 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/apao_rap_ano.inv   1.0   30 Mar 2006 10:01:58   tf  $ */
+use ADMIN
+go
+
+if	exists( select * from sysindexes where name='apao_rap_ano_nc1' )
+	drop index	apao_rap_ano.apao_rap_ano_nc1
+go
+
+create index 	apao_rap_ano_nc1 on apao_rap_ano(refsamic, noerr)
+go

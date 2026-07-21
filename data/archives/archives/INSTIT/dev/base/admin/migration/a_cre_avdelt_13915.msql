@@ -1,0 +1,54 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_avdelt_13915.msql-arc   1.0   21 Jun 2019 16:56:50   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists ( select 1 from ADMIN..sysobjects where name="avdelt" and type="U")
+drop table avdelt
+go
+create table avdelt (
+	adtctl	smalldatetime	null,
+	aidtrtp	char(5)		null,
+	aidprt	char(7)		null,
+	aidlig	char(12)	null
+)
+go
+create index avdelt_nc_01 on avdelt (adtctl,aidprt,aidlig)
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avdelt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avdelt' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avdelt et 13915 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13915
+	and nom_tab = 'avdelt'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avdelt non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_apcd_5737.msvl   1.0   06 Jan 2006 17:34:40   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='apcd' and no_int_da = 5737 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..apcd et 5737 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		5737,
+		'apcd',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

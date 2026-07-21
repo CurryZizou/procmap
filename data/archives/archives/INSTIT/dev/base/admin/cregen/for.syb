@@ -1,0 +1,3138 @@
+use ADMIN
+go
+
+print "*** CLE ETRANGERE : aacim (NUMERO : 1)"
+execute sp_foreignkey aacim, aaci, aidaci
+go
+print "*** CLE ETRANGERE : aactm (NUMERO : 2)"
+execute sp_foreignkey aactm, aact, aidact
+go
+print "*** CLE ETRANGERE : aadg (NUMERO : 3)"
+execute sp_foreignkey aadg, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : aadg (NUMERO : 4)"
+execute sp_foreignkey aadg, ages, aidges
+go
+print "*** CLE ETRANGERE : aaev (NUMERO : 5)"
+execute sp_foreignkey aaev, aevn, aidevn
+go
+print "*** CLE ETRANGERE : aaff (NUMERO : 6)"
+execute sp_foreignkey aaff, alig, aidlig
+go
+print "*** CLE ETRANGERE : aafg (NUMERO : 7)"
+execute sp_foreignkey aafg, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aafg (NUMERO : 8)"
+execute sp_foreignkey aafg, acls, aidcls
+go
+print "*** CLE ETRANGERE : aafg (NUMERO : 9)"
+execute sp_foreignkey aafg, acla, aidcla
+go
+print "*** CLE ETRANGERE : aafg (NUMERO : 10)"
+execute sp_foreignkey aafg, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : aalgm (NUMERO : 11)"
+execute sp_foreignkey aalgm, aalg, aidalg
+go
+print "*** CLE ETRANGERE : aarc (NUMERO : 12)"
+execute sp_foreignkey aarc, acta, aidcta
+go
+print "*** CLE ETRANGERE : aarc (NUMERO : 13)"
+execute sp_foreignkey aarc, atap, aidtap
+go
+print "*** CLE ETRANGERE : aarc (NUMERO : 14)"
+execute sp_foreignkey aarc, acla, aidcla
+go
+print "*** CLE ETRANGERE : aarc (NUMERO : 15)"
+execute sp_foreignkey aarc, acls, aidcls
+go
+print "*** CLE ETRANGERE : aarrm (NUMERO : 16)"
+execute sp_foreignkey aarrm, aarr, aidarr
+go
+print "*** CLE ETRANGERE : aatpm (NUMERO : 17)"
+execute sp_foreignkey aatpm, aatp, aidatp
+go
+print "*** CLE ETRANGERE : aats (NUMERO : 18)"
+execute sp_foreignkey aats, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aats (NUMERO : 19)"
+execute sp_foreignkey aats, acta, aidcta
+go
+print "*** CLE ETRANGERE : aatv (NUMERO : 20)"
+execute sp_foreignkey aatv, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aatv (NUMERO : 21)"
+execute sp_foreignkey aatv, acls, aidcls
+go
+print "*** CLE ETRANGERE : aatv (NUMERO : 22)"
+execute sp_foreignkey aatv, acla, aidcla
+go
+print "*** CLE ETRANGERE : aatv (NUMERO : 23)"
+execute sp_foreignkey aatv, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : aatxm (NUMERO : 24)"
+execute sp_foreignkey aatxm, aatx, aidatx
+go
+print "*** CLE ETRANGERE : abagm (NUMERO : 25)"
+execute sp_foreignkey abagm, abag, aidbag
+go
+print "*** CLE ETRANGERE : abmdm (NUMERO : 26)"
+execute sp_foreignkey abmdm, abmd, aidbmd
+go
+print "*** CLE ETRANGERE : abtxm (NUMERO : 27)"
+execute sp_foreignkey abtxm, abtx, aidbtx
+go
+print "*** CLE ETRANGERE : acafm (NUMERO : 28)"
+execute sp_foreignkey acafm, acaf, aidcaf
+go
+print "*** CLE ETRANGERE : acarm (NUMERO : 29)"
+execute sp_foreignkey acarm, acar, aidcar
+go
+print "*** CLE ETRANGERE : acar (NUMERO : 30)"
+execute sp_foreignkey acar, atcg, aidtcg
+go
+print "*** CLE ETRANGERE : acatm (NUMERO : 31)"
+execute sp_foreignkey acatm, acat, aidcat
+go
+print "*** CLE ETRANGERE : acat (NUMERO : 32)"
+execute sp_foreignkey acat, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : acav (NUMERO : 33)"
+execute sp_foreignkey acav, amcv, aidmcv
+go
+print "*** CLE ETRANGERE : accd (NUMERO : 34)"
+execute sp_foreignkey accd, accv, aidccv
+go
+print "*** CLE ETRANGERE : acco (NUMERO : 35)"
+execute sp_foreignkey acco, aprt, aidprt
+go
+print "*** CLE ETRANGERE : accp (NUMERO : 36)"
+execute sp_foreignkey accp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : accp (NUMERO : 37)"
+execute sp_foreignkey accp, acls, aidcls
+go
+print "*** CLE ETRANGERE : accp (NUMERO : 38)"
+execute sp_foreignkey accp, acla, aidcla
+go
+print "*** CLE ETRANGERE : accp (NUMERO : 39)"
+execute sp_foreignkey accp, aarr, aidarec
+go
+print "*** CLE ETRANGERE : accp (NUMERO : 40)"
+execute sp_foreignkey accp, aarr, aidarrc
+go
+print "*** CLE ETRANGERE : accp (NUMERO : 41)"
+execute sp_foreignkey accp, aarr, aidared
+go
+print "*** CLE ETRANGERE : accp (NUMERO : 42)"
+execute sp_foreignkey accp, aarr, aidarrd
+go
+print "*** CLE ETRANGERE : accp (NUMERO : 43)"
+execute sp_foreignkey accp, agcv, aidgcv
+go
+print "*** CLE ETRANGERE : acct (NUMERO : 44)"
+execute sp_foreignkey acct, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acct (NUMERO : 45)"
+execute sp_foreignkey acct, asra, aidsra
+go
+print "*** CLE ETRANGERE : accu (NUMERO : 46)"
+execute sp_foreignkey accu, atcu, aidtcu
+go
+print "*** CLE ETRANGERE : accv (NUMERO : 47)"
+execute sp_foreignkey accv, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acdr (NUMERO : 48)"
+execute sp_foreignkey acdr, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : acdr (NUMERO : 49)"
+execute sp_foreignkey acdr, actr, aidctr
+go
+print "*** CLE ETRANGERE : acdr (NUMERO : 50)"
+execute sp_foreignkey acdr, aind, aidind
+go
+print "*** CLE ETRANGERE : acdt (NUMERO : 51)"
+execute sp_foreignkey acdt, anat, aidnat
+go
+print "*** CLE ETRANGERE : acerm (NUMERO : 52)"
+execute sp_foreignkey acerm, acer, aidcer
+go
+print "*** CLE ETRANGERE : acfg (NUMERO : 53)"
+execute sp_foreignkey acfg, atfg, aidtfg
+go
+print "*** CLE ETRANGERE : acfg (NUMERO : 54)"
+execute sp_foreignkey acfg, abtx, aidbtx
+go
+print "*** CLE ETRANGERE : acfr (NUMERO : 55)"
+execute sp_foreignkey acfr, alig, aidlig
+go
+print "*** CLE ETRANGERE : acgm (NUMERO : 56)"
+execute sp_foreignkey acgm, anar, aidnar
+go
+print "*** CLE ETRANGERE : acgm (NUMERO : 57)"
+execute sp_foreignkey acgm, asra, aidsra
+go
+print "*** CLE ETRANGERE : acgo (NUMERO : 58)"
+execute sp_foreignkey acgo, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acgo (NUMERO : 59)"
+execute sp_foreignkey acgo, agin, aidgin
+go
+print "*** CLE ETRANGERE : acim (NUMERO : 60)"
+execute sp_foreignkey acim, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : acim (NUMERO : 61)"
+execute sp_foreignkey acim, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acim (NUMERO : 62)"
+execute sp_foreignkey acim, alot, aidlot
+go
+print "*** CLE ETRANGERE : aclam (NUMERO : 63)"
+execute sp_foreignkey aclam, acla, aidcla
+go
+print "*** CLE ETRANGERE : aclo (NUMERO : 64)"
+execute sp_foreignkey aclo, alot, aidlot
+go
+print "*** CLE ETRANGERE : aclsm (NUMERO : 65)"
+execute sp_foreignkey aclsm, acls, aidcls
+go
+print "*** CLE ETRANGERE : acmam (NUMERO : 66)"
+execute sp_foreignkey acmam, acma, aidcma
+go
+print "*** CLE ETRANGERE : acma (NUMERO : 67)"
+execute sp_foreignkey acma, asaf, aidsaf
+go
+print "*** CLE ETRANGERE : acma (NUMERO : 68)"
+execute sp_foreignkey acma, acme, aidcme1
+go
+print "*** CLE ETRANGERE : acma (NUMERO : 69)"
+execute sp_foreignkey acma, acme, aidcme2
+go
+print "*** CLE ETRANGERE : acma (NUMERO : 70)"
+execute sp_foreignkey acma, acqm, aidcqm
+go
+print "*** CLE ETRANGERE : acmem (NUMERO : 71)"
+execute sp_foreignkey acmem, acme, aidcme
+go
+print "*** CLE ETRANGERE : acnrm (NUMERO : 72)"
+execute sp_foreignkey acnrm, acnr, aidcnr
+go
+print "*** CLE ETRANGERE : acoa (NUMERO : 73)"
+execute sp_foreignkey acoa, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : acoa (NUMERO : 74)"
+execute sp_foreignkey acoa, acop, aidcop
+go
+print "*** CLE ETRANGERE : acod (NUMERO : 75)"
+execute sp_foreignkey acod, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acod (NUMERO : 76)"
+execute sp_foreignkey acod, aind, aidind
+go
+print "*** CLE ETRANGERE : acol (NUMERO : 77)"
+execute sp_foreignkey acol, alig, aidlig1
+go
+print "*** CLE ETRANGERE : acol (NUMERO : 78)"
+execute sp_foreignkey acol, alig, aidlig2
+go
+print "*** CLE ETRANGERE : aconm (NUMERO : 79)"
+execute sp_foreignkey aconm, acon, aidcon
+go
+print "*** CLE ETRANGERE : acon (NUMERO : 80)"
+execute sp_foreignkey acon, acnr, aidcnr
+go
+print "*** CLE ETRANGERE : acopm (NUMERO : 81)"
+execute sp_foreignkey acopm, acop, aidcop
+go
+print "*** CLE ETRANGERE : acpr (NUMERO : 82)"
+execute sp_foreignkey acpr, arup, aidrup
+go
+print "*** CLE ETRANGERE : acqmm (NUMERO : 83)"
+execute sp_foreignkey acqmm, acqm, aidcqm
+go
+print "*** CLE ETRANGERE : acr2 (NUMERO : 84)"
+execute sp_foreignkey acr2, acri, aidcr2
+go
+print "*** CLE ETRANGERE : acr2 (NUMERO : 85)"
+execute sp_foreignkey acr2, aaci, aidaci
+go
+print "*** CLE ETRANGERE : acr4 (NUMERO : 86)"
+execute sp_foreignkey acr4, acri, aidcr4
+go
+print "*** CLE ETRANGERE : acr4 (NUMERO : 87)"
+execute sp_foreignkey acr4, aocr, aidocrs
+go
+print "*** CLE ETRANGERE : acr5 (NUMERO : 88)"
+execute sp_foreignkey acr5, acri, aidcr5
+go
+print "*** CLE ETRANGERE : acra (NUMERO : 89)"
+execute sp_foreignkey acra, amel, aidmel
+go
+print "*** CLE ETRANGERE : acra (NUMERO : 90)"
+execute sp_foreignkey acra, amel, aidmela
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 91)"
+execute sp_foreignkey acri, asli, aidsli1
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 92)"
+execute sp_foreignkey acri, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 93)"
+execute sp_foreignkey acri, ages, aidges
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 94)"
+execute sp_foreignkey acri, aoco, aidoco
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 95)"
+execute sp_foreignkey acri, anat, aidnat
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 96)"
+execute sp_foreignkey acri, aalg, aidalg
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 97)"
+execute sp_foreignkey acri, amtt, aidmttv
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 98)"
+execute sp_foreignkey acri, amtt, aidmttj
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 99)"
+execute sp_foreignkey acri, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 100)"
+execute sp_foreignkey acri, aocp, aidocp
+go
+print "*** CLE ETRANGERE : acri (NUMERO : 101)"
+execute sp_foreignkey acri, aosd, aidosd
+go
+print "*** CLE ETRANGERE : acrm (NUMERO : 102)"
+execute sp_foreignkey acrm, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acrm (NUMERO : 103)"
+execute sp_foreignkey acrm, amad, aidmad
+go
+print "*** CLE ETRANGERE : acrp (NUMERO : 104)"
+execute sp_foreignkey acrp, acrp, aidcrpo
+go
+print "*** CLE ETRANGERE : acrt (NUMERO : 105)"
+execute sp_foreignkey acrt, atrt, aidtrt
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 106)"
+execute sp_foreignkey acrv, asli, aidsli1
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 107)"
+execute sp_foreignkey acrv, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 108)"
+execute sp_foreignkey acrv, ages, aidges
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 109)"
+execute sp_foreignkey acrv, aoco, aidoco
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 110)"
+execute sp_foreignkey acrv, anat, aidnat
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 111)"
+execute sp_foreignkey acrv, aalg, aidalg
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 112)"
+execute sp_foreignkey acrv, amtt, aidmttv
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 113)"
+execute sp_foreignkey acrv, amtt, aidmttj
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 114)"
+execute sp_foreignkey acrv, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 115)"
+execute sp_foreignkey acrv, aocp, aidocp
+go
+print "*** CLE ETRANGERE : acrv (NUMERO : 116)"
+execute sp_foreignkey acrv, aosd, aidosd
+go
+print "*** CLE ETRANGERE : acrw (NUMERO : 117)"
+execute sp_foreignkey acrw, acrv, aidcrw
+go
+print "*** CLE ETRANGERE : acrw (NUMERO : 118)"
+execute sp_foreignkey acrw, aaci, aidaci
+go
+print "*** CLE ETRANGERE : acsm (NUMERO : 119)"
+execute sp_foreignkey acsm, acma, aidcma
+go
+print "*** CLE ETRANGERE : acsm (NUMERO : 120)"
+execute sp_foreignkey acsm, amop, aidmop
+go
+print "*** CLE ETRANGERE : acsm (NUMERO : 121)"
+execute sp_foreignkey acsm, asta, aidsta1
+go
+print "*** CLE ETRANGERE : acsm (NUMERO : 122)"
+execute sp_foreignkey acsm, asta, aidsta2
+go
+print "*** CLE ETRANGERE : act1 (NUMERO : 123)"
+execute sp_foreignkey act1, aprt, aidprt
+go
+print "*** CLE ETRANGERE : act2 (NUMERO : 124)"
+execute sp_foreignkey act2, aprt, aidprt
+go
+print "*** CLE ETRANGERE : act3 (NUMERO : 125)"
+execute sp_foreignkey act3, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acte (NUMERO : 126)"
+execute sp_foreignkey acte, aprt, aidprt
+go
+print "*** CLE ETRANGERE : actmm (NUMERO : 127)"
+execute sp_foreignkey actmm, actm, aidctm
+go
+print "*** CLE ETRANGERE : actm (NUMERO : 128)"
+execute sp_foreignkey actm, atpo, aidtpo
+go
+print "*** CLE ETRANGERE : actn (NUMERO : 129)"
+execute sp_foreignkey actn, aprt, aidprt
+go
+print "*** CLE ETRANGERE : actp (NUMERO : 130)"
+execute sp_foreignkey actp, alig, aidlig
+go
+print "*** CLE ETRANGERE : actp (NUMERO : 131)"
+execute sp_foreignkey actp, atep, aidtep
+go
+print "*** CLE ETRANGERE : actp (NUMERO : 132)"
+execute sp_foreignkey actp, amcp, aidmcp
+go
+print "*** CLE ETRANGERE : actp (NUMERO : 133)"
+execute sp_foreignkey actp, acar, aidcar
+go
+print "*** CLE ETRANGERE : actp (NUMERO : 134)"
+execute sp_foreignkey actp, apig, aidpig
+go
+print "*** CLE ETRANGERE : actp (NUMERO : 135)"
+execute sp_foreignkey actp, amvu, aidmvu
+go
+print "*** CLE ETRANGERE : actp (NUMERO : 136)"
+execute sp_foreignkey actp, atst, aidtst
+go
+print "*** CLE ETRANGERE : actrm (NUMERO : 137)"
+execute sp_foreignkey actrm, actr, aidctr
+go
+print "*** CLE ETRANGERE : actr (NUMERO : 138)"
+execute sp_foreignkey actr, aind, aidind
+go
+print "*** CLE ETRANGERE : acumm (NUMERO : 139)"
+execute sp_foreignkey acumm, acum, aidcum
+go
+print "*** CLE ETRANGERE : acvb (NUMERO : 140)"
+execute sp_foreignkey acvb, apcv, aidpcv
+go
+print "*** CLE ETRANGERE : acvb (NUMERO : 141)"
+execute sp_foreignkey acvb, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acvi (NUMERO : 142)"
+execute sp_foreignkey acvi, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acvi (NUMERO : 143)"
+execute sp_foreignkey acvi, acls, aidcls
+go
+print "*** CLE ETRANGERE : acvi (NUMERO : 144)"
+execute sp_foreignkey acvi, acla, aidcla
+go
+print "*** CLE ETRANGERE : acvi (NUMERO : 145)"
+execute sp_foreignkey acvi, avvl, aidvvlp
+go
+print "*** CLE ETRANGERE : acvl (NUMERO : 146)"
+execute sp_foreignkey acvl, alig, aidlig
+go
+print "*** CLE ETRANGERE : acvl (NUMERO : 147)"
+execute sp_foreignkey acvl, alig, aidlig0
+go
+print "*** CLE ETRANGERE : acvn (NUMERO : 148)"
+execute sp_foreignkey acvn, apcv, aidpcv
+go
+print "*** CLE ETRANGERE : acvn (NUMERO : 149)"
+execute sp_foreignkey acvn, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acvv (NUMERO : 150)"
+execute sp_foreignkey acvv, aprt, aidprt
+go
+print "*** CLE ETRANGERE : acvv (NUMERO : 151)"
+execute sp_foreignkey acvv, avvl, aidvvlp
+go
+print "*** CLE ETRANGERE : ad10 (NUMERO : 152)"
+execute sp_foreignkey ad10, ae15, aide15
+go
+print "*** CLE ETRANGERE : ad10 (NUMERO : 153)"
+execute sp_foreignkey ad10, ae05, aide051
+go
+print "*** CLE ETRANGERE : ad10 (NUMERO : 154)"
+execute sp_foreignkey ad10, ae05, aide052
+go
+print "*** CLE ETRANGERE : ad17 (NUMERO : 155)"
+execute sp_foreignkey ad17, ae05, aide051
+go
+print "*** CLE ETRANGERE : ad17 (NUMERO : 156)"
+execute sp_foreignkey ad17, ae05, aide052
+go
+print "*** CLE ETRANGERE : ad18 (NUMERO : 157)"
+execute sp_foreignkey ad18, ae05, aide05s
+go
+print "*** CLE ETRANGERE : ad18 (NUMERO : 158)"
+execute sp_foreignkey ad18, ae05, aide05c
+go
+print "*** CLE ETRANGERE : ad19 (NUMERO : 159)"
+execute sp_foreignkey ad19, ae05, aide05
+go
+print "*** CLE ETRANGERE : ad21 (NUMERO : 160)"
+execute sp_foreignkey ad21, ad20, aidd20
+go
+print "*** CLE ETRANGERE : ad22 (NUMERO : 161)"
+execute sp_foreignkey ad22, ad20, aidd20
+go
+print "*** CLE ETRANGERE : ad23 (NUMERO : 162)"
+execute sp_foreignkey ad23, ad22, aidd22
+go
+print "*** CLE ETRANGERE : ad26 (NUMERO : 163)"
+execute sp_foreignkey ad26, ad23, aidd23
+go
+print "*** CLE ETRANGERE : ad28 (NUMERO : 164)"
+execute sp_foreignkey ad28, ae05, aide05
+go
+print "*** CLE ETRANGERE : ad29 (NUMERO : 165)"
+execute sp_foreignkey ad29, ad23, aidd23
+go
+print "*** CLE ETRANGERE : ad62 (NUMERO : 166)"
+execute sp_foreignkey ad62, ahif, aidhif
+go
+print "*** CLE ETRANGERE : adbsm (NUMERO : 167)"
+execute sp_foreignkey adbsm, adbs, aiddbs
+go
+print "*** CLE ETRANGERE : adco (NUMERO : 168)"
+execute sp_foreignkey adco, aprt, aidprt
+go
+print "*** CLE ETRANGERE : adcp (NUMERO : 169)"
+execute sp_foreignkey adcp, atpo, aidtpo
+go
+print "*** CLE ETRANGERE : addvm (NUMERO : 170)"
+execute sp_foreignkey addvm, addv, aidddv
+go
+print "*** CLE ETRANGERE : adec (NUMERO : 171)"
+execute sp_foreignkey adec, aprt, aidprt
+go
+print "*** CLE ETRANGERE : adec (NUMERO : 172)"
+execute sp_foreignkey adec, acls, aidcls
+go
+print "*** CLE ETRANGERE : adem (NUMERO : 173)"
+execute sp_foreignkey adem, amad, aidmad
+go
+print "*** CLE ETRANGERE : adem (NUMERO : 174)"
+execute sp_foreignkey adem, amel, aidmela
+go
+print "*** CLE ETRANGERE : adep (NUMERO : 175)"
+execute sp_foreignkey adep, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ades (NUMERO : 176)"
+execute sp_foreignkey ades, amad, aidmad
+go
+print "*** CLE ETRANGERE : ades (NUMERO : 177)"
+execute sp_foreignkey ades, amel, aidmela
+go
+print "*** CLE ETRANGERE : adif (NUMERO : 178)"
+execute sp_foreignkey adif, alig, aidlig
+go
+print "*** CLE ETRANGERE : adif (NUMERO : 179)"
+execute sp_foreignkey adif, amad, aidmad
+go
+print "*** CLE ETRANGERE : ados (NUMERO : 180)"
+execute sp_foreignkey ados, alig, aidliga
+go
+print "*** CLE ETRANGERE : ados (NUMERO : 181)"
+execute sp_foreignkey ados, alig, aidlig
+go
+print "*** CLE ETRANGERE : adrc (NUMERO : 182)"
+execute sp_foreignkey adrc, arcn, aidrcn
+go
+print "*** CLE ETRANGERE : adrc (NUMERO : 183)"
+execute sp_foreignkey adrc, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : adtr (NUMERO : 184)"
+execute sp_foreignkey adtr, acdr, aidcdr
+go
+print "*** CLE ETRANGERE : adtr (NUMERO : 185)"
+execute sp_foreignkey adtr, amtr, aidmtr
+go
+print "*** CLE ETRANGERE : advi (NUMERO : 186)"
+execute sp_foreignkey advi, advp, aiddvp
+go
+print "*** CLE ETRANGERE : advl (NUMERO : 187)"
+execute sp_foreignkey advl, aprt, aidprt
+go
+print "*** CLE ETRANGERE : advl (NUMERO : 188)"
+execute sp_foreignkey advl, acls, aidcls
+go
+print "*** CLE ETRANGERE : advl (NUMERO : 189)"
+execute sp_foreignkey advl, acla, aidcla
+go
+print "*** CLE ETRANGERE : advl (NUMERO : 190)"
+execute sp_foreignkey advl, arpr, aidrpr
+go
+print "*** CLE ETRANGERE : advl (NUMERO : 191)"
+execute sp_foreignkey advl, atrg, aidtrg
+go
+print "*** CLE ETRANGERE : advo (NUMERO : 192)"
+execute sp_foreignkey advo, advt, aiddvt
+go
+print "*** CLE ETRANGERE : advp (NUMERO : 193)"
+execute sp_foreignkey advp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : advp (NUMERO : 194)"
+execute sp_foreignkey advp, acma, aidcma
+go
+print "*** CLE ETRANGERE : advp (NUMERO : 195)"
+execute sp_foreignkey advp, advp, aiddvpo
+go
+print "*** CLE ETRANGERE : advp (NUMERO : 196)"
+execute sp_foreignkey advp, aord, aidord
+go
+print "*** CLE ETRANGERE : advp (NUMERO : 197)"
+execute sp_foreignkey advp, alig, aidlig
+go
+print "*** CLE ETRANGERE : advp (NUMERO : 198)"
+execute sp_foreignkey advp, apor, aidpora
+go
+print "*** CLE ETRANGERE : ae05 (NUMERO : 199)"
+execute sp_foreignkey ae05, ages, aidges
+go
+print "*** CLE ETRANGERE : ae05 (NUMERO : 200)"
+execute sp_foreignkey ae05, agge, aidgge
+go
+print "*** CLE ETRANGERE : ae06 (NUMERO : 201)"
+execute sp_foreignkey ae06, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae06 (NUMERO : 202)"
+execute sp_foreignkey ae06, ae05, aide05j
+go
+print "*** CLE ETRANGERE : ae07f (NUMERO : 203)"
+execute sp_foreignkey ae07f, alig, aidlig
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 204)"
+execute sp_foreignkey ae07, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 205)"
+execute sp_foreignkey ae07, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 206)"
+execute sp_foreignkey ae07, aoco, aidoco
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 207)"
+execute sp_foreignkey ae07, ataf, aidtaf
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 208)"
+execute sp_foreignkey ae07, aalg, aidalg
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 209)"
+execute sp_foreignkey ae07, anat, aidnat
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 210)"
+execute sp_foreignkey ae07, amsw, aidmsw
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 211)"
+execute sp_foreignkey ae07, atca, aidtcac
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 212)"
+execute sp_foreignkey ae07, atca, aidtcaf
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 213)"
+execute sp_foreignkey ae07, amtt, aidmtt
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 214)"
+execute sp_foreignkey ae07, amop, aidmops
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 215)"
+execute sp_foreignkey ae07, amop, aidmopp
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 216)"
+execute sp_foreignkey ae07, amop, aidmopc
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 217)"
+execute sp_foreignkey ae07, amop, aidmopv
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 218)"
+execute sp_foreignkey ae07, atcr, aidtcr
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 219)"
+execute sp_foreignkey ae07, ae05, aide05j
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 220)"
+execute sp_foreignkey ae07, amop, aidmopd
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 221)"
+execute sp_foreignkey ae07, aaci, aidaci
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 222)"
+execute sp_foreignkey ae07, atep, aidtep
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 223)"
+execute sp_foreignkey ae07, amcp, aidmcp
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 224)"
+execute sp_foreignkey ae07, acar, aidcar
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 225)"
+execute sp_foreignkey ae07, apig, aidpig
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 226)"
+execute sp_foreignkey ae07, amvu, aidmvu
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 227)"
+execute sp_foreignkey ae07, atst, aidtst
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 228)"
+execute sp_foreignkey ae07, atpa, aidtpa
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 229)"
+execute sp_foreignkey ae07, ava1, aidva1
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 230)"
+execute sp_foreignkey ae07, ava2, aidva2
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 231)"
+execute sp_foreignkey ae07, ava3, aidva3
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 232)"
+execute sp_foreignkey ae07, asut, aidsut
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 233)"
+execute sp_foreignkey ae07, alte, aidlte
+go
+print "*** CLE ETRANGERE : ae07 (NUMERO : 234)"
+execute sp_foreignkey ae07, alig, aidlig
+go
+print "*** CLE ETRANGERE : ae08 (NUMERO : 235)"
+execute sp_foreignkey ae08, ae07, aide07
+go
+print "*** CLE ETRANGERE : ae08 (NUMERO : 236)"
+execute sp_foreignkey ae08, atep, aidtep
+go
+print "*** CLE ETRANGERE : ae08 (NUMERO : 237)"
+execute sp_foreignkey ae08, amcp, aidmcp
+go
+print "*** CLE ETRANGERE : ae08 (NUMERO : 238)"
+execute sp_foreignkey ae08, acar, aidcar
+go
+print "*** CLE ETRANGERE : ae08 (NUMERO : 239)"
+execute sp_foreignkey ae08, apig, aidpig
+go
+print "*** CLE ETRANGERE : ae08 (NUMERO : 240)"
+execute sp_foreignkey ae08, amvu, aidmvu
+go
+print "*** CLE ETRANGERE : ae08 (NUMERO : 241)"
+execute sp_foreignkey ae08, atst, aidtst
+go
+print "*** CLE ETRANGERE : ae10 (NUMERO : 242)"
+execute sp_foreignkey ae10, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae11 (NUMERO : 243)"
+execute sp_foreignkey ae11, atrs, aidtrs
+go
+print "*** CLE ETRANGERE : ae11 (NUMERO : 244)"
+execute sp_foreignkey ae11, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ae11 (NUMERO : 245)"
+execute sp_foreignkey ae11, asge, aidsge
+go
+print "*** CLE ETRANGERE : ae15f (NUMERO : 246)"
+execute sp_foreignkey ae15f, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ae15 (NUMERO : 247)"
+execute sp_foreignkey ae15, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae15 (NUMERO : 248)"
+execute sp_foreignkey ae15, asge, aidsge
+go
+print "*** CLE ETRANGERE : ae15 (NUMERO : 249)"
+execute sp_foreignkey ae15, ages, aidges
+go
+print "*** CLE ETRANGERE : ae15 (NUMERO : 250)"
+execute sp_foreignkey ae15, atpo, aidtpo
+go
+print "*** CLE ETRANGERE : ae15 (NUMERO : 251)"
+execute sp_foreignkey ae15, acaf, aidcaf
+go
+print "*** CLE ETRANGERE : ae15 (NUMERO : 252)"
+execute sp_foreignkey ae15, avnv, aidvnv
+go
+print "*** CLE ETRANGERE : ae15 (NUMERO : 253)"
+execute sp_foreignkey ae15, aatp, aidatp
+go
+print "*** CLE ETRANGERE : ae15 (NUMERO : 254)"
+execute sp_foreignkey ae15, abmd, aidbmd
+go
+print "*** CLE ETRANGERE : ae30 (NUMERO : 255)"
+execute sp_foreignkey ae30, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae30 (NUMERO : 256)"
+execute sp_foreignkey ae30, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae30 (NUMERO : 257)"
+execute sp_foreignkey ae30, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae30 (NUMERO : 258)"
+execute sp_foreignkey ae30, agrp, aidgrpm
+go
+print "*** CLE ETRANGERE : ae30 (NUMERO : 259)"
+execute sp_foreignkey ae30, acma, aidcma
+go
+print "*** CLE ETRANGERE : ae30 (NUMERO : 260)"
+execute sp_foreignkey ae30, acme, aidcme1
+go
+print "*** CLE ETRANGERE : ae30 (NUMERO : 261)"
+execute sp_foreignkey ae30, apor, aidporp
+go
+print "*** CLE ETRANGERE : ae30 (NUMERO : 262)"
+execute sp_foreignkey ae30, apor, aidpore
+go
+print "*** CLE ETRANGERE : ae31 (NUMERO : 263)"
+execute sp_foreignkey ae31, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae31 (NUMERO : 264)"
+execute sp_foreignkey ae31, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae31 (NUMERO : 265)"
+execute sp_foreignkey ae31, amad, aidmado
+go
+print "*** CLE ETRANGERE : ae31 (NUMERO : 266)"
+execute sp_foreignkey ae31, acma, aidcma
+go
+print "*** CLE ETRANGERE : ae32 (NUMERO : 267)"
+execute sp_foreignkey ae32, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae32 (NUMERO : 268)"
+execute sp_foreignkey ae32, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae32 (NUMERO : 269)"
+execute sp_foreignkey ae32, atrp, aidtrp
+go
+print "*** CLE ETRANGERE : ae32 (NUMERO : 270)"
+execute sp_foreignkey ae32, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae32 (NUMERO : 271)"
+execute sp_foreignkey ae32, agrp, aidgrpm
+go
+print "*** CLE ETRANGERE : ae32 (NUMERO : 272)"
+execute sp_foreignkey ae32, acma, aidcma
+go
+print "*** CLE ETRANGERE : ae32 (NUMERO : 273)"
+execute sp_foreignkey ae32, acme, aidcme1
+go
+print "*** CLE ETRANGERE : ae33 (NUMERO : 274)"
+execute sp_foreignkey ae33, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae34 (NUMERO : 275)"
+execute sp_foreignkey ae34, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae34 (NUMERO : 276)"
+execute sp_foreignkey ae34, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 277)"
+execute sp_foreignkey ae35, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 278)"
+execute sp_foreignkey ae35, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 279)"
+execute sp_foreignkey ae35, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 280)"
+execute sp_foreignkey ae35, ages, aidges
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 281)"
+execute sp_foreignkey ae35, aoco, aidoco
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 282)"
+execute sp_foreignkey ae35, anat, aidnat
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 283)"
+execute sp_foreignkey ae35, aalg, aidalg
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 284)"
+execute sp_foreignkey ae35, amtt, aidmtt
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 285)"
+execute sp_foreignkey ae35, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : ae35 (NUMERO : 286)"
+execute sp_foreignkey ae35, aaci, aidaci
+go
+print "*** CLE ETRANGERE : ae36 (NUMERO : 287)"
+execute sp_foreignkey ae36, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae36 (NUMERO : 288)"
+execute sp_foreignkey ae36, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae36 (NUMERO : 289)"
+execute sp_foreignkey ae36, aocr, aidocrs
+go
+print "*** CLE ETRANGERE : ae36 (NUMERO : 290)"
+execute sp_foreignkey ae36, acma, aidcma
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 291)"
+execute sp_foreignkey ae37, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 292)"
+execute sp_foreignkey ae37, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 293)"
+execute sp_foreignkey ae37, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 294)"
+execute sp_foreignkey ae37, ages, aidges
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 295)"
+execute sp_foreignkey ae37, aoco, aidoco
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 296)"
+execute sp_foreignkey ae37, anat, aidnat
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 297)"
+execute sp_foreignkey ae37, aalg, aidalg
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 298)"
+execute sp_foreignkey ae37, amtt, aidmtt
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 299)"
+execute sp_foreignkey ae37, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 300)"
+execute sp_foreignkey ae37, aaci, aidaci
+go
+print "*** CLE ETRANGERE : ae37 (NUMERO : 301)"
+execute sp_foreignkey ae37, acma, aidcma
+go
+print "*** CLE ETRANGERE : ae38 (NUMERO : 302)"
+execute sp_foreignkey ae38, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae38 (NUMERO : 303)"
+execute sp_foreignkey ae38, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae39 (NUMERO : 304)"
+execute sp_foreignkey ae39, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae39 (NUMERO : 305)"
+execute sp_foreignkey ae39, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae40 (NUMERO : 306)"
+execute sp_foreignkey ae40, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae40 (NUMERO : 307)"
+execute sp_foreignkey ae40, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae40 (NUMERO : 308)"
+execute sp_foreignkey ae40, apor, aidpora
+go
+print "*** CLE ETRANGERE : ae40 (NUMERO : 309)"
+execute sp_foreignkey ae40, apor, aidporb
+go
+print "*** CLE ETRANGERE : ae41 (NUMERO : 310)"
+execute sp_foreignkey ae41, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae41 (NUMERO : 311)"
+execute sp_foreignkey ae41, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae41 (NUMERO : 312)"
+execute sp_foreignkey ae41, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae42 (NUMERO : 313)"
+execute sp_foreignkey ae42, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae42 (NUMERO : 314)"
+execute sp_foreignkey ae42, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae42 (NUMERO : 315)"
+execute sp_foreignkey ae42, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae45 (NUMERO : 316)"
+execute sp_foreignkey ae45, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae45 (NUMERO : 317)"
+execute sp_foreignkey ae45, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae45 (NUMERO : 318)"
+execute sp_foreignkey ae45, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae46 (NUMERO : 319)"
+execute sp_foreignkey ae46, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae46 (NUMERO : 320)"
+execute sp_foreignkey ae46, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae46 (NUMERO : 321)"
+execute sp_foreignkey ae46, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae50 (NUMERO : 322)"
+execute sp_foreignkey ae50, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae50 (NUMERO : 323)"
+execute sp_foreignkey ae50, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae51 (NUMERO : 324)"
+execute sp_foreignkey ae51, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae52 (NUMERO : 325)"
+execute sp_foreignkey ae52, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae52 (NUMERO : 326)"
+execute sp_foreignkey ae52, ae51, aide51
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 327)"
+execute sp_foreignkey ae55, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 328)"
+execute sp_foreignkey ae55, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 329)"
+execute sp_foreignkey ae55, atrp, aidtrp
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 330)"
+execute sp_foreignkey ae55, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 331)"
+execute sp_foreignkey ae55, ages, aidges
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 332)"
+execute sp_foreignkey ae55, aoco, aidoco
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 333)"
+execute sp_foreignkey ae55, anat, aidnat
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 334)"
+execute sp_foreignkey ae55, aalg, aidalg
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 335)"
+execute sp_foreignkey ae55, amtt, aidmtt
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 336)"
+execute sp_foreignkey ae55, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : ae55 (NUMERO : 337)"
+execute sp_foreignkey ae55, aaci, aidaci
+go
+print "*** CLE ETRANGERE : ae56 (NUMERO : 338)"
+execute sp_foreignkey ae56, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae56 (NUMERO : 339)"
+execute sp_foreignkey ae56, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae56 (NUMERO : 340)"
+execute sp_foreignkey ae56, atrp, aidtrp
+go
+print "*** CLE ETRANGERE : ae56 (NUMERO : 341)"
+execute sp_foreignkey ae56, aocr, aidocrs
+go
+print "*** CLE ETRANGERE : ae60 (NUMERO : 342)"
+execute sp_foreignkey ae60, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae60 (NUMERO : 343)"
+execute sp_foreignkey ae60, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae60 (NUMERO : 344)"
+execute sp_foreignkey ae60, acma, aidcma
+go
+print "*** CLE ETRANGERE : ae61 (NUMERO : 345)"
+execute sp_foreignkey ae61, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae61 (NUMERO : 346)"
+execute sp_foreignkey ae61, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae61 (NUMERO : 347)"
+execute sp_foreignkey ae61, acma, aidcma
+go
+print "*** CLE ETRANGERE : ae65 (NUMERO : 348)"
+execute sp_foreignkey ae65, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae65 (NUMERO : 349)"
+execute sp_foreignkey ae65, aind, aidind
+go
+print "*** CLE ETRANGERE : ae90 (NUMERO : 350)"
+execute sp_foreignkey ae90, ae05, aide051
+go
+print "*** CLE ETRANGERE : ae90 (NUMERO : 351)"
+execute sp_foreignkey ae90, ae05, aide052
+go
+print "*** CLE ETRANGERE : ae91 (NUMERO : 352)"
+execute sp_foreignkey ae91, ae05, aide05
+go
+print "*** CLE ETRANGERE : ae95 (NUMERO : 353)"
+execute sp_foreignkey ae95, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae95 (NUMERO : 354)"
+execute sp_foreignkey ae95, aind, aidind
+go
+print "*** CLE ETRANGERE : ae96 (NUMERO : 355)"
+execute sp_foreignkey ae96, ae15, aide15
+go
+print "*** CLE ETRANGERE : ae96 (NUMERO : 356)"
+execute sp_foreignkey ae96, agin, aidgin
+go
+print "*** CLE ETRANGERE : aech (NUMERO : 357)"
+execute sp_foreignkey aech, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aecw (NUMERO : 358)"
+execute sp_foreignkey aecw, alot, aidlot
+go
+print "*** CLE ETRANGERE : aedv (NUMERO : 359)"
+execute sp_foreignkey aedv, atev, aidtev
+go
+print "*** CLE ETRANGERE : aeim (NUMERO : 360)"
+execute sp_foreignkey aeim, acma, aidcma
+go
+print "*** CLE ETRANGERE : aeim (NUMERO : 361)"
+execute sp_foreignkey aeim, acma, aidcma1
+go
+print "*** CLE ETRANGERE : aetbm (NUMERO : 362)"
+execute sp_foreignkey aetbm, aetb, aidetb
+go
+print "*** CLE ETRANGERE : aetx (NUMERO : 363)"
+execute sp_foreignkey aetx, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aetx (NUMERO : 364)"
+execute sp_foreignkey aetx, acla, aidcla
+go
+print "*** CLE ETRANGERE : aetx (NUMERO : 365)"
+execute sp_foreignkey aetx, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : aetx (NUMERO : 366)"
+execute sp_foreignkey aetx, abtx, aidbtx
+go
+print "*** CLE ETRANGERE : aetx (NUMERO : 367)"
+execute sp_foreignkey aetx, attx, aidttxg
+go
+print "*** CLE ETRANGERE : aev2 (NUMERO : 368)"
+execute sp_foreignkey aev2, aevs, aidev2
+go
+print "*** CLE ETRANGERE : aevi (NUMERO : 369)"
+execute sp_foreignkey aevi, aevp, aidevp
+go
+print "*** CLE ETRANGERE : aevnm (NUMERO : 370)"
+execute sp_foreignkey aevnm, aevn, aidevn
+go
+print "*** CLE ETRANGERE : aevn (NUMERO : 371)"
+execute sp_foreignkey aevn, amod, aidmod
+go
+print "*** CLE ETRANGERE : aevo (NUMERO : 372)"
+execute sp_foreignkey aevo, aevt, aidevt
+go
+print "*** CLE ETRANGERE : aevp (NUMERO : 373)"
+execute sp_foreignkey aevp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aevp (NUMERO : 374)"
+execute sp_foreignkey aevp, acma, aidcma
+go
+print "*** CLE ETRANGERE : aevp (NUMERO : 375)"
+execute sp_foreignkey aevp, aevp, aidevpo
+go
+print "*** CLE ETRANGERE : aevp (NUMERO : 376)"
+execute sp_foreignkey aevp, advp, aiddvp
+go
+print "*** CLE ETRANGERE : aevp (NUMERO : 377)"
+execute sp_foreignkey aevp, alig, aidlig
+go
+print "*** CLE ETRANGERE : aevp (NUMERO : 378)"
+execute sp_foreignkey aevp, apor, aidporb
+go
+print "*** CLE ETRANGERE : aevs (NUMERO : 379)"
+execute sp_foreignkey aevs, amad, aidmad
+go
+print "*** CLE ETRANGERE : aevs (NUMERO : 380)"
+execute sp_foreignkey aevs, amad, aidmado
+go
+print "*** CLE ETRANGERE : aevs (NUMERO : 381)"
+execute sp_foreignkey aevs, asli, aidsli1
+go
+print "*** CLE ETRANGERE : aewg (NUMERO : 382)"
+execute sp_foreignkey aewg, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aewg (NUMERO : 383)"
+execute sp_foreignkey aewg, afla, aidfla
+go
+print "*** CLE ETRANGERE : aexm (NUMERO : 384)"
+execute sp_foreignkey aexm, amcr, aidmcr
+go
+print "*** CLE ETRANGERE : aexm (NUMERO : 385)"
+execute sp_foreignkey aexm, alct, aidlct
+go
+print "*** CLE ETRANGERE : aexv (NUMERO : 386)"
+execute sp_foreignkey aexv, apcv, aidpcv
+go
+print "*** CLE ETRANGERE : aexw (NUMERO : 387)"
+execute sp_foreignkey aexw, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aexw (NUMERO : 388)"
+execute sp_foreignkey aexw, atrt, aidtrtp
+go
+print "*** CLE ETRANGERE : aexw (NUMERO : 389)"
+execute sp_foreignkey aexw, afla, aidflap
+go
+print "*** CLE ETRANGERE : afcd (NUMERO : 390)"
+execute sp_foreignkey afcd, afrc, aidfrc
+go
+print "*** CLE ETRANGERE : afch (NUMERO : 391)"
+execute sp_foreignkey afch, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afch (NUMERO : 392)"
+execute sp_foreignkey afch, ansr, aidnsr
+go
+print "*** CLE ETRANGERE : afcp (NUMERO : 393)"
+execute sp_foreignkey afcp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afdm (NUMERO : 394)"
+execute sp_foreignkey afdm, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afdp (NUMERO : 395)"
+execute sp_foreignkey afdp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afes (NUMERO : 396)"
+execute sp_foreignkey afes, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afes (NUMERO : 397)"
+execute sp_foreignkey afes, aatx, aidatxo
+go
+print "*** CLE ETRANGERE : affv (NUMERO : 398)"
+execute sp_foreignkey affv, aprt, aidprt
+go
+print "*** CLE ETRANGERE : affv (NUMERO : 399)"
+execute sp_foreignkey affv, atrt, aidtrtp
+go
+print "*** CLE ETRANGERE : afgt (NUMERO : 400)"
+execute sp_foreignkey afgt, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afgt (NUMERO : 401)"
+execute sp_foreignkey afgt, acla, aidcla
+go
+print "*** CLE ETRANGERE : afgt (NUMERO : 402)"
+execute sp_foreignkey afgt, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : afgt (NUMERO : 403)"
+execute sp_foreignkey afgt, abtx, aidbtx
+go
+print "*** CLE ETRANGERE : afgt (NUMERO : 404)"
+execute sp_foreignkey afgt, amoc, aidmoc
+go
+print "*** CLE ETRANGERE : afjum (NUMERO : 405)"
+execute sp_foreignkey afjum, afju, aidfju
+go
+print "*** CLE ETRANGERE : aflam (NUMERO : 406)"
+execute sp_foreignkey aflam, afla, aidfla
+go
+print "*** CLE ETRANGERE : aflc (NUMERO : 407)"
+execute sp_foreignkey aflc, alot, aidlot
+go
+print "*** CLE ETRANGERE : aflc (NUMERO : 408)"
+execute sp_foreignkey aflc, atrt, aidtrtp
+go
+print "*** CLE ETRANGERE : aflc (NUMERO : 409)"
+execute sp_foreignkey aflc, afla, aidflap
+go
+print "*** CLE ETRANGERE : aflg (NUMERO : 410)"
+execute sp_foreignkey aflg, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aflh (NUMERO : 411)"
+execute sp_foreignkey aflh, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aflh (NUMERO : 412)"
+execute sp_foreignkey aflh, atrt, aidtrtp
+go
+print "*** CLE ETRANGERE : aflh (NUMERO : 413)"
+execute sp_foreignkey aflh, afla, aidflap
+go
+print "*** CLE ETRANGERE : aflr (NUMERO : 414)"
+execute sp_foreignkey aflr, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aflr (NUMERO : 415)"
+execute sp_foreignkey aflr, atrt, aidtrtp
+go
+print "*** CLE ETRANGERE : aflr (NUMERO : 416)"
+execute sp_foreignkey aflr, afla, aidflap
+go
+print "*** CLE ETRANGERE : afmg (NUMERO : 417)"
+execute sp_foreignkey afmg, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : afmp (NUMERO : 418)"
+execute sp_foreignkey afmp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afog (NUMERO : 419)"
+execute sp_foreignkey afog, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : afop (NUMERO : 420)"
+execute sp_foreignkey afop, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afrc (NUMERO : 421)"
+execute sp_foreignkey afrc, abag, aidbag
+go
+print "*** CLE ETRANGERE : afrc (NUMERO : 422)"
+execute sp_foreignkey afrc, altv, aidltv
+go
+print "*** CLE ETRANGERE : afrem (NUMERO : 423)"
+execute sp_foreignkey afrem, afre, aidfre
+go
+print "*** CLE ETRANGERE : afrtm (NUMERO : 424)"
+execute sp_foreignkey afrtm, afrt, aidfrt
+go
+print "*** CLE ETRANGERE : afrv (NUMERO : 425)"
+execute sp_foreignkey afrv, aprt, aidprt
+go
+print "*** CLE ETRANGERE : afrv (NUMERO : 426)"
+execute sp_foreignkey afrv, atsr, aidtsr
+go
+print "*** CLE ETRANGERE : afrv (NUMERO : 427)"
+execute sp_foreignkey afrv, atbd, aidtbd
+go
+print "*** CLE ETRANGERE : afrv (NUMERO : 428)"
+execute sp_foreignkey afrv, amef, aidmef
+go
+print "*** CLE ETRANGERE : afsw (NUMERO : 429)"
+execute sp_foreignkey afsw, anat, aidnat
+go
+print "*** CLE ETRANGERE : afvam (NUMERO : 430)"
+execute sp_foreignkey afvam, afva, aidfva
+go
+print "*** CLE ETRANGERE : afvg (NUMERO : 431)"
+execute sp_foreignkey afvg, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : afvp (NUMERO : 432)"
+execute sp_foreignkey afvp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : agaf (NUMERO : 433)"
+execute sp_foreignkey agaf, acaf, aidcaf
+go
+print "*** CLE ETRANGERE : agcvm (NUMERO : 434)"
+execute sp_foreignkey agcvm, agcv, aidgcv
+go
+print "*** CLE ETRANGERE : ages (NUMERO : 435)"
+execute sp_foreignkey ages, agge, aidgge
+go
+print "*** CLE ETRANGERE : aginm (NUMERO : 436)"
+execute sp_foreignkey aginm, agin, aidgin
+go
+print "*** CLE ETRANGERE : agmm (NUMERO : 437)"
+execute sp_foreignkey agmm, agmm, aidgmmo
+go
+print "*** CLE ETRANGERE : agrp (NUMERO : 438)"
+execute sp_foreignkey agrp, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : agrp (NUMERO : 439)"
+execute sp_foreignkey agrp, asge, aidsge
+go
+print "*** CLE ETRANGERE : agrp (NUMERO : 440)"
+execute sp_foreignkey agrp, anac, aidnac
+go
+print "*** CLE ETRANGERE : agrp (NUMERO : 441)"
+execute sp_foreignkey agrp, afju, aidfju
+go
+print "*** CLE ETRANGERE : agvfm (NUMERO : 442)"
+execute sp_foreignkey agvfm, agvf, aidgvf
+go
+print "*** CLE ETRANGERE : agvl (NUMERO : 443)"
+execute sp_foreignkey agvl, amel, aidmel
+go
+print "*** CLE ETRANGERE : agvp (NUMERO : 444)"
+execute sp_foreignkey agvp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahcp (NUMERO : 445)"
+execute sp_foreignkey ahcp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahcv (NUMERO : 446)"
+execute sp_foreignkey ahcv, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahfg (NUMERO : 447)"
+execute sp_foreignkey ahfg, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahfg (NUMERO : 448)"
+execute sp_foreignkey ahfg, acls, aidcls
+go
+print "*** CLE ETRANGERE : ahfg (NUMERO : 449)"
+execute sp_foreignkey ahfg, acla, aidcla
+go
+print "*** CLE ETRANGERE : ahfg (NUMERO : 450)"
+execute sp_foreignkey ahfg, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : ahfg (NUMERO : 451)"
+execute sp_foreignkey ahfg, abtx, aidbtx
+go
+print "*** CLE ETRANGERE : ahinm (NUMERO : 452)"
+execute sp_foreignkey ahinm, ahin, aidhin
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 453)"
+execute sp_foreignkey ahpf, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 454)"
+execute sp_foreignkey ahpf, acla, aidcla
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 455)"
+execute sp_foreignkey ahpf, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 456)"
+execute sp_foreignkey ahpf, abtx, aidbtx
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 457)"
+execute sp_foreignkey ahpf, aarr, aidarr
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 458)"
+execute sp_foreignkey ahpf, amoc, aidmoc
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 459)"
+execute sp_foreignkey ahpf, aact, aidact
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 460)"
+execute sp_foreignkey ahpf, aatx, aidatxf
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 461)"
+execute sp_foreignkey ahpf, amoy, aidmoy
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 462)"
+execute sp_foreignkey ahpf, aper, aidper
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 463)"
+execute sp_foreignkey ahpf, afre, aidfree
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 464)"
+execute sp_foreignkey ahpf, afre, aidfred
+go
+print "*** CLE ETRANGERE : ahpf (NUMERO : 465)"
+execute sp_foreignkey ahpf, appr, aidppr
+go
+print "*** CLE ETRANGERE : ahsp (NUMERO : 466)"
+execute sp_foreignkey ahsp, amel, aidmel
+go
+print "*** CLE ETRANGERE : ahsp (NUMERO : 467)"
+execute sp_foreignkey ahsp, amad, aidmad
+go
+print "*** CLE ETRANGERE : ahsp (NUMERO : 468)"
+execute sp_foreignkey ahsp, amad, aidmado
+go
+print "*** CLE ETRANGERE : ahsp (NUMERO : 469)"
+execute sp_foreignkey ahsp, acma, aidcma
+go
+print "*** CLE ETRANGERE : ahtx (NUMERO : 470)"
+execute sp_foreignkey ahtx, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahtx (NUMERO : 471)"
+execute sp_foreignkey ahtx, acla, aidcla
+go
+print "*** CLE ETRANGERE : ahtx (NUMERO : 472)"
+execute sp_foreignkey ahtx, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : ahtx (NUMERO : 473)"
+execute sp_foreignkey ahtx, abtx, aidbtx
+go
+print "*** CLE ETRANGERE : ahtx (NUMERO : 474)"
+execute sp_foreignkey ahtx, attx, aidttxg
+go
+print "*** CLE ETRANGERE : ahvb (NUMERO : 475)"
+execute sp_foreignkey ahvb, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahvd (NUMERO : 476)"
+execute sp_foreignkey ahvd, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahvi (NUMERO : 477)"
+execute sp_foreignkey ahvi, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahvi (NUMERO : 478)"
+execute sp_foreignkey ahvi, acls, aidcls
+go
+print "*** CLE ETRANGERE : ahvi (NUMERO : 479)"
+execute sp_foreignkey ahvi, acla, aidcla
+go
+print "*** CLE ETRANGERE : ahvi (NUMERO : 480)"
+execute sp_foreignkey ahvi, avvl, aidvvlp
+go
+print "*** CLE ETRANGERE : ahvl (NUMERO : 481)"
+execute sp_foreignkey ahvl, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahvl (NUMERO : 482)"
+execute sp_foreignkey ahvl, acla, aidcla
+go
+print "*** CLE ETRANGERE : ahvm (NUMERO : 483)"
+execute sp_foreignkey ahvm, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ahvm (NUMERO : 484)"
+execute sp_foreignkey ahvm, aoff, aidoff
+go
+print "*** CLE ETRANGERE : ahvr (NUMERO : 485)"
+execute sp_foreignkey ahvr, alig, aidlig
+go
+print "*** CLE ETRANGERE : ahxt (NUMERO : 486)"
+execute sp_foreignkey ahxt, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aiau (NUMERO : 487)"
+execute sp_foreignkey aiau, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : aibd (NUMERO : 488)"
+execute sp_foreignkey aibd, aimb, aidimb
+go
+print "*** CLE ETRANGERE : aimb (NUMERO : 489)"
+execute sp_foreignkey aimb, abag, aidbag
+go
+print "*** CLE ETRANGERE : aimb (NUMERO : 490)"
+execute sp_foreignkey aimb, altv, aidltv
+go
+print "*** CLE ETRANGERE : aindm (NUMERO : 491)"
+execute sp_foreignkey aindm, aind, aidind
+go
+print "*** CLE ETRANGERE : aind (NUMERO : 492)"
+execute sp_foreignkey aind, agin, aidgin
+go
+print "*** CLE ETRANGERE : airc (NUMERO : 493)"
+execute sp_foreignkey airc, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aitc (NUMERO : 494)"
+execute sp_foreignkey aitc, amcr, aidmcr
+go
+print "*** CLE ETRANGERE : aitc (NUMERO : 495)"
+execute sp_foreignkey aitc, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : ajcp (NUMERO : 496)"
+execute sp_foreignkey ajcp, ajct, aidjct
+go
+print "*** CLE ETRANGERE : ajcp (NUMERO : 497)"
+execute sp_foreignkey ajcp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ajct (NUMERO : 498)"
+execute sp_foreignkey ajct, ajcu, aidjcu
+go
+print "*** CLE ETRANGERE : ajmc (NUMERO : 499)"
+execute sp_foreignkey ajmc, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ajmc (NUMERO : 500)"
+execute sp_foreignkey ajmc, acls, aidcls
+go
+print "*** CLE ETRANGERE : ajtx (NUMERO : 501)"
+execute sp_foreignkey ajtx, amad, aidjtx
+go
+print "*** CLE ETRANGERE : ajtx (NUMERO : 502)"
+execute sp_foreignkey ajtx, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ajtx (NUMERO : 503)"
+execute sp_foreignkey ajtx, atca, aidtcac
+go
+print "*** CLE ETRANGERE : ajtx (NUMERO : 504)"
+execute sp_foreignkey ajtx, atca, aidtcaf
+go
+print "*** CLE ETRANGERE : alcp (NUMERO : 505)"
+execute sp_foreignkey alcp, alct, aidlct
+go
+print "*** CLE ETRANGERE : alcp (NUMERO : 506)"
+execute sp_foreignkey alcp, amcr, aidmcr
+go
+print "*** CLE ETRANGERE : alcr (NUMERO : 507)"
+execute sp_foreignkey alcr, alcp, aidlcp
+go
+print "*** CLE ETRANGERE : alct (NUMERO : 508)"
+execute sp_foreignkey alct, acon, aidcon
+go
+print "*** CLE ETRANGERE : alct (NUMERO : 509)"
+execute sp_foreignkey alct, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : alct (NUMERO : 510)"
+execute sp_foreignkey alct, adtc, aiddtc
+go
+print "*** CLE ETRANGERE : alfl (NUMERO : 511)"
+execute sp_foreignkey alfl, afla, aidflap
+go
+print "*** CLE ETRANGERE : alfl (NUMERO : 512)"
+execute sp_foreignkey alfl, afla, aidflac
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 513)"
+execute sp_foreignkey alib, alig, aidlib
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 514)"
+execute sp_foreignkey alib, amop, aidmops
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 515)"
+execute sp_foreignkey alib, amop, aidmopp
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 516)"
+execute sp_foreignkey alib, amop, aidmopc
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 517)"
+execute sp_foreignkey alib, amop, aidmopv
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 518)"
+execute sp_foreignkey alib, atcr, aidtcr
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 519)"
+execute sp_foreignkey alib, asfr, aidsfr
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 520)"
+execute sp_foreignkey alib, asrd, aidsrd
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 521)"
+execute sp_foreignkey alib, atci, aidtci
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 522)"
+execute sp_foreignkey alib, aoco, aidocos
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 523)"
+execute sp_foreignkey alib, ahie, aidhie
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 524)"
+execute sp_foreignkey alib, amop, aidmopd
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 525)"
+execute sp_foreignkey alib, aaci, aidaci
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 526)"
+execute sp_foreignkey alib, adbs, aiddbs
+go
+print "*** CLE ETRANGERE : alib (NUMERO : 527)"
+execute sp_foreignkey alib, aoco, aidocoy
+go
+print "*** CLE ETRANGERE : alic (NUMERO : 528)"
+execute sp_foreignkey alic, alib, aidlib
+go
+print "*** CLE ETRANGERE : alic (NUMERO : 529)"
+execute sp_foreignkey alic, aprt, aidprt
+go
+print "*** CLE ETRANGERE : alic (NUMERO : 530)"
+execute sp_foreignkey alic, aaci, aidaci
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 531)"
+execute sp_foreignkey alig, aprt, aidprt
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 532)"
+execute sp_foreignkey alig, atrp, aidtrp
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 533)"
+execute sp_foreignkey alig, aoco, aidoco
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 534)"
+execute sp_foreignkey alig, ages, aidges
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 535)"
+execute sp_foreignkey alig, atpr, aidtpr
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 536)"
+execute sp_foreignkey alig, ataf, aidtaf
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 537)"
+execute sp_foreignkey alig, aalg, aidalg
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 538)"
+execute sp_foreignkey alig, anat, aidnat
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 539)"
+execute sp_foreignkey alig, amsw, aidmsw
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 540)"
+execute sp_foreignkey alig, atca, aidtcac
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 541)"
+execute sp_foreignkey alig, atca, aidtcaf
+go
+print "*** CLE ETRANGERE : alig (NUMERO : 542)"
+execute sp_foreignkey alig, amtt, aidmtt
+go
+print "*** CLE ETRANGERE : alio (NUMERO : 543)"
+execute sp_foreignkey alio, amtr, aidmtr
+go
+print "*** CLE ETRANGERE : alis (NUMERO : 544)"
+execute sp_foreignkey alis, alig, aidlig
+go
+print "*** CLE ETRANGERE : alit (NUMERO : 545)"
+execute sp_foreignkey alit, alig, aidlit
+go
+print "*** CLE ETRANGERE : alit (NUMERO : 546)"
+execute sp_foreignkey alit, atep, aidtep
+go
+print "*** CLE ETRANGERE : alit (NUMERO : 547)"
+execute sp_foreignkey alit, amcp, aidmcp
+go
+print "*** CLE ETRANGERE : alit (NUMERO : 548)"
+execute sp_foreignkey alit, acar, aidcar
+go
+print "*** CLE ETRANGERE : alit (NUMERO : 549)"
+execute sp_foreignkey alit, apig, aidpig
+go
+print "*** CLE ETRANGERE : alit (NUMERO : 550)"
+execute sp_foreignkey alit, amvu, aidmvu
+go
+print "*** CLE ETRANGERE : alit (NUMERO : 551)"
+execute sp_foreignkey alit, atst, aidtst
+go
+print "*** CLE ETRANGERE : aloc (NUMERO : 552)"
+execute sp_foreignkey aloc, alot, aidloc
+go
+print "*** CLE ETRANGERE : aloc (NUMERO : 553)"
+execute sp_foreignkey aloc, amcr, aidmcl
+go
+print "*** CLE ETRANGERE : alod (NUMERO : 554)"
+execute sp_foreignkey alod, alot, aidlot
+go
+print "*** CLE ETRANGERE : alol (NUMERO : 555)"
+execute sp_foreignkey alol, alot, aidlot
+go
+print "*** CLE ETRANGERE : alor (NUMERO : 556)"
+execute sp_foreignkey alor, alot, aidlor
+go
+print "*** CLE ETRANGERE : alor (NUMERO : 557)"
+execute sp_foreignkey alor, aprt, aidprtr
+go
+print "*** CLE ETRANGERE : alou (NUMERO : 558)"
+execute sp_foreignkey alou, alot, aidlot
+go
+print "*** CLE ETRANGERE : alox (NUMERO : 559)"
+execute sp_foreignkey alox, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : alpa (NUMERO : 560)"
+execute sp_foreignkey alpa, aprt, aidprt
+go
+print "*** CLE ETRANGERE : alpa (NUMERO : 561)"
+execute sp_foreignkey alpa, acaf, aidcaf
+go
+print "*** CLE ETRANGERE : alpa (NUMERO : 562)"
+execute sp_foreignkey alpa, agaf, aidgaf
+go
+print "*** CLE ETRANGERE : alpc (NUMERO : 563)"
+execute sp_foreignkey alpc, aprt, aidprt
+go
+print "*** CLE ETRANGERE : alpc (NUMERO : 564)"
+execute sp_foreignkey alpc, atcu, aidtcu
+go
+print "*** CLE ETRANGERE : alpc (NUMERO : 565)"
+execute sp_foreignkey alpc, accu, aidccu
+go
+print "*** CLE ETRANGERE : alpe (NUMERO : 566)"
+execute sp_foreignkey alpe, aprt, aidprt
+go
+print "*** CLE ETRANGERE : alpm (NUMERO : 567)"
+execute sp_foreignkey alpm, aprt, aidprt
+go
+print "*** CLE ETRANGERE : alpm (NUMERO : 568)"
+execute sp_foreignkey alpm, amcv, aidmcv
+go
+print "*** CLE ETRANGERE : alrc (NUMERO : 569)"
+execute sp_foreignkey alrc, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : alri (NUMERO : 570)"
+execute sp_foreignkey alri, alox, aidlox
+go
+print "*** CLE ETRANGERE : alrl (NUMERO : 571)"
+execute sp_foreignkey alrl, alox, aidlox
+go
+print "*** CLE ETRANGERE : alrv (NUMERO : 572)"
+execute sp_foreignkey alrv, alrl, aidlrl
+go
+print "*** CLE ETRANGERE : also (NUMERO : 573)"
+execute sp_foreignkey also, atpa, aidtpa
+go
+print "*** CLE ETRANGERE : also (NUMERO : 574)"
+execute sp_foreignkey also, ava1, aidva1
+go
+print "*** CLE ETRANGERE : also (NUMERO : 575)"
+execute sp_foreignkey also, ava2, aidva2
+go
+print "*** CLE ETRANGERE : also (NUMERO : 576)"
+execute sp_foreignkey also, ava3, aidva3
+go
+print "*** CLE ETRANGERE : also (NUMERO : 577)"
+execute sp_foreignkey also, asut, aidsut
+go
+print "*** CLE ETRANGERE : also (NUMERO : 578)"
+execute sp_foreignkey also, alte, aidlte
+go
+print "*** CLE ETRANGERE : alsr (NUMERO : 579)"
+execute sp_foreignkey alsr, alig, aidlig
+go
+print "*** CLE ETRANGERE : alsr (NUMERO : 580)"
+execute sp_foreignkey alsr, atca, aidtcac
+go
+print "*** CLE ETRANGERE : alsr (NUMERO : 581)"
+execute sp_foreignkey alsr, atca, aidtcaf
+go
+print "*** CLE ETRANGERE : alsr (NUMERO : 582)"
+execute sp_foreignkey alsr, atcr, aidtcr
+go
+print "*** CLE ETRANGERE : altem (NUMERO : 583)"
+execute sp_foreignkey altem, alte, aidlte
+go
+print "*** CLE ETRANGERE : alvc (NUMERO : 584)"
+execute sp_foreignkey alvc, aprt, aidprt
+go
+print "*** CLE ETRANGERE : alvd (NUMERO : 585)"
+execute sp_foreignkey alvd, altv, aidltv
+go
+print "*** CLE ETRANGERE : ama1 (NUMERO : 586)"
+execute sp_foreignkey ama1, amad, aidma1
+go
+print "*** CLE ETRANGERE : ama1 (NUMERO : 587)"
+execute sp_foreignkey ama1, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama1 (NUMERO : 588)"
+execute sp_foreignkey ama1, alig, aidlig1
+go
+print "*** CLE ETRANGERE : ama1 (NUMERO : 589)"
+execute sp_foreignkey ama1, aspr, aidspr1
+go
+print "*** CLE ETRANGERE : ama1 (NUMERO : 590)"
+execute sp_foreignkey ama1, asta, aidsta1
+go
+print "*** CLE ETRANGERE : ama2 (NUMERO : 591)"
+execute sp_foreignkey ama2, amad, aidma2
+go
+print "*** CLE ETRANGERE : ama2 (NUMERO : 592)"
+execute sp_foreignkey ama2, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama2 (NUMERO : 593)"
+execute sp_foreignkey ama2, alig, aidlig1
+go
+print "*** CLE ETRANGERE : ama2 (NUMERO : 594)"
+execute sp_foreignkey ama2, alig, aidlig2
+go
+print "*** CLE ETRANGERE : ama2 (NUMERO : 595)"
+execute sp_foreignkey ama2, aspr, aidspr1
+go
+print "*** CLE ETRANGERE : ama2 (NUMERO : 596)"
+execute sp_foreignkey ama2, asta, aidsta1
+go
+print "*** CLE ETRANGERE : ama3 (NUMERO : 597)"
+execute sp_foreignkey ama3, amad, aidma3
+go
+print "*** CLE ETRANGERE : ama3 (NUMERO : 598)"
+execute sp_foreignkey ama3, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama3 (NUMERO : 599)"
+execute sp_foreignkey ama3, alig, aidlig2
+go
+print "*** CLE ETRANGERE : ama4 (NUMERO : 600)"
+execute sp_foreignkey ama4, amad, aidma4
+go
+print "*** CLE ETRANGERE : ama4 (NUMERO : 601)"
+execute sp_foreignkey ama4, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama5 (NUMERO : 602)"
+execute sp_foreignkey ama5, amad, aidma5
+go
+print "*** CLE ETRANGERE : ama5 (NUMERO : 603)"
+execute sp_foreignkey ama5, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama5 (NUMERO : 604)"
+execute sp_foreignkey ama5, alig, aidlig1
+go
+print "*** CLE ETRANGERE : ama5 (NUMERO : 605)"
+execute sp_foreignkey ama5, alig, aidlig2
+go
+print "*** CLE ETRANGERE : ama5 (NUMERO : 606)"
+execute sp_foreignkey ama5, apor, aidporp
+go
+print "*** CLE ETRANGERE : ama5 (NUMERO : 607)"
+execute sp_foreignkey ama5, apor, aidpore
+go
+print "*** CLE ETRANGERE : ama5 (NUMERO : 608)"
+execute sp_foreignkey ama5, apor, aidpord
+go
+print "*** CLE ETRANGERE : ama6 (NUMERO : 609)"
+execute sp_foreignkey ama6, amad, aidma6
+go
+print "*** CLE ETRANGERE : ama6 (NUMERO : 610)"
+execute sp_foreignkey ama6, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama6 (NUMERO : 611)"
+execute sp_foreignkey ama6, alig, aidlig
+go
+print "*** CLE ETRANGERE : ama7 (NUMERO : 612)"
+execute sp_foreignkey ama7, amad, aidma7
+go
+print "*** CLE ETRANGERE : ama7 (NUMERO : 613)"
+execute sp_foreignkey ama7, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama7 (NUMERO : 614)"
+execute sp_foreignkey ama7, alig, aidlig
+go
+print "*** CLE ETRANGERE : ama8 (NUMERO : 615)"
+execute sp_foreignkey ama8, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama8 (NUMERO : 616)"
+execute sp_foreignkey ama8, alig, aidlig
+go
+print "*** CLE ETRANGERE : ama9 (NUMERO : 617)"
+execute sp_foreignkey ama9, amad, aidma9
+go
+print "*** CLE ETRANGERE : ama9 (NUMERO : 618)"
+execute sp_foreignkey ama9, aprt, aidprt
+go
+print "*** CLE ETRANGERE : ama9 (NUMERO : 619)"
+execute sp_foreignkey ama9, apor, aidpor1
+go
+print "*** CLE ETRANGERE : ama9 (NUMERO : 620)"
+execute sp_foreignkey ama9, apor, aidpor2
+go
+print "*** CLE ETRANGERE : amaa (NUMERO : 621)"
+execute sp_foreignkey amaa, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amaa (NUMERO : 622)"
+execute sp_foreignkey amaa, alig, aidlig
+go
+print "*** CLE ETRANGERE : amac (NUMERO : 623)"
+execute sp_foreignkey amac, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amac (NUMERO : 624)"
+execute sp_foreignkey amac, alig, aidlig
+go
+print "*** CLE ETRANGERE : amad (NUMERO : 625)"
+execute sp_foreignkey amad, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amad (NUMERO : 626)"
+execute sp_foreignkey amad, amad, aidmado
+go
+print "*** CLE ETRANGERE : amad (NUMERO : 627)"
+execute sp_foreignkey amad, acma, aidcma
+go
+print "*** CLE ETRANGERE : amad (NUMERO : 628)"
+execute sp_foreignkey amad, aama, aidama
+go
+print "*** CLE ETRANGERE : amae (NUMERO : 629)"
+execute sp_foreignkey amae, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amaf (NUMERO : 630)"
+execute sp_foreignkey amaf, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amai (NUMERO : 631)"
+execute sp_foreignkey amai, amad, aidmai
+go
+print "*** CLE ETRANGERE : amai (NUMERO : 632)"
+execute sp_foreignkey amai, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amao (NUMERO : 633)"
+execute sp_foreignkey amao, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amao (NUMERO : 634)"
+execute sp_foreignkey amao, aind, aidind
+go
+print "*** CLE ETRANGERE : amap (NUMERO : 635)"
+execute sp_foreignkey amap, amad, aidmap
+go
+print "*** CLE ETRANGERE : amap (NUMERO : 636)"
+execute sp_foreignkey amap, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amap (NUMERO : 637)"
+execute sp_foreignkey amap, alig, aidlig
+go
+print "*** CLE ETRANGERE : amas (NUMERO : 638)"
+execute sp_foreignkey amas, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amas (NUMERO : 639)"
+execute sp_foreignkey amas, atcp, aidtcp
+go
+print "*** CLE ETRANGERE : amav (NUMERO : 640)"
+execute sp_foreignkey amav, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amch (NUMERO : 641)"
+execute sp_foreignkey amch, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amch (NUMERO : 642)"
+execute sp_foreignkey amch, amad, aidmado
+go
+print "*** CLE ETRANGERE : amch (NUMERO : 643)"
+execute sp_foreignkey amch, amad, aidmad
+go
+print "*** CLE ETRANGERE : amcpm (NUMERO : 644)"
+execute sp_foreignkey amcpm, amcp, aidmcp
+go
+print "*** CLE ETRANGERE : amcv (NUMERO : 645)"
+execute sp_foreignkey amcv, afva, aidfva
+go
+print "*** CLE ETRANGERE : amcv (NUMERO : 646)"
+execute sp_foreignkey amcv, atfv, aidtfv
+go
+print "*** CLE ETRANGERE : amcv (NUMERO : 647)"
+execute sp_foreignkey amcv, addv, aidddv
+go
+print "*** CLE ETRANGERE : amcv (NUMERO : 648)"
+execute sp_foreignkey amcv, agvf, aidgvf
+go
+print "*** CLE ETRANGERE : amdf (NUMERO : 649)"
+execute sp_foreignkey amdf, agmm, aidgmm
+go
+print "*** CLE ETRANGERE : amdf (NUMERO : 650)"
+execute sp_foreignkey amdf, acma, aidcma
+go
+print "*** CLE ETRANGERE : amdp (NUMERO : 651)"
+execute sp_foreignkey amdp, amed, aidmdp
+go
+print "*** CLE ETRANGERE : amdp (NUMERO : 652)"
+execute sp_foreignkey amdp, acma, aidcma
+go
+print "*** CLE ETRANGERE : ame2 (NUMERO : 653)"
+execute sp_foreignkey ame2, amel, aidme2
+go
+print "*** CLE ETRANGERE : ame2 (NUMERO : 654)"
+execute sp_foreignkey ame2, asli, aidsli2
+go
+print "*** CLE ETRANGERE : ame2 (NUMERO : 655)"
+execute sp_foreignkey ame2, acme, aidcme2
+go
+print "*** CLE ETRANGERE : ame2 (NUMERO : 656)"
+execute sp_foreignkey ame2, atpr, aidtpr2
+go
+print "*** CLE ETRANGERE : ame2 (NUMERO : 657)"
+execute sp_foreignkey ame2, ataf, aidtaf2
+go
+print "*** CLE ETRANGERE : ame2 (NUMERO : 658)"
+execute sp_foreignkey ame2, asaf, aidsaf2
+go
+print "*** CLE ETRANGERE : ame3 (NUMERO : 659)"
+execute sp_foreignkey ame3, amel, aidme3
+go
+print "*** CLE ETRANGERE : ame4 (NUMERO : 660)"
+execute sp_foreignkey ame4, amel, aidme4
+go
+print "*** CLE ETRANGERE : ame4 (NUMERO : 661)"
+execute sp_foreignkey ame4, amel, aidmeli
+go
+print "*** CLE ETRANGERE : amea (NUMERO : 662)"
+execute sp_foreignkey amea, alig, aidlig
+go
+print "*** CLE ETRANGERE : amea (NUMERO : 663)"
+execute sp_foreignkey amea, amad, aidmado
+go
+print "*** CLE ETRANGERE : amea (NUMERO : 664)"
+execute sp_foreignkey amea, amad, aidmad
+go
+print "*** CLE ETRANGERE : amea (NUMERO : 665)"
+execute sp_foreignkey amea, acma, aidcma
+go
+print "*** CLE ETRANGERE : amed (NUMERO : 666)"
+execute sp_foreignkey amed, alig, aidlig
+go
+print "*** CLE ETRANGERE : amed (NUMERO : 667)"
+execute sp_foreignkey amed, amad, aidmado
+go
+print "*** CLE ETRANGERE : amed (NUMERO : 668)"
+execute sp_foreignkey amed, amad, aidmad
+go
+print "*** CLE ETRANGERE : amee (NUMERO : 669)"
+execute sp_foreignkey amee, asli, aidsli1
+go
+print "*** CLE ETRANGERE : amee (NUMERO : 670)"
+execute sp_foreignkey amee, amel, aidmela
+go
+print "*** CLE ETRANGERE : amee (NUMERO : 671)"
+execute sp_foreignkey amee, amad, aidmad
+go
+print "*** CLE ETRANGERE : amee (NUMERO : 672)"
+execute sp_foreignkey amee, amad, aidmado
+go
+print "*** CLE ETRANGERE : amee (NUMERO : 673)"
+execute sp_foreignkey amee, apos, aidpos
+go
+print "*** CLE ETRANGERE : amefm (NUMERO : 674)"
+execute sp_foreignkey amefm, amef, aidmef
+go
+print "*** CLE ETRANGERE : amei (NUMERO : 675)"
+execute sp_foreignkey amei, acri, aidcri
+go
+print "*** CLE ETRANGERE : amei (NUMERO : 676)"
+execute sp_foreignkey amei, acma, aidcma
+go
+print "*** CLE ETRANGERE : amel (NUMERO : 677)"
+execute sp_foreignkey amel, asli, aidsli1
+go
+print "*** CLE ETRANGERE : amel (NUMERO : 678)"
+execute sp_foreignkey amel, atpr, aidtpr
+go
+print "*** CLE ETRANGERE : amel (NUMERO : 679)"
+execute sp_foreignkey amel, amad, aidmad
+go
+print "*** CLE ETRANGERE : amel (NUMERO : 680)"
+execute sp_foreignkey amel, amad, aidmado
+go
+print "*** CLE ETRANGERE : amel (NUMERO : 681)"
+execute sp_foreignkey amel, acma, aidcma
+go
+print "*** CLE ETRANGERE : amel (NUMERO : 682)"
+execute sp_foreignkey amel, ataf, aidtaf
+go
+print "*** CLE ETRANGERE : amel (NUMERO : 683)"
+execute sp_foreignkey amel, asaf, aidsaf
+go
+print "*** CLE ETRANGERE : amel (NUMERO : 684)"
+execute sp_foreignkey amel, acme, aidcme1
+go
+print "*** CLE ETRANGERE : ameo (NUMERO : 685)"
+execute sp_foreignkey ameo, asli, aidsli1
+go
+print "*** CLE ETRANGERE : ameo (NUMERO : 686)"
+execute sp_foreignkey ameo, amel, aidmela
+go
+print "*** CLE ETRANGERE : ameo (NUMERO : 687)"
+execute sp_foreignkey ameo, amad, aidmad
+go
+print "*** CLE ETRANGERE : ameo (NUMERO : 688)"
+execute sp_foreignkey ameo, amad, aidmado
+go
+print "*** CLE ETRANGERE : ameo (NUMERO : 689)"
+execute sp_foreignkey ameo, apos, aidpos
+go
+print "*** CLE ETRANGERE : ameo (NUMERO : 690)"
+execute sp_foreignkey ameo, asrd, aidsrd
+go
+print "*** CLE ETRANGERE : ameo (NUMERO : 691)"
+execute sp_foreignkey ameo, adbs, aiddbs
+go
+print "*** CLE ETRANGERE : amep (NUMERO : 692)"
+execute sp_foreignkey amep, alig, aidlig
+go
+print "*** CLE ETRANGERE : amep (NUMERO : 693)"
+execute sp_foreignkey amep, amad, aidmado
+go
+print "*** CLE ETRANGERE : amep (NUMERO : 694)"
+execute sp_foreignkey amep, amad, aidmad
+go
+print "*** CLE ETRANGERE : amep (NUMERO : 695)"
+execute sp_foreignkey amep, acma, aidcma
+go
+print "*** CLE ETRANGERE : amet (NUMERO : 696)"
+execute sp_foreignkey amet, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amgm (NUMERO : 697)"
+execute sp_foreignkey amgm, amvg, aidmvg
+go
+print "*** CLE ETRANGERE : amgm (NUMERO : 698)"
+execute sp_foreignkey amgm, agmp, aidgmp
+go
+print "*** CLE ETRANGERE : amgm (NUMERO : 699)"
+execute sp_foreignkey amgm, acma, aidcma
+go
+print "*** CLE ETRANGERE : amit (NUMERO : 700)"
+execute sp_foreignkey amit, act1, aidct1
+go
+print "*** CLE ETRANGERE : amit (NUMERO : 701)"
+execute sp_foreignkey amit, acma, aidcma
+go
+print "*** CLE ETRANGERE : ammg (NUMERO : 702)"
+execute sp_foreignkey ammg, agmm, aidgmm
+go
+print "*** CLE ETRANGERE : ammg (NUMERO : 703)"
+execute sp_foreignkey ammg, alig, aidlig1
+go
+print "*** CLE ETRANGERE : ammg (NUMERO : 704)"
+execute sp_foreignkey ammg, alig, aidlig2
+go
+print "*** CLE ETRANGERE : ammg (NUMERO : 705)"
+execute sp_foreignkey ammg, acma, aidcma
+go
+print "*** CLE ETRANGERE : amoa (NUMERO : 706)"
+execute sp_foreignkey amoa, acoa, aidcoa
+go
+print "*** CLE ETRANGERE : amoa (NUMERO : 707)"
+execute sp_foreignkey amoa, amop, aidmop
+go
+print "*** CLE ETRANGERE : amocm (NUMERO : 708)"
+execute sp_foreignkey amocm, amoc, aidmoc
+go
+print "*** CLE ETRANGERE : amodm (NUMERO : 709)"
+execute sp_foreignkey amodm, amod, aidmod
+go
+print "*** CLE ETRANGERE : amoim (NUMERO : 710)"
+execute sp_foreignkey amoim, amoi, aidmoi
+go
+print "*** CLE ETRANGERE : amopm (NUMERO : 711)"
+execute sp_foreignkey amopm, amop, aidmop
+go
+print "*** CLE ETRANGERE : amop (NUMERO : 712)"
+execute sp_foreignkey amop, acop, aidcop
+go
+print "*** CLE ETRANGERE : amoym (NUMERO : 713)"
+execute sp_foreignkey amoym, amoy, aidmoy
+go
+print "*** CLE ETRANGERE : ampr (NUMERO : 714)"
+execute sp_foreignkey ampr, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amrem (NUMERO : 715)"
+execute sp_foreignkey amrem, amre, aidmre
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 716)"
+execute sp_foreignkey amsr, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 717)"
+execute sp_foreignkey amsr, amsr, aidmsro
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 718)"
+execute sp_foreignkey amsr, atsr, aidtsr
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 719)"
+execute sp_foreignkey amsr, acls, aidcls
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 720)"
+execute sp_foreignkey amsr, acla, aidcla
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 721)"
+execute sp_foreignkey amsr, amre, aidmref
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 722)"
+execute sp_foreignkey amsr, amre, aidmreh
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 723)"
+execute sp_foreignkey amsr, amre, aidmre3
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 724)"
+execute sp_foreignkey amsr, amre, aidmre4
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 725)"
+execute sp_foreignkey amsr, amre, aidmre5
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 726)"
+execute sp_foreignkey amsr, amre, aidmre7
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 727)"
+execute sp_foreignkey amsr, ansr, aidnsr
+go
+print "*** CLE ETRANGERE : amsr (NUMERO : 728)"
+execute sp_foreignkey amsr, amre, aidmrej
+go
+print "*** CLE ETRANGERE : amswm (NUMERO : 729)"
+execute sp_foreignkey amswm, amsw, aidmsw
+go
+print "*** CLE ETRANGERE : amt1 (NUMERO : 730)"
+execute sp_foreignkey amt1, amte, aidmt1
+go
+print "*** CLE ETRANGERE : amt2 (NUMERO : 731)"
+execute sp_foreignkey amt2, amte, aidmt2
+go
+print "*** CLE ETRANGERE : amt2 (NUMERO : 732)"
+execute sp_foreignkey amt2, alig, aidlig1
+go
+print "*** CLE ETRANGERE : amt2 (NUMERO : 733)"
+execute sp_foreignkey amt2, alig, aidlig2
+go
+print "*** CLE ETRANGERE : amt3 (NUMERO : 734)"
+execute sp_foreignkey amt3, amte, aidmt3
+go
+print "*** CLE ETRANGERE : amt4 (NUMERO : 735)"
+execute sp_foreignkey amt4, amte, aidmt4
+go
+print "*** CLE ETRANGERE : amtc (NUMERO : 736)"
+execute sp_foreignkey amtc, amt4, aidmt4
+go
+print "*** CLE ETRANGERE : amtn (NUMERO : 737)"
+execute sp_foreignkey amtn, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amtrm (NUMERO : 738)"
+execute sp_foreignkey amtrm, amtr, aidmtr
+go
+print "*** CLE ETRANGERE : amts (NUMERO : 739)"
+execute sp_foreignkey amts, aprt, aidprt
+go
+print "*** CLE ETRANGERE : amttm (NUMERO : 740)"
+execute sp_foreignkey amttm, amtt, aidmtt
+go
+print "*** CLE ETRANGERE : amva (NUMERO : 741)"
+execute sp_foreignkey amva, acma, aidcma
+go
+print "*** CLE ETRANGERE : amva (NUMERO : 742)"
+execute sp_foreignkey amva, aama, aidama
+go
+print "*** CLE ETRANGERE : amvc (NUMERO : 743)"
+execute sp_foreignkey amvc, ama4, aidma4
+go
+print "*** CLE ETRANGERE : amvc (NUMERO : 744)"
+execute sp_foreignkey amvc, alig, aidlig1
+go
+print "*** CLE ETRANGERE : amvc (NUMERO : 745)"
+execute sp_foreignkey amvc, alig, aidligc
+go
+print "*** CLE ETRANGERE : amvg (NUMERO : 746)"
+execute sp_foreignkey amvg, agmp, aidgmp
+go
+print "*** CLE ETRANGERE : amvg (NUMERO : 747)"
+execute sp_foreignkey amvg, acma, aidcma
+go
+print "*** CLE ETRANGERE : amvl (NUMERO : 748)"
+execute sp_foreignkey amvl, asta, aidsta
+go
+print "*** CLE ETRANGERE : amvo (NUMERO : 749)"
+execute sp_foreignkey amvo, acma, aidcma
+go
+print "*** CLE ETRANGERE : amvo (NUMERO : 750)"
+execute sp_foreignkey amvo, amop, aidmop
+go
+print "*** CLE ETRANGERE : amvr (NUMERO : 751)"
+execute sp_foreignkey amvr, alig, aidlig
+go
+print "*** CLE ETRANGERE : amvum (NUMERO : 752)"
+execute sp_foreignkey amvum, amvu, aidmvu
+go
+print "*** CLE ETRANGERE : anacm (NUMERO : 753)"
+execute sp_foreignkey anacm, anac, aidnac
+go
+print "*** CLE ETRANGERE : anarm (NUMERO : 754)"
+execute sp_foreignkey anarm, anar, aidnar
+go
+print "*** CLE ETRANGERE : anatm (NUMERO : 755)"
+execute sp_foreignkey anatm, anat, aidnat
+go
+print "*** CLE ETRANGERE : anfrm (NUMERO : 756)"
+execute sp_foreignkey anfrm, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : ansrm (NUMERO : 757)"
+execute sp_foreignkey ansrm, ansr, aidnsr
+go
+print "*** CLE ETRANGERE : aocfm (NUMERO : 758)"
+execute sp_foreignkey aocfm, aocf, aidocf
+go
+print "*** CLE ETRANGERE : aocom (NUMERO : 759)"
+execute sp_foreignkey aocom, aoco, aidoco
+go
+print "*** CLE ETRANGERE : aocpm (NUMERO : 760)"
+execute sp_foreignkey aocpm, aocp, aidocp
+go
+print "*** CLE ETRANGERE : aocrm (NUMERO : 761)"
+execute sp_foreignkey aocrm, aocr, aidocr
+go
+print "*** CLE ETRANGERE : aoffm (NUMERO : 762)"
+execute sp_foreignkey aoffm, aoff, aidoff
+go
+print "*** CLE ETRANGERE : aopd (NUMERO : 763)"
+execute sp_foreignkey aopd, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : aopd (NUMERO : 764)"
+execute sp_foreignkey aopd, acop, aidcop
+go
+print "*** CLE ETRANGERE : aopd (NUMERO : 765)"
+execute sp_foreignkey aopd, amop, aidmop
+go
+print "*** CLE ETRANGERE : aope (NUMERO : 766)"
+execute sp_foreignkey aope, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : aope (NUMERO : 767)"
+execute sp_foreignkey aope, atyp, aidtyp
+go
+print "*** CLE ETRANGERE : aopi (NUMERO : 768)"
+execute sp_foreignkey aopi, aind, aidind
+go
+print "*** CLE ETRANGERE : aopp (NUMERO : 769)"
+execute sp_foreignkey aopp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aopp (NUMERO : 770)"
+execute sp_foreignkey aopp, acop, aidcop
+go
+print "*** CLE ETRANGERE : aopp (NUMERO : 771)"
+execute sp_foreignkey aopp, amop, aidmop
+go
+print "*** CLE ETRANGERE : aordm (NUMERO : 772)"
+execute sp_foreignkey aordm, aord, aidord
+go
+print "*** CLE ETRANGERE : aosdm (NUMERO : 773)"
+execute sp_foreignkey aosdm, aosd, aidosd
+go
+print "*** CLE ETRANGERE : apac (NUMERO : 774)"
+execute sp_foreignkey apac, aprt, aidprt
+go
+print "*** CLE ETRANGERE : apat (NUMERO : 775)"
+execute sp_foreignkey apat, atyp, aidtyp
+go
+print "*** CLE ETRANGERE : apcb (NUMERO : 776)"
+execute sp_foreignkey apcb, aprt, aidprt
+go
+print "*** CLE ETRANGERE : apcd (NUMERO : 777)"
+execute sp_foreignkey apcd, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aperm (NUMERO : 778)"
+execute sp_foreignkey aperm, aper, aidper
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 779)"
+execute sp_foreignkey apfg, aprt, aidprt
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 780)"
+execute sp_foreignkey apfg, acla, aidcla
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 781)"
+execute sp_foreignkey apfg, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 782)"
+execute sp_foreignkey apfg, abtx, aidbtx
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 783)"
+execute sp_foreignkey apfg, aarr, aidarr
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 784)"
+execute sp_foreignkey apfg, aact, aidact
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 785)"
+execute sp_foreignkey apfg, aatx, aidatxf
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 786)"
+execute sp_foreignkey apfg, amoy, aidmoy
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 787)"
+execute sp_foreignkey apfg, aper, aidper
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 788)"
+execute sp_foreignkey apfg, afre, aidfree
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 789)"
+execute sp_foreignkey apfg, afre, aidfred
+go
+print "*** CLE ETRANGERE : apfg (NUMERO : 790)"
+execute sp_foreignkey apfg, appr, aidppr
+go
+print "*** CLE ETRANGERE : apib (NUMERO : 791)"
+execute sp_foreignkey apib, anat, aidnat
+go
+print "*** CLE ETRANGERE : apigm (NUMERO : 792)"
+execute sp_foreignkey apigm, apig, aidpig
+go
+print "*** CLE ETRANGERE : apmd (NUMERO : 793)"
+execute sp_foreignkey apmd, aprt, aidprt
+go
+print "*** CLE ETRANGERE : apml (NUMERO : 794)"
+execute sp_foreignkey apml, alig, aidlig
+go
+print "*** CLE ETRANGERE : apml (NUMERO : 795)"
+execute sp_foreignkey apml, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : apml (NUMERO : 796)"
+execute sp_foreignkey apml, amad, aidmad
+go
+print "*** CLE ETRANGERE : apmt (NUMERO : 797)"
+execute sp_foreignkey apmt, atyp, aidtyp
+go
+print "*** CLE ETRANGERE : aporm (NUMERO : 798)"
+execute sp_foreignkey aporm, apor, aidpor
+go
+print "*** CLE ETRANGERE : aposm (NUMERO : 799)"
+execute sp_foreignkey aposm, apos, aidpos
+go
+print "*** CLE ETRANGERE : appe (NUMERO : 800)"
+execute sp_foreignkey appe, aprt, aidprt
+go
+print "*** CLE ETRANGERE : appe (NUMERO : 801)"
+execute sp_foreignkey appe, acls, aidcls
+go
+print "*** CLE ETRANGERE : appe (NUMERO : 802)"
+execute sp_foreignkey appe, acla, aidcla
+go
+print "*** CLE ETRANGERE : appe (NUMERO : 803)"
+execute sp_foreignkey appe, ansr, aidnsr
+go
+print "*** CLE ETRANGERE : appg (NUMERO : 804)"
+execute sp_foreignkey appg, alig, aidppg
+go
+print "*** CLE ETRANGERE : apprm (NUMERO : 805)"
+execute sp_foreignkey apprm, appr, aidppr
+go
+print "*** CLE ETRANGERE : apra (NUMERO : 806)"
+execute sp_foreignkey apra, arat, aidrat
+go
+print "*** CLE ETRANGERE : aprb (NUMERO : 807)"
+execute sp_foreignkey aprb, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aprd (NUMERO : 808)"
+execute sp_foreignkey aprd, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aprem (NUMERO : 809)"
+execute sp_foreignkey aprem, apre, aidpre
+go
+print "*** CLE ETRANGERE : aprs (NUMERO : 810)"
+execute sp_foreignkey aprs, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 811)"
+execute sp_foreignkey aprt, agrp, aidgrp
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 812)"
+execute sp_foreignkey aprt, atpo, aidtpo
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 813)"
+execute sp_foreignkey aprt, acla, aidcla
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 814)"
+execute sp_foreignkey aprt, asge, aidsge
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 815)"
+execute sp_foreignkey aprt, acat, aidcat
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 816)"
+execute sp_foreignkey aprt, ages, aidges
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 817)"
+execute sp_foreignkey aprt, acin, aidcin
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 818)"
+execute sp_foreignkey aprt, agar, aidgar
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 819)"
+execute sp_foreignkey aprt, abag, aidbag
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 820)"
+execute sp_foreignkey aprt, agmp, aidgmp
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 821)"
+execute sp_foreignkey aprt, alox, aidlox
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 822)"
+execute sp_foreignkey aprt, aprt, aidprtr
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 823)"
+execute sp_foreignkey aprt, avnv, aidvnv
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 824)"
+execute sp_foreignkey aprt, aatp, aidatp
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 825)"
+execute sp_foreignkey aprt, alot, aidlott
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 826)"
+execute sp_foreignkey aprt, aloc, aidloc
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 827)"
+execute sp_foreignkey aprt, aetb, aidetb
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 828)"
+execute sp_foreignkey aprt, amcr, aidmcr
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 829)"
+execute sp_foreignkey aprt, amcr, aidmcl
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 830)"
+execute sp_foreignkey aprt, atpf, aidtpf
+go
+print "*** CLE ETRANGERE : aprt (NUMERO : 831)"
+execute sp_foreignkey aprt, abmd, aidbmd
+go
+print "*** CLE ETRANGERE : aprv (NUMERO : 832)"
+execute sp_foreignkey aprv, apcv, aidpcv
+go
+print "*** CLE ETRANGERE : apst (NUMERO : 833)"
+execute sp_foreignkey apst, apsc, aidpsc
+go
+print "*** CLE ETRANGERE : apsx (NUMERO : 834)"
+execute sp_foreignkey apsx, apsc, aidpsc
+go
+print "*** CLE ETRANGERE : aptr (NUMERO : 835)"
+execute sp_foreignkey aptr, atrt, aidtrt
+go
+print "*** CLE ETRANGERE : aptr (NUMERO : 836)"
+execute sp_foreignkey aptr, apar, aidpar
+go
+print "*** CLE ETRANGERE : apvem (NUMERO : 837)"
+execute sp_foreignkey apvem, apve, aidpve
+go
+print "*** CLE ETRANGERE : apwf (NUMERO : 838)"
+execute sp_foreignkey apwf, alot, aidlot
+go
+print "*** CLE ETRANGERE : apwf (NUMERO : 839)"
+execute sp_foreignkey apwf, atrt, aidtrtp
+go
+print "*** CLE ETRANGERE : apwf (NUMERO : 840)"
+execute sp_foreignkey apwf, atrt, aidtrtc
+go
+print "*** CLE ETRANGERE : apwf (NUMERO : 841)"
+execute sp_foreignkey apwf, afla, aidflap
+go
+print "*** CLE ETRANGERE : apwg (NUMERO : 842)"
+execute sp_foreignkey apwg, alot, aidlot
+go
+print "*** CLE ETRANGERE : apwg (NUMERO : 843)"
+execute sp_foreignkey apwg, afla, aidfla
+go
+print "*** CLE ETRANGERE : apwt (NUMERO : 844)"
+execute sp_foreignkey apwt, apcv, aidpcv
+go
+print "*** CLE ETRANGERE : apwt (NUMERO : 845)"
+execute sp_foreignkey apwt, alot, aidlot
+go
+print "*** CLE ETRANGERE : arac (NUMERO : 846)"
+execute sp_foreignkey arac, aprt, aidprt
+go
+print "*** CLE ETRANGERE : arac (NUMERO : 847)"
+execute sp_foreignkey arac, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : arat (NUMERO : 848)"
+execute sp_foreignkey arat, afrt, aidfrt
+go
+print "*** CLE ETRANGERE : arca (NUMERO : 849)"
+execute sp_foreignkey arca, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : arca (NUMERO : 850)"
+execute sp_foreignkey arca, aprt, aidprt
+go
+print "*** CLE ETRANGERE : arca (NUMERO : 851)"
+execute sp_foreignkey arca, alot, aidlot
+go
+print "*** CLE ETRANGERE : arcnm (NUMERO : 852)"
+execute sp_foreignkey arcnm, arcn, aidrcn
+go
+print "*** CLE ETRANGERE : arcp (NUMERO : 853)"
+execute sp_foreignkey arcp, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : arcp (NUMERO : 854)"
+execute sp_foreignkey arcp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : arcp (NUMERO : 855)"
+execute sp_foreignkey arcp, amel, aidmel
+go
+print "*** CLE ETRANGERE : arcp (NUMERO : 856)"
+execute sp_foreignkey arcp, alot, aidlot
+go
+print "*** CLE ETRANGERE : arcp (NUMERO : 857)"
+execute sp_foreignkey arcp, atca, aidtcac
+go
+print "*** CLE ETRANGERE : arcp (NUMERO : 858)"
+execute sp_foreignkey arcp, acma, aidcmac
+go
+print "*** CLE ETRANGERE : arcp (NUMERO : 859)"
+execute sp_foreignkey arcp, acma, aidcmav
+go
+print "*** CLE ETRANGERE : arcr (NUMERO : 860)"
+execute sp_foreignkey arcr, aprt, aidprt
+go
+print "*** CLE ETRANGERE : arcr (NUMERO : 861)"
+execute sp_foreignkey arcr, aoco, aidoco
+go
+print "*** CLE ETRANGERE : arcr (NUMERO : 862)"
+execute sp_foreignkey arcr, alot, aidlot
+go
+print "*** CLE ETRANGERE : arecm (NUMERO : 863)"
+execute sp_foreignkey arecm, arec, aidrec
+go
+print "*** CLE ETRANGERE : areg (NUMERO : 864)"
+execute sp_foreignkey areg, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : arer (NUMERO : 865)"
+execute sp_foreignkey arer, arpr, aidrpr
+go
+print "*** CLE ETRANGERE : arer (NUMERO : 866)"
+execute sp_foreignkey arer, arup, aidrup
+go
+print "*** CLE ETRANGERE : ares (NUMERO : 867)"
+execute sp_foreignkey ares, atrs, aidtrs
+go
+print "*** CLE ETRANGERE : argum (NUMERO : 868)"
+execute sp_foreignkey argum, argu, aidrgu
+go
+print "*** CLE ETRANGERE : arms (NUMERO : 869)"
+execute sp_foreignkey arms, atrg, aidtrg
+go
+print "*** CLE ETRANGERE : arnc (NUMERO : 870)"
+execute sp_foreignkey arnc, aprt, aidprt
+go
+print "*** CLE ETRANGERE : arnc (NUMERO : 871)"
+execute sp_foreignkey arnc, acla, aidcla
+go
+print "*** CLE ETRANGERE : arnc (NUMERO : 872)"
+execute sp_foreignkey arnc, anfr, aidnfr
+go
+print "*** CLE ETRANGERE : arnc (NUMERO : 873)"
+execute sp_foreignkey arnc, acls, aidcls
+go
+print "*** CLE ETRANGERE : arnp (NUMERO : 874)"
+execute sp_foreignkey arnp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : arpr (NUMERO : 875)"
+execute sp_foreignkey arpr, acta, aidcta
+go
+print "*** CLE ETRANGERE : arpr (NUMERO : 876)"
+execute sp_foreignkey arpr, atap, aidtap
+go
+print "*** CLE ETRANGERE : arpr (NUMERO : 877)"
+execute sp_foreignkey arpr, acla, aidcla
+go
+print "*** CLE ETRANGERE : arpr (NUMERO : 878)"
+execute sp_foreignkey arpr, atrc, aidtrc
+go
+print "*** CLE ETRANGERE : arpr (NUMERO : 879)"
+execute sp_foreignkey arpr, aarr, aidarr
+go
+print "*** CLE ETRANGERE : arpr (NUMERO : 880)"
+execute sp_foreignkey arpr, atrg, aidtrg
+go
+print "*** CLE ETRANGERE : arrb (NUMERO : 881)"
+execute sp_foreignkey arrb, asrb, aidsrb
+go
+print "*** CLE ETRANGERE : arrd (NUMERO : 882)"
+execute sp_foreignkey arrd, arre, aidrre
+go
+print "*** CLE ETRANGERE : arre (NUMERO : 883)"
+execute sp_foreignkey arre, apcb, aidpcb
+go
+print "*** CLE ETRANGERE : arrt (NUMERO : 884)"
+execute sp_foreignkey arrt, apcd, aidpcd
+go
+print "*** CLE ETRANGERE : arsd (NUMERO : 885)"
+execute sp_foreignkey arsd, aflc, aidflc
+go
+print "*** CLE ETRANGERE : arsf (NUMERO : 886)"
+execute sp_foreignkey arsf, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : arsf (NUMERO : 887)"
+execute sp_foreignkey arsf, aprt, aidprtf
+go
+print "*** CLE ETRANGERE : arsf (NUMERO : 888)"
+execute sp_foreignkey arsf, aprt, aidprts
+go
+print "*** CLE ETRANGERE : arsf (NUMERO : 889)"
+execute sp_foreignkey arsf, alot, aidlot
+go
+print "*** CLE ETRANGERE : artp (NUMERO : 890)"
+execute sp_foreignkey artp, atpo, aidtpo
+go
+print "*** CLE ETRANGERE : artp (NUMERO : 891)"
+execute sp_foreignkey artp, arat, aidrat
+go
+print "*** CLE ETRANGERE : arup (NUMERO : 892)"
+execute sp_foreignkey arup, acta, aidcta
+go
+print "*** CLE ETRANGERE : arvb (NUMERO : 893)"
+execute sp_foreignkey arvb, aprt, aidprt
+go
+print "*** CLE ETRANGERE : arvd (NUMERO : 894)"
+execute sp_foreignkey arvd, arvb, aidrvb
+go
+print "*** CLE ETRANGERE : arvd (NUMERO : 895)"
+execute sp_foreignkey arvd, apcd, aidpcd
+go
+print "*** CLE ETRANGERE : asafm (NUMERO : 896)"
+execute sp_foreignkey asafm, asaf, aidsaf
+go
+print "*** CLE ETRANGERE : ascb (NUMERO : 897)"
+execute sp_foreignkey ascb, aprt, aidprt
+go
+print "*** CLE ETRANGERE : asde (NUMERO : 898)"
+execute sp_foreignkey asde, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : asde (NUMERO : 899)"
+execute sp_foreignkey asde, aprt, aidprt
+go
+print "*** CLE ETRANGERE : asde (NUMERO : 900)"
+execute sp_foreignkey asde, amel, aidmel
+go
+print "*** CLE ETRANGERE : asde (NUMERO : 901)"
+execute sp_foreignkey asde, acma, aidcma
+go
+print "*** CLE ETRANGERE : asde (NUMERO : 902)"
+execute sp_foreignkey asde, atca, aidtca
+go
+print "*** CLE ETRANGERE : asde (NUMERO : 903)"
+execute sp_foreignkey asde, atca, aidtcac
+go
+print "*** CLE ETRANGERE : asde (NUMERO : 904)"
+execute sp_foreignkey asde, alot, aidlot
+go
+print "*** CLE ETRANGERE : asdt (NUMERO : 905)"
+execute sp_foreignkey asdt, apcv, aidpcv
+go
+print "*** CLE ETRANGERE : asdt (NUMERO : 906)"
+execute sp_foreignkey asdt, aprt, aidprt
+go
+print "*** CLE ETRANGERE : asfl (NUMERO : 907)"
+execute sp_foreignkey asfl, aprt, aidprt
+go
+print "*** CLE ETRANGERE : asfrm (NUMERO : 908)"
+execute sp_foreignkey asfrm, asfr, aidsfr
+go
+print "*** CLE ETRANGERE : asge (NUMERO : 909)"
+execute sp_foreignkey asge, anac, aidnac
+go
+print "*** CLE ETRANGERE : asge (NUMERO : 910)"
+execute sp_foreignkey asge, afju, aidfju
+go
+print "*** CLE ETRANGERE : asli (NUMERO : 911)"
+execute sp_foreignkey asli, alig, aidlig
+go
+print "*** CLE ETRANGERE : asli (NUMERO : 912)"
+execute sp_foreignkey asli, aaci, aidaci
+go
+print "*** CLE ETRANGERE : asmo (NUMERO : 913)"
+execute sp_foreignkey asmo, amcr, aidmcr
+go
+print "*** CLE ETRANGERE : asmo (NUMERO : 914)"
+execute sp_foreignkey asmo, alct, aidlct
+go
+print "*** CLE ETRANGERE : aspr (NUMERO : 915)"
+execute sp_foreignkey aspr, aprt, aidprt
+go
+print "*** CLE ETRANGERE : asqp (NUMERO : 916)"
+execute sp_foreignkey asqp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : asqp (NUMERO : 917)"
+execute sp_foreignkey asqp, atqp, aidtqp
+go
+print "*** CLE ETRANGERE : asram (NUMERO : 918)"
+execute sp_foreignkey asram, asra, aidsra
+go
+print "*** CLE ETRANGERE : asrb (NUMERO : 919)"
+execute sp_foreignkey asrb, apcb, aidpcb
+go
+print "*** CLE ETRANGERE : asrdm (NUMERO : 920)"
+execute sp_foreignkey asrdm, asrd, aidsrd
+go
+print "*** CLE ETRANGERE : asrt (NUMERO : 921)"
+execute sp_foreignkey asrt, awfc, aidwfc
+go
+print "*** CLE ETRANGERE : asrt (NUMERO : 922)"
+execute sp_foreignkey asrt, apar, aidpar
+go
+print "*** CLE ETRANGERE : astam (NUMERO : 923)"
+execute sp_foreignkey astam, asta, aidsta
+go
+print "*** CLE ETRANGERE : asutm (NUMERO : 924)"
+execute sp_foreignkey asutm, asut, aidsut
+go
+print "*** CLE ETRANGERE : atafm (NUMERO : 925)"
+execute sp_foreignkey atafm, ataf, aidtaf
+go
+print "*** CLE ETRANGERE : atapm (NUMERO : 926)"
+execute sp_foreignkey atapm, atap, aidtap
+go
+print "*** CLE ETRANGERE : atbdm (NUMERO : 927)"
+execute sp_foreignkey atbdm, atbd, aidtbd
+go
+print "*** CLE ETRANGERE : atcam (NUMERO : 928)"
+execute sp_foreignkey atcam, atca, aidtca
+go
+print "*** CLE ETRANGERE : atca (NUMERO : 929)"
+execute sp_foreignkey atca, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : atcgm (NUMERO : 930)"
+execute sp_foreignkey atcgm, atcg, aidtcg
+go
+print "*** CLE ETRANGERE : atcim (NUMERO : 931)"
+execute sp_foreignkey atcim, atci, aidtci
+go
+print "*** CLE ETRANGERE : atcnm (NUMERO : 932)"
+execute sp_foreignkey atcnm, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : atcpm (NUMERO : 933)"
+execute sp_foreignkey atcpm, atcp, aidtcp
+go
+print "*** CLE ETRANGERE : atcrm (NUMERO : 934)"
+execute sp_foreignkey atcrm, atcr, aidtcr
+go
+print "*** CLE ETRANGERE : atcr (NUMERO : 935)"
+execute sp_foreignkey atcr, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : atcum (NUMERO : 936)"
+execute sp_foreignkey atcum, atcu, aidtcu
+go
+print "*** CLE ETRANGERE : atepm (NUMERO : 937)"
+execute sp_foreignkey atepm, atep, aidtep
+go
+print "*** CLE ETRANGERE : atfgm (NUMERO : 938)"
+execute sp_foreignkey atfgm, atfg, aidtfg
+go
+print "*** CLE ETRANGERE : atfvm (NUMERO : 939)"
+execute sp_foreignkey atfvm, atfv, aidtfv
+go
+print "*** CLE ETRANGERE : atgpm (NUMERO : 940)"
+execute sp_foreignkey atgpm, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : atpam (NUMERO : 941)"
+execute sp_foreignkey atpam, atpa, aidtpa
+go
+print "*** CLE ETRANGERE : atpcm (NUMERO : 942)"
+execute sp_foreignkey atpcm, atpc, aidtpc
+go
+print "*** CLE ETRANGERE : atpfm (NUMERO : 943)"
+execute sp_foreignkey atpfm, atpf, aidtpf
+go
+print "*** CLE ETRANGERE : atpom (NUMERO : 944)"
+execute sp_foreignkey atpom, atpo, aidtpo
+go
+print "*** CLE ETRANGERE : atpo (NUMERO : 945)"
+execute sp_foreignkey atpo, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : atprm (NUMERO : 946)"
+execute sp_foreignkey atprm, atpr, aidtpr
+go
+print "*** CLE ETRANGERE : atqpm (NUMERO : 947)"
+execute sp_foreignkey atqpm, atqp, aidtqp
+go
+print "*** CLE ETRANGERE : atrcm (NUMERO : 948)"
+execute sp_foreignkey atrcm, atrc, aidtrc
+go
+print "*** CLE ETRANGERE : atrem (NUMERO : 949)"
+execute sp_foreignkey atrem, atre, aidtre
+go
+print "*** CLE ETRANGERE : atrgm (NUMERO : 950)"
+execute sp_foreignkey atrgm, atrg, aidtrg
+go
+print "*** CLE ETRANGERE : atri (NUMERO : 951)"
+execute sp_foreignkey atri, atcn, aidtcn
+go
+print "*** CLE ETRANGERE : atri (NUMERO : 952)"
+execute sp_foreignkey atri, aprt, aidprt
+go
+print "*** CLE ETRANGERE : atri (NUMERO : 953)"
+execute sp_foreignkey atri, alot, aidlot
+go
+print "*** CLE ETRANGERE : atri (NUMERO : 954)"
+execute sp_foreignkey atri, acma, aidcma
+go
+print "*** CLE ETRANGERE : atri (NUMERO : 955)"
+execute sp_foreignkey atri, amel, aidmel
+go
+print "*** CLE ETRANGERE : atrpm (NUMERO : 956)"
+execute sp_foreignkey atrpm, atrp, aidtrp
+go
+print "*** CLE ETRANGERE : atrsm (NUMERO : 957)"
+execute sp_foreignkey atrsm, atrs, aidtrs
+go
+print "*** CLE ETRANGERE : atrtm (NUMERO : 958)"
+execute sp_foreignkey atrtm, atrt, aidtrt
+go
+print "*** CLE ETRANGERE : atsrm (NUMERO : 959)"
+execute sp_foreignkey atsrm, atsr, aidtsr
+go
+print "*** CLE ETRANGERE : atstm (NUMERO : 960)"
+execute sp_foreignkey atstm, atst, aidtst
+go
+print "*** CLE ETRANGERE : atta (NUMERO : 961)"
+execute sp_foreignkey atta, actm, aidctm
+go
+print "*** CLE ETRANGERE : attxm (NUMERO : 962)"
+execute sp_foreignkey attxm, attx, aidttx
+go
+print "*** CLE ETRANGERE : aunc (NUMERO : 963)"
+execute sp_foreignkey aunc, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aunc (NUMERO : 964)"
+execute sp_foreignkey aunc, aoco, aidoco
+go
+print "*** CLE ETRANGERE : aunc (NUMERO : 965)"
+execute sp_foreignkey aunc, alot, aidlot
+go
+print "*** CLE ETRANGERE : aupl (NUMERO : 966)"
+execute sp_foreignkey aupl, aprt, aidprt
+go
+print "*** CLE ETRANGERE : aupl (NUMERO : 967)"
+execute sp_foreignkey aupl, alot, aidlot
+go
+print "*** CLE ETRANGERE : ava1m (NUMERO : 968)"
+execute sp_foreignkey ava1m, ava1, aidva1
+go
+print "*** CLE ETRANGERE : ava2m (NUMERO : 969)"
+execute sp_foreignkey ava2m, ava2, aidva2
+go
+print "*** CLE ETRANGERE : ava3m (NUMERO : 970)"
+execute sp_foreignkey ava3m, ava3, aidva3
+go
+print "*** CLE ETRANGERE : avar (NUMERO : 971)"
+execute sp_foreignkey avar, apcv, aidpcv
+go
+print "*** CLE ETRANGERE : avnvm (NUMERO : 972)"
+execute sp_foreignkey avnvm, avnv, aidvnv
+go
+print "*** CLE ETRANGERE : avot (NUMERO : 973)"
+execute sp_foreignkey avot, alig, aidlig
+go
+print "*** CLE ETRANGERE : avrd (NUMERO : 974)"
+execute sp_foreignkey avrd, aprt, aidprt
+go
+print "*** CLE ETRANGERE : avrl (NUMERO : 975)"
+execute sp_foreignkey avrl, alig, aidlig
+go
+print "*** CLE ETRANGERE : avrl (NUMERO : 976)"
+execute sp_foreignkey avrl, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : avrl (NUMERO : 977)"
+execute sp_foreignkey avrl, aocp, aidocp
+go
+print "*** CLE ETRANGERE : avrl (NUMERO : 978)"
+execute sp_foreignkey avrl, aocr, aidocrs
+go
+print "*** CLE ETRANGERE : avsd (NUMERO : 979)"
+execute sp_foreignkey avsd, aprt, aidprt
+go
+print "*** CLE ETRANGERE : avsl (NUMERO : 980)"
+execute sp_foreignkey avsl, alig, aidlig
+go
+print "*** CLE ETRANGERE : avsl (NUMERO : 981)"
+execute sp_foreignkey avsl, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : avsl (NUMERO : 982)"
+execute sp_foreignkey avsl, aocp, aidocp
+go
+print "*** CLE ETRANGERE : avsl (NUMERO : 983)"
+execute sp_foreignkey avsl, aocr, aidocrs
+go
+print "*** CLE ETRANGERE : avvlm (NUMERO : 984)"
+execute sp_foreignkey avvlm, avvl, aidvvl
+go
+print "*** CLE ETRANGERE : awa2 (NUMERO : 985)"
+execute sp_foreignkey awa2, alig, aidlig
+go
+print "*** CLE ETRANGERE : awa2 (NUMERO : 986)"
+execute sp_foreignkey awa2, atrp, aidtrp
+go
+print "*** CLE ETRANGERE : awa2 (NUMERO : 987)"
+execute sp_foreignkey awa2, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : awcr (NUMERO : 988)"
+execute sp_foreignkey awcr, amad, aidmad
+go
+print "*** CLE ETRANGERE : awcr (NUMERO : 989)"
+execute sp_foreignkey awcr, amad, aidmado
+go
+print "*** CLE ETRANGERE : awcr (NUMERO : 990)"
+execute sp_foreignkey awcr, asli, aidsli1
+go
+print "*** CLE ETRANGERE : awfcm (NUMERO : 991)"
+execute sp_foreignkey awfcm, awfc, aidwfc
+go
+print "*** CLE ETRANGERE : awfc (NUMERO : 992)"
+execute sp_foreignkey awfc, atrt, aidtrtp
+go
+print "*** CLE ETRANGERE : awfc (NUMERO : 993)"
+execute sp_foreignkey awfc, atrt, aidtrtc
+go
+print "*** CLE ETRANGERE : awfc (NUMERO : 994)"
+execute sp_foreignkey awfc, afla, aidflap
+go
+print "*** CLE ETRANGERE : awma (NUMERO : 995)"
+execute sp_foreignkey awma, amad, aidmad
+go
+print "*** CLE ETRANGERE : awma (NUMERO : 996)"
+execute sp_foreignkey awma, amad, aidmadw
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 997)"
+execute sp_foreignkey awme, asli, aidsli1
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 998)"
+execute sp_foreignkey awme, atpr, aidtpr
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 999)"
+execute sp_foreignkey awme, amad, aidmad
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1000)"
+execute sp_foreignkey awme, amad, aidmado
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1001)"
+execute sp_foreignkey awme, acma, aidcma
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1002)"
+execute sp_foreignkey awme, ataf, aidtaf
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1003)"
+execute sp_foreignkey awme, asaf, aidsaf
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1004)"
+execute sp_foreignkey awme, acme, aidcme1
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1005)"
+execute sp_foreignkey awme, asli, aidsli2
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1006)"
+execute sp_foreignkey awme, acme, aidcme2
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1007)"
+execute sp_foreignkey awme, atpr, aidtpr2
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1008)"
+execute sp_foreignkey awme, ataf, aidtaf2
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1009)"
+execute sp_foreignkey awme, asaf, aidsaf2
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1010)"
+execute sp_foreignkey awme, atpo, aidtpo
+go
+print "*** CLE ETRANGERE : awme (NUMERO : 1011)"
+execute sp_foreignkey awme, amel, aidmeli
+go
+print "*** CLE ETRANGERE : awms (NUMERO : 1012)"
+execute sp_foreignkey awms, amsr, aidmsr
+go
+print "*** CLE ETRANGERE : awms (NUMERO : 1013)"
+execute sp_foreignkey awms, amsr, aidmsrw
+go
+print "*** CLE ETRANGERE : awqr (NUMERO : 1014)"
+execute sp_foreignkey awqr, amel, aidwqr
+go
+print "*** CLE ETRANGERE : awqt (NUMERO : 1015)"
+execute sp_foreignkey awqt, amel, aidwqt
+go
+print "*** CLE ETRANGERE : awsd (NUMERO : 1016)"
+execute sp_foreignkey awsd, amel, aidwsd
+go
+print "*** CLE ETRANGERE : awsl (NUMERO : 1017)"
+execute sp_foreignkey awsl, asli, aidwsl
+go
+print "*** CLE ETRANGERE : awsl (NUMERO : 1018)"
+execute sp_foreignkey awsl, aaci, aidaci
+go
+print "*** CLE ETRANGERE : awv1 (NUMERO : 1019)"
+execute sp_foreignkey awv1, aprt, aidprt
+go
+print "*** CLE ETRANGERE : awv1 (NUMERO : 1020)"
+execute sp_foreignkey awv1, atgp, aidtgp
+go
+print "*** CLE ETRANGERE : awv1 (NUMERO : 1021)"
+execute sp_foreignkey awv1, acla, aidcla
+go
+print "*** CLE ETRANGERE : awv2 (NUMERO : 1022)"
+execute sp_foreignkey awv2, alig, aidlig
+go
+print "*** CLE ETRANGERE : awv2 (NUMERO : 1023)"
+execute sp_foreignkey awv2, atrp, aidtrp
+go
+print "*** CLE ETRANGERE : awv2 (NUMERO : 1024)"
+execute sp_foreignkey awv2, aocr, aidocrv
+go
+print "*** CLE ETRANGERE : awv2 (NUMERO : 1025)"
+execute sp_foreignkey awv2, anat, aidnat
+go
+print "*** CLE ETRANGERE : awv2 (NUMERO : 1026)"
+execute sp_foreignkey awv2, aalg, aidalg
+go
+print "*** CLE ETRANGERE : awv2 (NUMERO : 1027)"
+execute sp_foreignkey awv2, aocp, aidocp
+go
+print "*** CLE ETRANGERE : awv2 (NUMERO : 1028)"
+execute sp_foreignkey awv2, atca, aidtcac
+go
+print "*** CLE ETRANGERE : awv2 (NUMERO : 1029)"
+execute sp_foreignkey awv2, aocr, aidocrs
+go
+print "*** CLE ETRANGERE : awv3 (NUMERO : 1030)"
+execute sp_foreignkey awv3, alig, aidlig
+go
+print "*** CLE ETRANGERE : awv4 (NUMERO : 1031)"
+execute sp_foreignkey awv4, aprt, aidprt
+go
+print "*** CLE ETRANGERE : awv5 (NUMERO : 1032)"
+execute sp_foreignkey awv5, amel, aidwv5
+go
+print "*** CLE ETRANGERE : awv5 (NUMERO : 1033)"
+execute sp_foreignkey awv5, asli, aidsli1
+go
+print "*** CLE ETRANGERE : awva (NUMERO : 1034)"
+execute sp_foreignkey awva, aprt, aidprt
+go
+print "*** CLE ETRANGERE : awva (NUMERO : 1035)"
+execute sp_foreignkey awva, acls, aidcls
+go
+print "*** CLE ETRANGERE : awva (NUMERO : 1036)"
+execute sp_foreignkey awva, acla, aidcla
+go
+print "*** CLE ETRANGERE : awva (NUMERO : 1037)"
+execute sp_foreignkey awva, aarr, aidarec
+go
+print "*** CLE ETRANGERE : awva (NUMERO : 1038)"
+execute sp_foreignkey awva, aarr, aidarrc
+go
+print "*** CLE ETRANGERE : awva (NUMERO : 1039)"
+execute sp_foreignkey awva, aarr, aidared
+go
+print "*** CLE ETRANGERE : awva (NUMERO : 1040)"
+execute sp_foreignkey awva, aarr, aidarrd
+go
+print "*** CLE ETRANGERE : axpp (NUMERO : 1041)"
+execute sp_foreignkey axpp, axpv, aidxpv
+go
+print "*** CLE ETRANGERE : axpp (NUMERO : 1042)"
+execute sp_foreignkey axpp, aprt, aidprt
+go
+print "*** CLE ETRANGERE : axpv (NUMERO : 1043)"
+execute sp_foreignkey axpv, apcv, aidpcv
+go
+print "*** CLE ETRANGERE : azou (NUMERO : 1044)"
+execute sp_foreignkey azou, aflh, aidflh
+go
+print "*** CLE ETRANGERE : azou (NUMERO : 1045)"
+execute sp_foreignkey azou, acrt, aidcrt
+go

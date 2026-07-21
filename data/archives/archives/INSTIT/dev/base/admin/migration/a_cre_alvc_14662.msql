@@ -1,0 +1,105 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_alvc_14662.msql-arc   1.0   30 Sep 2020 18:23:32   moabbes  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidlvc_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidlvc_ty')
+exec sp_droptype aidlvc_ty
+exec sp_addtype aidlvc_ty,'char(21)'
+go
+
+print "*** DATATYPE : acdlnk_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'acdlnk_ty')
+exec sp_droptype acdlnk_ty
+exec sp_addtype acdlnk_ty,'char(2)'
+go
+
+print "*** DATATYPE : aqtlvc_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'aqtlvc_ty')
+exec sp_droptype aqtlvc_ty
+exec sp_addtype aqtlvc_ty,'numeric(26,09)'
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : alvc (NUMERO : 1)"
+create table alvc (
+         aidlvc    aidlvc_ty      ,
+         aidprt    aidprt_ty      ,
+         bidcmo    ridval_ty      ,
+         acdlnk    acdlnk_ty      ,
+         adtdva    adate_ty       ,
+         ridvals   ridval_ty      ,
+         adtfva    adate_ty       ,
+         aqtlvc    aqtlvc_ty      ,
+         xidcev    xidcev_ty      ,
+         anorrd    anorrd_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : alvc (NUMERO : 1)"
+create unique clustered index alvc_c on alvc (aidlvc)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : alvc (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alvc' and sysobjects.type='U')
+        execute sp_dropkey primary, alvc
+execute sp_primarykey alvc, aidlvc
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on alvc to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='alvc' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..alvc et 14662 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14662
+	and nom_tab = 'alvc'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : alvc non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

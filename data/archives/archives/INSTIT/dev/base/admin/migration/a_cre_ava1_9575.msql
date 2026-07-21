@@ -1,0 +1,83 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ava1_9575.msvl   1.0   07 Feb 2013 16:33:00   prei2  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidva1_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidva1_ty')
+exec sp_droptype aidva1_ty
+exec sp_addtype aidva1_ty,'char(4)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ava1 (NUMERO : 1)"
+create table ava1 (
+         aidva1    aidva1_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ava1 (NUMERO : 1)"
+create unique clustered index ava1_c on ava1 (aidva1)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ava1 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ava1' and sysobjects.type='U')
+        execute sp_dropkey primary, ava1
+execute sp_primarykey ava1, aidva1
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ava1 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ava1' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ava1 et 9575 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9575
+	and nom_tab = 'ava1'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ava1 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

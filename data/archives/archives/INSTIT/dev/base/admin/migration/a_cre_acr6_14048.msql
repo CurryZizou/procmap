@@ -1,0 +1,98 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_acr6_14048.msql-arc   1.0   11 Sep 2019 12:08:08   colavoux  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidcr6_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidcr6_ty')
+exec sp_droptype aidcr6_ty
+exec sp_addtype aidcr6_ty,'char(18)'
+go
+print "*** DATATYPE : amtamn_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'amtamn_ty')
+exec sp_droptype amtamn_ty
+exec sp_addtype amtamn_ty,'money'
+go
+print "*** DATATYPE : amtlth_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'amtlth_ty')
+exec sp_droptype amtlth_ty
+exec sp_addtype amtlth_ty,'money'
+go
+print "*** DATATYPE : amtlrl_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'amtlrl_ty')
+exec sp_droptype amtlrl_ty
+exec sp_addtype amtlrl_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acr6 (NUMERO : 1)"
+create table acr6 (
+         aidcr6    aidcr6_ty      ,
+         amtamn    amtamn_ty      ,
+         amtlth    amtlth_ty      ,
+         amtlrl    amtlrl_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acr6 (NUMERO : 1)"
+create unique clustered index acr6_c on acr6 (aidcr6)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acr6 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr6' and sysobjects.type='U')
+        execute sp_dropkey primary, acr6
+execute sp_primarykey acr6, aidcr6
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acr6 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acr6' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acr6 et 14048 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14048
+	and nom_tab = 'acr6'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acr6 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

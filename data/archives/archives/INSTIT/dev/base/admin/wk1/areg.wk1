@@ -1,0 +1,12 @@
+areg *------------------------*TABLE  REGLE APSC             *
+     *1*aidreg *char      *  4*CLE TABLE REGLE APSC          *
+     *2*aidtcn *char      *  2*CLE TABLE ATCN                *
+     *3*acdreg *char      *  2*NUM  REGLE                    *
+     * *aid01rg*char      *  1*REGLE UTILISEE O/N            *
+     * *alcctym*varchar   * 15*LIBELLE COURT REGLE           *
+     * *allctym*varchar   * 30*LIBELLE LONG REGLE            *
+     * *aid01av*char      *  1*ATTRIBUT V  UTILISE O/N       *
+     * *aid01pa*char      *  1*ATTRIBUT V PARAMETRABLE O/N   *
+     * *xidutim*char      *  5*CODE UTILISATEUR CREATION/MAJ *
+     * *xdtcre *smalldate *   *DATE DE CREATION              *
+     * *xdtmaj *smalldate *   *DATE DE MISE A JOUR           *

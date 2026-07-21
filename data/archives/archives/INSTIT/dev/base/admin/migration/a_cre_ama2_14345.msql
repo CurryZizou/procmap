@@ -1,0 +1,116 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ama2_14345.msql-arc   1.1   07 Jul 2020 15:22:22   mojardak  $ */
+use ADMIN
+go
+
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aqt2cot_ty, aqt2cot_ty_sav
+go
+exec sp_rename aqt2ref_ty, aqt2ref_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqt2ref_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'aqt2ref_ty')
+exec sp_droptype aqt2ref_ty
+exec sp_addtype aqt2ref_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqt2cot_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'aqt2cot_ty')
+exec sp_droptype aqt2cot_ty
+exec sp_addtype aqt2cot_ty,'numeric(26,09)'
+go
+
+
+print "*******************"
+print "DESACTIVATION TRIGGER"
+print "*******************"
+alter table ama2 disable trigger
+go
+print "*******************"
+print "SUPPRESSION INDEX"
+print "*******************"
+print "*** INDEX : ama2 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ama2_c')
+        drop index ama2.ama2_c
+go
+if exists (select * from sysindexes where name = 'ama2_nc1')
+        drop index ama2.ama2_nc1
+go
+if exists (select * from sysindexes where name = 'ama2_nc2')
+        drop index ama2.ama2_nc2
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ama2 modify aqt1cot	aqt1cot_ty	,
+                        aqt1ref	aqt1ref_ty	,
+                        aqt2cot	aqt2cot_ty	,
+                        aqt2ref	aqt2ref_ty      
+go 
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ama2 (NUMERO : 1)"
+create unique clustered index ama2_c on ama2 (aidma2) with sorted_data
+go
+print "*******************"
+print "CREATE INDEX BIS"
+print "*******************"
+/*** 0 *** PVCS :  $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ama2_14345.msql-arc   1.1   07 Jul 2020 15:22:22   mojardak  $ ***/ 
+use ADMIN
+go
+
+create index ama2_nc1 on ama2 (aidlig1)
+go
+
+create index ama2_nc2 on ama2 (aidlig2)
+go
+print "*******************"
+print "ACTIVATION TRIGGER"
+print "*******************"
+alter table ama2 enable trigger
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ama2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ama2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ama2 et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'ama2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ama2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

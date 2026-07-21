@@ -1,0 +1,9 @@
+apst *------------------------*PARAMETRAGE SCENARIOS DE TAUX *
+     *1*aidpst *char      *  8*CLE SCENARIO DE TAUX          *
+     *2*aidpsc *int       *   *CLE SCENARIO                  *
+     *3*ridind *smallint  *   *MODE INDEXATION               *
+     *4*annfor *smallint  *   *ANNEE D'EFFET DU FORCAGE      *
+     * *atxpst *float     *   *TAUX APPLIQUE SUR PERIODE     *
+     * *xidutim*char      *  5*CODE UTILISATEUR CREATION/MAJ *
+     * *xdtcre *smalldate *   *DATE DE CREATION              *
+     * *xdtmaj *smalldate *   *DATE DE MISE A JOUR           *

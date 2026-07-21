@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_ae46_9320.msvl   1.0   26 Apr 2012 18:43:36   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='ae46' and no_int_da = 9320 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..ae46 et 9320 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		9320,
+		'ae46',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

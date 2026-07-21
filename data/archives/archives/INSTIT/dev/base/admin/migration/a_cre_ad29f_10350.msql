@@ -1,0 +1,81 @@
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd29f_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd29f_ty')
+exec sp_droptype aidd29f_ty
+exec sp_addtype aidd29f_ty,'char(8)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad29f (NUMERO : 1)"
+create table ad29f (
+         aidd29f   aidd29f_ty     ,
+         ridgso    ridgso_ty      ,
+         anoidm    anoidm_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad29f (NUMERO : 1)"
+create unique clustered index ad29f_c on ad29f (aidd29f)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad29f (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad29f' and sysobjects.type='U')
+        execute sp_dropkey primary, ad29f
+execute sp_primarykey ad29f, aidd29f
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad29f to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad29f' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad29f et 10350 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10350
+	and nom_tab = 'ad29f'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad29f non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

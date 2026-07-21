@@ -1,0 +1,213 @@
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ae05' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ae05'
+	print '*********************************'
+
+	drop table ae05
+end
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae05 (NUMERO : 1)"
+create table ae05 (
+         aide05    aide05_ty      ,
+         rcevalt   rcevalt_ty     ,
+         ridoriv   ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         rdtvddc   rdate_ty       ,
+         aze05w    aze05w_ty      ,
+         rdtvdfc   rdate_ty       ,
+         rlcgvl    rlcgvl_ty      ,
+         rlsgvl    rlsgvl_ty      ,
+         rllgvl    rllgvl_ty      ,
+         ridtin    ridtin_ty      ,
+         rcdvl     rcdvl_ty       ,
+         rnbtie    rnbtie_ty      ,
+         ridmcp    ridmcp_ty      ,
+         rnbvota   rnbvota_ty     ,
+         rmtpxe    rmtpxe_ty      ,
+         rcedeve   rcedeve_ty     ,
+         rmtnom    rmtnom_ty      ,
+         rcedevn   rcedevn_ty     ,
+         rtxnom    rtxnom_ty      ,
+         rmtnom6   rmtnom6_ty     ,
+         rcedev6   rcedev6_ty     ,
+         rcepays   rcepays_ty     ,
+         ridmvi    ridmvi_ty      ,
+         rcdsecg   rcdsecg_ty     ,
+         rcdsecp   rcdsecp_ty     ,
+         rceemet   rceemet_ty     ,
+         rlcgso    rlcgso_ty      ,
+         rcloc4    rcloc4_ty      ,
+         ridoc3    ridoc3_ty      ,
+         rdtpdtd   rdate_ty       ,
+         rdtter    rdtter_ty      ,
+         rmtter    rmtter_ty      ,
+         rdtprbt   rdtprbt_ty     ,
+         rmtprbt   rmtprbt_ty     ,
+         ridmexf   ridmex_ty      ,
+         ridmam    ridmam_ty      ,
+         rdtjou    rdate_ty       ,
+         ridmex    ridmex_ty      ,
+         rcedev    rcedev_ty      ,
+         rcimcoc   rcimcoc_ty     ,
+         aidges    aidges_ty      ,
+         aidgge    aidgge_ty      ,
+         xidutio   xiduti_ty      ,
+         xdtcreo   xdate_ty       ,
+         xdtmajo   xdate_ty       ,
+         ridtbo    ridtbo_ty      ,
+         azrisq    azrisq_ty      ,
+         ridtpo    ridtpo_ty      ,
+         ridtga    ridtga_ty      ,
+         rlstga2   rlstga2_ty     ,
+         ridtob    ridtob_ty      ,
+         rnbcfci   rnbcfci_ty     ,
+         rnbbca    rnbbca_ty      ,
+         rlsind5   rlsind5_ty     ,
+         rtxmga    rtxmga_ty      ,
+         rtxmgl    rtxmgl_ty      ,
+         rtxmax    rtxmax_ty      ,
+         rtxmin    rtxmin_ty      ,
+         rztyptx   rztyptx_ty     ,
+         bidcnc    bidcnc_ty      ,
+         ridcnv    ridcnv_ty      ,
+         rnbdecj   rnbdecj_ty     ,
+         ridtfi    ridtfi_ty      ,
+         rdtjo     rdate_ty       ,
+         rceval1   rceval1_ty     ,
+         xidceen   xidcee_ty      ,
+         rceemen   rceemen_ty     ,
+         ridorin   ridori_ty      ,
+         rdtnotc   rdate_ty       ,
+         rznotc    rznotc_ty      ,
+         rdtnotl   rdate_ty       ,
+         rznotl    rznotl_ty      ,
+         rdtnotv   rdate_ty       ,
+         rznotv    rznotv_ty      ,
+         ridval    ridval_ty      ,
+         rllsecg   rllsecg_ty     ,
+         rllsecp   rllsecp_ty     ,
+         rclse1    rclse1_ty      ,
+         rllse1    rllse1_ty      ,
+         rclse2    rclse2_ty      ,
+         rllse2    rllse2_ty      ,
+         rclse3    rclse3_ty      ,
+         rllse3    rllse3_ty      ,
+         rcese0    rcese0_ty      ,
+         rcdseu    rcdseu_ty      ,
+         rllsen    rllsen_ty      ,
+         rlcsen    rlcsen_ty      ,
+         bdt1tmb   rdtech_ty      ,
+         rce01ia   rce01ia_ty     ,
+         rllgso    rllgso_ty      ,
+         rznotp    rznotp_ty      ,
+         rdtnotp   rdate_ty       ,
+         rznotm    rznotm_ty      ,
+         rdtnotm   rdate_ty       ,
+         rznotpc   rznotpc_ty     ,
+         rdtnopc   rdate_ty       ,
+         rznotpl   rznotpl_ty     ,
+         rdtnopl   rdate_ty       ,
+         rznotmc   rznotmc_ty     ,
+         rdtnomc   rdate_ty       ,
+         rznotml   rznotml_ty     ,
+         rdtnoml   rdate_ty       ,
+         rmtffi    rmtffi_ty      ,
+         rdtffi    rdtffi_ty      ,
+         rcepaye   rcepaye_ty     ,
+         rcepayr   rcepayr_ty     ,
+         rlsrgp    rlsrgp_ty      ,
+         rnbtio    rnbtio_ty      ,
+         rmtemi    rmtemi_ty      ,
+         rgpemet   rgpemet_ty     ,
+         ridtnop   ridtno_ty      ,
+         rlltnop   rlltnop_ty     ,
+         ridtnom   ridtno_ty      ,
+         rlltnom   rlltnom_ty     ,
+         rlcpaye   rlcpaye_ty     ,
+         rllrgp    rllrgp_ty      ,
+         rtxipc    rtxipc_ty      ,
+         adtpal    adate_ty       ,
+         ridtchc   ridtch_ty      ,
+         rlltchc   rlltchc_ty     ,
+         rcdcic    rcdcic_ty      ,
+         rcdlei    rcdlei_ty      ,
+         rcdsec    rcdsec_ty      ,
+         rllsec    rllsec_ty      ,
+         blld08    blld08_ty      ,
+         bcdtie    bcdtie_ty      ,
+         blltie    blltie_ty      ,
+         rcdaif    rcdaif_ty      ,
+         rllaif    rllaif_ty      ,
+         bcdmdm    bcdmdm_ty      ,
+         rmtnome   rmtnome_ty     ,
+         xdtcrv    xdate_ty       ,
+         bcoefdg   bcoefdg_ty     ,
+         ridmka    ridmka_ty      ,
+         rcemetr   rceemet_ty     ,
+         rllgsor   rllgso_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae05 (NUMERO : 1)"
+create unique clustered index ae05_c on ae05 (aide05)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae05 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae05' and sysobjects.type='U')
+        execute sp_dropkey primary, ae05
+execute sp_primarykey ae05, aide05
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae05 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae05' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae05 et 14900 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14900
+	and nom_tab = 'ae05'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae05 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

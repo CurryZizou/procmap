@@ -1,0 +1,93 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ae35_14192.msql-arc   1.0   03 Feb 2020 15:51:48   colavoux  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+if exists (select * from systypes where name = 'rdtcoi_ty')
+exec sp_rename rdtcoi_ty, rdtcoi_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : rdtcoi_ty (NUMERO : 148)"
+if exists (select * from systypes where name = 'rdtcoi_ty')
+exec sp_droptype rdtcoi_ty
+exec sp_addtype rdtcoi_ty,'date'
+go
+
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table ae35 disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : ae35 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ae35_c')
+        drop index ae35.ae35_c 
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae35 (NUMERO : 1)"
+
+alter table ae35 modify rdtcoi rdtcoi_ty
+go
+
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ae35 enable trigger
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae35 (NUMERO : 1)"
+if not exists (select * from sysindexes where name = 'ae35_c')
+	create unique clustered index ae35_c on ae35 (aide35) with sorted_data
+go
+use ADMIN
+go
+
+if exists ( select * from sysobjects where name='ae35' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae35 et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'ae35'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae35 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

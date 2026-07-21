@@ -1,0 +1,9 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/alsr.inv   1.0   13 Apr 2011 10:38:30   gd  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'alsr_nc2')
+	drop index alsr.alsr_nc2
+go
+
+create index alsr_nc2 on alsr(aidlig)
+go

@@ -1,0 +1,100 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_apac_12055.msql-arc   1.0   22 Jun 2016 15:55:00   bolimam  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..apac en apac_sav'
+print '*********************************'
+
+exec sp_rename apac, apac_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..apac_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "apac_upd_tg" and type = "TR")
+        drop trigger apac_upd_tg
+go
+if exists (select * from sysobjects where name = "apac_ins_tg" and type = "TR")
+        drop trigger apac_ins_tg
+go
+if exists (select * from sysobjects where name = "apac_del_tg" and type = "TR")
+        drop trigger apac_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : apac (NUMERO : 1)"
+create table apac (
+         aidpac    aidpac_ty      ,
+         acitrt    acitrt_ty      ,
+         azmvt     azmvt_ty       ,
+         azmvto    azmvto_ty      ,
+         aciom     aciom_ty       ,
+         azprtc    azprtc_ty      ,
+         acismvt   acismvt_ty     ,
+         acirmvt   acirmvt_ty     ,
+         aidprt    aidprt_ty      ,
+         azmvtc    azmvtc_ty      ,
+         azmvtoc   azmvtoc_ty     ,
+         aznpmad   aznpmad_ty     ,
+         aznpmac   aznpmac_ty     ,
+         adtddt    adate_ty       ,
+         aid01ar   xid01_ty       ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : apac (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apac' and sysobjects.type='U')
+        execute sp_dropkey primary, apac
+execute sp_primarykey apac, aidpac
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on apac to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='apac' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..apac et 12055 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12055
+	and nom_tab = 'apac'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : apac non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,746 @@
+#!/bin/csh -bf
+
+##############################################
+# Modification d'une table existante
+# Renvoie :
+#  0 si modification OK
+#  1 si modification NOK
+#  2 si modification deja traitee
+#  3 si modification OK mais avec messages d'erreur
+##############################################
+
+if ( $#argv != 3 ) then
+        echo "usage : `basename $0` <rep> <serveur> <dbo>"
+        exit 1
+endif
+
+set v_rep = $1
+
+setenv DSQUERY $2
+
+set v_dbo = $3
+
+if ( ! -d ${v_rep} ) then
+        echo "ERREUR : repertoire non trouve ${v_rep}"
+        exit 1
+endif
+
+set f_ini = a_ini_acr2_7339.msql
+
+if ( ! -f ${v_rep}/${f_ini} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_ini
+	exit 1
+endif
+
+set f_cre = a_cre_acr2_7339.msql
+
+if ( ! -f ${v_rep}/${f_cre} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_cre
+	exit 1
+endif
+
+set f_rec = a_rec_acr2_7339.msql
+
+if ( ! -f ${v_rep}/${f_rec} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_rec
+	exit 1
+endif
+
+if ( `grep 'valeur par defaut' ${v_rep}/$f_rec | wc -l` != 0 ) then
+	echo "ERREUR : les valeurs par defaut doivent etre renseignees dans " ${v_rep}/$f_rec
+	exit 1
+endif
+
+echo ""
+echo "--------------- `date` DEBUT MIGRATION acr2 pour la DA 7339 sur ${DSQUERY}" 
+
+#===========================================================================================
+# l'installation de la table pour la DA a-t'elle ete deja traitee (table UTILS..xins) ?
+# renvoie :
+# 	0 = premiere fois
+# 	2 = script cre deja lance : les table_sav et table ont deja creees 
+# 	3 = script rec deja lance et bien termine : la table a deja creee et rechargee
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/verifie_install.csh 7339 acr2 MOD ADMIN
+set v_reprise = $status
+
+if ( $v_reprise == 3 ) then
+        exit 2
+endif
+
+#===========================================================================================
+# la table ADMIN..acr2 doit exister
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/existe_table.csh ADMIN acr2
+if ( $status == 1 ) then
+	echo ERREUR 
+	exit 1
+endif
+
+set f_tmp =  $PRD_TMP/a_maj_acr2_7339_$$.tmp
+if ( -f ${f_tmp} ) then
+       	rm -f  ${f_tmp}
+endif
+
+if ( $v_reprise == 0 ) then
+
+	echo "------------------ Initialisation : ${v_rep}/$f_ini" 
+	isquc -U$v_dbo  < ${v_rep}/$f_ini |& tee -a $f_tmp
+
+	set f_bcp =  $PRD_TMP/a_maj_acr2_7339_$DSQUERY.bcp
+
+	if ( ! -f ${f_bcp} && ! -f ${f_bcp}.Z ) then
+		echo "------------------ Sauvegarde par bcp de la table acr2 : $f_bcp"
+	
+		$SYBASE/bin/bcp ADMIN..acr2 out $f_bcp -n -U$ISQ_USER -P$ISQ_PASSWORD 
+
+		compress $f_bcp
+	endif
+ 
+	#===========================================================================================
+	# la table ADMIN..acr2_sav ne doit pas exister
+	#===========================================================================================
+	echo "------------------ Controles du contexte : "
+
+	$ETC_TAB/existe_table.csh ADMIN acr2_sav
+	if ( $status == 0 ) then
+		echo ERREUR 
+       		rm -f  ${f_tmp}
+		exit 1
+	endif
+
+
+#============================================================================================
+# controles specifiques : la colonne aprxto ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 aprxto
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aneoa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 aneoa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne acdmopm ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 acdmopm
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvpatv ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvpatv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexvcc ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apexvcc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvpvtv ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvpvtv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexvcl ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apexvcl
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvpatv ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvpatv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexvcc ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 anexvcc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvpvtv ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvpvtv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexvcl ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 anexvcl
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbtv ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amtvbtv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexacc ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apexacc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdetv ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amtdetv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexacl ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apexacl
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxtv ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 aprxtv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexacc ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 anexacc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvclo ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvclo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvccoa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvccoa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvcloa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvcloa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvccoa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvccoa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvcloa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvcloa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvccs ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvccs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvcls ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvcls
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvccs ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvccs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexacl ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 anexacl
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvcls ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvcls
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apeoc ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apeoc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvccsa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvccsa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aneoc ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 aneoc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexvca ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apexvca
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexvla ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apexvla
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvpats ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvpats
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexvca ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 anexvca
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvpvts ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvpvts
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexvla ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 anexvla
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvpats ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvpats
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexaca ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apexaca
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvpvts ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvpvts
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apexala ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apexala
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbts ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amtvbts
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexaca ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 anexaca
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdets ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amtdets
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxts ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 aprxts
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvpata ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvpata
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvpvta ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvpvta
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvpata ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvpata
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvpvta ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvpvta
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbta ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amtvbta
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdeta ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amtdeta
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxta ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 aprxta
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvcco ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvcco
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvclo ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvclo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvcco ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvcco
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvclsa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvclsa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvccsa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvccsa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvclsa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvclsa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvpato ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvpato
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apvpvto ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apvpvto
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvpato ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvpato
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amvpvto ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amvpvto
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbto ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amtvbto
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne anexala ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 anexala
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdeto ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 amtdeto
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne apeoa ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 apeoa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aidaci ne doit pas exister dans la table ADMIN..acr2
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN acr2 aidaci
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+
+	echo "------------------ Creation de la table : ${v_rep}/$f_cre" 
+
+	isquc -U$v_dbo  < ${v_rep}/$f_cre |& tee $f_tmp
+
+	if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+        	rm -f  ${f_tmp}
+        	exit 1
+	endif
+endif
+
+echo "------------------ Rechargement de la table : ${v_rep}/$f_rec" 
+
+isquc -U$v_dbo  < ${v_rep}/$f_rec |& tee -a $f_tmp
+
+if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+       	rm -f  ${f_tmp}
+       	exit 1
+endif
+
+echo "--------------- `date` FIN MIGRATION acr2 pour la DA 7339" 
+echo ""
+ 
+echo "penser a detruire la table ADMIN..acr2_sav"
+
+if ( `grep Msg ${f_tmp} | wc -l` != 0 ) then
+        echo "WARNING : des messages d'erreur ont ete generes"
+        rm -f ${f_tmp}
+        exit 3
+endif
+
+rm -f ${f_tmp}
+exit 0
+

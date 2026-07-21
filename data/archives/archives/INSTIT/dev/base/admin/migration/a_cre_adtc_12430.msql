@@ -1,0 +1,56 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_adtc_12430.msql-arc   1.0   24 Jan 2017 13:49:22   isbahrini  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name='adtc' and type='U')
+	drop table adtc
+go
+create table adtc
+(
+    aiddtc    char(2)    NULL,
+    atexfor   text       NULL,
+    acefor    char(30)   NULL
+)
+go
+create unique clustered index adtc_c on adtc (aiddtc)
+go
+grant all on adtc to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on adtc to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='adtc' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..adtc et 12430 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12430
+	and nom_tab = 'adtc'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : adtc non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

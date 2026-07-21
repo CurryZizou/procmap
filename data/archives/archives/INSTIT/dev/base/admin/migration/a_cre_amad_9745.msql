@@ -1,0 +1,104 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_amad_9745.msvl   1.0   12 Jul 2013 13:13:58   clx  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..amad en amad_sav'
+print '*********************************'
+
+exec sp_rename amad, amad_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..amad_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "amad_upd_tg" and type = "TR")
+        drop trigger amad_upd_tg
+go
+if exists (select * from sysobjects where name = "amad_ins_tg" and type = "TR")
+        drop trigger amad_ins_tg
+go
+if exists (select * from sysobjects where name = "amad_del_tg" and type = "TR")
+        drop trigger amad_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : bidtie_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'bidtie_ty')
+exec sp_droptype bidtie_ty
+exec sp_addtype bidtie_ty,'char(14)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amad (NUMERO : 1)"
+create table amad (
+         aidmad    aidmad_ty      ,
+         aidprt    aidprt_ty      ,
+         adtges    adate_ty       ,
+         anoges    anoges_ty      ,
+         xidsft    xidsft_ty      ,
+         xidsfte   xidsft_ty      ,
+         aidmado   aidmad_ty      ,
+         aidcma    aidcma_ty      ,
+         adtcta    adate_ty       ,
+         aznpmad   aznpmad_ty     ,
+         azromad   azromad_ty     ,
+         aidama    aidama_ty      ,
+         adtng     adate_ty       ,
+         bidtie    bidtie_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amad (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amad' and sysobjects.type='U')
+        execute sp_dropkey primary, amad
+execute sp_primarykey amad, aidmad
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amad to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amad' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amad et 9745 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9745
+	and nom_tab = 'amad'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amad non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

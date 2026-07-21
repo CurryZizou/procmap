@@ -1,0 +1,109 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acma_6508.msvl   1.0   06 Mar 2007 13:37:46   gd  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='acma' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..acma'
+	print '*********************************'
+
+	drop table acma
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : acigrea_ty (NUMERO : 18)"
+if exists (select * from systypes where name = 'acigrea_ty')
+exec sp_droptype acigrea_ty
+exec sp_addtype acigrea_ty,'char(1)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acma (NUMERO : 1)"
+create table acma (
+         aidcma    aidcma_ty      ,
+         acimsd    acimsd_ty      ,
+         acisme    acisme_ty      ,
+         aidsaf    aidsaf_ty      ,
+         acitqti   acitqti_ty     ,
+         acitpri   acitpri_ty     ,
+         aidcme1   aidcme_ty      ,
+         aidcme2   aidcme_ty      ,
+         aciprcn   aciprcn_ty     ,
+         acimvtv   acimvtv_ty     ,
+         acirpo    acirpo_ty      ,
+         acibr     acibr_ty       ,
+         anovent   anovent_ty     ,
+         aciecr    aciecr_ty      ,
+         acigcpt   acigcpt_ty     ,
+         acigdep   acigdep_ty     ,
+         acigtre   acigtre_ty     ,
+         aidcqm    aidcqm_ty      ,
+         acigrea   acigrea_ty     ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acma (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'acma_c')
+    drop index acma.acma_c
+create unique clustered index acma_c on acma (aidcma)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acma (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acma' and sysobjects.type='U')
+        execute sp_dropkey primary, acma
+execute sp_primarykey acma, aidcma
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acma to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acma' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acma et 6508 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6508
+	and nom_tab = 'acma'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acma non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

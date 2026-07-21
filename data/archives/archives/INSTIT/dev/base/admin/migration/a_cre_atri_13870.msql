@@ -1,0 +1,337 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_atri_13870.msql-arc   1.0   21 Jun 2019 17:31:44   mothabet  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidtri_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidtri_ty')
+exec sp_droptype aidtri_ty
+exec sp_addtype aidtri_ty,'char(17)'
+go
+print "*** DATATYPE : asucr_ty (NUMERO : 22)"
+if exists (select * from systypes where name = 'asucr_ty')
+exec sp_droptype asucr_ty
+exec sp_addtype asucr_ty,'money'
+go
+print "*** DATATYPE : adecr_ty (NUMERO : 25)"
+if exists (select * from systypes where name = 'adecr_ty')
+exec sp_droptype adecr_ty
+exec sp_addtype adecr_ty,'money'
+go
+print "*** DATATYPE : acach_ty (NUMERO : 26)"
+if exists (select * from systypes where name = 'acach_ty')
+exec sp_droptype acach_ty
+exec sp_addtype acach_ty,'money'
+go
+print "*** DATATYPE : acven_ty (NUMERO : 27)"
+if exists (select * from systypes where name = 'acven_ty')
+exec sp_droptype acven_ty
+exec sp_addtype acven_ty,'money'
+go
+print "*** DATATYPE : acper_ty (NUMERO : 28)"
+if exists (select * from systypes where name = 'acper_ty')
+exec sp_droptype acper_ty
+exec sp_addtype acper_ty,'money'
+go
+print "*** DATATYPE : amtied_ty (NUMERO : 29)"
+if exists (select * from systypes where name = 'amtied_ty')
+exec sp_droptype amtied_ty
+exec sp_addtype amtied_ty,'money'
+go
+print "*** DATATYPE : asuce_ty (NUMERO : 30)"
+if exists (select * from systypes where name = 'asuce_ty')
+exec sp_droptype asuce_ty
+exec sp_addtype asuce_ty,'money'
+go
+print "*** DATATYPE : asucecr_ty (NUMERO : 31)"
+if exists (select * from systypes where name = 'asucecr_ty')
+exec sp_droptype asucecr_ty
+exec sp_addtype asucecr_ty,'money'
+go
+print "*** DATATYPE : adece_ty (NUMERO : 32)"
+if exists (select * from systypes where name = 'adece_ty')
+exec sp_droptype adece_ty
+exec sp_addtype adece_ty,'money'
+go
+print "*** DATATYPE : adececr_ty (NUMERO : 32)"
+if exists (select * from systypes where name = 'adececr_ty')
+exec sp_droptype adececr_ty
+exec sp_addtype adececr_ty,'money'
+go
+print "*** DATATYPE : amtswip_ty (NUMERO : 35)"
+if exists (select * from systypes where name = 'amtswip_ty')
+exec sp_droptype amtswip_ty
+exec sp_addtype amtswip_ty,'money'
+go
+print "*** DATATYPE : amtswir_ty (NUMERO : 36)"
+if exists (select * from systypes where name = 'amtswir_ty')
+exec sp_droptype amtswir_ty
+exec sp_addtype amtswir_ty,'money'
+go
+print "*** DATATYPE : amtswas_ty (NUMERO : 37)"
+if exists (select * from systypes where name = 'amtswas_ty')
+exec sp_droptype amtswas_ty
+exec sp_addtype amtswas_ty,'money'
+go
+print "*** DATATYPE : amtswre_ty (NUMERO : 38)"
+if exists (select * from systypes where name = 'amtswre_ty')
+exec sp_droptype amtswre_ty
+exec sp_addtype amtswre_ty,'money'
+go
+print "*** DATATYPE : amtswrd_ty (NUMERO : 39)"
+if exists (select * from systypes where name = 'amtswrd_ty')
+exec sp_droptype amtswrd_ty
+exec sp_addtype amtswrd_ty,'money'
+go
+print "*** DATATYPE : amtswcp_ty (NUMERO : 40)"
+if exists (select * from systypes where name = 'amtswcp_ty')
+exec sp_droptype amtswcp_ty
+exec sp_addtype amtswcp_ty,'money'
+go
+print "*** DATATYPE : accn1_ty (NUMERO : 41)"
+if exists (select * from systypes where name = 'accn1_ty')
+exec sp_droptype accn1_ty
+exec sp_addtype accn1_ty,'money'
+go
+print "*** DATATYPE : asun1_ty (NUMERO : 42)"
+if exists (select * from systypes where name = 'asun1_ty')
+exec sp_droptype asun1_ty
+exec sp_addtype asun1_ty,'money'
+go
+print "*** DATATYPE : adfinn1_ty (NUMERO : 43)"
+if exists (select * from systypes where name = 'adfinn1_ty')
+exec sp_droptype adfinn1_ty
+exec sp_addtype adfinn1_ty,'money'
+go
+print "*** DATATYPE : asucrn1_ty (NUMERO : 44)"
+if exists (select * from systypes where name = 'asucrn1_ty')
+exec sp_droptype asucrn1_ty
+exec sp_addtype asucrn1_ty,'money'
+go
+print "*** DATATYPE : aden1_ty (NUMERO : 45)"
+if exists (select * from systypes where name = 'aden1_ty')
+exec sp_droptype aden1_ty
+exec sp_addtype aden1_ty,'money'
+go
+print "*** DATATYPE : adecrn1_ty (NUMERO : 47)"
+if exists (select * from systypes where name = 'adecrn1_ty')
+exec sp_droptype adecrn1_ty
+exec sp_addtype adecrn1_ty,'money'
+go
+print "*** DATATYPE : acpern1_ty (NUMERO : 48)"
+if exists (select * from systypes where name = 'acpern1_ty')
+exec sp_droptype acpern1_ty
+exec sp_addtype acpern1_ty,'money'
+go
+print "*** DATATYPE : amtidn1_ty (NUMERO : 49)"
+if exists (select * from systypes where name = 'amtidn1_ty')
+exec sp_droptype amtidn1_ty
+exec sp_addtype amtidn1_ty,'money'
+go
+print "*** DATATYPE : amtipn1_ty (NUMERO : 50)"
+if exists (select * from systypes where name = 'amtipn1_ty')
+exec sp_droptype amtipn1_ty
+exec sp_addtype amtipn1_ty,'money'
+go
+print "*** DATATYPE : amtirn1_ty (NUMERO : 51)"
+if exists (select * from systypes where name = 'amtirn1_ty')
+exec sp_droptype amtirn1_ty
+exec sp_addtype amtirn1_ty,'money'
+go
+print "*** DATATYPE : amtasn1_ty (NUMERO : 52)"
+if exists (select * from systypes where name = 'amtasn1_ty')
+exec sp_droptype amtasn1_ty
+exec sp_addtype amtasn1_ty,'money'
+go
+print "*** DATATYPE : amtren1_ty (NUMERO : 53)"
+if exists (select * from systypes where name = 'amtren1_ty')
+exec sp_droptype amtren1_ty
+exec sp_addtype amtren1_ty,'money'
+go
+print "*** DATATYPE : amtrdn1_ty (NUMERO : 54)"
+if exists (select * from systypes where name = 'amtrdn1_ty')
+exec sp_droptype amtrdn1_ty
+exec sp_addtype amtrdn1_ty,'money'
+go
+print "*** DATATYPE : amtcpn1_ty (NUMERO : 55)"
+if exists (select * from systypes where name = 'amtcpn1_ty')
+exec sp_droptype amtcpn1_ty
+exec sp_addtype amtcpn1_ty,'money'
+go
+print "*** DATATYPE : amtres_ty (NUMERO : 56)"
+if exists (select * from systypes where name = 'amtres_ty')
+exec sp_droptype amtres_ty
+exec sp_addtype amtres_ty,'money'
+go
+print "*** DATATYPE : atxtrc_ty (NUMERO : 58)"
+if exists (select * from systypes where name = 'atxtrc_ty')
+exec sp_droptype atxtrc_ty
+exec sp_addtype atxtrc_ty,'float'
+go
+print "*** DATATYPE : atxtri_ty (NUMERO : 59)"
+if exists (select * from systypes where name = 'atxtri_ty')
+exec sp_droptype atxtri_ty
+exec sp_addtype atxtri_ty,'float'
+go
+print "*** DATATYPE : btxvarv_ty (NUMERO : 60)"
+if exists (select * from systypes where name = 'btxvarv_ty')
+exec sp_droptype btxvarv_ty
+exec sp_addtype btxvarv_ty,'float'
+go
+print "*** DATATYPE : btxsw_ty (NUMERO : 61)"
+if exists (select * from systypes where name = 'btxsw_ty')
+exec sp_droptype btxsw_ty
+exec sp_addtype btxsw_ty,'float'
+go
+print "*** DATATYPE : atxecar_ty (NUMERO : 64)"
+if exists (select * from systypes where name = 'atxecar_ty')
+exec sp_droptype atxecar_ty
+exec sp_addtype atxecar_ty,'float'
+go
+print "*** DATATYPE : btxvar_ty (NUMERO : 67)"
+if exists (select * from systypes where name = 'btxvar_ty')
+exec sp_droptype btxvar_ty
+exec sp_addtype btxvar_ty,'float'
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : atri (NUMERO : 1)"
+create table atri (
+         aidtri    aidtri_ty      ,
+         adtclo    adate_ty       ,
+         aidtcn    aidtcn_ty      ,
+         aidprt    aidprt_ty      ,
+         ridval    ridval_ty      ,
+         acetcn    acetcn_ty      ,
+         allprt    allprt_ty      ,
+         aidlot    aidlot_ty      ,
+         alllot    alllot_ty      ,
+         xidcev    xidcev_ty      ,
+         rceval    rceval_ty      ,
+         rllgvl    rllgvl_ty      ,
+         ridori    ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         ridtin    ridtin_ty      ,
+         rlctin    rlctin_ty      ,
+         adtng     adate_ty       ,
+         aidcma    aidcma_ty      ,
+         aqtc      aqtc_ty        ,
+         acc       acc_ty         ,
+         asu       asu_ty         ,
+         adfin     adfin_ty       ,
+         asucr     asucr_ty       ,
+         ade       ade_ty         ,
+         adfi      adfi_ty        ,
+         adecr     adecr_ty       ,
+         acach     acach_ty       ,
+         acven     acven_ty       ,
+         acper     acper_ty       ,
+         amtied    amtied_ty      ,
+         asuce     asuce_ty       ,
+         asucecr   asucecr_ty     ,
+         adece     adece_ty       ,
+         adececr   adececr_ty     ,
+         bcecmo    bcecmo_ty      ,
+         blctcr    blctcr_ty      ,
+         amtswip   amtswip_ty     ,
+         amtswir   amtswir_ty     ,
+         amtswas   amtswas_ty     ,
+         amtswre   amtswre_ty     ,
+         amtswrd   amtswrd_ty     ,
+         amtswcp   amtswcp_ty     ,
+         accn1     accn1_ty       ,
+         asun1     asun1_ty       ,
+         adfinn1   adfinn1_ty     ,
+         asucrn1   asucrn1_ty     ,
+         aden1     aden1_ty       ,
+         adfin1    adfin1_ty      ,
+         adecrn1   adecrn1_ty     ,
+         acpern1   acpern1_ty     ,
+         amtidn1   amtidn1_ty     ,
+         amtipn1   amtipn1_ty     ,
+         amtirn1   amtirn1_ty     ,
+         amtasn1   amtasn1_ty     ,
+         amtren1   amtren1_ty     ,
+         amtrdn1   amtrdn1_ty     ,
+         amtcpn1   amtcpn1_ty     ,
+         amtres    amtres_ty      ,
+         aprxact   aprxact_ty     ,
+         atxtrc    atxtrc_ty      ,
+         atxtri    atxtri_ty      ,
+         btxvarv   btxvarv_ty     ,
+         btxsw     btxsw_ty       ,
+         atxsem    atxsem_ty      ,
+         atxsei    atxsei_ty      ,
+         atxecar   atxecar_ty     ,
+         xllcom    xllcom_ty      ,
+         ridttx    ridttx_ty      ,
+         btxvar    btxvar_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : atri (NUMERO : 1)"
+create unique clustered index atri_c on atri (aidtri)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : atri (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atri' and sysobjects.type='U')
+        execute sp_dropkey primary, atri
+execute sp_primarykey atri, aidtri
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on atri to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='atri' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..atri et 13870 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13870
+	and nom_tab = 'atri'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : atri non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

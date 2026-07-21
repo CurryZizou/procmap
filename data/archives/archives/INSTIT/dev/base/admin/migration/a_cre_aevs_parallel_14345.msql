@@ -1,0 +1,79 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aevs_parallel_14345.msql-arc   1.0   18 Sep 2020 10:57:40   sallorente  $ */
+use ADMIN
+go
+
+if exists (select * from sysobjects where name="aevs") and exists (select * from sysobjects where name="aevs_sav")
+	drop table aevs_sav
+
+exec sp_rename aevs, aevs_sav
+go
+
+create table aevs (
+         aidevs    aidevs_ty      ,
+         aidmad    aidmad_ty      ,
+         aidmado   aidmad_ty      ,
+         aidsli1   aidsli_ty      ,
+         aqtca     aqtca_ty       ,
+         aqtcv     aqtcv_ty       ,
+         aprc      aprc_ty        ,
+         apvcc     apvcc_ty       ,
+         apvcl     apvcl_ty       ,
+         amvcc     amvcc_ty       ,
+         amvcl     amvcl_ty       ,
+         apvccti   apvccti_ty     ,
+         apvclti   apvclti_ty     ,
+         amvccti   amvccti_ty     ,
+         amvclti   amvclti_ty     ,
+         aprxa     aprxa_ty       ,
+         aprxv     aprxv_ty       ,
+         aqtcves   aqtcves_ty     ,
+         aqtcved   aqtcved_ty     ,
+         aqtcven   aqtcven_ty     ,
+         aprxvp    aprxvp_ty      ,
+         apreca    apreca_ty      ,
+         aprecv    aprecv_ty      ,
+         asuc      asuc_ty        ,
+         adec      adec_ty        ,
+         accc92    accc92_ty      ,
+         arcdotc   arcdotc_ty     ,
+         arcprec   arcprec_ty     ,
+         adfic     adfic_ty       ,
+         adfinc    adfinc_ty      ,
+         aqtcan    aqtcan_ty      ,
+         aqtcvn    aqtcvn_ty      ,
+         aprcn     aprcn_ty       ,
+         apvccn    apvccn_ty      ,
+         apvcln    apvcln_ty      ,
+         amvccn    amvccn_ty      ,
+         amvcln    amvcln_ty      ,
+         apvcctn   apvcctn_ty     ,
+         apvcltn   apvcltn_ty     ,
+         amvcctn   amvcctn_ty     ,
+         amvcltn   amvcltn_ty     ,
+         aprxan    aprxan_ty      ,
+         aprxvn    aprxvn_ty      ,
+         aqtcvsn   aqtcvsn_ty     ,
+         aqtcvdn   aqtcvdn_ty     ,
+         aqtcvnn   aqtcvnn_ty     ,
+         aprxvpn   aprxvpn_ty     ,
+         aprecan   aprecan_ty     ,
+         aprecvn   aprecvn_ty     ,
+         asucn     asucn_ty       ,
+         adecn     adecn_ty       ,
+         accc92n   accc92n_ty     ,
+         arcdotn   arcdotn_ty     ,
+         arcpren   arcpren_ty     ,
+         adficn    adficn_ty      ,
+         adfincn   adfincn_ty     ,
+         timestamp                )
+go
+
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevs' and sysobjects.type='U')
+        execute sp_dropkey primary, aevs
+execute sp_primarykey aevs, aidevs
+go
+
+grant select on aevs to public
+go
+

@@ -1,0 +1,103 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_apst_14865.msql-arc   1.7   13 Apr 2021 15:33:48   mojardak  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidpst_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidpst_ty')
+exec sp_droptype aidpst_ty
+exec sp_addtype aidpst_ty,'char(8)'
+go
+print "*** DATATYPE : annfor_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'annfor_ty')
+exec sp_droptype annfor_ty
+exec sp_addtype annfor_ty,'smallint'
+go
+print "*** DATATYPE : atxpst_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'atxpst_ty')
+exec sp_droptype atxpst_ty
+exec sp_addtype atxpst_ty,'float'
+go
+print "*** DATATYPE : aidpsc_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'aidpsc_ty')
+exec sp_droptype aidpsc_ty
+exec sp_addtype aidpsc_ty,'int'
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : apst (NUMERO : 1)"
+create table apst (
+         aidpst    aidpst_ty      ,
+         aidpsc    aidpsc_ty      ,
+         ridind    ridind_ty      ,
+         annfor    annfor_ty      ,
+         atxpst    atxpst_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : apst (NUMERO : 1)"
+create unique clustered index apst_c on apst (aidpst)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : apst (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apst' and sysobjects.type='U')
+        execute sp_dropkey primary, apst
+execute sp_primarykey apst, aidpst
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on apst to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='apst' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..apst et 14865 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14865
+	and nom_tab = 'apst'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : apst non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

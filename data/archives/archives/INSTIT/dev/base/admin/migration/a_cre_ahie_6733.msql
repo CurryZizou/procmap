@@ -1,0 +1,108 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ahie_6733.msvl   1.1   14 Aug 2007 13:52:36   sl  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidhie_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidhie_ty')
+exec sp_droptype aidhie_ty
+exec sp_addtype aidhie_ty,'char(11)'
+go
+print "*** DATATYPE : acdhi0_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'acdhi0_ty')
+exec sp_droptype acdhi0_ty
+exec sp_addtype acdhi0_ty,'char(10)'
+go
+print "*** DATATYPE : acdhi1_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'acdhi1_ty')
+exec sp_droptype acdhi1_ty
+exec sp_addtype acdhi1_ty,'char(10)'
+go
+print "*** DATATYPE : acdhi2_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'acdhi2_ty')
+exec sp_droptype acdhi2_ty
+exec sp_addtype acdhi2_ty,'char(10)'
+go
+print "*** DATATYPE : acdhi3_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'acdhi3_ty')
+exec sp_droptype acdhi3_ty
+exec sp_addtype acdhi3_ty,'char(10)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ahie (NUMERO : 1)"
+create table ahie (
+         aidhie    aidhie_ty      ,
+         acdhi0    acdhi0_ty      ,
+         acdhi1    acdhi1_ty      ,
+         acdhi2    acdhi2_ty      ,
+         acdhi3    acdhi3_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ahie (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'ahie_c')
+    drop index ahie.ahie_c
+create unique clustered index ahie_c on ahie (aidhie)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ahie (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahie' and sysobjects.type='U')
+        execute sp_dropkey primary, ahie
+execute sp_primarykey ahie, aidhie
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant all on ahie to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ahie' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ahie et 6733 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6733
+	and nom_tab = 'ahie'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ahie non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

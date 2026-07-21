@@ -1,0 +1,83 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_affvh_12607.msql-arc   1.0   18 Apr 2017 11:44:44   isbahrini  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..affvh en affvh_sav'
+print '*********************************'
+
+exec sp_rename affvh, affvh_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..affvh_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "affvh_upd_tg" and type = "TR")
+        drop trigger affvh_upd_tg
+go
+if exists (select * from sysobjects where name = "affvh_ins_tg" and type = "TR")
+        drop trigger affvh_ins_tg
+go
+if exists (select * from sysobjects where name = "affvh_del_tg" and type = "TR")
+        drop trigger affvh_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name= 'affvh' and type = 'U')
+        drop table affvh
+go
+
+create table affvh     
+(
+        adttrt smalldatetime  null,     /* DATE DE TRAITEMENT                */
+        acdtrt char(5)        null,     /* TYPE DE TRAITEMENT                */
+        acdrep char(15)       null,     /* COMPTE RENDU OU REJET             */
+        aidlot  char(7)       null,     /* LOT DE PORTEFEUILLE               */
+        adtdeb  smalldatetime null,     /* DATE DE DEBUT DE PERIODE          */
+        adtfin  smalldatetime null,     /* DATE DE FIN DE PERIODE            */
+        anbpok  int           null,     /* NB PTF OK                         */
+        anbpko  int           null,     /* NB PTF KO                         */
+        amtpcvt float         null,     /*POURCENTAGE PTF VALORISES DATE TRT */
+        amtpcvp float         null      /*POURCENTAGE PTF VALORISES PERIODE  */
+)
+go
+grant all on affvh to PUBLIC
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on affvh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='affvh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..affvh et 12607 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12607
+	and nom_tab = 'affvh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : affvh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

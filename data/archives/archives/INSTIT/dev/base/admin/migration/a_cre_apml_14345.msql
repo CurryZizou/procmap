@@ -1,0 +1,102 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_apml_14345.msql-arc   1.1   07 Jul 2020 15:26:44   mojardak  $ */
+use ADMIN
+go
+print "*******************"
+print "DISABLE TRIGGER"
+print "*******************"
+
+alter table apml disable trigger
+go
+
+print "*******************"
+print "DROP INDEX"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'apml_c')
+        drop index apml.apml_c
+go
+
+if exists (select * from sysindexes where name = 'apml_nc1')
+        drop index apml.apml_nc1
+go
+
+if exists (select * from sysindexes where name = 'apml_nc2')
+        drop index apml.apml_nc2
+go
+
+if exists (select * from sysindexes where name = 'apml_nc3')
+        drop index apml.apml_nc3
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+alter table apml
+modify aqtcavb aqtcavb_ty, aqtcvvb aqtcvvb_ty
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : apml (NUMERO : 1)"
+create unique clustered index apml_c on apml (aidpml) with sorted_data
+go
+
+create unique index apml_nc1 on apml (azidpml)
+go
+
+create unique index apml_nc2 on apml (aidlig,adtvam)
+go
+
+create index apml_nc3 on apml (aidmad)
+go
+print "*******************"
+print "ENABLE TRIGGER"
+print "*******************"
+use ADMIN
+go
+alter table apml enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on apml to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='apml' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..apml et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'apml'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : apml non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

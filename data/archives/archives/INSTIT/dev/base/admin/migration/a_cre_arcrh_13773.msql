@@ -1,0 +1,90 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arcrh_13773.msql-arc   1.1   18 Jun 2019 11:06:48   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists ( select 1 from ADMIN..sysobjects where type ="U" and name = "arcrh")
+drop table arcrh
+go
+create table arcrh (
+adtclo		smalldatetime	null,	/*	date de cloture 				*/
+aidprt          char(7)         null,	/*	Code portefeuille				*/
+ridval		int   	 	null,	/*	code interne valeur				*/
+xidcev		char(1)		null,	/*      code externe type valeur			*/
+rceval          char(15)        null,	/*	Code Valeur					*/
+ridori          char(1)         null,	/*	origine valeur					*/
+rcepla          char(5)         null,	/*	Place de cotation				*/
+rllgvl          varchar(32)     null,	/*	Libellé long de la valeur			*/
+rcevalr         char(15)        null,	/*	code valeur de référence CHORUS			*/
+ridorir         char(1)         null,	/*	Origine valeur de référence CHORUS		*/
+rceplar         char(5)         null,	/*	Place de coatation de valeur de référence	*/
+rllgvlr         varchar(32)     null,	/*	Libellé long de la valeur référence		*/
+atxch           float           null,	/*	Cours ou taux Chorus				*/
+atxom           float           null,	/*	Cours ou taux Omega				*/
+ecartcrs        float           null,	/*	Ecart de cours					*/
+rdtcrscho       smalldatetime   null,	/*	Date de cours Chorus				*/
+rdtcrsom        smalldatetime   null,	/*	Date de cours Omega				*/
+ecartdat        int             null,	/*	Ecart des dates					*/
+allcom          varchar(200)    null,	/*	Commentaire					*/
+aidoco          char(2)         null,	/*	Origine du cours				*/
+ridtcu          tinyint         null,	/*	CD TYPE DE COURS				*/
+ridmex          tinyint         null,	/*	MODE EXPRESSION COURS				*/
+rlcmex          varchar(18)     null,	/*	LIB LG MODE EXPRESSION				*/
+rlctin          varchar(18)     null,	/*	libellé type d'instruments			*/
+allprt          varchar(30)     null,	/*	Libellé de portefeuille				*/
+filler          char(20)        null,	/*	nom de zone à définir				*/
+rdtpal          smalldatetime   null,	/*	date palier					*/
+aidtrp          char(2)         null,	/*	type de ligne					*/
+acdfor          char(1)         null,	/*	FORCAGE DATE					*/
+acdfinm         char(2)         null,	/*	FIN DE MOIS					*/
+azromad         char(60)        null,	/*	Ref client					*/
+statrapcr       char(5)         null,	/*	FLAG KO/OK 					*/
+aidlot		char(7)		null,	/*	Lot portefeuille associe			*/
+acetcn          char(32)        null,	/*	Type de controle				*/
+anucycl		tinyint 	null,	/*	Num cycle					*/
+anuwfc		tinyint		null 	/*	Num workflow					*/
+)
+go
+grant all on arcrh to public
+go
+create index arcrh_nc_01 on arcrh (adtclo,aidprt,ridval)
+go
+create index arcrh_nc_02 on arcrh (adtclo, aidlot)
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arcrh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arcrh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arcrh et 13773 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13773
+	and nom_tab = 'arcrh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arcrh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

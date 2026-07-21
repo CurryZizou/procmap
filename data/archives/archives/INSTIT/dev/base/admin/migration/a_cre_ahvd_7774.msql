@@ -1,0 +1,102 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ahvd_7774.msvl   1.0   28 Jul 2009 10:36:58   emc  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ahvd en ahvd_sav'
+print '*********************************'
+
+exec sp_rename ahvd, ahvd_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ahvd_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ahvd_upd_tg" and type = "TR")
+        drop trigger ahvd_upd_tg
+go
+if exists (select * from sysobjects where name = "ahvd_ins_tg" and type = "TR")
+        drop trigger ahvd_ins_tg
+go
+if exists (select * from sysobjects where name = "ahvd_del_tg" and type = "TR")
+        drop trigger ahvd_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amtdixz_ty (NUMERO : 9)"
+exec sp_addtype amtdixz_ty,'money'
+go
+print "*** DATATYPE : amtdixr_ty (NUMERO : 8)"
+exec sp_addtype amtdixr_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ahvd (NUMERO : 1)"
+create table ahvd (
+         aidhvd    aidhvd_ty      ,
+         aidprt    aidprt_ty      ,
+         adtvl     adate_ty       ,
+         riddevz   riddev_ty      ,
+         azidhvd   azidhvd_ty     ,
+         amtdisr   amtdisr_ty     ,
+         amtdisz   amtdisz_ty     ,
+         amtdixr   amtdixr_ty     ,
+         amtdixz   amtdixz_ty     ,
+         ridplat   ridpla_ty      ,
+         ridtcu    ridtcu_ty      ,
+         ridorit   ridori_ty      ,
+         adtcha    adate_ty       ,
+         rmtcou    rmtcou_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ahvd (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahvd' and sysobjects.type='U')
+        execute sp_dropkey primary, ahvd
+execute sp_primarykey ahvd, aidhvd
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ahvd to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ahvd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ahvd et 7774 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7774
+	and nom_tab = 'ahvd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ahvd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

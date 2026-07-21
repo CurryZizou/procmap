@@ -1,0 +1,39 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/utils/src/xmaj_err.srv   1.0   01/27/98 11:29:24   opvcs  $ ***/ 
+use UTILS
+go
+use UTILS
+go
+if exists (select * from sysobjects where name = 'xmaj_err' and type = 'P')
+drop proc xmaj_err
+go
+create proc xmaj_err
+    @status int = 0,
+    @mode char(3) = '',
+    @tab1  char(5) = '',
+    @col1  char(7) = '',
+    @val char(60) = '',
+    @tab2  char(5) = '',
+    @col2  char(7) = '' 
+as
+declare @xiduti char(5),
+        @xidmsg char(5),
+        @xlgmsg char(60),
+        @xidclg char(3),
+        @nomsg int,
+        @msg char(159)
+select @nomsg = @status + 21000
+select @xidmsg = convert(char(5), @nomsg)
+select @xiduti = suser_name()
+select @xidclg = xidclg from UTILS..xuti where xiduti=@xiduti
+if @@rowcount = 0 select @xidclg = xidclg from UTILS..xetb
+select @xlgmsg = xlgmsg from UTILS..xmsgm
+    where xidmsgm = @xidclg + @xidmsg
+if @@rowcount = 0
+select @xlgmsg = xlgmsg from UTILS..xmsgm
+    where xidmsgm = @xidclg + "25000"
+select @msg = @xiduti + '*' + @xlgmsg + '*' + @mode + '*'
+            + @tab1 + '*' + @col1 + '*' + @val + '*' + @tab2 + '*' + @col2
+raiserror @nomsg "%1!",@msg
+return
+go
+/******************************************************************/

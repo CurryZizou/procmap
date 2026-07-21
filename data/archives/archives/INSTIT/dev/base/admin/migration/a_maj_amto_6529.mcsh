@@ -1,0 +1,301 @@
+#!/bin/csh -bf
+
+##############################################
+# Modification d'une table existante
+# Renvoie :
+#  0 si modification OK
+#  1 si modification NOK
+#  2 si modification deja traitee
+#  3 si modification OK mais avec messages d'erreur
+##############################################
+
+if ( $#argv != 3 ) then
+        echo "usage : `basename $0` <rep> <serveur> <dbo>"
+        exit 1
+endif
+
+set v_rep = $1
+
+setenv DSQUERY $2
+
+set v_dbo = $3
+
+if ( ! -d ${v_rep} ) then
+        echo "ERREUR : repertoire non trouve ${v_rep}"
+        exit 1
+endif
+
+set f_ini = a_ini_amto_6529.msql
+
+if ( ! -f ${v_rep}/${f_ini} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_ini
+	exit 1
+endif
+
+set f_cre = a_cre_amto_6529.msql
+
+if ( ! -f ${v_rep}/${f_cre} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_cre
+	exit 1
+endif
+
+set f_rec = a_rec_amto_6529.msql
+
+if ( ! -f ${v_rep}/${f_rec} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_rec
+	exit 1
+endif
+
+if ( `grep 'valeur par defaut' ${v_rep}/$f_rec | wc -l` != 0 ) then
+	echo "ERREUR : les valeurs par defaut doivent etre renseignees dans " ${v_rep}/$f_rec
+	exit 1
+endif
+
+echo ""
+echo "--------------- `date` DEBUT MIGRATION amto pour la DA 6529 sur ${DSQUERY}" 
+
+#===========================================================================================
+# l'installation de la table pour la DA a-t'elle ete deja traitee (table UTILS..xins) ?
+# renvoie :
+# 	0 = ok
+# 	1 = creation ok
+# 	2 = creation table et table_sav ok
+# 	3 = creation et rechargement ok
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/verifie_install.csh 6529 amto MOD ADMIN
+set v_reprise = $status
+
+if ( $v_reprise == 3 ) then
+        exit 2
+endif
+
+#===========================================================================================
+# la table amto doit exister
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/existe_table.csh ADMIN amto
+if ( $status == 1 ) then
+	echo ERREUR 
+	exit 1
+endif
+
+set f_tmp =  $PRD_TMP/a_maj_amto_6529_$$.tmp
+if ( -f ${f_tmp} ) then
+       	rm -f  ${f_tmp}
+endif
+
+if ( $v_reprise == 0 ) then
+
+	echo "------------------ Initialisation : ${v_rep}/$f_ini" 
+	isquc -U$v_dbo  < ${v_rep}/$f_ini |& tee -a $f_tmp
+
+	#===========================================================================================
+	# la table amto_sav ne doit pas exister
+	#===========================================================================================
+	echo "------------------ Controles du contexte : "
+
+	$ETC_TAB/existe_table.csh ADMIN amto_sav
+	if ( $status == 0 ) then
+		echo ERREUR 
+       		rm -f  ${f_tmp}
+		exit 1
+	endif
+
+	echo "------------------ Creation et alimentation de la table amto_sav"
+
+	$ETC_TAB/prepare_table_sav.csh 6529 ADMIN amto
+	if ( $status != 0 ) then
+		echo ERREUR
+		exit 1
+	endif
+endif
+
+set f_bcp =  $PRD_TMP/a_maj_amto_6529_$DSQUERY.bcp
+
+if ( ! -f ${f_bcp} && ! -f ${f_bcp}.Z ) then
+	echo "------------------ Sauvegarde par bcp de la table amto : $f_bcp"
+
+	$SYBASE/bin/bcp ADMIN..amto out $f_bcp -n -U$ISQ_USER -P$ISQ_PASSWORD 
+
+	compress $f_bcp
+endif
+ 
+if ( $v_reprise < 2 ) then
+
+	#===========================================================================================
+	# les nouvelles colonnes ne doivent pas etre definies dans la table amto
+	# les types ne doivent pas avoir ete modifies
+	#===========================================================================================
+
+	echo "------------------ Controles du contexte : "
+
+echo
+$ETC_TAB/existe_col.csh ADMIN amto amsprcc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto adsng
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsar
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto rcedev1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsac
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto rcedev2
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto atsdev1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto risintb
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto atsdev2
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto adsval
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsregr
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsregc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsnrr
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsnrc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amschar
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amschac
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amspror
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsproc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amspvr
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amspvc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsmvr
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsmvc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amschcr
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amschcc
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto amsprcr
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+$ETC_TAB/existe_col.csh ADMIN amto aisind
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+
+	echo "------------------ Creation de la table : ${v_rep}/$f_cre" 
+
+	isquc -U$v_dbo  < ${v_rep}/$f_cre |& tee $f_tmp
+
+	if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+        	rm -f  ${f_tmp}
+        	exit 1
+	endif
+endif
+
+echo "------------------ Rechargement de la table : ${v_rep}/$f_rec" 
+
+isquc -U$v_dbo  < ${v_rep}/$f_rec |& tee -a $f_tmp
+
+if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+       	rm -f  ${f_tmp}
+       	exit 1
+endif
+
+echo "--------------- `date` FIN MIGRATION amto pour la DA 6529" 
+echo ""
+ 
+echo "penser a detruire la table ADMIN..amto_sav"
+
+if ( `grep Msg ${f_tmp} | wc -l` != 0 ) then
+        echo "WARNING : des messages d'erreur ont ete generes"
+        rm -f ${f_tmp}
+        exit 3
+endif
+
+rm -f ${f_tmp}
+exit 0
+

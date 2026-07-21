@@ -1,0 +1,88 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_amap_14345.msql-arc   1.1   07 Jul 2020 15:27:30   mojardak  $ */
+use ADMIN
+go
+
+
+print "*******************"
+print "DESACTIVATION TRIGGER"
+print "*******************"
+alter table amap disable trigger
+go
+print "*******************"
+print "SUPPRESSION INDEX"
+print "*******************"
+print "*** INDEX : amap (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'amap_c')
+        drop index amap.amap_c
+go
+if exists (select * from sysindexes where name = 'amap_nc1')
+        drop index amap.amap_nc1
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table amap modify aqtc aqtc_ty
+go 
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amap (NUMERO : 1)"
+create unique clustered index amap_c on amap (aidmap) with sorted_data
+go
+print "*******************"
+print "CREATE INDEX BIS"
+print "*******************"
+/*** 0 *** PVCS :  $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_amap_14345.msql-arc   1.1   07 Jul 2020 15:27:30   mojardak  $ ***/ 
+use ADMIN
+go
+go
+
+create index amap_nc1 on amap (aidlig)
+go
+
+print "*******************"
+print "ACTIVATION TRIGGER"
+print "*******************"
+alter table amap enable trigger
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amap to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amap' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amap et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'amap'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amap non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

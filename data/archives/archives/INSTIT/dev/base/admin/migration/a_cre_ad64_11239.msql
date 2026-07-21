@@ -1,0 +1,83 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+if exists (select 1 from sysobjects where id = object_id('ad64') and type = 'U')
+        drop table ad64
+go
+
+/*** 0 ********************************************************************/
+/*** 0 *** PRODUIT  : CHORUS                                              */
+/*** 0 *** FONCTION : TABLE DETAIL FORMAT TRANSPARISATION SUITE           */
+/*** 0 *** PROGRAMME: ad64.tpe                                            */
+/*** 0 *** CREATION : DA 11239                                            */
+/*** 0 ********************************************************************/
+
+/* REMARQUE: la table ad64 ne contient pas de colonne aidd64              */
+/* car il faut qu'il y ait une isostructure avec la table M_TRANSPA_PILO  */
+
+create table ad64
+(	
+    aidhif   int             not null,   /* CI NUMERO INFOCENTRE             */
+    bidetr   int             not null,   /* CI ENTETE TRANSPA. OPCVM         */
+    biddtr1  int             not null,   /* CI DETAIL TRANSPA. OPCVM NIV 1   */
+    bmtvlb1  numeric(34,16)  null    ,   /* VALEUR BOURSIERE TITRE NIV 1     */
+    bmtexp1  numeric(34,16)  null    ,   /* MONTANT EN EXPOS. TITRE NIV 1    */
+    biddtr2  int             not null,   /* CI DETAIL TRANSPA. OPCVM NIV 2   */
+    bmtvlb2  numeric(34,16)  null    ,   /* VALEUR BOURSIERE TITRE NIV 2     */
+    bmtexp2  numeric(34,16)  null    ,   /* MONTANT EN EXPOS. TITRE NIV 2    */
+    biddtr3  int             not null,   /* CI DETAIL TRANSPA. OPCVM NIV 3   */
+    bmtvlb3  numeric(34,16)  null    ,   /* VALEUR BOURSIERE TITRE NIV 3     */
+    bmtexp3  numeric(34,16)  null    ,   /* MONTANT EN EXPOS. TITRE NIV 3    */
+    biddtru  int             not null,   /* CI DETAIL TRANSPA. OPCVM NIV U   */
+    bmtvlbu  numeric(34,16)  null    ,   /* VALEUR BOURSIERE TITRE NIV U     */
+    bmtexpu  numeric(34,16)  null    ,   /* MONTANT EN EXPOS. TITRE NIV U    */
+    amtpctu  numeric(34,16)  null    ,   /* POURCENTAGE EN VAL BOURS. U      */
+    anoidm0  int             not null,   /* NUMERO IDENTIFIANT VALEUR ENTETE */
+    anoidm1  int             not null,   /* NUMERO IDENTIFIANT VALEUR NIV 1  */
+    anoidm2  int             not null,   /* NUMERO IDENTIFIANT VALEUR NIV 2  */
+    anoidm3  int             not null    /* NUMERO IDENTIFIANT VALEUR NIV 3  */
+)
+go
+
+grant all on ad64 to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad64 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad64' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad64 et 11239 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11239
+	and nom_tab = 'ad64'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad64 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

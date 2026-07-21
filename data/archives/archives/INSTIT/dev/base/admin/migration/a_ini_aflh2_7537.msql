@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_aflh2_7537.msvl   1.0   25 Feb 2009 16:41:12   ihdo  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='aflh2' and no_int_da = 7537 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..aflh2 et 7537 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		7537,
+		'aflh2',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

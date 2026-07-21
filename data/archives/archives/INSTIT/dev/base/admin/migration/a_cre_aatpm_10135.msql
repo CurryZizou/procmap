@@ -1,0 +1,91 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aatpm_10135.msvl   1.0   26 Feb 2014 11:42:52   kmg  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidatpm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidatpm_ty')
+exec sp_droptype aidatpm_ty
+exec sp_addtype aidatpm_ty,'char(5)'
+go
+print "*** DATATYPE : allatp_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'allatp_ty')
+exec sp_droptype allatp_ty
+exec sp_addtype allatp_ty,'varchar(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aatpm (NUMERO : 1)"
+create table aatpm (
+         aidatpm   aidatpm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidatp    aidatp_ty      ,
+         allatp    allatp_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aatpm (NUMERO : 1)"
+create unique clustered index aatpm_c on aatpm (aidatpm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aatpm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aatpm' and sysobjects.type='U')
+        execute sp_dropkey primary, aatpm
+execute sp_primarykey aatpm, aidatpm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aatpm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aatpm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aatpm et 10135 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10135
+	and nom_tab = 'aatpm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aatpm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

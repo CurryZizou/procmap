@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_ares_10380.msvl   1.0   08 Jul 2014 15:04:48   prei2  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='ares' and no_int_da = 10380 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..ares et 10380 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		10380,
+		'ares',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

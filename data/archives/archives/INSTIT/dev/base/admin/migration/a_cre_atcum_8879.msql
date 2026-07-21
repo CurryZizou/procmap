@@ -1,0 +1,92 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_atcum_8879.msvl   1.0   11 Jul 2011 15:44:26   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidtcum_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidtcum_ty')
+exec sp_droptype aidtcum_ty
+exec sp_addtype aidtcum_ty,'char(5)'
+go
+print "*** DATATYPE : alctcu_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alctcu_ty')
+exec sp_droptype alctcu_ty
+exec sp_addtype alctcu_ty,'char(18)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : atcum (NUMERO : 1)"
+create table atcum (
+         aidtcum   aidtcum_ty     ,
+         xidclg    xidclg_ty      ,
+         aidtcu    aidtcu_ty      ,
+         alctcu    alctcu_ty      ,
+         alltcu    alltcu_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : atcum (NUMERO : 1)"
+create unique clustered index atcum_c on atcum (aidtcum)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : atcum (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcum' and sysobjects.type='U')
+        execute sp_dropkey primary, atcum
+execute sp_primarykey atcum, aidtcum
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on atcum to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='atcum' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..atcum et 8879 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8879
+	and nom_tab = 'atcum'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : atcum non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

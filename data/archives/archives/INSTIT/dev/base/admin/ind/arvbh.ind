@@ -1,0 +1,9 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/arvbh.ind-arc   1.1   02 Jun 2016 17:48:38   wabensmida  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'arvbh_nc1')
+        drop index arvbh.arvbh_nc1
+go
+create index arvbh_nc1 on arvbh (adttrt,atytrt,anuwfc,aidprt)
+go
+

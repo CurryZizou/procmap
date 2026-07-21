@@ -1,0 +1,103 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ava2m_9575.msvl   1.0   07 Feb 2013 16:33:46   prei2  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidva2m_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidva2m_ty')
+exec sp_droptype aidva2m_ty
+exec sp_addtype aidva2m_ty,'char(8)'
+go
+print "*** DATATYPE : alcva2_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcva2_ty')
+exec sp_droptype alcva2_ty
+exec sp_addtype alcva2_ty,'char(15)'
+go
+print "*** DATATYPE : allva2_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'allva2_ty')
+exec sp_droptype allva2_ty
+exec sp_addtype allva2_ty,'varchar(30)'
+go
+print "*** DATATYPE : algva2_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'algva2_ty')
+exec sp_droptype algva2_ty
+exec sp_addtype algva2_ty,'varchar(150)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ava2m (NUMERO : 1)"
+create table ava2m (
+         aidva2m   aidva2m_ty     ,
+         xidclg    xidclg_ty      ,
+         aidva2    aidva2_ty      ,
+         alcva2    alcva2_ty      ,
+         allva2    allva2_ty      ,
+         algva2    algva2_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ava2m (NUMERO : 1)"
+create unique clustered index ava2m_c on ava2m (aidva2m)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ava2m (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ava2m' and sysobjects.type='U')
+        execute sp_dropkey primary, ava2m
+execute sp_primarykey ava2m, aidva2m
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ava2m to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ava2m' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ava2m et 9575 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9575
+	and nom_tab = 'ava2m'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ava2m non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

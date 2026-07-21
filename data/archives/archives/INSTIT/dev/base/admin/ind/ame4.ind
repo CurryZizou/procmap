@@ -1,0 +1,8 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/ame4.ind-arc   1.0   10 Oct 2016 17:43:58   olcoulomb  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'ame4_nc1')
+	drop index ame4.ame4_nc1
+go
+create index ame4_nc1 on ame4 (aidmeli)
+go

@@ -1,0 +1,82 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad20f_10350.msvl   1.0   18 Jun 2014 18:31:38   oc  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd20f_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd20f_ty')
+exec sp_droptype aidd20f_ty
+exec sp_addtype aidd20f_ty,'char(6)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad20f (NUMERO : 1)"
+create table ad20f (
+         aidd20f   aidd20f_ty     ,
+         ridpay    ridpay_ty      ,
+         anoidm    anoidm_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad20f (NUMERO : 1)"
+create unique clustered index ad20f_c on ad20f (aidd20f)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad20f (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad20f' and sysobjects.type='U')
+        execute sp_dropkey primary, ad20f
+execute sp_primarykey ad20f, aidd20f
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad20f to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad20f' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad20f et 10350 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10350
+	and nom_tab = 'ad20f'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad20f non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

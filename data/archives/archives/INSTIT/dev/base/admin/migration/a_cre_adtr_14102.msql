@@ -1,0 +1,100 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_adtr_14102.msql-arc   1.0   22 Oct 2019 16:43:12   embenrhouma  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..adtr en adtr_sav'
+print '*********************************'
+
+exec sp_rename adtr, adtr_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..adtr_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "adtr_upd_tg" and type = "TR")
+        drop trigger adtr_upd_tg
+go
+if exists (select * from sysobjects where name = "adtr_ins_tg" and type = "TR")
+        drop trigger adtr_ins_tg
+go
+if exists (select * from sysobjects where name = "adtr_del_tg" and type = "TR")
+        drop trigger adtr_del_tg
+go
+
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aiddtr_ty, aiddtr_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aiddtr_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aiddtr_ty')
+exec sp_droptype aiddtr_ty
+exec sp_addtype aiddtr_ty,'char(6)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : adtr (NUMERO : 1)"
+create table adtr (
+         aiddtr    aiddtr_ty      ,
+         aidcdr    aidcdr_ty      ,
+         anoctr    anoctr_ty      ,
+         acdsig    acdsig_ty      ,
+         aidmtr    aidmtr_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : adtr (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adtr' and sysobjects.type='U')
+        execute sp_dropkey primary, adtr
+execute sp_primarykey adtr, aiddtr
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on adtr to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='adtr' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..adtr et 14102 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14102
+	and nom_tab = 'adtr'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : adtr non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

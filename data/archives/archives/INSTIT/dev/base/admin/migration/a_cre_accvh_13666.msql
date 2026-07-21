@@ -1,0 +1,103 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_accvh_13666.msql-arc   1.0   13 Feb 2019 11:49:18   sakouti  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..accvh en accvh_sav'
+print '*********************************'
+
+exec sp_rename accvh, accvh_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..accvh_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "accvh_upd_tg" and type = "TR")
+        drop trigger accvh_upd_tg
+go
+if exists (select * from sysobjects where name = "accvh_ins_tg" and type = "TR")
+        drop trigger accvh_ins_tg
+go
+if exists (select * from sysobjects where name = "accvh_del_tg" and type = "TR")
+        drop trigger accvh_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name= 'accvh' and type = 'U')
+        drop table accvh
+go
+create table accvh (
+        adttrt           smalldatetime   null      , /* DATE DE TRAITEMENT            */
+        acdtrt           char(5)         null      , /* TYPE DE TRAITEMENT            */
+        acdrep           char(15)        null      , /* COMPTE RENDU OU REJET         */
+        aidprt           char(7)         null      , /* CLE APRT                      */
+        allprt           char(30)        null      , /* LIBELLE LONG DU PORTEFEUILLE  */
+        rceval           char(15)        null      , /* CE VALEUR                     */
+        rcepla           char(5)         null      , /* CE PLACE DE COTATION          */
+        ridori           char(1)         null      , /* CD ORIGINE                    */
+        rllgvl           varchar(32)     null      , /* LIBELLE LONG VALEUR           */
+        amtvbpj          money           null      , /* V.B. DU PORTEFEUILLE JOUR     */
+        amtvbpv          money           null      , /* V.B. DU PORTEFEUILLE VEILLE   */
+        atxpctc          float           null      , /* VARIATION VBG                 */
+        atxpcta          float           null      , /* VARIATION AUTORISE VBG        */
+        amtsltj          money           null      , /* SOLDE DE TRESORERIE JOUR      */
+        amtsltv          money           null      , /* SOLDE DE TRESORERIE VEILLE    */
+        message          varchar(140)    null      , /* MESSAGE                       */
+        adtcrsj          smalldatetime   null      , /* DATE DU COURS JOUR            */
+        anbjrsc          smallint        null      , /* NB JOURS DECA. COURS CONSTATE */
+        anbjrsa          smallint        null      , /* NB JOURS DECA. COURS AUTORISE */
+        amtvblj          money           null      , /* V.BOURS. DE LA LIGNE JOUR     */
+        amtvblv          money           null      , /* V.BOURS. DE LA LIGNE VEILLE   */
+        atxvnic          float           null      , /* VARIATION VNI CONSTATEE       */
+        atxvnia          float           null      , /* VARIATION VNI AUTORISEE       */
+        atxpca           float           null      , /* VARIATION COURS AUTORISEE     */
+        atxpcc           float           null      , /* VARIATION COURS CONSTATEE     */
+        xlgmsg           varchar(140)    null      , /* LIBELLE ERREUR                */
+        anuwfc           tinyint         null      , /* Numero de Workflow            */
+        anucycl          tinyint         null      , /* Numero du cycle de Workflow   */
+        atxpmva          float           null      , /* ECART DE PMV AUTORISE         */
+        atxpmvc          float           null      , /* ECART DE PMV CONSTATE         */
+        amtpmva          money           null      , /* PMV MAX ATTENDUE              */
+        amtpmvc          money           null        /* PMV CALCULEE A J              */
+)
+go
+grant all on accvh to PUBLIC
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on accvh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='accvh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..accvh et 13666 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13666
+	and nom_tab = 'accvh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : accvh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

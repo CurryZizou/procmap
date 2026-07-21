@@ -1,0 +1,92 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_atrtm_8879.msvl   1.0   24 Jun 2011 18:11:20   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidtrtm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidtrtm_ty')
+exec sp_droptype aidtrtm_ty
+exec sp_addtype aidtrtm_ty,'char(9)'
+go
+print "*** DATATYPE : alctrt_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alctrt_ty')
+exec sp_droptype alctrt_ty
+exec sp_addtype alctrt_ty,'char(18)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : atrtm (NUMERO : 1)"
+create table atrtm (
+         aidtrtm   aidtrtm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidtrt    aidtrt_ty      ,
+         alctrt    alctrt_ty      ,
+         alltrt    alltrt_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : atrtm (NUMERO : 1)"
+create unique clustered index atrtm_c on atrtm (aidtrtm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : atrtm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrtm' and sysobjects.type='U')
+        execute sp_dropkey primary, atrtm
+execute sp_primarykey atrtm, aidtrtm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on atrtm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='atrtm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..atrtm et 8879 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8879
+	and nom_tab = 'atrtm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : atrtm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

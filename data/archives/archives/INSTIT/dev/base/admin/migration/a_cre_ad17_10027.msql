@@ -1,0 +1,121 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad17_10027.msvl   1.1   15 Jan 2014 16:26:06   bli  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ad17 en ad17_sav'
+print '*********************************'
+
+exec sp_rename ad17, ad17_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ad17_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ad17_upd_tg" and type = "TR")
+        drop trigger ad17_upd_tg
+go
+if exists (select * from sysobjects where name = "ad17_ins_tg" and type = "TR")
+        drop trigger ad17_ins_tg
+go
+if exists (select * from sysobjects where name = "ad17_del_tg" and type = "TR")
+        drop trigger ad17_del_tg
+go
+
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aidd17_ty, aidd17_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : rdtopf_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'rdtopf_ty')
+exec sp_droptype rdtopf_ty
+exec sp_addtype rdtopf_ty,'date'
+go
+print "*** DATATYPE : rdtopd_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'rdtopd_ty')
+exec sp_droptype rdtopd_ty
+exec sp_addtype rdtopd_ty,'date'
+go
+print "*** DATATYPE : aidd17_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd17_ty')
+exec sp_droptype aidd17_ty
+exec sp_addtype aidd17_ty,'char(58)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad17 (NUMERO : 1)"
+create table ad17 (
+         aidd17    aidd17_ty      ,
+         aide051   aide05_ty      ,
+         aide052   aide05_ty      ,
+         rdtopd    rdtopd_ty      ,
+         rdtopf    rdtopf_ty      ,
+         ridtec    ridtec_ty      ,
+         rlltec    rlltec_ty      ,
+         rmttit1   rmttit1_ty     ,
+         rcedev1   rcedev1_ty     ,
+         ridmex1   ridmex_ty      ,
+         rllmex1   rllmex1_ty     ,
+         rmttit2   rmttit2_ty     ,
+         rcedev2   rcedev2_ty     ,
+         ridmex2   ridmex_ty      ,
+         rllmex2   rllmex2_ty     ,
+         xidutig   xiduti_ty      ,
+         xdtcreg   xdate_ty       ,
+         xdtmajg   xdate_ty       ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad17 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad17' and sysobjects.type='U')
+        execute sp_dropkey primary, ad17
+execute sp_primarykey ad17, aidd17
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad17 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad17' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad17 et 10027 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10027
+	and nom_tab = 'ad17'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad17 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

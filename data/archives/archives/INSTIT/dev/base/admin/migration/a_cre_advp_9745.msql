@@ -1,0 +1,104 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_advp_9745.msvl   1.0   12 Jul 2013 13:14:30   clx  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..advp en advp_sav'
+print '*********************************'
+
+exec sp_rename advp, advp_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..advp_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "advp_upd_tg" and type = "TR")
+        drop trigger advp_upd_tg
+go
+if exists (select * from sysobjects where name = "advp_ins_tg" and type = "TR")
+        drop trigger advp_ins_tg
+go
+if exists (select * from sysobjects where name = "advp_del_tg" and type = "TR")
+        drop trigger advp_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : advp (NUMERO : 1)"
+create table advp (
+         aiddvp    aiddvp_ty      ,
+         aidprt    aidprt_ty      ,
+         adtges    adate_ty       ,
+         anoged    anoged_ty      ,
+         aidcma    aidcma_ty      ,
+         xidsft    xidsft_ty      ,
+         xidsfte   xidsft_ty      ,
+         aiddvpo   aiddvp_ty      ,
+         adtcta    adate_ty       ,
+         adtdet    adate_ty       ,
+         anodet    anodet_ty      ,
+         aznocpn   aznocpn_ty     ,
+         azromad   azromad_ty     ,
+         aidord    aidord_ty      ,
+         aidlig    aidlig_ty      ,
+         aidpora   aidpor_ty      ,
+         aqtdv     aqtdv_ty       ,
+         aqtevr    aqtevr_ty      ,
+         riddevd   riddev_ty      ,
+         aznpmad   aznpmad_ty     ,
+         bidmoil   bidmoi_ty      ,
+         bidtie    bidtie_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : advp (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='advp' and sysobjects.type='U')
+        execute sp_dropkey primary, advp
+execute sp_primarykey advp, aiddvp
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on advp to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='advp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..advp et 9745 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9745
+	and nom_tab = 'advp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : advp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

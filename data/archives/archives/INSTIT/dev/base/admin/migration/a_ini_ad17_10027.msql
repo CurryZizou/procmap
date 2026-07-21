@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_ad17_10027.msvl   1.0   08 Jan 2014 09:46:18   bli  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='ad17' and no_int_da = 10027 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..ad17 et 10027 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		10027,
+		'ad17',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

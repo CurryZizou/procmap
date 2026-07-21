@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_alor_7821.msvl   1.0   26 Aug 2009 12:12:20   emc  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='alor' and no_int_da = 7821 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..alor et 7821 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		7821,
+		'alor',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

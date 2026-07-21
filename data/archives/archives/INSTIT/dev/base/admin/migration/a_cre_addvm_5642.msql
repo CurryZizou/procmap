@@ -1,0 +1,431 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_addvm_5642.msvl   1.0   15 Nov 2005 14:57:48   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidddvm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidddvm_ty')
+exec sp_droptype aidddvm_ty
+exec sp_addtype aidddvm_ty,'char(4)'
+go
+print "*** DATATYPE : alcddv_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcddv_ty')
+exec sp_droptype alcddv_ty
+exec sp_addtype alcddv_ty,'char(15)'
+go
+print "*** DATATYPE : allddv_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'allddv_ty')
+exec sp_droptype allddv_ty
+exec sp_addtype allddv_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : addvm (NUMERO : 1)"
+create table addvm (
+         aidddvm   aidddvm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidddv    aidddv_ty      ,
+         alcddv    alcddv_ty      ,
+         allddv    allddv_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : addvm (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'addvm_c')
+    drop index addvm.addvm_c
+create unique clustered index addvm_c on addvm (aidddvm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : addvm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='addvm' and sysobjects.type='U')
+        execute sp_dropkey primary, addvm
+execute sp_primarykey addvm, aidddvm
+go
+print "*******************"
+print "CREATE PROC majins"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'addvm_ins' and type = 'P')
+drop proc addvm_ins
+go
+create proc addvm_ins
+    @aidddvm char(4) = null out ,
+    @xidclg char(3) = '' ,
+    @aidddv char(1) = '' ,
+    @alcddv char(15) = '' ,
+    @allddv varchar(30) = '' ,
+    @insner tinyint = 0
+as
+declare @val char(60), @status int
+if @aidddvm is null
+    select @aidddvm = @xidclg + @aidddv
+if exists (select * from addvm where aidddvm = @aidddvm)
+begin select @status = 2 goto finano end
+insert addvm (aidddvm ,
+        xidclg ,
+        aidddv ,
+        alcddv ,
+        allddv)
+    values (@aidddvm ,
+        @xidclg ,
+        @aidddv ,
+        @alcddv ,
+        @allddv)
+return
+finano:
+if not (@insner = 1 and @status = 2)
+begin
+    select @val=convert(char(60),@aidddvm)
+    exec UTILS..xmaj_err @status, 'ins', 'addvm', 'aidddvm', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majupd"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'addvm_upd' and type = 'P')
+drop proc addvm_upd
+go
+create proc addvm_upd
+    @ts char(24) = null ,
+    @aidddvm char(4) = null out ,
+    @xidclg char(3) = null ,
+    @aidddv char(1) = null ,
+    @alcddv char(15) = null ,
+    @allddv varchar(30) = null ,
+    @updint tinyint = 0 , @updner tinyint = 0 ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8) ,
+        @status int ,
+        @alcddv_old char(15) ,
+        @allddv_old varchar(30) ,
+        @xidutim char(5) ,
+        @xdtmaj smalldatetime
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+if @aidddvm is null
+    select @aidddvm = @xidclg + @aidddv
+select @timestamp_ctr=timestamp ,
+       @alcddv_old=alcddv ,
+       @allddv_old=allddv ,
+       @xidutim=xidutim ,
+       @xdtmaj=xdtmaj
+    from addvm
+    where aidddvm = @aidddvm
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts = '' goto suit
+if @timestamp is null
+begin
+     exec @status = UTILS..timestamp_cv2 @ts, @timestamp out
+     if @status != 0 goto finano
+end
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+suit:
+if @alcddv is null select @alcddv = @alcddv_old
+if @allddv is null select @allddv = @allddv_old
+if @updint != 1
+begin
+    select @xidutim = suser_name() ,
+           @xdtmaj = getdate()
+end
+update addvm
+    set
+        alcddv = @alcddv ,
+        allddv = @allddv ,
+        xidutim = @xidutim ,
+        xdtmaj = @xdtmaj
+    where aidddvm = @aidddvm and timestamp = @timestamp_ctr
+if @@rowcount != 1 begin select @status = 3 goto finano end
+return
+finano:
+if not (@updner = 1 and @status = 3)
+begin
+    select @val=convert(char(60),@aidddvm)
+    exec UTILS..xmaj_err @status, 'upd', 'addvm', 'aidddvm', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majdel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'addvm_del' and type = 'P')
+drop proc addvm_del
+go
+create proc addvm_del
+    @ts char(24) = null ,
+    @aidddvm char(4) = null out ,
+    @xidclg char(3) = null ,
+    @aidddv char(1) = null ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8),
+        @ts_ctr char(24),
+        @status int
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+if @aidddvm is null
+    select @aidddvm = @xidclg + @aidddv
+select @timestamp_ctr=timestamp from addvm holdlock
+       where aidddvm = @aidddvm
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts='' goto suit
+if @timestamp is not null
+begin
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+end
+else
+begin
+exec @status = UTILS..timestamp_cv @timestamp_ctr, @ts_ctr out
+if @status != 0 goto finano
+if (@ts != @ts_ctr)
+begin select @status = 3 goto finano end
+end
+suit:
+delete addvm where aidddvm = @aidddvm
+return
+finano:
+select @val=convert(char(60),@aidddvm)
+exec UTILS..xmaj_err @status, 'del', 'addvm', 'aidddvm', @val
+return @status
+go
+print "*******************"
+print "CREATE PROC sel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'addvm_sel' and type = 'P')
+drop proc addvm_sel
+go
+create proc addvm_sel
+    @ts char(24) = null out ,
+    @aidddvm char(4) = null out ,
+    @xidclg char(3) = null out ,
+    @aidddv char(1) = null out ,
+    @alcddv char(15) = null out ,
+    @allddv varchar(30) = null out ,
+    @xidutim char(5) = null out ,
+    @xdtcre smalldatetime = null out ,
+    @xdtmaj smalldatetime = null out ,
+    @timestamp varbinary(8) = null out ,
+    @selint tinyint = 0 , @selner tinyint = 0 ,
+    @stdt int = 103 , @clg char(3) = 'FRF'
+as
+declare @val char(60) ,
+        @status int
+if @stdt is null or @xidclg is null
+begin
+exec @status = UTILS..xzstdt_get @stdt out, @clg out
+if @status != 0 goto finano
+end
+if @xidclg is null select @xidclg=@clg
+if @aidddvm is null
+    select @aidddvm = @xidclg + @aidddv
+select @timestamp=timestamp, @ts=null ,
+       @xidclg=xidclg ,
+       @aidddv=aidddv ,
+       @alcddv=alcddv ,
+       @allddv=allddv ,
+       @xidutim=xidutim ,
+       @xdtcre=xdtcre ,
+       @xdtmaj=xdtmaj
+    from addvm
+    where aidddvm = @aidddvm
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @selint != 1
+begin
+exec @status = UTILS..timestamp_cv @timestamp, @ts out
+if @status != 0 goto finano
+if @selint != 2
+begin
+select addvm_aidddvm = @aidddvm ,
+    addvm_xidclg = @xidclg ,
+    addvm_aidddv = @aidddv ,
+    addvm_alcddv = @alcddv ,
+    addvm_allddv = @allddv ,
+    addvm_xidutim = @xidutim ,
+    addvm_xdtcre = convert(char(10),@xdtcre,@stdt) ,
+    addvm_xdtmaj = convert(char(10),@xdtmaj,@stdt) ,
+    addvm_told = @ts
+end
+end
+return
+finano:
+if not (@selner = 1 and @status = 1)
+begin
+    select @val=convert(char(60),@aidddvm)
+    exec UTILS..xmaj_err @status, 'sel', 'addvm', 'aidddvm', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC trs"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'addvm_trs' and type = 'P')
+drop proc addvm_trs
+go
+create proc addvm_trs
+    @sft char(1) = null ,
+    @ts char(24) = null ,
+    @aidddvm char(4) = null out ,
+    @xidclg char(3) = null ,
+    @aidddv char(1) = null ,
+    @alcddv char(15) = null ,
+    @allddv varchar(30) = null
+as
+declare @status int
+begin tran
+if @sft = 'C'
+begin
+    exec @status = addvm_ins @aidddvm=@aidddvm ,
+        @xidclg=@xidclg ,
+        @aidddv=@aidddv ,
+        @alcddv=@alcddv ,
+        @allddv=@allddv
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'M'
+begin
+    exec @status = addvm_upd @ts=@ts, @aidddvm=@aidddvm ,
+        @xidclg=@xidclg ,
+        @aidddv=@aidddv ,
+        @alcddv=@alcddv ,
+        @allddv=@allddv
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'A'
+begin
+    exec @status = addvm_del @ts=@ts, @aidddvm=@aidddvm ,
+        @xidclg=@xidclg ,
+        @aidddv=@aidddv
+    if @status != 0 goto finano
+    goto fin
+end
+fin:
+commit tran
+return
+finano:
+rollback tran
+return @status
+go
+print "*******************"
+print "CREATE PROC vks"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'addvm_vks_apt' and type = 'P')
+drop proc addvm_vks_apt
+go
+create proc addvm_vks_apt
+@aidddv aidddv_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidddv=upper(@aidddv)
+if @debbla = 0
+begin
+select ' ' = aidddv , '  ' = allddv
+    from addvm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidddvm like UTILS..xuti.xidclg + rtrim(@aidddv) + '%'
+ and aidddv != ' '
+end
+else
+begin
+select ' ' = aidddv , '  ' = allddv
+    from addvm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidddvm like UTILS..xuti.xidclg + rtrim(@aidddv) + '%'
+end
+return
+go
+print "*******************"
+print "CREATE PROC lss"
+print "*******************"
+use ADMIN
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on addvm to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT EXEC'
+print '*********************************'
+
+grant exec on addvm_ins to public
+grant exec on addvm_upd to public
+grant exec on addvm_del to public
+grant exec on addvm_sel to public
+grant exec on addvm_trs to public
+grant exec on addvm_vks_apt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='addvm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..addvm et 5642 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5642
+	and nom_tab = 'addvm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : addvm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

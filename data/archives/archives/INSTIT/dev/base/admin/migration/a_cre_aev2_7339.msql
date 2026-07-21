@@ -1,0 +1,200 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aev2_7339.msvl   1.1   05 Sep 2008 16:43:58   gd  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidevs_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidevs_ty')
+exec sp_droptype aidevs_ty
+exec sp_addtype aidevs_ty,'char(39)'
+go
+print "*** DATATYPE : apexvcc_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'apexvcc_ty')
+exec sp_droptype apexvcc_ty
+exec sp_addtype apexvcc_ty,'money'
+go
+print "*** DATATYPE : apexvcl_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'apexvcl_ty')
+exec sp_droptype apexvcl_ty
+exec sp_addtype apexvcl_ty,'money'
+go
+print "*** DATATYPE : anexvcc_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'anexvcc_ty')
+exec sp_droptype anexvcc_ty
+exec sp_addtype anexvcc_ty,'money'
+go
+print "*** DATATYPE : anexvcl_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'anexvcl_ty')
+exec sp_droptype anexvcl_ty
+exec sp_addtype anexvcl_ty,'money'
+go
+print "*** DATATYPE : apexacc_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'apexacc_ty')
+exec sp_droptype apexacc_ty
+exec sp_addtype apexacc_ty,'money'
+go
+print "*** DATATYPE : apexacl_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'apexacl_ty')
+exec sp_droptype apexacl_ty
+exec sp_addtype apexacl_ty,'money'
+go
+print "*** DATATYPE : anexacc_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'anexacc_ty')
+exec sp_droptype anexacc_ty
+exec sp_addtype anexacc_ty,'money'
+go
+print "*** DATATYPE : anexacl_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'anexacl_ty')
+exec sp_droptype anexacl_ty
+exec sp_addtype anexacl_ty,'money'
+go
+print "*** DATATYPE : apeoc_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'apeoc_ty')
+exec sp_droptype apeoc_ty
+exec sp_addtype apeoc_ty,'money'
+go
+print "*** DATATYPE : aneoc_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'aneoc_ty')
+exec sp_droptype aneoc_ty
+exec sp_addtype aneoc_ty,'money'
+go
+print "*** DATATYPE : apevccn_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'apevccn_ty')
+exec sp_droptype apevccn_ty
+exec sp_addtype apevccn_ty,'money'
+go
+print "*** DATATYPE : apevcln_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'apevcln_ty')
+exec sp_droptype apevcln_ty
+exec sp_addtype apevcln_ty,'money'
+go
+print "*** DATATYPE : anevccn_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'anevccn_ty')
+exec sp_droptype anevccn_ty
+exec sp_addtype anevccn_ty,'money'
+go
+print "*** DATATYPE : anevcln_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'anevcln_ty')
+exec sp_droptype anevcln_ty
+exec sp_addtype anevcln_ty,'money'
+go
+print "*** DATATYPE : apeaccn_ty (NUMERO : 16)"
+if exists (select * from systypes where name = 'apeaccn_ty')
+exec sp_droptype apeaccn_ty
+exec sp_addtype apeaccn_ty,'money'
+go
+print "*** DATATYPE : apeacln_ty (NUMERO : 17)"
+if exists (select * from systypes where name = 'apeacln_ty')
+exec sp_droptype apeacln_ty
+exec sp_addtype apeacln_ty,'money'
+go
+print "*** DATATYPE : aneaccn_ty (NUMERO : 18)"
+if exists (select * from systypes where name = 'aneaccn_ty')
+exec sp_droptype aneaccn_ty
+exec sp_addtype aneaccn_ty,'money'
+go
+print "*** DATATYPE : aneacln_ty (NUMERO : 19)"
+if exists (select * from systypes where name = 'aneacln_ty')
+exec sp_droptype aneacln_ty
+exec sp_addtype aneacln_ty,'money'
+go
+print "*** DATATYPE : apeocn_ty (NUMERO : 20)"
+if exists (select * from systypes where name = 'apeocn_ty')
+exec sp_droptype apeocn_ty
+exec sp_addtype apeocn_ty,'money'
+go
+print "*** DATATYPE : aneocn_ty (NUMERO : 21)"
+if exists (select * from systypes where name = 'aneocn_ty')
+exec sp_droptype aneocn_ty
+exec sp_addtype aneocn_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aev2 (NUMERO : 1)"
+create table aev2 (
+         aidev2    aidevs_ty      ,
+         apexvcc   apexvcc_ty     ,
+         apexvcl   apexvcl_ty     ,
+         anexvcc   anexvcc_ty     ,
+         anexvcl   anexvcl_ty     ,
+         apexacc   apexacc_ty     ,
+         apexacl   apexacl_ty     ,
+         anexacc   anexacc_ty     ,
+         anexacl   anexacl_ty     ,
+         apeoc     apeoc_ty       ,
+         aneoc     aneoc_ty       ,
+         apevccn   apevccn_ty     ,
+         apevcln   apevcln_ty     ,
+         anevccn   anevccn_ty     ,
+         anevcln   anevcln_ty     ,
+         apeaccn   apeaccn_ty     ,
+         apeacln   apeacln_ty     ,
+         aneaccn   aneaccn_ty     ,
+         aneacln   aneacln_ty     ,
+         apeocn    apeocn_ty      ,
+         aneocn    aneocn_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aev2 (NUMERO : 1)"
+create unique clustered index aev2_c on aev2 (aidev2)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aev2 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aev2' and sysobjects.type='U')
+        execute sp_dropkey primary, aev2
+execute sp_primarykey aev2, aidev2
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aev2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aev2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aev2 et 7339 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7339
+	and nom_tab = 'aev2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aev2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

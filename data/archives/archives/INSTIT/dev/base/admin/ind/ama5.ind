@@ -1,0 +1,24 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/ama5.inv   1.1   19 Jul 2010 17:19:16   emc  $ */
+use ADMIN
+go
+
+if exists ( select * from sysindexes where name = "ama5_nc_01" )
+        drop index ama5.ama5_nc_01
+go
+create index ama5_nc_01 on ama5 (bcecmo,aidprt)
+go
+
+if exists (select * from sysindexes where name = 'ama5_nc_02')
+        drop index ama5.ama5_nc_02
+go
+
+create index ama5_nc_02 on ama5 (aidlig1)
+go
+
+if exists (select * from sysindexes where name = 'ama5_nc_03')
+        drop index ama5.ama5_nc_03
+go
+
+create index ama5_nc_03 on ama5 (aidlig2)
+go
+

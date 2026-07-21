@@ -1,0 +1,91 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_amodm_12966.msql-arc   1.0   10 Nov 2017 16:52:52   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidmodm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidmodm_ty')
+exec sp_droptype aidmodm_ty
+exec sp_addtype aidmodm_ty,'char(4)'
+go
+print "*** DATATYPE : allmod_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'allmod_ty')
+exec sp_droptype allmod_ty
+exec sp_addtype allmod_ty,'char(20)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amodm (NUMERO : 1)"
+create table amodm (
+         aidmodm   aidmodm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidmod    aidmod_ty      ,
+         allmod    allmod_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amodm (NUMERO : 1)"
+create unique clustered index amodm_c on amodm (aidmodm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amodm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amodm' and sysobjects.type='U')
+        execute sp_dropkey primary, amodm
+execute sp_primarykey amodm, aidmodm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amodm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amodm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amodm et 12966 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12966
+	and nom_tab = 'amodm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amodm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

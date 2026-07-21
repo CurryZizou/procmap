@@ -1,0 +1,8 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/aevs.inv   1.0   01/27/98 16:38:08   opvcs  $ ***/ 
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'aevs_nc2')
+	drop index aevs.aevs_nc2
+go
+create index aevs_nc2 on aevs (aidmad,aidsli1)
+go

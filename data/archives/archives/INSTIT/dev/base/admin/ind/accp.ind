@@ -1,0 +1,9 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/accp.ind-arc   1.0   06 Jun 2016 16:14:04   rekribeche  $ */
+use ADMIN
+go
+if exists ( select * from sysindexes where name = "accp_nc_01" )
+        drop index accp.accp_nc_01
+go
+create index accp_nc_01 on accp (aidprt)
+go
+

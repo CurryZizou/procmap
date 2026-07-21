@@ -1,0 +1,59 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_affvch_13773.msql-arc   1.0   14 Jun 2019 17:34:14   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select 1 from ADMIN..sysobjects where name = "affvch" and type = "U")
+drop table affvch
+go
+create table affvch (
+	adtctl	smalldatetime	null,
+	aidlot	char(7)		null,
+	aidprt	char(7)		null,
+	adtflg	smalldatetime	null,
+	aceflag	char(5)		null,
+	anuwfc  tinyint		null,
+	anucycl	tinyint		null
+)
+go
+grant all on affvch to public
+go
+create index affvch_nc_01 on affvch (adtctl,anuwfc,anucycl)
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on affvch to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='affvch' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..affvch et 13773 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13773
+	and nom_tab = 'affvch'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : affvch non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

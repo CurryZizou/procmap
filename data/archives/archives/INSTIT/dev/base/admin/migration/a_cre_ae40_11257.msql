@@ -1,0 +1,145 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ae40' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ae40'
+	print '*********************************'
+
+	drop table ae40
+end
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aide40_ty, aide40_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amtpnr1_ty (NUMERO : 21)"
+if exists (select * from systypes where name = 'amtpnr1_ty')
+exec sp_droptype amtpnr1_ty
+exec sp_addtype amtpnr1_ty,'money'
+go
+print "*** DATATYPE : amtpnr2_ty (NUMERO : 22)"
+if exists (select * from systypes where name = 'amtpnr2_ty')
+exec sp_droptype amtpnr2_ty
+exec sp_addtype amtpnr2_ty,'money'
+go
+print "*** DATATYPE : amtpnr3_ty (NUMERO : 23)"
+if exists (select * from systypes where name = 'amtpnr3_ty')
+exec sp_droptype amtpnr3_ty
+exec sp_addtype amtpnr3_ty,'money'
+go
+print "*** DATATYPE : amtpnr4_ty (NUMERO : 24)"
+if exists (select * from systypes where name = 'amtpnr4_ty')
+exec sp_droptype amtpnr4_ty
+exec sp_addtype amtpnr4_ty,'money'
+go
+print "*** DATATYPE : amtpnra_ty (NUMERO : 25)"
+if exists (select * from systypes where name = 'amtpnra_ty')
+exec sp_droptype amtpnra_ty
+exec sp_addtype amtpnra_ty,'money'
+go
+print "*** DATATYPE : aide40_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aide40_ty')
+exec sp_droptype aide40_ty
+exec sp_addtype aide40_ty,'char(39)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae40 (NUMERO : 1)"
+create table ae40 (
+         aide40    aide40_ty      ,
+         aide15    aide15_ty      ,
+         aide05    aide05_ty      ,
+         anopr     anopr_ty       ,
+         adtges    adate_ty       ,
+         anoged    anoged_ty      ,
+         rdtvddc   rdate_ty       ,
+         rdtvdfc   rdate_ty       ,
+         aznpmad   aznpmad_ty     ,
+         aqtev     aqtev_ty       ,
+         adtenc    adate_ty       ,
+         adtdet    adate_ty       ,
+         ridintd   ridint_ty      ,
+         ridinte   ridint_ty      ,
+         acecma    acecma_ty      ,
+         rcedevb   rcedevb_ty     ,
+         adtcta    adate_ty       ,
+         bcdcre    bcdcre_ty      ,
+         amtepnr   amtepnr_ty     ,
+         amtepar   amtepar_ty     ,
+         ridval    ridval_ty      ,
+         bidtie    bidtie_ty      ,
+         blltie    blltie_ty      ,
+         allcma    allcma_ty      ,
+         rtxcoi    rtxcoi_ty      ,
+         amtpnr1   amtpnr1_ty     ,
+         amtpnr2   amtpnr2_ty     ,
+         amtpnr3   amtpnr3_ty     ,
+         amtpnr4   amtpnr4_ty     ,
+         amtpnra   amtpnra_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae40 (NUMERO : 1)"
+create unique clustered index ae40_c on ae40 (aide40)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae40 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae40' and sysobjects.type='U')
+        execute sp_dropkey primary, ae40
+execute sp_primarykey ae40, aide40
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae40 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae40' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae40 et 11257 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11257
+	and nom_tab = 'ae40'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae40 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

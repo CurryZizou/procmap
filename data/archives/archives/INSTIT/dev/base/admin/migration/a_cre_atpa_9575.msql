@@ -1,0 +1,83 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_atpa_9575.msvl   1.0   07 Feb 2013 16:32:30   prei2  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidtpa_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidtpa_ty')
+exec sp_droptype aidtpa_ty
+exec sp_addtype aidtpa_ty,'char(5)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : atpa (NUMERO : 1)"
+create table atpa (
+         aidtpa    aidtpa_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : atpa (NUMERO : 1)"
+create unique clustered index atpa_c on atpa (aidtpa)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : atpa (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpa' and sysobjects.type='U')
+        execute sp_dropkey primary, atpa
+execute sp_primarykey atpa, aidtpa
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on atpa to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='atpa' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..atpa et 9575 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9575
+	and nom_tab = 'atpa'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : atpa non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

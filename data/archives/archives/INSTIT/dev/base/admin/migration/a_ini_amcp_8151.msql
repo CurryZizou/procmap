@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_amcp_8151.msvl   1.0   26 Apr 2010 12:17:18   emc  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='amcp' and no_int_da = 8151 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..amcp et 8151 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		8151,
+		'amcp',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

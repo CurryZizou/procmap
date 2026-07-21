@@ -1,0 +1,26 @@
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='avn5' and no_int_da = 10496 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..avn5 et 10496 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		10496,
+		'avn5',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

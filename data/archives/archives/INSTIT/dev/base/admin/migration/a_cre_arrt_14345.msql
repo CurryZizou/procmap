@@ -1,0 +1,96 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arrt_14345.msql-arc   1.1   07 Jul 2020 15:21:32   mojardak  $ */
+use ADMIN
+go
+
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+alter table arrt disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : arrt (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'arrt_c')
+        drop index arrt.arrt_c
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aqtcdpa_ty, aqtcdpa_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqtcdpa_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'aqtcdpa_ty')
+exec sp_droptype aqtcdpa_ty
+exec sp_addtype aqtcdpa_ty,'numeric(26,09)'
+go
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table arrt modify aqtcdep   aqtcdep_ty  ,
+                        aqtcar    aqtcar_ty   ,
+                        aqtcdpa   aqtcdpa_ty     
+
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arrt (NUMERO : 1)"
+create unique clustered index arrt_c on arrt (aidrrt) with sorted_data
+go
+
+print "********************"
+print "ENABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table arrt enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arrt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arrt' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arrt et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'arrt'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arrt non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

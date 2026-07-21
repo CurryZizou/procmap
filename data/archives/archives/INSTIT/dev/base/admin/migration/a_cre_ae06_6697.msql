@@ -1,0 +1,118 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ae06_6697.msvl   1.0   08 Jun 2007 17:45:16   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ae06' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ae06'
+	print '*********************************'
+
+	drop table ae06
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae06 (NUMERO : 1)"
+create table ae06 (
+         aide06    aide06_ty      ,
+         aide05    aide05_ty      ,
+         aze05w    aze05w_ty      ,
+         rcevalt   rcevalt_ty     ,
+         ridoriv   ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         aide05j   aide05_ty      ,
+         aze05wj   aze05wj_ty     ,
+         rdtech    rdate_ty       ,
+         bcecmo    bcecmo_ty      ,
+         bidtcr    bidtcr_ty      ,
+         bnobra    bnobra_ty      ,
+         bidtco    bidtco_ty      ,
+         azcdco    azcdco_ty      ,
+         azlcco    azlcco_ty      ,
+         bdteff    bdate_ty       ,
+         rnbbca    rnbbca_ty      ,
+         bid011b   xid01_ty       ,
+         bid01db   xid01_ty       ,
+         ridtch    ridtch_ty      ,
+         bnojou    bnojou_ty      ,
+         rlsind5   rlsind5_ty     ,
+         btxnom    btxnom_ty      ,
+         btxmga    btxmga_ty      ,
+         btxmgl    btxmgl_ty      ,
+         ridsso    ridsso_ty      ,
+         ridtpe    ridtpe_ty      ,
+         rmtpxx    rmtpxx_ty      ,
+         rnbqoj    rnbqoj_ty      ,
+         rmtmin    rmtmin_ty      ,
+         rnbcfm    rnbcfm_ty      ,
+         ridval    ridval_ty      ,
+         bid01rg   xid01_ty       ,
+         ridtchp   ridtch_ty      ,
+         btxcfc    btxcfc_ty      ,
+         bdt1tmb   bdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae06 (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'ae06_c')
+    drop index ae06.ae06_c
+create unique clustered index ae06_c on ae06 (aide06)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae06 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae06' and sysobjects.type='U')
+        execute sp_dropkey primary, ae06
+execute sp_primarykey ae06, aide06
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae06 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae06' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae06 et 6697 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6697
+	and nom_tab = 'ae06'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae06 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

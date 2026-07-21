@@ -1,0 +1,79 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ajtx_14192.msql-arc   1.0   31 Jan 2020 16:04:56   colavoux  $ */
+use ADMIN
+go
+
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table ajtx disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : ajtx (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ajtx_c')
+        drop index ajtx.ajtx_c 
+go
+
+
+print "*******************"
+print "ALTER  TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ajtx (NUMERO : 1)"
+
+alter table ajtx modify rdtter rdtter_ty
+go
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ajtx enable trigger
+go
+
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ajtx (NUMERO : 1)"
+if not exists (select * from sysindexes where name = 'ajtx_c')
+	create unique clustered index ajtx_c on ajtx (aidjtx) with sorted_data
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ajtx' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ajtx et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'ajtx'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ajtx non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go

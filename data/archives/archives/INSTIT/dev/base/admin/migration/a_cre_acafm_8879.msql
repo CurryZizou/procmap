@@ -1,0 +1,92 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acafm_8879.msvl   1.0   24 Jun 2011 16:32:42   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidcafm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidcafm_ty')
+exec sp_droptype aidcafm_ty
+exec sp_addtype aidcafm_ty,'char(5)'
+go
+print "*** DATATYPE : alccaf_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alccaf_ty')
+exec sp_droptype alccaf_ty
+exec sp_addtype alccaf_ty,'char(18)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acafm (NUMERO : 1)"
+create table acafm (
+         aidcafm   aidcafm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidcaf    aidcaf_ty      ,
+         alccaf    alccaf_ty      ,
+         allcaf    allcaf_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acafm (NUMERO : 1)"
+create unique clustered index acafm_c on acafm (aidcafm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acafm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acafm' and sysobjects.type='U')
+        execute sp_dropkey primary, acafm
+execute sp_primarykey acafm, aidcafm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acafm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acafm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acafm et 8879 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8879
+	and nom_tab = 'acafm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acafm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

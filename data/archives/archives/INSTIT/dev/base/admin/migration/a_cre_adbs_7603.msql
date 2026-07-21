@@ -1,0 +1,93 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_adbs_7603.msvl   1.0   09 Mar 2009 18:39:46   gd  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aiddbs_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aiddbs_ty')
+exec sp_droptype aiddbs_ty
+exec sp_addtype aiddbs_ty,'char(1)'
+go
+print "*** DATATYPE : xiduti_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'xiduti_ty')
+exec sp_droptype xiduti_ty
+exec sp_addtype xiduti_ty,'char(5)'
+go
+print "*** DATATYPE : xdate_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'xdate_ty')
+exec sp_droptype xdate_ty
+exec sp_addtype xdate_ty,'smalldatetime'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : adbs (NUMERO : 1)"
+create table adbs (
+         aiddbs    aiddbs_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : adbs (NUMERO : 1)"
+create unique clustered index adbs_c on adbs (aiddbs)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : adbs (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adbs' and sysobjects.type='U')
+        execute sp_dropkey primary, adbs
+execute sp_primarykey adbs, aiddbs
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on adbs to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='adbs' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..adbs et 7603 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7603
+	and nom_tab = 'adbs'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : adbs non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

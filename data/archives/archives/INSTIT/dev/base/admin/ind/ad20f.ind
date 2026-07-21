@@ -1,0 +1,8 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/ad20f.inv   1.0   20 Jun 2014 14:49:38   oc  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'ad20f_nc1')
+	drop index ad20f.ad20f_nc1
+go
+create unique index ad20f_nc1 on ad20f ( ridpay )
+go

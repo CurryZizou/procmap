@@ -1,0 +1,283 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad28_9969.msvl   1.2   09 Dec 2013 18:07:02   bli  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd28_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd28_ty')
+exec sp_droptype aidd28_ty
+exec sp_addtype aidd28_ty,'char(26)'
+go
+print "*** DATATYPE : rcdtne_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'rcdtne_ty')
+exec sp_droptype rcdtne_ty
+exec sp_addtype rcdtne_ty,'char(1)'
+go
+print "*** DATATYPE : rznov1_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'rznov1_ty')
+exec sp_droptype rznov1_ty
+exec sp_addtype rznov1_ty,'char(12)'
+go
+print "*** DATATYPE : rlltnv1_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'rlltnv1_ty')
+exec sp_droptype rlltnv1_ty
+exec sp_addtype rlltnv1_ty,'varchar(32)'
+go
+print "*** DATATYPE : rlltno1_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'rlltno1_ty')
+exec sp_droptype rlltno1_ty
+exec sp_addtype rlltno1_ty,'varchar(32)'
+go
+print "*** DATATYPE : rciiqn1_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'rciiqn1_ty')
+exec sp_droptype rciiqn1_ty
+exec sp_addtype rciiqn1_ty,'int'
+go
+print "*** DATATYPE : ridns21_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'ridns21_ty')
+exec sp_droptype ridns21_ty
+exec sp_addtype ridns21_ty,'char(12)'
+go
+print "*** DATATYPE : rznov2_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'rznov2_ty')
+exec sp_droptype rznov2_ty
+exec sp_addtype rznov2_ty,'char(12)'
+go
+print "*** DATATYPE : rlltnv2_ty (NUMERO : 16)"
+if exists (select * from systypes where name = 'rlltnv2_ty')
+exec sp_droptype rlltnv2_ty
+exec sp_addtype rlltnv2_ty,'varchar(32)'
+go
+print "*** DATATYPE : rlltno2_ty (NUMERO : 17)"
+if exists (select * from systypes where name = 'rlltno2_ty')
+exec sp_droptype rlltno2_ty
+exec sp_addtype rlltno2_ty,'varchar(32)'
+go
+print "*** DATATYPE : rciiqn2_ty (NUMERO : 18)"
+if exists (select * from systypes where name = 'rciiqn2_ty')
+exec sp_droptype rciiqn2_ty
+exec sp_addtype rciiqn2_ty,'int'
+go
+print "*** DATATYPE : ridns22_ty (NUMERO : 19)"
+if exists (select * from systypes where name = 'ridns22_ty')
+exec sp_droptype ridns22_ty
+exec sp_addtype ridns22_ty,'char(12)'
+go
+print "*** DATATYPE : rznov3_ty (NUMERO : 20)"
+if exists (select * from systypes where name = 'rznov3_ty')
+exec sp_droptype rznov3_ty
+exec sp_addtype rznov3_ty,'char(12)'
+go
+print "*** DATATYPE : rlltnv3_ty (NUMERO : 21)"
+if exists (select * from systypes where name = 'rlltnv3_ty')
+exec sp_droptype rlltnv3_ty
+exec sp_addtype rlltnv3_ty,'varchar(32)'
+go
+print "*** DATATYPE : rlltno3_ty (NUMERO : 22)"
+if exists (select * from systypes where name = 'rlltno3_ty')
+exec sp_droptype rlltno3_ty
+exec sp_addtype rlltno3_ty,'varchar(32)'
+go
+print "*** DATATYPE : rciiqn3_ty (NUMERO : 23)"
+if exists (select * from systypes where name = 'rciiqn3_ty')
+exec sp_droptype rciiqn3_ty
+exec sp_addtype rciiqn3_ty,'int'
+go
+print "*** DATATYPE : ridns23_ty (NUMERO : 24)"
+if exists (select * from systypes where name = 'ridns23_ty')
+exec sp_droptype ridns23_ty
+exec sp_addtype ridns23_ty,'char(12)'
+go
+print "*** DATATYPE : rznov4_ty (NUMERO : 25)"
+if exists (select * from systypes where name = 'rznov4_ty')
+exec sp_droptype rznov4_ty
+exec sp_addtype rznov4_ty,'char(12)'
+go
+print "*** DATATYPE : rlltnv4_ty (NUMERO : 26)"
+if exists (select * from systypes where name = 'rlltnv4_ty')
+exec sp_droptype rlltnv4_ty
+exec sp_addtype rlltnv4_ty,'varchar(32)'
+go
+print "*** DATATYPE : rlltno4_ty (NUMERO : 27)"
+if exists (select * from systypes where name = 'rlltno4_ty')
+exec sp_droptype rlltno4_ty
+exec sp_addtype rlltno4_ty,'varchar(32)'
+go
+print "*** DATATYPE : rciiqn4_ty (NUMERO : 28)"
+if exists (select * from systypes where name = 'rciiqn4_ty')
+exec sp_droptype rciiqn4_ty
+exec sp_addtype rciiqn4_ty,'int'
+go
+print "*** DATATYPE : ridns24_ty (NUMERO : 29)"
+if exists (select * from systypes where name = 'ridns24_ty')
+exec sp_droptype ridns24_ty
+exec sp_addtype ridns24_ty,'char(12)'
+go
+print "*** DATATYPE : rznov5_ty (NUMERO : 30)"
+if exists (select * from systypes where name = 'rznov5_ty')
+exec sp_droptype rznov5_ty
+exec sp_addtype rznov5_ty,'char(12)'
+go
+print "*** DATATYPE : rlltnv5_ty (NUMERO : 31)"
+if exists (select * from systypes where name = 'rlltnv5_ty')
+exec sp_droptype rlltnv5_ty
+exec sp_addtype rlltnv5_ty,'varchar(32)'
+go
+print "*** DATATYPE : rlltno5_ty (NUMERO : 32)"
+if exists (select * from systypes where name = 'rlltno5_ty')
+exec sp_droptype rlltno5_ty
+exec sp_addtype rlltno5_ty,'varchar(32)'
+go
+print "*** DATATYPE : rciiqn5_ty (NUMERO : 33)"
+if exists (select * from systypes where name = 'rciiqn5_ty')
+exec sp_droptype rciiqn5_ty
+exec sp_addtype rciiqn5_ty,'int'
+go
+print "*** DATATYPE : ridns25_ty (NUMERO : 34)"
+if exists (select * from systypes where name = 'ridns25_ty')
+exec sp_droptype ridns25_ty
+exec sp_addtype ridns25_ty,'char(12)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad28 (NUMERO : 1)"
+create table ad28 (
+         aidd28    aidd28_ty      ,
+         aide05    aide05_ty      ,
+         rcdtne    rcdtne_ty      ,
+         ridgsn1   ridgso_ty      ,
+         rdtnov1   rdate_ty       ,
+         rznov1    rznov1_ty      ,
+         ridtnv1   ridtne_ty      ,
+         rlltnv1   rlltnv1_ty     ,
+         xdtme1    xdate_ty       ,
+         ridtno1   ridtno_ty      ,
+         rlltno1   rlltno1_ty     ,
+         xdtmo1    xdate_ty       ,
+         rciiqn1   rciiqn1_ty     ,
+         ridns21   ridns21_ty     ,
+         xiduto1   xiduti_ty      ,
+         xdtcro1   xdate_ty       ,
+         xdtmjo1   xdate_ty       ,
+         ridgsn2   ridgso_ty      ,
+         rdtnov2   rdate_ty       ,
+         rznov2    rznov2_ty      ,
+         ridtnv2   ridtne_ty      ,
+         rlltnv2   rlltnv2_ty     ,
+         xdtme2    xdate_ty       ,
+         ridtno2   ridtno_ty      ,
+         rlltno2   rlltno2_ty     ,
+         xdtmo2    xdate_ty       ,
+         rciiqn2   rciiqn2_ty     ,
+         ridns22   ridns22_ty     ,
+         xiduto2   xiduti_ty      ,
+         xdtcro2   xdate_ty       ,
+         xdtmjo2   xdate_ty       ,
+         ridgsn3   ridgso_ty      ,
+         rdtnov3   rdate_ty       ,
+         rznov3    rznov3_ty      ,
+         ridtnv3   ridtne_ty      ,
+         rlltnv3   rlltnv3_ty     ,
+         xdtme3    xdate_ty       ,
+         ridtno3   ridtno_ty      ,
+         rlltno3   rlltno3_ty     ,
+         xdtmo3    xdate_ty       ,
+         rciiqn3   rciiqn3_ty     ,
+         ridns23   ridns23_ty     ,
+         xiduto3   xiduti_ty      ,
+         xdtcro3   xdate_ty       ,
+         xdtmjo3   xdate_ty       ,
+         ridgsn4   ridgso_ty      ,
+         rdtnov4   rdate_ty       ,
+         rznov4    rznov4_ty      ,
+         ridtnv4   ridtne_ty      ,
+         rlltnv4   rlltnv4_ty     ,
+         xdtme4    xdate_ty       ,
+         ridtno4   ridtno_ty      ,
+         rlltno4   rlltno4_ty     ,
+         xdtmo4    xdate_ty       ,
+         rciiqn4   rciiqn4_ty     ,
+         ridns24   ridns24_ty     ,
+         xiduto4   xiduti_ty      ,
+         xdtcro4   xdate_ty       ,
+         xdtmjo4   xdate_ty       ,
+         ridgsn5   ridgso_ty      ,
+         rdtnov5   rdate_ty       ,
+         rznov5    rznov5_ty      ,
+         ridtnv5   ridtne_ty      ,
+         rlltnv5   rlltnv5_ty     ,
+         xdtme5    xdate_ty       ,
+         ridtno5   ridtno_ty      ,
+         rlltno5   rlltno5_ty     ,
+         xdtmo5    xdate_ty       ,
+         rciiqn5   rciiqn5_ty     ,
+         ridns25   ridns25_ty     ,
+         xiduto5   xiduti_ty      ,
+         xdtcro5   xdate_ty       ,
+         xdtmjo5   xdate_ty       ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad28 (NUMERO : 1)"
+create unique clustered index ad28_c on ad28 (aidd28)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad28 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad28' and sysobjects.type='U')
+        execute sp_dropkey primary, ad28
+execute sp_primarykey ad28, aidd28
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad28 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad28' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad28 et 9969 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9969
+	and nom_tab = 'ad28'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad28 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

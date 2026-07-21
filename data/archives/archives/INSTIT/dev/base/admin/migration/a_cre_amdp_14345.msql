@@ -1,0 +1,86 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_amdp_14345.msql-arc   1.2   30 Jun 2020 10:15:54   mojardak  $ */
+use ADMIN
+go
+
+print "*******************"
+print "DESACTIVATION TRIGGER"
+print "*******************"
+alter table amdp disable trigger
+go
+print "*******************"
+print "SUPPRESSION INDEX"
+print "*******************"
+print "*** INDEX : amdp (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'amdp_c')
+        drop index amdp.amdp_c
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aqtmdp_ty, aqtmdp_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqtmdp_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'aqtmdp_ty')
+exec sp_droptype aqtmdp_ty
+exec sp_addtype aqtmdp_ty,'numeric(26,09)'
+go
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table amdp modify aqtmdp	aqtmdp_ty
+go 
+
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amdp (NUMERO : 1)"
+create unique clustered index amdp_c on amdp (aidmdp) with sorted_data
+go
+print "*******************"
+print "ACTIVATION TRIGGER"
+print "*******************"
+alter table amdp enable trigger
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amdp to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amdp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amdp et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'amdp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amdp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

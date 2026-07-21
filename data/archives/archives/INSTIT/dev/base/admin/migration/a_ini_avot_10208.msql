@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_avot_10208.msvl   1.0   01 Apr 2014 14:37:22   ippe  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='avot' and no_int_da = 10208 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..avot et 10208 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		10208,
+		'avot',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

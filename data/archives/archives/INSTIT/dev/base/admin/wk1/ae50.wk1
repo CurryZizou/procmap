@@ -1,0 +1,25 @@
+ae50 *------------------------*EXTRACTION MOUVEMENTS TRESO   *
+     *1*aide50 *char      * 25*CLE AE50 - FLUX TRESORERIE    *
+     *2*aide15 *char      *  7*CLE AE15 - PORTEFEUILLE      #*
+     *3*rcedevz*char      *  3*CE DEVISE                    #*
+     *4*adtvalz*smalldate *   *DATE DE VALEUR               #*
+     *5*ridintz*char      *  4*INTERMEDIAIRE                #*
+     *6*aciof  *char      *  1*CODE INT. ORIGINE FLUX TRESO #*
+     *7*adtges *smalldate *   *DATE DE GESTION              #*
+     *8*anoges *smallint  *   *NO D'ORDRE DU MVT ADMIN.     #*
+     * *azcmvt *char      *  3*CODE MOUVEMENT               #*
+     * *amtftd *money     *   *MONTANT DU FLUX DEVISE       #*
+     * *amtftr *money     *   *MONTANT DU FLUX DEVISE REF.  #*
+     * *amtfto *money     *   *MONTANT DU FLUX DEVISE CONSO #*
+     * *adtng  *smalldate *   *DATE DE NEGOCIATION          #*
+     * *aide05 *char      * 25*CLE AE05 - CGV               #*
+     * *azlob  *char      * 18*LETTRAGE DES OPERAT.DE BANQUE#*
+     * *adtgesl*smalldate *   *DATE DE GESTION MVT LIQUID.  #*
+     * *anogesl*smallint  *   *NO D'ORDRE DU MVT LIQUID.    #*
+     * *azcmvtl*char      *  3*CODE MOUVEMENT LIQUIDATION   #*
+     * *adtliq *smalldate *   *DATE DE LIQUIDATION          #*
+     * *adtcta *smalldate *   *DATE COMPTABLE               #*
+     * *aznpmad*char      * 16*NUMERO DE PIECE COMPTABLE    #*
+     * *rdtvddc*smalldate *   *DATE DEB VALIDITE RVAL       #*
+     * *rdtvdfc*smalldate *   *DATE FIN VALIDITE RVAL       #*
+     * *ridval *int       *   *CI VALEUR / PLACE            #*

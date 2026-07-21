@@ -1,0 +1,17 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/amvc.inv   1.0   19 Jul 2010 17:19:22   emc  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'amvc_nc1')
+        drop index amvc.amvc_nc1
+go
+
+create index amvc_nc1 on amvc (aidlig1)
+go
+
+if exists (select * from sysindexes where name = 'amvc_nc2')
+        drop index amvc.amvc_nc2
+go
+
+create index amvc_nc2 on amvc (aidligc)
+go
+

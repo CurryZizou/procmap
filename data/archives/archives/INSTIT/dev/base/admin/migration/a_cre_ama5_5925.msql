@@ -1,0 +1,123 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ama5_5925.msvl   1.0   18 Apr 2006 14:13:24   gd  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ama5' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ama5'
+	print '*********************************'
+
+	drop table ama5
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ama5 (NUMERO : 1)"
+create table ama5 (
+         aidma5    aidmad_ty      ,
+         aidprt    aidprt_ty      ,
+         adtges    adate_ty       ,
+         anoges    anoges_ty      ,
+         bcecmo    bcecmo_ty      ,
+         aidlig1   aidlig_ty      ,
+         aidlig2   aidlig_ty      ,
+         bidcon    bidcon_ty      ,
+         ridintn   ridint_ty      ,
+         adtng     adate_ty       ,
+         anong     anong_ty       ,
+         ridintb   ridint_ty      ,
+         adtvalb   adate_ty       ,
+         aid01ne   xid01_ty       ,
+         aidcedm   xidced_ty      ,
+         riddevb   riddev_ty      ,
+         amtmpre   amtmpre_ty     ,
+         amtmref   amtmref_ty     ,
+         amtoemp   amtoemp_ty     ,
+         amtoref   amtoref_ty     ,
+         afrfpai   afrfpai_ty     ,
+         afrfref   afrfref_ty     ,
+         amtrpre   amtrpre_ty     ,
+         amtrref   amtrref_ty     ,
+         amtyemp   amtyemp_ty     ,
+         amtyref   amtyref_ty     ,
+         aidporp   aidpor_ty      ,
+         amttpre   amttpre_ty     ,
+         amttref   amttref_ty     ,
+         aidpore   aidpor_ty      ,
+         amteemp   amteemp_ty     ,
+         amteref   amteref_ty     ,
+         aidpord   aidpor_ty      ,
+         amtdpre   amtdpre_ty     ,
+         amtdemp   amtdemp_ty     ,
+         amtdref   amtdref_ty     ,
+         atxprer   atxprer_ty     ,
+         atxempr   atxempr_ty     ,
+         amtaifr   amtaifr_ty     ,
+         amtaifc   amtaifc_ty     ,
+         adtefec   adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ama5 (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'ama5_c')
+    drop index ama5.ama5_c
+create unique clustered index ama5_c on ama5 (aidma5)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ama5 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama5' and sysobjects.type='U')
+        execute sp_dropkey primary, ama5
+execute sp_primarykey ama5, aidma5
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ama5 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ama5' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ama5 et 5925 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5925
+	and nom_tab = 'ama5'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ama5 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

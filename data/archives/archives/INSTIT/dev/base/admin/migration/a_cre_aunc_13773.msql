@@ -1,0 +1,110 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aunc_13773.msql-arc   1.2   18 Jun 2019 15:24:02   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidunc_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidunc_ty')
+exec sp_droptype aidunc_ty
+exec sp_addtype aidunc_ty,'char(15)'
+go
+print "*** DATATYPE : xllcom_ty (NUMERO : 20)"
+if exists (select * from systypes where name = 'xllcom_ty')
+exec sp_droptype xllcom_ty
+exec sp_addtype xllcom_ty,'char(40)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aunc (NUMERO : 1)"
+create table aunc (
+         aidunc    aidunc_ty      ,
+         adtclo    adate_ty       ,
+         aidprt    aidprt_ty      ,
+         ridval    ridval_ty      ,
+         allprt    allprt_ty      ,
+         rceval    rceval_ty      ,
+         ridori    ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         rllgvl    rllgvl_ty      ,
+         rcevall   rcevall_ty     ,
+         ridoril   ridori_ty      ,
+         rceplal   rceplal_ty     ,
+         rcedev    rcedev_ty      ,
+         rdtorov   rdate_ty       ,
+         aidoco    aidoco_ty      ,
+         rmtcouv   rmtcou_ty      ,
+         ridtcu    ridtcu_ty      ,
+         rlltcu    rlltcu_ty      ,
+         ridmexv   ridmex_ty      ,
+         rllmex    rllmex_ty      ,
+         xllcom    xllcom_ty      ,
+         rlltin    rlltin_ty      ,
+         aidlot    aidlot_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aunc (NUMERO : 1)"
+create unique clustered index aunc_c on aunc (aidunc)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aunc (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aunc' and sysobjects.type='U')
+        execute sp_dropkey primary, aunc
+execute sp_primarykey aunc, aidunc
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aunc to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aunc' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aunc et 13773 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13773
+	and nom_tab = 'aunc'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aunc non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

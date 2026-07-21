@@ -1,0 +1,124 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aafg_10579.msvl   1.0   14 Nov 2014 10:59:52   prei2  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..aafg en aafg_sav'
+print '*********************************'
+
+exec sp_rename aafg, aafg_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..aafg_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "aafg_upd_tg" and type = "TR")
+        drop trigger aafg_upd_tg
+go
+if exists (select * from sysobjects where name = "aafg_ins_tg" and type = "TR")
+        drop trigger aafg_ins_tg
+go
+if exists (select * from sysobjects where name = "aafg_del_tg" and type = "TR")
+        drop trigger aafg_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aafg (NUMERO : 1)"
+create table aafg (
+         aidafg    aidafg_ty      ,
+         aidprt    aidprt_ty      ,
+         aidcls    aidcls_ty      ,
+         aidcla    aidcla_ty      ,
+         aidnfr    aidnfr_ty      ,
+         adtafg    adate_ty       ,
+         azidafg   azidafg_ty     ,
+         ridintw   ridint_ty      ,
+         adtvaf1   adate_ty       ,
+         atxafg1   atxafg1_ty     ,
+         amtafg1   amtafg1_ty     ,
+         amtafh1   amtafh1_ty     ,
+         amtafv1   amtafv1_ty     ,
+         amtafw1   amtafw1_ty     ,
+         ridintx   ridint_ty      ,
+         adtvaf2   adate_ty       ,
+         atxafg2   atxafg2_ty     ,
+         amtafg2   amtafg2_ty     ,
+         amtafh2   amtafh2_ty     ,
+         amtafv2   amtafv2_ty     ,
+         amtafw2   amtafw2_ty     ,
+         ridinty   ridint_ty      ,
+         adtvaf3   adate_ty       ,
+         atxafg3   atxafg3_ty     ,
+         amtafg3   amtafg3_ty     ,
+         amtafh3   amtafh3_ty     ,
+         amtafv3   amtafv3_ty     ,
+         amtafw3   amtafw3_ty     ,
+         riddevr   riddev_ty      ,
+         amtfrtc   amtfrtc_ty     ,
+         amtfruc   amtfruc_ty     ,
+         amtfrtv   amtfrtv_ty     ,
+         amtfruv   amtfruv_ty     ,
+         amtfctt   amtfctt_ty     ,
+         amtfcut   amtfcut_ty     ,
+         amtfctv   amtfctv_ty     ,
+         amtfcuv   amtfcuv_ty     ,
+         adtdpe    adate_ty       ,
+         adtcta    adate_ty       ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aafg (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aafg' and sysobjects.type='U')
+        execute sp_dropkey primary, aafg
+execute sp_primarykey aafg, aidafg
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aafg to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aafg' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aafg et 10579 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10579
+	and nom_tab = 'aafg'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aafg non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

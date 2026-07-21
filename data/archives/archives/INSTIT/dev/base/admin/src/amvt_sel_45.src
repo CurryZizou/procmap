@@ -1,0 +1,150 @@
+/*** DEBUT COMPOSTAGE INTEGRATION ****
+gd           3211 Apr 12  1995 ./upd.950414_1739/admin_upd/amvt_sel_45.src
+gd           3766 Apr 18  1995 ./upd.950509_1143/admin_upd/amvt_sel_45.src
+**** FIN   COMPOSTAGE INTEGRATION ***/
+use ADMIN
+go
+if exists (select * from sysobjects where name='amvt_sel_45' and type='P')
+ drop proc amvt_sel_45
+go
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT   : CHORUS - GESTION */
+/*** 0 *** FONCTION  : AMVT - CONTRAT   */
+/*** 0 *** PROGRAMME : Recuperation de la / des valeur(s) a denouer 	  */
+/*** 0 *** TITRE     : amvt_sel_45	*/
+/*** 0 *** AUTEUR    : RG		*/
+/*** 0 *** DATE MAJ  : 28/04/1993 */
+/*** 0 *** DATE MAJ  : 07/10/2002 (GD) DA3288 integration normes IAS      */ 
+/*** 0 ********************************************************************/
+
+create proc amvt_sel_45
+	@bcecmo		bcecmo_ty = null,
+	@aidprt		aidprt_ty = null,
+	@aidtrp		aidtrp_ty = null,
+	@aidcmaw  	aidcma_ty = null,
+	@aidmad  	aidmad_ty = null out,
+	@ridval1	ridval_ty = null out, /* ridval support */
+	@ridvalc	ridval_ty = null out, /* ridval contrat */
+	@sft_ias	char(1)	  = null
+
+include debut
+/* IG : $ig$ */
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/src/amvt_sel_45.src-arc   1.4   26 Oct 2020 09:43:42   moabbes  $ */
+	@status  int,
+	@compt	 int,
+	@aidmad_min  aidmad_ty,
+	@aidmad_max  aidmad_ty,
+	@aidlig	 aidlig_ty,
+	@aidcma  aidcma_ty,
+	@aidcma1 aidcma_ty,
+	@ridvalw ridval_ty,
+	@flag 	 tinyint
+
+select	@prg = 'amvt_sel_45',
+	@flag = 0,
+	@ridvalw = 0
+
+if @bcecmo is null 
+	begin	select @err =1   goto finerr end
+if @aidprt is null 
+	begin	select @err =2   goto finerr end
+if @aidtrp is null 
+	begin	select @err =3   goto finerr end
+
+select	@aidmad_min = @aidprt + replicate(char(0),6) ,
+	@aidmad_max = @aidprt + replicate(char(255),6) 
+
+/* Le dernier MVT doit: !='ABD ou FRC' et (!= ('CRE' avec xidsfte ='A')) */
+
+if @aidcmaw  in( 'FRC' ,'FRA')
+select	@aidcma = aeim.aidcma , @aidmad = amad.aidmad,
+	@aidcma1= amad.aidcma 
+  from	ADMIN..amad amad, ADMIN..ama4 ama4, ADMIN..aeim aeim
+ where	ama4.aidma4 between @aidmad_min and @aidmad_max and
+	ama4.bcecmo = @bcecmo      and
+ 	amad.aidmad between @aidmad_min and @aidmad_max and
+	ama4.aidma4 = amad.aidmad  and
+	amad.aidcma = aeim.aidcma1 and 
+	aeim.aidcma  not in ( 'DEN','FCM')	   and
+	( @sft_ias not in ('C','M','A','S','I') and
+	amad.xidsfte != 'A'	   and
+        convert(binary(13),amad.aidmad) 
+                = (select max(convert(binary(13),B.aidmad)) from ADMIN..amad B
+                                                        where B.aidmado=amad.aidmado )
+	or ( @sft_ias in ('C','M','A','S','I') ) )
+else
+select	@aidcma = aeim.aidcma , @aidmad = amad.aidmad,
+	@aidcma1= amad.aidcma 
+  from	ADMIN..amad amad, ADMIN..ama4 ama4, ADMIN..aeim aeim
+ where	ama4.aidma4 between @aidmad_min and @aidmad_max and
+	ama4.bcecmo = @bcecmo      and
+ 	amad.aidmad between @aidmad_min and @aidmad_max and
+	ama4.aidma4 = amad.aidmad  and
+	amad.aidcma = aeim.aidcma1 and 
+	aeim.aidcma  not in ('DEN','FRC','FCM','FRA')   and
+	( @sft_ias not in ('C','M','A','S','I') and
+	amad.xidsfte != 'A'	   and
+        convert(binary(13),amad.aidmad) 
+                = (select max(convert(binary(13),B.aidmad)) from ADMIN..amad B
+                                                        where B.aidmado=amad.aidmado )
+	or ( @sft_ias in ('C','M','A','S','I') ) )
+ 
+if @@rowcount = 0 
+begin
+	select @status = 10261
+	exec UTILS..xmaj_err @status,'sel','amad','bcecmo','ridvalc'
+	goto finano 
+end
+if @aidcma = 'ABD'
+begin
+	select @status = 10268
+	exec UTILS..xmaj_err @status,'sel','amad','aidcma',@aidcma1
+	goto finano 
+end
+
+select @compt = count (distinct ridval1)
+	 from	ADMIN..alig , REFEB..beic 
+	where	bcecmo = @bcecmo
+	  and   aidlig = @aidprt + convert(char(4), dbo.intToBinary( ridval1))
+
+		  + @aidtrp
+	  /*and	ridval1 = ridval and aidprt  = @aidprt*/
+
+if @compt = 0 or @compt is null
+begin
+	select @status = 10261
+	exec UTILS..xmaj_err @status,'sel','beic','alig','ridvalc'
+	goto finano 
+end
+
+set rowcount 1
+while @compt != 0
+begin
+	select @compt = @compt - 1
+	select @ridvalc = ridval1 , @ridval1= ridval2
+		 from ADMIN..alig , REFEB..beic 
+		where	bcecmo = @bcecmo
+	  	and   aidlig = @aidprt + 
+			convert(char(4), dbo.intToBinary( ridval1)) + @aidtrp
+
+		and ridval1 > @ridvalw
+	order by ridval1
+	select @ridvalw = @ridvalc
+	if exists (select * from ADMIN..amvc 
+			where   aidma4  = @aidmad and
+				aidligc =  @aidprt +
+		convert(char(4), dbo.intToBinary( @ridvalc)) + @aidtrp )
+
+		select @compt =0, @flag=1
+end
+set rowcount 0
+
+if @flag = 0
+begin
+	select @status = 10261
+	exec UTILS..xmaj_err @status,'sel','beic','alig','ridvalc'
+	goto finano 
+end
+
+include fin
+go

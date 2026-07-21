@@ -1,0 +1,117 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_adbsm_7603.msvl   1.0   09 Mar 2009 18:40:26   gd  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aiddbsm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aiddbsm_ty')
+exec sp_droptype aiddbsm_ty
+exec sp_addtype aiddbsm_ty,'char(4)'
+go
+print "*** DATATYPE : xidclg_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'xidclg_ty')
+exec sp_droptype xidclg_ty
+exec sp_addtype xidclg_ty,'char(3)'
+go
+print "*** DATATYPE : aiddbs_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'aiddbs_ty')
+exec sp_droptype aiddbs_ty
+exec sp_addtype aiddbs_ty,'char(1)'
+go
+print "*** DATATYPE : alcdbs_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcdbs_ty')
+exec sp_droptype alcdbs_ty
+exec sp_addtype alcdbs_ty,'char(18)'
+go
+print "*** DATATYPE : alldbs_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'alldbs_ty')
+exec sp_droptype alldbs_ty
+exec sp_addtype alldbs_ty,'char(32)'
+go
+print "*** DATATYPE : xiduti_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'xiduti_ty')
+exec sp_droptype xiduti_ty
+exec sp_addtype xiduti_ty,'char(5)'
+go
+print "*** DATATYPE : xdate_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'xdate_ty')
+exec sp_droptype xdate_ty
+exec sp_addtype xdate_ty,'smalldatetime'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : adbsm (NUMERO : 1)"
+create table adbsm (
+         aiddbsm   aiddbsm_ty     ,
+         xidclg    xidclg_ty      ,
+         aiddbs    aiddbs_ty      ,
+         alcdbs    alcdbs_ty      ,
+         alldbs    alldbs_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : adbsm (NUMERO : 1)"
+create unique clustered index adbsm_c on adbsm (aiddbsm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : adbsm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adbsm' and sysobjects.type='U')
+        execute sp_dropkey primary, adbsm
+execute sp_primarykey adbsm, aiddbsm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on adbsm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='adbsm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..adbsm et 7603 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7603
+	and nom_tab = 'adbsm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : adbsm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

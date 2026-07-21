@@ -1,0 +1,290 @@
+use ADMIN
+go
+if exists (select * from sysobjects where name = 'amel_sel_01' and type = 'P')
+	drop proc amel_sel_01
+go
+/*** 0 *********************** DATA FINANCE ***********************************/
+/*** 0 *** PRODUIT           : CHORUS                                         */
+/*** 0 *** FONCTION          : REQUETES amel                                  */
+/*** 0 *** PROGRAMME         : amel_sel_01                                    */
+/*** 0 *** TITRE             : RECHERCHE POSITION D'UNE SOUS-LIGNE            */
+/*** 0 ***                     A UNE DATE DE NEGOCIATION DONNEE               */
+/*** 0 *** AUTEUR            : Michel PLANCHARD                               */
+/*** 0 *** DATE DE CREATION  : 19/02/1992                                     */
+/*** 0 *** DATE DERNIERE MAJ : 05/05/1995 JCC                                 */
+/*** 0 *** DATE DERNIERE MAJ : 12/07/1995 C.KUSTER rajout abrres en sortie    */
+/*** 0 *** DATE DERNIERE MAJ : 10/10/1997 V.BODIN  ajout param @aidmel en out */
+/*** 0 *** DATE MAJ  : 25/03/2008 EMC DA7128 gestion des +/- values swaps     */
+/*** 0 *** DATE MAJ  : 27/10/2008 EMC DA7422 CNC multi devise                 */
+/*** 0 ************************************************************************/
+
+/*** 1 ************************************************************************/
+/*** 1 *** parametres en entree : @aidlig                                     */
+/*** 1 ***                        @anopr                                      */
+/*** 1 ***                        @adtng                                      */
+/*** 1 ***                                                                    */
+/*** 1 ************************************************************************/
+/*** 1 *** parametres en sortie : @aqtca                                      */
+/*** 1 ***                        @aqtcv                                      */
+/*** 1 ***                        @aprxa                                      */
+/*** 1 ***                        @aprxv                                      */
+/*** 1 ***                        @abrres                                     */
+/*** 1 ***                        @aqtcves                                    */
+/*** 1 ***                        @aqtcved                                    */
+/*** 1 ***                        @apvcc                                      */
+/*** 1 ***                        @apvcl                                      */
+/*** 1 ***                        @amvcc                                      */
+/*** 1 ***                        @amvcl                                      */
+/*** 1 ***                        @apm_cum                                    */
+/*** 1 ***                        @asuc                                       */
+/*** 1 ***                        @adec                                       */
+/*** 1 ***                        @arcprec                                    */
+/*** 1 ***                        @arcdotc                                    */
+/*** 1 ***                        @apreca                                     */
+/*** 1 ***                        @aprecv                                     */
+/*** 1 ***                        @aqtcven                                    */
+/*** 1 ***                        @aprxvp                                     */
+/*** 1 ***                                                                    */
+/*** 1 ***                        @aprc1a                                     */
+/*** 1 ***                        @apmc1a                                     */
+/*** 1 ***                        @aqtc1a                                     */
+/*** 1 ***                                                                    */
+/*** 1 ***                        @aprc1v                                     */
+/*** 1 ***                        @apmc1v                                     */
+/*** 1 ***                        @aqtc1v                                     */
+/*** 1 ***                                                                    */
+/*** 1 ***                        @apvccti                                    */
+/*** 1 ***                        @apvclti                                    */
+/*** 1 ***                        @amvccti                                    */
+/*** 1 ***                        @amvclti                                    */
+/*** 1 ***                                                                    */
+/*** 1 ***                        @aidmel                                     */
+/*** 1 ************************************************************************/
+
+/******************************************************************************/
+/***   *** DEBUT DU PROGRAMME : DECLARATIVES                                  */
+/******************************************************************************/
+
+create proc amel_sel_01
+
+	@aidlig		aidlig_ty	= 	null		,
+	@anopr		anopr_ty  	= 	null		,
+	@adtng		adate_ty	= 	null		,
+
+	@aqtca		aqt9_ty		=	null	out	,
+	@aqtcv		aqt9_ty		=	null	out	,
+	@aprxa		aprxa_ty	=	null	out	,
+	@aprxv		aprxv_ty	=	null	out	,
+	@abrres		abrres_ty	=	null	out	,
+	@aqtcves	aqtcves_ty	=	null	out	,
+	@aqtcved	aqtcves_ty	=	null	out	,
+	@apvcc		apvcc_ty	=	null	out	,
+	@apvcl		apvcl_ty	=	null	out	,
+	@amvcc		amvcc_ty	=	null	out	,
+	@amvcl		amvcl_ty	=	null	out     ,
+
+	@apm_cum	money    	=	null	out	,
+
+	@asuc		asuc_ty		=	null	out	,
+	@adec		adec_ty		=	null	out	,
+	@arcprec	arcprec_ty	=	null	out	,
+	@arcdotc	arcdotc_ty	=	null	out	,
+	@apreca		apreca_ty	=	null	out	,
+	@aprecv		aprecv_ty	=	null	out	,
+	@aqtcven	aqtcven_ty	=	null	out	,
+	@aprxvp 	aprxvp_ty	=	null	out	,
+
+	@aprc1a		aprc1a_ty	=	null	out	,
+	@apmc1a		apmc1a_ty	=	null	out	,
+	@aqtc1a		aqt9_ty		=	null	out	,
+
+	@aprc1v		aprc1v_ty	=	null	out	,
+	@apmc1v		apmc1v_ty	=	null	out	,
+	@aqtc1v		aqt9_ty		=	null	out	,
+
+	@apvccti	apvccti_ty	=	null	out	,
+	@apvclti        apvclti_ty	=	null	out	,
+	@amvccti        amvccti_ty	=	null	out	,
+	@amvclti        amvclti_ty	=	null	out	,
+
+	@aidmel		aidmel_ty	= 	null	out	,
+
+	@ridtin		ridtin_ty	=	null	out	,
+	@ridtino	ridtin_ty	=	null	out	
+include debut
+/* IG : $ig$ */
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/src/amel_sel_01.src-arc   1.9   09 Jul 2020 16:35:12   mojardak  $ */
+include amel_dec
+	@aidmel_w	aidmel_ty	,
+	@azidmel_w	azidmel_ty	,
+	@w0		money		,
+	@wc0		char(8)		,
+	@i		tinyint		,
+	@aqtcve0	aqtcves_ty	,
+	@ridval		ridval_ty	,
+	@acdmop		acdmop_ty	,
+	@apmvcc		money		,
+        @status 	int
+
+select @prg = 'amel_sel_01'
+
+/******************************************************************************/
+/***   *** CORPS DU PROGRAMME                                                 */
+/******************************************************************************/
+select	@w0  = $0 , @i  = 0  , @aqtcve0 = null
+select  @wc0 = convert(char(8), dbo.moneyToBinary( @w0))
+
+
+while @i < 31
+begin
+	select @i = @i + 1 , @aqtcve0 = @aqtcve0 + @wc0
+end
+
+select	@aqtca		=	$0	 ,
+	@aqtcv		=	$0	 ,
+	@aprxa		=	$0	 ,
+	@aprxv		=	$0	 ,
+	@aqtcves	=	@aqtcve0 ,
+	@aqtcved	=	@aqtcve0 ,
+	@apvcc		=	$0	 ,
+	@apvcl		=	$0	 ,
+	@amvcc		=	$0	 ,
+	@amvcl		=	$0       ,
+
+	@apm_cum	=	$0	 ,
+
+	@asuc		=	$0	 ,
+	@adec		=	$0	 ,
+	@arcprec	=	$0	 ,
+	@arcdotc	=	$0	 ,
+	@apreca		=	$0	 ,
+	@aprecv		=	$0	 ,
+	@aqtcven	=	@aqtcve0 ,
+	@aprxvp 	=	@aqtcve0 ,
+
+	@aprc1a		=	$0	 ,
+	@apmc1a		=	$0	 ,
+	@aqtc1a		=	$0	 ,
+
+	@aprc1v		=	$0	 ,
+	@apmc1v		=	$0	 ,
+	@aqtc1v		=	$0	 ,
+
+	@apvccti	=	$0	 ,
+	@apvclti	=	$0	 ,
+	@amvccti	=	$0	 ,
+	@amvclti	=	$0	 ,
+	@apmvcc		= 	$0
+
+
+select @aidmel_w = @aidlig + @anopr
+		   + convert(char(4), dbo.smalldatetimeToBinary( @adtng))
+
+		   + replicate (char(255) ,2)
+
+exec @status = amot_pro_90 @aidmel = @aidmel_w , @azidmel = @azidmel_w out
+if @status != 0 goto finano
+
+set rowcount 1
+
+include amel_snf
+	from amel(2)
+		where azidmel >= @azidmel_w and acinmel != '3'
+
+if @@rowcount = 1 and (@amel_aidsli1 = @aidlig + @anopr)
+	select	@aqtca		=	@amel_aqtca	,
+		@aqtcv		=	@amel_aqtcv	,
+		@aprxa		=	@amel_aprxa	,
+		@aprxv		=	@amel_aprxv	,
+		@abrres		=	@amel_abrres	,
+		@aqtcves	=	@amel_aqtcves	,
+		@aqtcved	=	@amel_aqtcved	,
+		@apvcc		=	@amel_apvcc	,
+		@apvcl		=	@amel_apvcl	,
+		@amvcc		=	@amel_amvcc	,
+		@amvcl		=	@amel_amvcl	,
+
+		@apm_cum	=	@amel_apvcc + @amel_apvcl
+				      - @amel_amvcc - @amel_amvcl	,
+
+		@asuc		=	@amel_asuc	,
+		@adec		=	@amel_adec	,
+		@arcprec	=	@amel_arcprec	,
+		@arcdotc	=	@amel_arcdotc	,
+		@apreca		=	@amel_apreca	,
+		@aprecv		=	@amel_aprecv	,
+		@aqtcven	=	@amel_aqtcven	,
+		@aprxvp 	=	@amel_aprxvp	,
+
+		@aprc1a		=	@amel_aprc1a	,
+		@apmc1a		=	@amel_apmc1a	,
+		@aqtc1a		=	@amel_aqtc1a	,
+
+		@aprc1v		=	@amel_aprc1v	,
+		@apmc1v		=	@amel_apmc1v	,
+		@aqtc1v		=	@amel_aqtc1v	,
+
+		@apvccti	= 	@amel_apvccti	,
+		@apvclti	= 	@amel_apvclti	,
+		@amvccti	= 	@amel_amvccti	,
+		@amvclti	= 	@amel_amvclti	,
+
+		@aidmel		= 	@amel_aidmel
+
+set rowcount 0
+
+select	@ridtin = ridtin
+from 	REFEB..bval
+where	ridval = dbo.binaryToInt(convert(binary(4), substring(@aidlig,8,4)))
+
+select @ridtino = null 
+select @ridtino = ridtin from REFEB..btin where ridting = @ridtin
+
+/* 25/03/2008 EMC DA7128 : Gestion soulte comme des +/- values  pour les swaps */
+if @ridtino = '20'
+begin
+	select 	@acdmop = substring(aidmop,7,3) from ADMIN..aopp
+	where aidopp = substring(@aidlig,1,7) + @ridtin + ' 015'
+	if @@rowcount != 1 select @acdmop = '000'
+
+	if @acdmop = '001'
+	begin
+		select	@apvcc		=	@amel_acc92  * ((1 + sign(@amel_acc92)) / 2)	,
+			@apvcl		=	0		,
+			@amvcc		=	- @amel_acc92  * ((1 - sign(@amel_acc92)) / 2)	,
+			@amvcl		=	0		,
+
+			@apm_cum	=	(@apvcc + @apvcl) - (@amvcc + @amvcl)
+	end
+end
+
+/* Gestion plus ou moins values sur cap/floor/collar */
+/* ------------------------------------------------- */
+if @ridtino='34' and @amel_aidcma in ("VRC","DER","DAC","DVC")
+begin
+	if @anopr in ("1","3")
+        	select  @apmvcc = apmvcot
+        	from	ADMIN..amvc
+        	where	aidmvc = @amel_aidmad + @aidlig
+        else
+        	select  @apmvcc = apmvref
+        	from	ADMIN..amvc
+        	where	aidmvc = @amel_aidmad + @aidlig
+
+	if @apmvcc > 0
+		select	@apvcc = @apmvcc,
+			@amvcc = 0
+	else
+		select	@amvcc = @apmvcc * -1,
+			@apvcc = 0
+
+	select @apm_cum	= (@apvcc + @apvcl) - (@amvcc + @amvcl)
+end
+
+
+/******************************************************************************/
+/***   *** FIN DU PROGRAMME                                                   */
+/******************************************************************************/
+
+include fin
+go

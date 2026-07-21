@@ -1,0 +1,256 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_asde_14125.msql-arc   1.0   24 Oct 2019 17:38:02   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidsde_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidsde_ty')
+exec sp_droptype aidsde_ty
+exec sp_addtype aidsde_ty,'char(19)'
+go
+print "*** DATATYPE : anusde_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'anusde_ty')
+exec sp_droptype anusde_ty
+exec sp_addtype anusde_ty,'smallint'
+go
+print "*** DATATYPE : apresso_ty (NUMERO : 19)"
+if exists (select * from systypes where name = 'apresso_ty')
+exec sp_droptype apresso_ty
+exec sp_addtype apresso_ty,'money'
+go
+print "*** DATATYPE : apracto_ty (NUMERO : 20)"
+if exists (select * from systypes where name = 'apracto_ty')
+exec sp_droptype apracto_ty
+exec sp_addtype apracto_ty,'money'
+go
+print "*** DATATYPE : avareso_ty (NUMERO : 21)"
+if exists (select * from systypes where name = 'avareso_ty')
+exec sp_droptype avareso_ty
+exec sp_addtype avareso_ty,'money'
+go
+print "*** DATATYPE : avaresc_ty (NUMERO : 22)"
+if exists (select * from systypes where name = 'avaresc_ty')
+exec sp_droptype avaresc_ty
+exec sp_addtype avaresc_ty,'money'
+go
+print "*** DATATYPE : rmtremo_ty (NUMERO : 23)"
+if exists (select * from systypes where name = 'rmtremo_ty')
+exec sp_droptype rmtremo_ty
+exec sp_addtype rmtremo_ty,'money'
+go
+print "*** DATATYPE : rtxfix_ty (NUMERO : 34)"
+if exists (select * from systypes where name = 'rtxfix_ty')
+exec sp_droptype rtxfix_ty
+exec sp_addtype rtxfix_ty,'float'
+go
+print "*** DATATYPE : rtxvar_ty (NUMERO : 35)"
+if exists (select * from systypes where name = 'rtxvar_ty')
+exec sp_droptype rtxvar_ty
+exec sp_addtype rtxvar_ty,'float'
+go
+print "*** DATATYPE : asdcini_ty (NUMERO : 38)"
+if exists (select * from systypes where name = 'asdcini_ty')
+exec sp_droptype asdcini_ty
+exec sp_addtype asdcini_ty,'money'
+go
+print "*** DATATYPE : asdcino_ty (NUMERO : 39)"
+if exists (select * from systypes where name = 'asdcino_ty')
+exec sp_droptype asdcino_ty
+exec sp_addtype asdcino_ty,'money'
+go
+print "*** DATATYPE : atxbsd_ty (NUMERO : 40)"
+if exists (select * from systypes where name = 'atxbsd_ty')
+exec sp_droptype atxbsd_ty
+exec sp_addtype atxbsd_ty,'float'
+go
+print "*** DATATYPE : atxbsdc_ty (NUMERO : 41)"
+if exists (select * from systypes where name = 'atxbsdc_ty')
+exec sp_droptype atxbsdc_ty
+exec sp_addtype atxbsdc_ty,'float'
+go
+print "*** DATATYPE : seutaux_ty (NUMERO : 42)"
+if exists (select * from systypes where name = 'seutaux_ty')
+exec sp_droptype seutaux_ty
+exec sp_addtype seutaux_ty,'float'
+go
+print "*** DATATYPE : ecataux_ty (NUMERO : 43)"
+if exists (select * from systypes where name = 'ecataux_ty')
+exec sp_droptype ecataux_ty
+exec sp_addtype ecataux_ty,'float'
+go
+print "*** DATATYPE : asnirec_ty (NUMERO : 47)"
+if exists (select * from systypes where name = 'asnirec_ty')
+exec sp_droptype asnirec_ty
+exec sp_addtype asnirec_ty,'money'
+go
+print "*** DATATYPE : adnirec_ty (NUMERO : 48)"
+if exists (select * from systypes where name = 'adnirec_ty')
+exec sp_droptype adnirec_ty
+exec sp_addtype adnirec_ty,'money'
+go
+print "*** DATATYPE : seuils1_ty (NUMERO : 49)"
+if exists (select * from systypes where name = 'seuils1_ty')
+exec sp_droptype seuils1_ty
+exec sp_addtype seuils1_ty,'float'
+go
+print "*** DATATYPE : ecarts1_ty (NUMERO : 50)"
+if exists (select * from systypes where name = 'ecarts1_ty')
+exec sp_droptype ecarts1_ty
+exec sp_addtype ecarts1_ty,'float'
+go
+print "*** DATATYPE : seuils2_ty (NUMERO : 51)"
+if exists (select * from systypes where name = 'seuils2_ty')
+exec sp_droptype seuils2_ty
+exec sp_addtype seuils2_ty,'float'
+go
+print "*** DATATYPE : ecarts2_ty (NUMERO : 52)"
+if exists (select * from systypes where name = 'ecarts2_ty')
+exec sp_droptype ecarts2_ty
+exec sp_addtype ecarts2_ty,'float'
+go
+print "*** DATATYPE : rcevalc_ty (NUMERO : 53)"
+if exists (select * from systypes where name = 'rcevalc_ty')
+exec sp_droptype rcevalc_ty
+exec sp_addtype rcevalc_ty,'char(15)'
+go
+print "*** DATATYPE : rllgvlc_ty (NUMERO : 54)"
+if exists (select * from systypes where name = 'rllgvlc_ty')
+exec sp_droptype rllgvlc_ty
+exec sp_addtype rllgvlc_ty,'varchar(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : asde (NUMERO : 1)"
+create table asde (
+         aidsde    aidsde_ty      ,
+         adtclo    adate_ty       ,
+         aidtcn    aidtcn_ty      ,
+         aidprt    aidprt_ty      ,
+         ridval    ridval_ty      ,
+         anusde    anusde_ty      ,
+         acetcn    acetcn_ty      ,
+         acecon    acecon_ty      ,
+         allprt    allprt_ty      ,
+         rceval    rceval_ty      ,
+         ridori    ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         rcedevc   rcedevc_ty     ,
+         rllgvl    rllgvl_ty      ,
+         aidmel    aidmel_ty      ,
+         adtarr    adate_ty       ,
+         adtcal    adate_ty       ,
+         adtchgo   adate_ty       ,
+         rdtremb   rdate_ty       ,
+         rdtter    rdate_ty       ,
+         aidcma    aidcma_ty      ,
+         adtng     adate_ty       ,
+         aqtres    aqtres_ty      ,
+         apresso   apresso_ty     ,
+         apracto   apracto_ty     ,
+         avareso   avareso_ty     ,
+         avaresc   avaresc_ty     ,
+         rmtremo   rmtremo_ty     ,
+         ridtin    ridtin_ty      ,
+         rlltin    rlltin_ty      ,
+         ridtvl    ridtvl_ty      ,
+         rlltvl    rlltvl_ty      ,
+         ridtob    ridtob_ty      ,
+         ridtch    ridtch_ty      ,
+         ridnix    ridnix_ty      ,
+         ridttx    ridttx_ty      ,
+         rtxnom    rtxnom_ty      ,
+         rcdtaux   rcdtaux_ty     ,
+         rtxfix    rtxfix_ty      ,
+         rtxvar    rtxvar_ty      ,
+         rdtech    rdate_ty       ,
+         rdtcall   rdate_ty       ,
+         rdtfprd   rdate_ty       ,
+         aidtca    aidtca_ty      ,
+         aidtcac   aidtca_ty      ,
+         alltca    alltca_ty      ,
+         asdcini   asdcini_ty     ,
+         asdcino   asdcino_ty     ,
+         atxbsd    atxbsd_ty      ,
+         atxbsdc   atxbsdc_ty     ,
+         seutaux   seutaux_ty     ,
+         ecataux   ecataux_ty     ,
+         xllcom    xllcom_ty      ,
+         asnires   asnires_ty     ,
+         adnires   adnires_ty     ,
+         asnirec   asnirec_ty     ,
+         adnirec   adnirec_ty     ,
+         seuils1   seuils1_ty     ,
+         ecarts1   ecarts1_ty     ,
+         seuils2   seuils2_ty     ,
+         ecarts2   ecarts2_ty     ,
+         rcevalc   rcevalc_ty     ,
+         rllgvlc   rllgvlc_ty     ,
+         aidlot    aidlot_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : asde (NUMERO : 1)"
+create unique clustered index asde_c on asde (aidsde)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : asde (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asde' and sysobjects.type='U')
+        execute sp_dropkey primary, asde
+execute sp_primarykey asde, aidsde
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on asde to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='asde' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..asde et 14125 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14125
+	and nom_tab = 'asde'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : asde non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

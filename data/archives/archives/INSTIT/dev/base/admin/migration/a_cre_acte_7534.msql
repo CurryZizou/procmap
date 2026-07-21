@@ -1,0 +1,89 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acte_7534.msvl   1.0   09 Feb 2009 15:03:56   emc  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidcte_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidcte_ty')
+exec sp_droptype aidcte_ty
+exec sp_addtype aidcte_ty,'char(12)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acte (NUMERO : 1)"
+create table acte (
+         aidcte    aidcte_ty      ,
+         aidprt    aidprt_ty      ,
+         adtcte    adate_ty       ,
+         acirej    acirej_ty      ,
+         amtsfin   amtsfin_ty     ,
+         amtsdt    amtsdt_ty      ,
+         amtvarr   amtvarr_ty     ,
+         amtactr   amtactr_ty     ,
+         atxpcta   atxpcta_ty     ,
+         atxpctc   atxpctc_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acte (NUMERO : 1)"
+create unique clustered index acte_c on acte (aidcte)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acte (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acte' and sysobjects.type='U')
+        execute sp_dropkey primary, acte
+execute sp_primarykey acte, aidcte
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acte to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acte' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acte et 7534 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7534
+	and nom_tab = 'acte'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acte non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

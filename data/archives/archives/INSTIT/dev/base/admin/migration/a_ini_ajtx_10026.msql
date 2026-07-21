@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_ajtx_10026.msvl   1.1   08 Jan 2014 11:35:04   prei2  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='ajtx' and no_int_da = 10026 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..ajtx et 10026 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		10026,
+		'ajtx',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

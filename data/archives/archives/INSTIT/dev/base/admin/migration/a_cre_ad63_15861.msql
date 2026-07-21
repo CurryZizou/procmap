@@ -1,0 +1,177 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ad63_15861.msql-arc   1.0   30 Jan 2024 14:04:00   nelandolsi  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ad63' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ad63'
+	print '*********************************'
+
+	drop table ad63
+end
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+if exists (select 1 from sysindexes
+    where id = object_id('ad63')
+    and name = 'ad63_c'
+    and indid > 0
+    and indid < 255)
+drop index ad63.ad63_c
+go
+
+
+if exists (select 1 from sysobjects where id = object_id('ad63') and type = 'U')
+        drop table ad63
+go
+
+/*** 0 ********************************************************************/
+/*** 0 *** PRODUIT  : CHORUS                                              */
+/*** 0 *** FONCTION : TABLE DETAIL FORMAT TRANSPARISATION SUITE           */
+/*** 0 *** PROGRAMME: ad63.tpe                                            */
+/*** 0 *** DAXXXXX                                                        */
+/*** 0 *** MODIF   : 27/10/2015 DA11483 MOD TYPES E68,E70,E80,E83         */
+/*** 0 ********************************************************************/
+
+/* REMARQUE: la table ad63 ne contient pas de colonne aidd63                     */
+/* car il faut qu'il y ait une isostructure avec la table M_TRANSPA_CARACTITRES2 */
+
+create table ad63
+(
+    aidhif     int                not null,   /* CI NUMERO INFOCENTRE     */
+    bidetr     int                not null,   /* CI ENTETE TRANSPA. OPCVM */
+    biddtr     int                not null,   /* CI DETAIL TRANSPA. OPCVM */
+    bidi60     char(3)            null    ,   /* FORMAT AMPERE C60        */
+    bmti61     numeric(21,9)      null    ,   /* FORMAT AMPERE C61        */
+    btxi62     numeric(21,9)      null    ,   /* FORMAT AMPERE C62        */
+    bdti63     date               null    ,   /* FORMAT AMPERE C63        */
+    bidi64     char(2)            null    ,   /* FORMAT AMPERE C64        */
+    bidi65     char(3)            null    ,   /* FORMAT AMPERE C65        */
+    bcdi67     char(4)            null    ,   /* FORMAT AMPERE C67        */
+    bcei68     varchar(30)        null    ,   /* FORMAT AMPERE C68        */
+    bcdi69     char(2)            null    ,   /* FORMAT AMPERE C69        */
+    blii70     varchar(255)       null    ,   /* FORMAT AMPERE C70        */
+    bcei71     char(3)            null    ,   /* C.E DU FORMAT AMPERE C71 */
+    bmti72     numeric(21,9)      null    ,   /* FORMAT AMPERE C72        */
+    bcei73     char(2)            null    ,   /* C.E DU FORMAT AMPERE C73 */
+    bidi74     numeric(21,9)      null    ,   /* FORMAT AMPERE C74        */
+    btxi75     numeric(21,9)      null    ,   /* FORMAT AMPERE C75        */
+    bidi76     char(2)            null    ,   /* FORMAT AMPERE C76        */
+    bdti77     date               null    ,   /* FORMAT AMPERE C77        */
+    bcdi78     char(20)           null    ,   /* FORMAT AMPERE C78        */
+    btxi79     numeric(21,9)      null    ,   /* FORMAT AMPERE C79        */
+    blii80     varchar(255)       null    ,   /* FORMAT AMPERE C80        */
+    bcei81     char(20)           null    ,   /* FORMAT AMPERE C81        */
+    bidi82     char(1)            null    ,   /* FORMAT AMPERE C82        */
+    blii83     varchar(255)       null    ,   /* FORMAT AMPERE C83        */
+    bcei84     char(20)           null    ,   /* FORMAT AMPERE C84        */
+    bidi85     char(1)            null    ,   /* FORMAT AMPERE C85        */
+    bcei86     char(2)            null    ,   /* C.E DU FORMAT AMPERE C86 */
+    bidi87     numeric(21,9)      null    ,   /* FORMAT AMPERE C87        */
+    bidi88     char(1)            null    ,   /* FORMAT AMPERE C88        */
+    bidi89     numeric(21,9)      null    ,   /* FORMAT AMPERE C89        */
+    bmti90     numeric(21,9)      null    ,   /* FORMAT AMPERE C90        */
+    bmti91     numeric(21,9)      null    ,   /* FORMAT AMPERE C91        */
+    bmti92     numeric(21,9)      null    ,   /* FORMAT AMPERE C92        */
+    bmti93     numeric(21,9)      null    ,   /* FORMAT AMPERE C93        */
+    bmti94     numeric(21,9)      null    ,   /* FORMAT AMPERE C94        */
+    bmti94b    numeric(21,9)      null    ,   /* FORMAT AMPERE C94b       */
+    bcei95     char(30)           null    ,   /* FORMAT AMPERE C95        */
+    btxi97     numeric(21,9)      null    ,   /* FORMAT AMPERE C97        */
+    btxi98     numeric(21,9)      null    ,   /* FORMAT AMPERE C98        */
+    btxi99     numeric(21,9)      null    ,   /* FORMAT AMPERE C99        */
+    btxia0     numeric(21,9)      null    ,   /* FORMAT AMPERE C100       */
+    btxia1     numeric(21,9)      null    ,   /* FORMAT AMPERE C101       */
+    btxia2     numeric(21,9)      null    ,   /* FORMAT AMPERE C102       */
+    btxia3     numeric(21,9)      null    ,   /* FORMAT AMPERE C103       */
+    btxia4     numeric(21,9)      null    ,   /* FORMAT AMPERE C104       */
+    btxia5     numeric(21,9)      null    ,   /* FORMAT AMPERE C105       */
+    btxia5a    numeric(21,9)      null    ,   /* FORMAT AMPERE C105.a     */
+    btxia5b    numeric(21,9)      null    ,   /* FORMAT AMPERE C105.b     */
+    blgia6     varchar(1)         null    ,   /* FORMAT AMPERE C106       */
+    blgia7     varchar(2)         null    ,   /* FORMAT AMPERE C107       */
+    blgia8     varchar(1)         null    ,   /* FORMAT AMPERE C108       */
+    blgib0     varchar(1)         null    ,   /* FORMAT AMPERE C110       */
+    bmtib1     numeric(21,9)      null    ,   /* FORMAT AMPERE C111       */
+    blgib2     varchar(15)        null    ,   /* FORMAT AMPERE C112       */
+    blgib3     varchar(255)       null    ,   /* FORMAT AMPERE C113       */
+    bcdib4     char(1)            null    ,   /* FORMAT AMPERE C114       */
+    bceib5     char(20)           null    ,   /* FORMAT AMPERE C115       */
+    bidib6     char(1)            null    ,   /* FORMAT AMPERE C116       */
+    bliib7     varchar(255)       null    ,   /* FORMAT AMPERE C117       */
+    bcdib8     char(10)           null    ,   /* FORMAT AMPERE C118       */
+    bceib9     char(20)           null    ,   /* FORMAT AMPERE C119       */
+    bidic0     char(1)            null    ,   /* FORMAT AMPERE C120       */
+    bliic1     varchar(255)       null    ,   /* FORMAT AMPERE C121       */
+    bceic2     char(2)            null    ,   /* FORMAT AMPERE C122       */
+    bcdic3     char(4)            null    ,   /* FORMAT AMPERE C123       */
+    bceic3a    char(2)            null    ,   /* FORMAT AMPERE C123.a     */
+    bmtic4     numeric(21,9)      null    ,   /* FORMAT AMPERE C124       */
+    bmtic5     numeric(21,9)      null    ,   /* FORMAT AMPERE C125       */
+    bmtic6     numeric(21,9)      null    ,   /* FORMAT AMPERE C126       */
+    bmtic7     numeric(21,9)      null    ,   /* FORMAT AMPERE C127       */
+    bmtic8     numeric(21,9)      null    ,   /* FORMAT AMPERE C128       */
+    bmtic9     numeric(21,9)      null    ,   /* FORMAT AMPERE C129       */
+    bmtic10    numeric(21,9)      null    ,   /* FORMAT AMPERE C130       */
+    bidic4     char(2)            null    ,   /* FORMAT AMPERE C131       */
+    bidic6     char(1)            null    ,   /* FORMAT AMPERE C132       */
+    blgib4     char(255)          null    ,   /* FORMAT AMPERE C133       */
+    bidic34    varchar(1)         null    ,   /* FORMAT AMPERE C134       */
+    btxic35    numeric(21,9)      null    ,   /* FORMAT AMPERE C135       */
+    bidic37    varchar(2)         null    ,   /* FORMAT AMPERE C137       */
+    bidic38    varchar(1)         null    ,   /* FORMAT AMPERE C138       */
+    bmtic38    numeric(34,16)     null    ,   /* FORMAT AMPERE C139       */
+    bidic5     char(5)            null        /* FORMAT AMPERE C1000      */
+)
+go
+
+/*==============================================================*/
+/* Index: ad63                                                  */
+/*==============================================================*/
+create unique clustered index ad63_c on ad63 (
+   aidhif ASC ,
+   bidetr ASC ,
+   biddtr ASC
+)
+go
+
+grant all on ad63 to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad63 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad63' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad63 et 15861 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 15861
+	and nom_tab = 'ad63'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad63 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

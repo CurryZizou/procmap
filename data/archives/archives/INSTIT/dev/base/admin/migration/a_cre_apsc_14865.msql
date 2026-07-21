@@ -1,0 +1,91 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_apsc_14865.msql-arc   1.2   08 Mar 2021 20:11:14   mojardak  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : acepst_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'acepst_ty')
+exec sp_droptype acepst_ty
+exec sp_addtype acepst_ty,'char(12)'
+go
+print "*** DATATYPE : allpst_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'allpst_ty')
+exec sp_droptype allpst_ty
+exec sp_addtype allpst_ty,'char(64)'
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : apsc (NUMERO : 1)"
+create table apsc (
+         aidpsc    aidpsc_ty      ,
+         acepst    acepst_ty      ,
+         allpst    allpst_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : apsc (NUMERO : 1)"
+create unique clustered index apsc_c on apsc (aidpsc)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : apsc (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apsc' and sysobjects.type='U')
+        execute sp_dropkey primary, apsc
+execute sp_primarykey apsc, aidpsc
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on apsc to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='apsc' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..apsc et 14865 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14865
+	and nom_tab = 'apsc'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : apsc non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

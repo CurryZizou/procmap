@@ -1,0 +1,117 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad17_9969.msvl   1.1   09 Dec 2013 18:06:44   bli  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd17_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd17_ty')
+exec sp_droptype aidd17_ty
+exec sp_addtype aidd17_ty,'char(25)'
+go
+print "*** DATATYPE : rmttit1_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'rmttit1_ty')
+exec sp_droptype rmttit1_ty
+exec sp_addtype rmttit1_ty,'money'
+go
+print "*** DATATYPE : rllmex1_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'rllmex1_ty')
+exec sp_droptype rllmex1_ty
+exec sp_addtype rllmex1_ty,'varchar(32)'
+go
+print "*** DATATYPE : rmttit2_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'rmttit2_ty')
+exec sp_droptype rmttit2_ty
+exec sp_addtype rmttit2_ty,'money'
+go
+print "*** DATATYPE : rllmex2_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'rllmex2_ty')
+exec sp_droptype rllmex2_ty
+exec sp_addtype rllmex2_ty,'varchar(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad17 (NUMERO : 1)"
+create table ad17 (
+         aidd17    aidd17_ty      ,
+         rdtopd    rdate_ty       ,
+         rdtopf    rdate_ty       ,
+         ridtec    ridtec_ty      ,
+         rlltec    rlltec_ty      ,
+         rmttit1   rmttit1_ty     ,
+         rcedev1   rcedev1_ty     ,
+         ridmex1   ridmex_ty      ,
+         rllmex1   rllmex1_ty     ,
+         aide052   aide05_ty      ,
+         rmttit2   rmttit2_ty     ,
+         rcedev2   rcedev2_ty     ,
+         ridmex2   ridmex_ty      ,
+         rllmex2   rllmex2_ty     ,
+         xidutig   xiduti_ty      ,
+         xdtcreg   xdate_ty       ,
+         xdtmajg   xdate_ty       ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad17 (NUMERO : 1)"
+create unique clustered index ad17_c on ad17 (aidd17)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad17 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad17' and sysobjects.type='U')
+        execute sp_dropkey primary, ad17
+execute sp_primarykey ad17, aidd17
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad17 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad17' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad17 et 9969 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9969
+	and nom_tab = 'ad17'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad17 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,109 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ae50_15862.msql-arc   1.0   29 Jan 2024 18:22:12   colavoux  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ae50' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ae50'
+	print '*********************************'
+
+	drop table ae50
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amtfto_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'amtfto_ty')
+exec sp_droptype amtfto_ty
+exec sp_addtype amtfto_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae50 (NUMERO : 1)"
+create table ae50 (
+         aide50    aide50_ty      ,
+         aide15    aide15_ty      ,
+         rcedevz   rcedevz_ty     ,
+         adtvalz   adate_ty       ,
+         ridintz   ridint_ty      ,
+         aciof     aciof_ty       ,
+         adtges    adate_ty       ,
+         anoges    anoges_ty      ,
+         azcmvt    azcmvt_ty      ,
+         amtftd    amtftd_ty      ,
+         amtftr    amtftr_ty      ,
+         amtfto    amtfto_ty      ,
+         adtng     adate_ty       ,
+         aide05    aide05_ty      ,
+         azlob     azlob_ty       ,
+         adtgesl   adate_ty       ,
+         anogesl   anogesl_ty     ,
+         azcmvtl   azcmvtl_ty     ,
+         adtliq    adate_ty       ,
+         adtcta    adate_ty       ,
+         aznpmad   aznpmad_ty     ,
+         rdtvddc   rdate_ty       ,
+         rdtvdfc   rdate_ty       ,
+         ridval    ridval_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae50 (NUMERO : 1)"
+create unique clustered index ae50_c on ae50 (aide50)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae50 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae50' and sysobjects.type='U')
+        execute sp_dropkey primary, ae50
+execute sp_primarykey ae50, aide50
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae50 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae50' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae50 et 15862 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 15862
+	and nom_tab = 'ae50'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae50 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

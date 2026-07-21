@@ -1,0 +1,106 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_apcd_5737.msvl   1.0   06 Jan 2006 17:34:42   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidpcd_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidpcd_ty')
+exec sp_droptype aidpcd_ty
+exec sp_addtype aidpcd_ty,'char(15)'
+go
+print "*** DATATYPE : azcptdp_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'azcptdp_ty')
+exec sp_droptype azcptdp_ty
+exec sp_addtype azcptdp_ty,'char(12)'
+go
+print "*** DATATYPE : alccdp_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'alccdp_ty')
+exec sp_droptype alccdp_ty
+exec sp_addtype alccdp_ty,'char(15)'
+go
+print "*** DATATYPE : allcdp_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'allcdp_ty')
+exec sp_droptype allcdp_ty
+exec sp_addtype allcdp_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : apcd (NUMERO : 1)"
+create table apcd (
+         aidpcd    aidpcd_ty      ,
+         aidprt    aidprt_ty      ,
+         ridintz   ridint_ty      ,
+         adtefcc   adate_ty       ,
+         azcptdp   azcptdp_ty     ,
+         alccdp    alccdp_ty      ,
+         allcdp    allcdp_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : apcd (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'apcd_c')
+    drop index apcd.apcd_c
+create unique clustered index apcd_c on apcd (aidpcd)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : apcd (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apcd' and sysobjects.type='U')
+        execute sp_dropkey primary, apcd
+execute sp_primarykey apcd, aidpcd
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on apcd to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='apcd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..apcd et 5737 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5737
+	and nom_tab = 'apcd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : apcd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

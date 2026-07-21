@@ -1,0 +1,58 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aswfs_13773.msql-arc   1.0   14 Jun 2019 17:30:12   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name='aswfs' and type = 'U')
+                drop table aswfs
+go
+create table aswfs
+(
+    anuwfc   tinyint         null,
+    aidlot   char(7)         null,
+    aidtrtpc char(6)         null,
+    anucyclc tinyint         null,
+    adtdtrt  smalldatetime   null  /* DATE DEBUT TRAITEMENT */
+)
+create unique clustered index aswfs_c on aswfs (anuwfc,aidlot)
+go
+grant all on aswfs to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aswfs to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aswfs' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aswfs et 13773 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13773
+	and nom_tab = 'aswfs'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aswfs non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,12 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/amee.inv   1.0   17 May 2013 17:51:22   gd  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'amee_nc1')
+    drop index amee.amee_nc1
+create index amee_nc1 on amee (azidmee)
+go
+if exists (select * from sysindexes where name = 'amee_nc_02')
+    drop index amee.amee_nc_02
+create index amee_nc_02 on amee (aidmad, aidmee, acinmee)
+go
+

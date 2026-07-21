@@ -1,0 +1,257 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/utils/src/xmon_cv1_01.srv   1.1   02 Jul 1998 09:59:12   cvi  $ ***/ 
+use UTILS
+go
+use UTILS
+go
+use UTILS
+go
+if exists(select * from sysobjects where name = 'xmon_cv1_01' and type = 'P')
+        drop proc xmon_cv1_01
+go
+
+create proc xmon_cv1_01
+
+/**************************************************************************/
+/*** 1 *** parametres en sortie : pour nn variant de 01 a 20              */
+/*** 1 ***     @sortiech_nn = variable char obtenue                       */
+/*** 1 *** ATTENTION : si la variable FLOAT est nulle, la variable CHAR   */
+/*** 1 *** reste a NULL                                                   */
+/*** 1 ********************************************************************/
+
+			@entreemo_01	money = null,
+			@entreemo_02	money = null,
+			@entreemo_03	money = null,
+			@entreemo_04	money = null,
+			@entreemo_05	money = null,
+			@entreemo_06	money = null,
+			@entreemo_07	money = null,
+			@entreemo_08	money = null,
+			@entreemo_09	money = null,
+			@entreemo_10	money = null,
+			@entreemo_11	money = null,
+			@entreemo_12	money = null,
+			@entreemo_13	money = null,
+			@entreemo_14	money = null,
+			@entreemo_15	money = null,
+			@entreemo_16	money = null,
+			@entreemo_17	money = null,
+			@entreemo_18	money = null,
+			@entreemo_19	money = null,
+			@entreemo_20	money = null,
+
+			@sortiech_01	char(29) = null out,
+			@sortiech_02	char(29) = null out,
+			@sortiech_03	char(29) = null out,
+			@sortiech_04	char(29) = null out,
+			@sortiech_05	char(29) = null out,
+			@sortiech_06	char(29) = null out,
+			@sortiech_07	char(29) = null out,
+			@sortiech_08	char(29) = null out,
+			@sortiech_09	char(29) = null out,
+			@sortiech_10	char(29) = null out,
+			@sortiech_11	char(29) = null out,
+			@sortiech_12	char(29) = null out,
+			@sortiech_13	char(29) = null out,
+			@sortiech_14	char(29) = null out,
+			@sortiech_15	char(29) = null out,
+			@sortiech_16	char(29) = null out,
+			@sortiech_17	char(29) = null out,
+			@sortiech_18	char(29) = null out,
+			@sortiech_19	char(29) = null out,
+			@sortiech_20	char(29) = null out,
+
+			@nbdec_01	tinyint = 4,
+			@nbdec_02	tinyint = 4,
+			@nbdec_03	tinyint = 4,
+			@nbdec_04	tinyint = 4,
+			@nbdec_05	tinyint = 4,
+			@nbdec_06	tinyint = 4,
+			@nbdec_07	tinyint = 4,
+			@nbdec_08	tinyint = 4,
+			@nbdec_09	tinyint = 4,
+			@nbdec_10	tinyint = 4,
+			@nbdec_11	tinyint = 4,
+			@nbdec_12	tinyint = 4,
+			@nbdec_13	tinyint = 4,
+			@nbdec_14	tinyint = 4,
+			@nbdec_15	tinyint = 4,
+			@nbdec_16	tinyint = 4,
+			@nbdec_17	tinyint = 4,
+			@nbdec_18	tinyint = 4,
+			@nbdec_19	tinyint = 4,
+			@nbdec_20	tinyint = 4
+as
+declare @status int
+
+select	@sortiech_01 = null, @sortiech_02 = null, @sortiech_03 = null,
+	@sortiech_04 = null, @sortiech_05 = null, @sortiech_06 = null,
+	@sortiech_07 = null, @sortiech_08 = null, @sortiech_09 = null,
+	@sortiech_10 = null, @sortiech_11 = null, @sortiech_12 = null,
+	@sortiech_13 = null, @sortiech_14 = null, @sortiech_15 = null,
+	@sortiech_16 = null, @sortiech_17 = null, @sortiech_18 = null,
+	@sortiech_19 = null, @sortiech_20 = null
+
+if @entreemo_01 is not null
+and @entreemo_01 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_01 , 
+					@sortiech=@sortiech_01 out, @nbdec=@nbdec_01
+	if @status != 0 goto finano
+end
+
+if @entreemo_02 is not null
+and @entreemo_02 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_02 , 
+					@sortiech=@sortiech_02 out, @nbdec=@nbdec_02
+	if @status != 0 goto finano
+end
+
+if @entreemo_03 is not null
+and @entreemo_03 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_03 , 
+					@sortiech=@sortiech_03 out, @nbdec=@nbdec_03
+	if @status != 0 goto finano
+end
+
+if @entreemo_04 is not null
+and @entreemo_04 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_04 , 
+					@sortiech=@sortiech_04 out, @nbdec=@nbdec_04
+	if @status != 0 goto finano
+end
+
+if @entreemo_05 is not null
+and @entreemo_05 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_05 , 
+					@sortiech=@sortiech_05 out, @nbdec=@nbdec_05
+	if @status != 0 goto finano
+end
+
+if @entreemo_06 is not null
+and @entreemo_06 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_06 , 
+					@sortiech=@sortiech_06 out, @nbdec=@nbdec_06
+	if @status != 0 goto finano
+end
+
+if @entreemo_07 is not null
+and @entreemo_07 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_07 , 
+					@sortiech=@sortiech_07 out, @nbdec=@nbdec_07
+	if @status != 0 goto finano
+end
+
+if @entreemo_08 is not null
+and @entreemo_08 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_08 , 
+					@sortiech=@sortiech_08 out, @nbdec=@nbdec_08
+	if @status != 0 goto finano
+end
+
+if @entreemo_09 is not null
+and @entreemo_09 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_09 , 
+					@sortiech=@sortiech_09 out, @nbdec=@nbdec_09
+	if @status != 0 goto finano
+end
+
+if @entreemo_10 is not null
+and @entreemo_10 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_10 , 
+					@sortiech=@sortiech_10 out, @nbdec=@nbdec_10
+	if @status != 0 goto finano
+end
+
+if @entreemo_11 is not null
+and @entreemo_11 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_11 , 
+					@sortiech=@sortiech_11 out, @nbdec=@nbdec_11
+	if @status != 0 goto finano
+end
+
+if @entreemo_12 is not null
+and @entreemo_12 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_12 , 
+					@sortiech=@sortiech_12 out, @nbdec=@nbdec_12
+	if @status != 0 goto finano
+end
+
+if @entreemo_13 is not null
+and @entreemo_13 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_13 , 
+					@sortiech=@sortiech_13 out, @nbdec=@nbdec_13
+	if @status != 0 goto finano
+end
+
+if @entreemo_14 is not null
+and @entreemo_14 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_14 , 
+					@sortiech=@sortiech_14 out, @nbdec=@nbdec_14
+	if @status != 0 goto finano
+end
+
+if @entreemo_15 is not null
+and @entreemo_15 != 0
+begin
+	exec @status = UTILS..xmon_cv1 @entreemo=@entreemo_15 , 
+					@sortiech=@sortiech_15 out, @nbdec=@nbdec_15
+	if @status != 0 goto finano
+end
+
+if @entreemo_16 is not null and @entreemo_16 != 0
+begin
+	exec @status = UTILS..xmon_cv1
+		@entreemo = @entreemo_16, @sortiech = @sortiech_16 out,
+		@nbdec = @nbdec_16
+	if @status != 0 goto finano
+end
+
+if @entreemo_17 is not null and @entreemo_17 != 0
+begin
+	exec @status = UTILS..xmon_cv1
+		@entreemo = @entreemo_17, @sortiech = @sortiech_17 out,
+		@nbdec = @nbdec_17
+	if @status != 0 goto finano
+end
+
+if @entreemo_18 is not null and @entreemo_18 != 0
+begin
+	exec @status = UTILS..xmon_cv1
+		@entreemo = @entreemo_18, @sortiech = @sortiech_18 out,
+		@nbdec = @nbdec_18
+	if @status != 0 goto finano
+end
+
+if @entreemo_19 is not null and @entreemo_19 != 0
+begin
+	exec @status = UTILS..xmon_cv1
+		@entreemo = @entreemo_19, @sortiech = @sortiech_19 out,
+		@nbdec = @nbdec_19
+	if @status != 0 goto finano
+end
+
+if @entreemo_20 is not null and @entreemo_20 != 0
+begin
+	exec @status = UTILS..xmon_cv1
+		@entreemo = @entreemo_20, @sortiech = @sortiech_20 out,
+		@nbdec = @nbdec_20
+	if @status != 0 goto finano
+end
+
+return
+finano:
+return @status
+go

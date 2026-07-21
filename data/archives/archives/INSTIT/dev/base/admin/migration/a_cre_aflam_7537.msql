@@ -1,0 +1,97 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aflam_7537.msvl   1.1   03 Feb 2009 08:51:24   ihdo  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidflam_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidflam_ty')
+exec sp_droptype aidflam_ty
+exec sp_addtype aidflam_ty,'char(4)'
+go
+print "*** DATATYPE : alcfla_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcfla_ty')
+exec sp_droptype alcfla_ty
+exec sp_addtype alcfla_ty,'char(15)'
+go
+print "*** DATATYPE : allfla_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'allfla_ty')
+exec sp_droptype allfla_ty
+exec sp_addtype allfla_ty,'varchar(50)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aflam (NUMERO : 1)"
+create table aflam (
+         aidflam   aidflam_ty     ,
+         xidclg    xidclg_ty      ,
+         aidfla    aidfla_ty      ,
+         alcfla    alcfla_ty      ,
+         allfla    allfla_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aflam (NUMERO : 1)"
+create unique clustered index aflam_c on aflam (aidflam)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aflam (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflam' and sysobjects.type='U')
+        execute sp_dropkey primary, aflam
+execute sp_primarykey aflam, aidflam
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aflam to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aflam' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aflam et 7537 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7537
+	and nom_tab = 'aflam'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aflam non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

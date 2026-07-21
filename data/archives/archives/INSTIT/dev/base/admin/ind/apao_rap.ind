@@ -1,0 +1,34 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/apao_rap.inv   1.2   16 May 2006 16:55:24   tf  $ */
+use ADMIN
+go
+
+/*		tout rapprochement possede desormais un refsamic	*/
+if	exists( select * from sysindexes where name='apao_rap_c' )
+	drop index	apao_rap.apao_rap_c
+go
+
+create unique clustered index apao_rap_c 	on apao_rap( refsamic )
+go
+
+/*		reference client	*/
+if	exists( select * from sysindexes where name='apao_rap_nc1' )
+	drop index	apao_rap.apao_rap_nc1
+go
+
+create 			index apao_rap_nc1 	on apao_rap( aznpmad )
+go
+
+if	exists( select * from sysindexes where name='apao_rap_nc2' )
+	drop index	apao_rap.apao_rap_nc2
+go
+
+create 			index apao_rap_nc2 	on apao_rap( adtsra, aidsra )
+go
+
+/*		pour apao_pro_13	*/
+if	exists( select * from sysindexes where name='apao_rap_nc3' )
+	drop index	apao_rap.apao_rap_nc3
+go
+
+create 			index apao_rap_nc3 	on apao_rap( aidmad )
+go

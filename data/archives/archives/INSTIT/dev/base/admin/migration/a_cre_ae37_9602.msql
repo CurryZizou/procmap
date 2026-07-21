@@ -1,0 +1,243 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ae37_9602.msvl   1.0   15 Mar 2013 12:42:34   clx  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ae37 en ae37_sav'
+print '*********************************'
+
+exec sp_rename ae37, ae37_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ae37_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ae37_upd_tg" and type = "TR")
+        drop trigger ae37_upd_tg
+go
+if exists (select * from sysobjects where name = "ae37_ins_tg" and type = "TR")
+        drop trigger ae37_ins_tg
+go
+if exists (select * from sysobjects where name = "ae37_del_tg" and type = "TR")
+        drop trigger ae37_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae37 (NUMERO : 1)"
+create table ae37 (
+         aide37    aide37_ty      ,
+         aide15    aide15_ty      ,
+         aide05    aide05_ty      ,
+         anopr     anopr_ty       ,
+         adtsit    adate_ty       ,
+         acinsit   acinsit_ty     ,
+         aze05w    aze05w_ty      ,
+         rdtvddc   rdate_ty       ,
+         rdtvdfc   rdate_ty       ,
+         aidgrp    aidgrp_ty      ,
+         acdprt    acdprt_ty      ,
+         rcevalt   rcevalt_ty     ,
+         ridoriv   ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         bcdatu1   bcdatu1_ty     ,
+         bcdatu2   bcdatu2_ty     ,
+         bcdatu3   bcdatu3_ty     ,
+         bcdatu4   bcdatu4_ty     ,
+         bcdatu5   bcdatu5_ty     ,
+         cnocpl    cnocpl_ty      ,
+         aidges    aidges_ty      ,
+         bidea5    bidea5_ty      ,
+         bidca5    bidca5_ty      ,
+         bidaa5    bidaa5_ty      ,
+         aidoco    aidoco_ty      ,
+         ridtcu    ridtcu_ty      ,
+         aidnat    aidnat_ty      ,
+         aidalg    aidalg_ty      ,
+         aidmtt    aidmtt_ty      ,
+         aid01sd   xid01_ty       ,
+         aid01pm   xid01_ty       ,
+         aid01li   xid01_ty       ,
+         adtcl1    adate_ty       ,
+         azcl2     azcl2_ty       ,
+         azcl3     azcl3_ty       ,
+         xidutio   xiduti_ty      ,
+         xdtcreo   xdate_ty       ,
+         xdtmajo   xdate_ty       ,
+         aqtcaa    aqtcaa_ty      ,
+         aqtcva    aqtcva_ty      ,
+         aprxaa    aprxaa_ty      ,
+         aprxva    aprxva_ty      ,
+         apvcca    apvcca_ty      ,
+         amvcca    amvcca_ty      ,
+         apvcla    apvcla_ty      ,
+         amvcla    amvcla_ty      ,
+         asuca     asuca_ty       ,
+         adeca     adeca_ty       ,
+         asucpra   asucpra_ty     ,
+         adecpra   adecpra_ty     ,
+         arcprea   arcprea_ty     ,
+         arcdota   arcdota_ty     ,
+         aprefc1   aprefc1_ty     ,
+         aprefc2   aprefc2_ty     ,
+         aprefc3   aprefc3_ty     ,
+         aprefc4   aprefc4_ty     ,
+         aprefc5   aprefc5_ty     ,
+         aprsfc1   aprsfc1_ty     ,
+         aprsfc2   aprsfc2_ty     ,
+         aprsfc3   aprsfc3_ty     ,
+         aprsfc4   aprsfc4_ty     ,
+         amnefc1   amnefc1_ty     ,
+         amnefc2   amnefc2_ty     ,
+         amnefc3   amnefc3_ty     ,
+         amnefc4   amnefc4_ty     ,
+         amnefct   amnefct_ty     ,
+         amnsfc1   amnsfc1_ty     ,
+         amnsfc2   amnsfc2_ty     ,
+         amnsfc3   amnsfc3_ty     ,
+         amnsfc4   amnsfc4_ty     ,
+         amnsfct   amnsfct_ty     ,
+         amtslc    amtslc_ty      ,
+         amtcec    amtcec_ty      ,
+         amtcsc    amtcsc_ty      ,
+         afroc     afroc_ty       ,
+         afrlc     afrlc_ty       ,
+         afric     afric_ty       ,
+         afrtc     afrtc_ty       ,
+         amtsc     amtsc_ty       ,
+         afrfc     afrfc_ty       ,
+         afreoc    afreoc_ty      ,
+         afrsoc    afrsoc_ty      ,
+         rmtcouv   rmtcouv_ty     ,
+         rdtorov   rdate_ty       ,
+         ridmexv   ridmex_ty      ,
+         aidocrv   aidocr_ty      ,
+         acpvb     acpvb_ty       ,
+         acpvbu    acpvbu_ty      ,
+         acpvbu1   acpvbu1_ty     ,
+         acpvbu2   acpvbu2_ty     ,
+         rmtcodn   rmtcodn_ty     ,
+         rdtcodn   rdate_ty       ,
+         asures    asures_ty      ,
+         aderes    aderes_ty      ,
+         asures1   asures1_ty     ,
+         aderes1   aderes1_ty     ,
+         aprxact   aprxact_ty     ,
+         amtvb     amtvb_ty       ,
+         aprx      aprx_ty        ,
+         aqtc      aqtc_ty        ,
+         azccqt    azccqt_ty      ,
+         amtinc    amtinc_ty      ,
+         amtde     amtde_ty       ,
+         apmpact   apmpact_ty     ,
+         amteint   amteint_ty     ,
+         amtdint   amtdint_ty     ,
+         amtiend   amtiend_ty     ,
+         amtciaf   amtciaf_ty     ,
+         amtic     amtic_ty       ,
+         bid01rc   xid01_ty       ,
+         amtrevp   amtrevp_ty     ,
+         amtindp   amtindp_ty     ,
+         ridval    ridval_ty      ,
+         aidaci    aidaci_ty      ,
+         apvccoa   apvccoa_ty     ,
+         apvcloa   apvcloa_ty     ,
+         amvccoa   amvccoa_ty     ,
+         amvcloa   amvcloa_ty     ,
+         apvccsa   apvccsa_ty     ,
+         apvclsa   apvclsa_ty     ,
+         amvccsa   amvccsa_ty     ,
+         amvclsa   amvclsa_ty     ,
+         apexvca   apexvca_ty     ,
+         apexvla   apexvla_ty     ,
+         anexvca   anexvca_ty     ,
+         anexvla   anexvla_ty     ,
+         apexaca   apexaca_ty     ,
+         apexala   apexala_ty     ,
+         anexaca   anexaca_ty     ,
+         anexala   anexala_ty     ,
+         amtvbto   amtvbto_ty     ,
+         aprxto    aprxto_ty      ,
+         amtdeto   amtdeto_ty     ,
+         amtchgo   amtchgo_ty     ,
+         amtvbts   amtvbts_ty     ,
+         amtdets   amtdets_ty     ,
+         aprxts    aprxts_ty      ,
+         amtchgs   amtchgs_ty     ,
+         rmtcodp   rmtcodp_ty     ,
+         rdtcodp   rdate_ty       ,
+         amtvbtv   amtvbtv_ty     ,
+         amtdetv   amtdetv_ty     ,
+         aprxtv    aprxtv_ty      ,
+         amtchgv   amtchgv_ty     ,
+         amtvbta   amtvbta_ty     ,
+         amtdeta   amtdeta_ty     ,
+         aprxta    aprxta_ty      ,
+         amtchga   amtchga_ty     ,
+         rtxsstp   rtxsstp_ty     ,
+         rdudstp   rdudstp_ty     ,
+         rdtcoi    rdate_ty       ,
+         rtxcoi    rtxcoi_ty      ,
+         amtprio   amtprio_ty     ,
+         ridintd   ridint_ty      ,
+         atxsbm    atxsbm_ty      ,
+         atxirc    atxirc_ty      ,
+         adteff    adate_ty       ,
+         arcpria   arcpria_ty     ,
+         arcdoia   arcdoia_ty     ,
+         amtdrcr   amtdrcr_ty     ,
+         amtdrrr   amtdrrr_ty     ,
+         bidetr    bidetr_ty      ,
+         avoltot   avoltot_ty     ,
+         acaptot   acaptot_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae37 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae37' and sysobjects.type='U')
+        execute sp_dropkey primary, ae37
+execute sp_primarykey ae37, aide37
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae37 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae37' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae37 et 9602 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9602
+	and nom_tab = 'ae37'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae37 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

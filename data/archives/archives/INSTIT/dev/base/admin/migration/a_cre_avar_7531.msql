@@ -1,0 +1,117 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_avar_7531.msvl   1.1   18 Feb 2009 17:13:54   emc  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidvar_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidvar_ty')
+exec sp_droptype aidvar_ty
+exec sp_addtype aidvar_ty,'char(12)'
+go
+print "*** DATATYPE : btxpct_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'btxpct_ty')
+exec sp_droptype btxpct_ty
+exec sp_addtype btxpct_ty,'float'
+go
+print "*** DATATYPE : bnbjrs_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'bnbjrs_ty')
+exec sp_droptype bnbjrs_ty
+exec sp_addtype bnbjrs_ty,'tinyint'
+go
+print "*** DATATYPE : btxpmv_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'btxpmv_ty')
+exec sp_droptype btxpmv_ty
+exec sp_addtype btxpmv_ty,'float'
+go
+print "*** DATATYPE : bcitvl_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'bcitvl_ty')
+exec sp_droptype bcitvl_ty
+exec sp_addtype bcitvl_ty,'char(1)'
+go
+print "*** DATATYPE : bcipay_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'bcipay_ty')
+exec sp_droptype bcipay_ty
+exec sp_addtype bcipay_ty,'char(1)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : avar (NUMERO : 1)"
+create table avar (
+         aidvar    aidvar_ty      ,
+         aidpcv    aidpcv_ty      ,
+         ridtin    ridtin_ty      ,
+         ridtvl    ridtvl_ty      ,
+         ridpay    ridpay_ty      ,
+         btxpct    btxpct_ty      ,
+         bnbjrs    bnbjrs_ty      ,
+         btxpmv    btxpmv_ty      ,
+         bcitvl    bcitvl_ty      ,
+         bcipay    bcipay_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : avar (NUMERO : 1)"
+create unique clustered index avar_c on avar (aidvar)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : avar (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avar' and sysobjects.type='U')
+        execute sp_dropkey primary, avar
+execute sp_primarykey avar, aidvar
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avar to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avar' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avar et 7531 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7531
+	and nom_tab = 'avar'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avar non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

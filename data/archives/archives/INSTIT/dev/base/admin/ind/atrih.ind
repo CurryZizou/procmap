@@ -1,0 +1,17 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/atrih.ind-arc   1.0   06 Nov 2019 16:55:38   mothabet  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'atrih_nc_03')
+        drop index atrih.atrih_nc_03
+go
+
+create index atrih_nc_03 on atrih (adtclo, aidlot, statratri)
+go
+
+if exists (select * from sysindexes where name = 'atrih_nc_04')
+        drop index atrih.atrih_nc_04
+go
+
+create index atrih_nc_04 on atrih (acetcn, aidlot, rceval, rcepla, adtng)
+go
+

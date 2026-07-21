@@ -1,0 +1,8 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/ama4.inv   1.0   05 Jan 2009 14:11:10   emc  $ */
+use ADMIN
+go
+if exists ( select * from sysindexes where name = "ama4_nc_01" )
+	drop index ama4.ama4_nc_01 
+go
+create index ama4_nc_01 on ama4(bcecmo,aidprt) 
+go

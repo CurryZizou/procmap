@@ -1,0 +1,78 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ame4_12238.msql-arc   1.0   10 Oct 2016 17:04:54   olcoulomb  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ame4 (NUMERO : 1)"
+create table ame4 (
+         aidme4    aidmel_ty      ,
+         aidmeli   aidmel_ty      ,
+         aqtres    aqtres_ty      ,
+         aqtaf     aqtaf_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ame4 (NUMERO : 1)"
+create unique clustered index ame4_c on ame4 (aidme4)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ame4 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ame4' and sysobjects.type='U')
+        execute sp_dropkey primary, ame4
+execute sp_primarykey ame4, aidme4
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ame4 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ame4' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ame4 et 12238 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12238
+	and nom_tab = 'ame4'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ame4 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,575 @@
+#!/bin/csh -bf
+
+##############################################
+# Modification d'une table existante
+# Renvoie :
+#  0 si modification OK
+#  1 si modification NOK
+#  2 si modification deja traitee
+#  3 si modification OK mais avec messages d'erreur
+##############################################
+
+if ( $#argv != 3 ) then
+        echo "usage : `basename $0` <rep> <serveur> <dbo>"
+        exit 1
+endif
+
+set v_rep = $1
+
+setenv DSQUERY $2
+
+set v_dbo = $3
+
+if ( ! -d ${v_rep} ) then
+        echo "ERREUR : repertoire non trouve ${v_rep}"
+        exit 1
+endif
+
+set f_ini = a_ini_ainy_7339.msql
+
+if ( ! -f ${v_rep}/${f_ini} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_ini
+	exit 1
+endif
+
+set f_cre = a_cre_ainy_7339.msql
+
+if ( ! -f ${v_rep}/${f_cre} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_cre
+	exit 1
+endif
+
+set f_rec = a_rec_ainy_7339.msql
+
+if ( ! -f ${v_rep}/${f_rec} ) then
+	echo ERREUR fichier non trouve ${v_rep}/$f_rec
+	exit 1
+endif
+
+if ( `grep 'valeur par defaut' ${v_rep}/$f_rec | wc -l` != 0 ) then
+	echo "ERREUR : les valeurs par defaut doivent etre renseignees dans " ${v_rep}/$f_rec
+	exit 1
+endif
+
+echo ""
+echo "--------------- `date` DEBUT MIGRATION ainy pour la DA 7339 sur ${DSQUERY}" 
+
+#===========================================================================================
+# l'installation de la table pour la DA a-t'elle ete deja traitee (table UTILS..xins) ?
+# renvoie :
+# 	0 = premiere fois
+# 	2 = script cre deja lance : les table_sav et table ont deja creees 
+# 	3 = script rec deja lance et bien termine : la table a deja creee et rechargee
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/verifie_install.csh 7339 ainy MOD ADMIN
+set v_reprise = $status
+
+if ( $v_reprise == 3 ) then
+        exit 2
+endif
+
+#===========================================================================================
+# la table ADMIN..ainy doit exister
+#===========================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/existe_table.csh ADMIN ainy
+if ( $status == 1 ) then
+	echo ERREUR 
+	exit 1
+endif
+
+set f_tmp =  $PRD_TMP/a_maj_ainy_7339_$$.tmp
+if ( -f ${f_tmp} ) then
+       	rm -f  ${f_tmp}
+endif
+
+if ( $v_reprise == 0 ) then
+
+	echo "------------------ Initialisation : ${v_rep}/$f_ini" 
+	isquc -U$v_dbo  < ${v_rep}/$f_ini |& tee -a $f_tmp
+
+	set f_bcp =  $PRD_TMP/a_maj_ainy_7339_$DSQUERY.bcp
+
+	if ( ! -f ${f_bcp} && ! -f ${f_bcp}.Z ) then
+		echo "------------------ Sauvegarde par bcp de la table ainy : $f_bcp"
+	
+		$SYBASE/bin/bcp ADMIN..ainy out $f_bcp -n -U$ISQ_USER -P$ISQ_PASSWORD 
+
+		compress $f_bcp
+	endif
+ 
+	#===========================================================================================
+	# la table ADMIN..ainy_sav ne doit pas exister
+	#===========================================================================================
+	echo "------------------ Controles du contexte : "
+
+	$ETC_TAB/existe_table.csh ADMIN ainy_sav
+	if ( $status == 0 ) then
+		echo ERREUR 
+       		rm -f  ${f_tmp}
+		exit 1
+	endif
+
+
+#============================================================================================
+# controles specifiques : la colonne aepxvo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxvo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbas ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbas
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxas ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxas
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbvs ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbvs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxao ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxao
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxs ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbvt ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbvt
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxas ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxas
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbav ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbav
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxvs ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxvs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbvv ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbvv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdes ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdes
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxvt ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxvt
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdeas ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdeas
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxav ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxav
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdevs ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdevs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdea ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdea
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdeaa ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdeaa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdeva ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdeva
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxv ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxa ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxva ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxva
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxav ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxav
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aeprxo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aeprxo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbao ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbao
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbvo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbvo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxao ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxao
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxvo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxvo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdeo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdeo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdeao ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdeao
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdevo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdevo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxs ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxvv ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxvv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdev ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdev
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdeav ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdeav
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtdevv ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtdevv
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbat ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbat
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbaa ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbaa
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbva ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbva
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxat ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxat
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxaat ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxaat
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aprxvat ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aprxvat
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxo ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxo
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne aepxvs ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy aepxvs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne amtvbs ne doit pas exister dans la table ADMIN..ainy
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ainy amtvbs
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+
+	echo "------------------ Creation de la table : ${v_rep}/$f_cre" 
+
+	isquc -U$v_dbo  < ${v_rep}/$f_cre |& tee $f_tmp
+
+	if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+        	rm -f  ${f_tmp}
+        	exit 1
+	endif
+endif
+
+echo "------------------ Rechargement de la table : ${v_rep}/$f_rec" 
+
+isquc -U$v_dbo  < ${v_rep}/$f_rec |& tee -a $f_tmp
+
+if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+       	rm -f  ${f_tmp}
+       	exit 1
+endif
+
+echo "--------------- `date` FIN MIGRATION ainy pour la DA 7339" 
+echo ""
+ 
+echo "penser a detruire la table ADMIN..ainy_sav"
+
+if ( `grep Msg ${f_tmp} | wc -l` != 0 ) then
+        echo "WARNING : des messages d'erreur ont ete generes"
+        rm -f ${f_tmp}
+        exit 3
+endif
+
+rm -f ${f_tmp}
+exit 0
+

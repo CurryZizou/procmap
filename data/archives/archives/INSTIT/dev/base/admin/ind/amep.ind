@@ -1,0 +1,24 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/amep.inv   1.2   09 Sep 2010 14:07:34   gd  $ */
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'amep_nc1')
+	drop index amep.amep_nc1
+go
+
+create unique index amep_nc1 on amep (azidmep)
+go
+
+if exists (select * from sysindexes where name = 'amep_nc2')
+        drop index amep.amep_nc2
+go
+
+create index amep_nc2 on amep(aidlig)
+go
+
+if exists (select * from sysindexes where name = 'amep_nc3')
+        drop index amep.amep_nc3
+go
+
+create index amep_nc3 on amep(aidmado)
+go

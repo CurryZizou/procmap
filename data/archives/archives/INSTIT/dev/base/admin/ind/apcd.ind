@@ -1,0 +1,8 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/apcd.inv   1.0   14 Dec 2007 14:38:44   emc  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'apcd_nc')
+	drop index apcd.apcd_nc
+go
+create nonclustered index apcd_nc on apcd (azcptdp,adtefcc)
+go

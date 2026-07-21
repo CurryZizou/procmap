@@ -1,0 +1,203 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad29_9969.msvl   1.1   09 Dec 2013 18:07:20   bli  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd29_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd29_ty')
+exec sp_droptype aidd29_ty
+exec sp_addtype aidd29_ty,'char(5)'
+go
+print "*** DATATYPE : rznot1_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'rznot1_ty')
+exec sp_droptype rznot1_ty
+exec sp_addtype rznot1_ty,'char(12)'
+go
+print "*** DATATYPE : rlltne1_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'rlltne1_ty')
+exec sp_droptype rlltne1_ty
+exec sp_addtype rlltne1_ty,'varchar(32)'
+go
+print "*** DATATYPE : rznot2_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'rznot2_ty')
+exec sp_droptype rznot2_ty
+exec sp_addtype rznot2_ty,'char(12)'
+go
+print "*** DATATYPE : rlltne2_ty (NUMERO : 16)"
+if exists (select * from systypes where name = 'rlltne2_ty')
+exec sp_droptype rlltne2_ty
+exec sp_addtype rlltne2_ty,'varchar(32)'
+go
+print "*** DATATYPE : rznot3_ty (NUMERO : 20)"
+if exists (select * from systypes where name = 'rznot3_ty')
+exec sp_droptype rznot3_ty
+exec sp_addtype rznot3_ty,'char(12)'
+go
+print "*** DATATYPE : rlltne3_ty (NUMERO : 21)"
+if exists (select * from systypes where name = 'rlltne3_ty')
+exec sp_droptype rlltne3_ty
+exec sp_addtype rlltne3_ty,'varchar(32)'
+go
+print "*** DATATYPE : rznot4_ty (NUMERO : 25)"
+if exists (select * from systypes where name = 'rznot4_ty')
+exec sp_droptype rznot4_ty
+exec sp_addtype rznot4_ty,'char(12)'
+go
+print "*** DATATYPE : rlltne4_ty (NUMERO : 26)"
+if exists (select * from systypes where name = 'rlltne4_ty')
+exec sp_droptype rlltne4_ty
+exec sp_addtype rlltne4_ty,'varchar(32)'
+go
+print "*** DATATYPE : rznot5_ty (NUMERO : 30)"
+if exists (select * from systypes where name = 'rznot5_ty')
+exec sp_droptype rznot5_ty
+exec sp_addtype rznot5_ty,'char(12)'
+go
+print "*** DATATYPE : rlltne5_ty (NUMERO : 31)"
+if exists (select * from systypes where name = 'rlltne5_ty')
+exec sp_droptype rlltne5_ty
+exec sp_addtype rlltne5_ty,'varchar(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad29 (NUMERO : 1)"
+create table ad29 (
+         aidd29    aidd29_ty      ,
+         aidd23    aidd23_ty      ,
+         rcdtne    rcdtne_ty      ,
+         ridgsn1   ridgso_ty      ,
+         rdtnot1   rdate_ty       ,
+         rznot1    rznot1_ty      ,
+         ridtne1   ridtne_ty      ,
+         rlltne1   rlltne1_ty     ,
+         xdtme1    xdate_ty       ,
+         ridtno1   ridtno_ty      ,
+         rlltno1   rlltno1_ty     ,
+         xdtmo1    xdate_ty       ,
+         rciiqn1   rciiqn1_ty     ,
+         ridns21   ridns21_ty     ,
+         xiduto1   xiduti_ty      ,
+         xdtcro1   xdate_ty       ,
+         xdtmjo1   xdate_ty       ,
+         ridgsn2   ridgso_ty      ,
+         rdtnot2   rdate_ty       ,
+         rznot2    rznot2_ty      ,
+         ridtne2   ridtne_ty      ,
+         rlltne2   rlltne2_ty     ,
+         xdtme2    xdate_ty       ,
+         ridtno2   ridtno_ty      ,
+         rlltno2   rlltno2_ty     ,
+         xdtmo2    xdate_ty       ,
+         rciiqn2   rciiqn2_ty     ,
+         ridns22   ridns22_ty     ,
+         xiduto2   xiduti_ty      ,
+         xdtcro2   xdate_ty       ,
+         xdtmjo2   xdate_ty       ,
+         ridgsn3   ridgso_ty      ,
+         rdtnot3   rdate_ty       ,
+         rznot3    rznot3_ty      ,
+         ridtne3   ridtne_ty      ,
+         rlltne3   rlltne3_ty     ,
+         xdtme3    xdate_ty       ,
+         ridtno3   ridtno_ty      ,
+         rlltno3   rlltno3_ty     ,
+         xdtmo3    xdate_ty       ,
+         rciiqn3   rciiqn3_ty     ,
+         ridns23   ridns23_ty     ,
+         xiduto3   xiduti_ty      ,
+         xdtcro3   xdate_ty       ,
+         xdtmjo3   xdate_ty       ,
+         ridgsn4   ridgso_ty      ,
+         rdtnot4   rdate_ty       ,
+         rznot4    rznot4_ty      ,
+         ridtne4   ridtne_ty      ,
+         rlltne4   rlltne4_ty     ,
+         xdtme4    xdate_ty       ,
+         ridtno4   ridtno_ty      ,
+         rlltno4   rlltno4_ty     ,
+         xdtmo4    xdate_ty       ,
+         rciiqn4   rciiqn4_ty     ,
+         ridns24   ridns24_ty     ,
+         xiduto4   xiduti_ty      ,
+         xdtcro4   xdate_ty       ,
+         xdtmjo4   xdate_ty       ,
+         ridgsn5   ridgso_ty      ,
+         rdtnot5   rdate_ty       ,
+         rznot5    rznot5_ty      ,
+         ridtne5   ridtne_ty      ,
+         rlltne5   rlltne5_ty     ,
+         xdtme5    xdate_ty       ,
+         ridtno5   ridtno_ty      ,
+         rlltno5   rlltno5_ty     ,
+         xdtmo5    xdate_ty       ,
+         rciiqn5   rciiqn5_ty     ,
+         ridns25   ridns25_ty     ,
+         xiduto5   xiduti_ty      ,
+         xdtcro5   xdate_ty       ,
+         xdtmjo5   xdate_ty       ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad29 (NUMERO : 1)"
+create unique clustered index ad29_c on ad29 (aidd29)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad29 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad29' and sysobjects.type='U')
+        execute sp_dropkey primary, ad29
+execute sp_primarykey ad29, aidd29
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad29 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad29' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad29 et 9969 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9969
+	and nom_tab = 'ad29'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad29 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

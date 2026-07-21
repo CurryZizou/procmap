@@ -1,0 +1,27 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_ini_atbi_13330.msql-arc   1.0   28 Jun 2018 15:19:36   itelachkhem  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='atbi' and no_int_da = 13330 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..atbi et 13330 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		13330,
+		'atbi',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

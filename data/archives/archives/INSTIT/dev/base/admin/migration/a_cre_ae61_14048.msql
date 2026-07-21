@@ -1,0 +1,107 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ae61_14048.msql-arc   1.0   11 Sep 2019 11:33:38   colavoux  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ae61 en ae61_sav'
+print '*********************************'
+
+exec sp_rename ae61, ae61_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ae61_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ae61_upd_tg" and type = "TR")
+        drop trigger ae61_upd_tg
+go
+if exists (select * from sysobjects where name = "ae61_ins_tg" and type = "TR")
+        drop trigger ae61_ins_tg
+go
+if exists (select * from sysobjects where name = "ae61_del_tg" and type = "TR")
+        drop trigger ae61_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amtbsc_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'amtbsc_ty')
+exec sp_droptype amtbsc_ty
+exec sp_addtype amtbsc_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae61 (NUMERO : 1)"
+create table ae61 (
+         aide61    aide61_ty      ,
+         aide15    aide15_ty      ,
+         aide05    aide05_ty      ,
+         anopr     anopr_ty       ,
+         adtamo    adate_ty       ,
+         adtges    adate_ty       ,
+         anoges    anoges_ty      ,
+         rdtjou    rdate_ty       ,
+         rdtter    rdate_ty       ,
+         rdtech    rdate_ty       ,
+         rtxnom    rtxnom_ty      ,
+         amtamor   amtamor_ty     ,
+         aprx      aprx_ty        ,
+         aidcma    aidcma_ty      ,
+         amtamr    amtamr_ty      ,
+         rdtvddc   rdate_ty       ,
+         rdtvdfc   rdate_ty       ,
+         ridval    ridval_ty      ,
+         bcoefdg   bcoefdg_ty     ,
+         amtbsc    amtbsc_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae61 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae61' and sysobjects.type='U')
+        execute sp_dropkey primary, ae61
+execute sp_primarykey ae61, aide61
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae61 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae61' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae61 et 14048 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14048
+	and nom_tab = 'ae61'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae61 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

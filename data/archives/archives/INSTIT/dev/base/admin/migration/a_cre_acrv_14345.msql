@@ -1,0 +1,241 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_acrv_14345.msql-arc   1.1   07 Jul 2020 15:34:52   mojardak  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..acrv en acrv_sav'
+print '*********************************'
+
+exec sp_rename acrv, acrv_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..acrv_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "acrv_upd_tg" and type = "TR")
+        drop trigger acrv_upd_tg
+go
+if exists (select * from sysobjects where name = "acrv_ins_tg" and type = "TR")
+        drop trigger acrv_ins_tg
+go
+if exists (select * from sysobjects where name = "acrv_del_tg" and type = "TR")
+        drop trigger acrv_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acrv (NUMERO : 1)"
+create table acrv (
+         aidcrv    aidcrv_ty      ,
+         adtcri    adate_ty       ,
+         acinsit   acinsit_ty     ,
+         aidsli1   aidsli_ty      ,
+         aidprt    aidprt_ty      ,
+         ridvalv   ridval_ty      ,
+         ridvalj   ridval_ty      ,
+         riddev    riddev_ty      ,
+         bidatv1   bidatu_ty      ,
+         bidatv2   bidatu_ty      ,
+         bidatv3   bidatu_ty      ,
+         bidatv4   bidatu_ty      ,
+         bidatv5   bidatu_ty      ,
+         bidatj1   bidatu_ty      ,
+         bidatj2   bidatu_ty      ,
+         bidatj3   bidatu_ty      ,
+         bidatj4   bidatu_ty      ,
+         bidatj5   bidatu_ty      ,
+         cnocpl    cnocpl_ty      ,
+         aidges    aidges_ty      ,
+         bidea5    bidea5_ty      ,
+         bidca5    bidca5_ty      ,
+         bidaa5    bidaa5_ty      ,
+         aidoco    aidoco_ty      ,
+         ridtcu    ridtcu_ty      ,
+         aidnat    aidnat_ty      ,
+         aidalg    aidalg_ty      ,
+         aidmttv   aidmtt_ty      ,
+         aidmttj   aidmtt_ty      ,
+         aid01sd   xid01_ty       ,
+         aid01pm   xid01_ty       ,
+         ridtinv   ridtin_ty      ,
+         ridtvlv   ridtvl_ty      ,
+         ridmviv   ridmvi_ty      ,
+         ridtinj   ridtin_ty      ,
+         ridtvlj   ridtvl_ty      ,
+         bidtcr    bidtcr_ty      ,
+         bnobra    bnobra_ty      ,
+         bdtter    rdtter_ty      ,
+         ridpayv   ridpay_ty      ,
+         ridpayj   ridpay_ty      ,
+         aidcevv   xidcev_ty      ,
+         aidcevj   xidcev_ty      ,
+         rllgvl    rllgvl_ty      ,
+         rcevalu   rcevalu_ty     ,
+         rcevalv   rcevalv_ty     ,
+         ridoriv   ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         ridsec    ridsec_ty      ,
+         rllsec    rllsec_ty      ,
+         aqtca     aqtca_ty       ,
+         aqtcv     aqtcv_ty       ,
+         aprxa     aprxa_ty       ,
+         aprxv     aprxv_ty       ,
+         apvcc     apvcc_ty       ,
+         amvcc     amvcc_ty       ,
+         apvcl     apvcl_ty       ,
+         amvcl     amvcl_ty       ,
+         asuc      asuc_ty        ,
+         adec      adec_ty        ,
+         arcprec   arcprec_ty     ,
+         arcdotc   arcdotc_ty     ,
+         aciven    aciven_ty      ,
+         aqtcven   aqtcven_ty     ,
+         abrres    abrres_ty      ,
+         apreca    apreca_ty      ,
+         aprecv    aprecv_ty      ,
+         aqtcaa    aqtcaa_ty      ,
+         aqtcva    aqtcva_ty      ,
+         aprxaa    aprxaa_ty      ,
+         aprxva    aprxva_ty      ,
+         apvcca    apvcca_ty      ,
+         amvcca    amvcca_ty      ,
+         apvcla    apvcla_ty      ,
+         amvcla    amvcla_ty      ,
+         asuca     asuca_ty       ,
+         adeca     adeca_ty       ,
+         arcprea   arcprea_ty     ,
+         arcdota   arcdota_ty     ,
+         adtges    adate_ty       ,
+         anoges    anoges_ty      ,
+         aprefc1   aprefc1_ty     ,
+         aprefc2   aprefc2_ty     ,
+         aprefc3   aprefc3_ty     ,
+         aprefc4   aprefc4_ty     ,
+         aprefc5   aprefc5_ty     ,
+         aprsfc1   aprsfc1_ty     ,
+         aprsfc2   aprsfc2_ty     ,
+         aprsfc3   aprsfc3_ty     ,
+         aprsfc4   aprsfc4_ty     ,
+         aprepc    aprepc_ty      ,
+         aprspc    aprspc_ty      ,
+         amnefc1   amnefc1_ty     ,
+         amnefc2   amnefc2_ty     ,
+         amnefc3   amnefc3_ty     ,
+         amnefc4   amnefc4_ty     ,
+         amnsfc1   amnsfc1_ty     ,
+         amnsfc2   amnsfc2_ty     ,
+         amnsfc3   amnsfc3_ty     ,
+         amnsfc4   amnsfc4_ty     ,
+         amnepc    amnepc_ty      ,
+         amnspc    amnspc_ty      ,
+         amtslc    amtslc_ty      ,
+         amtcec    amtcec_ty      ,
+         amtcsc    amtcsc_ty      ,
+         amtic     amtic_ty       ,
+         afroc     afroc_ty       ,
+         afrlc     afrlc_ty       ,
+         afric     afric_ty       ,
+         afrtc     afrtc_ty       ,
+         amtsc     amtsc_ty       ,
+         afrfc     afrfc_ty       ,
+         afreoc    afreoc_ty      ,
+         afrsoc    afrsoc_ty      ,
+         amtvba    amtvba_ty      ,
+         amtvbv    amtvbv_ty      ,
+         amtvbae   amtvbae_ty     ,
+         amtvbai   amtvbai_ty     ,
+         amtvbve   amtvbve_ty     ,
+         amtvbvi   amtvbvi_ty     ,
+         amtvbe    amtvbe_ty      ,
+         amtvbi    amtvbi_ty      ,
+         rmtcouv   rmtcouv_ty     ,
+         rdtorov   rdate_ty       ,
+         ridmexv   ridmex_ty      ,
+         aidocrv   aidocr_ty      ,
+         acpvb     acpvb_ty       ,
+         rtxccnv   rtxccnv_ty     ,
+         aidocp    aidocp_ty      ,
+         rmtcodc   rmtcodc_ty     ,
+         rdtcodc   rdate_ty       ,
+         rmtcodn   rmtcodn_ty     ,
+         rdtcodn   rdate_ty       ,
+         amtinc    amtinc_ty      ,
+         rtxicnv   rtxicnv_ty     ,
+         aidosd    aidosd_ty      ,
+         asures    asures_ty      ,
+         aderes    aderes_ty      ,
+         aprxact   aprxact_ty     ,
+         apvpa     apvpa_ty       ,
+         apvpv     apvpv_ty       ,
+         amvpa     amvpa_ty       ,
+         amvpv     amvpv_ty       ,
+         apvpact   apvpact_ty     ,
+         amvpact   amvpact_ty     ,
+         amtvb     amtvb_ty       ,
+         amtde     amtde_ty       ,
+         aprx      aprx_ty        ,
+         aqtc      aqtc_ty        ,
+         amtdint   amtdint_ty     ,
+         amteint   amteint_ty     ,
+         amtciaf   amtciaf_ty     ,
+         amtiend   amtiend_ty     ,
+         acpvbp    acpvbp_ty      ,
+         asuresp   asuresp_ty     ,
+         aderesp   aderesp_ty     ,
+         amtincp   amtincp_ty     ,
+         amtrevp   amtrevp_ty     ,
+         amtindp   amtindp_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acrv (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acrv' and sysobjects.type='U')
+        execute sp_dropkey primary, acrv
+execute sp_primarykey acrv, aidcrv
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acrv to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acrv' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acrv et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'acrv'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acrv non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

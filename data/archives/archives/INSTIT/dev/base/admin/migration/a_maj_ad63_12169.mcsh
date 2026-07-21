@@ -1,0 +1,254 @@
+#!/bin/csh -bf
+
+##############################################
+# Creation d'une nouvelle table 
+# ou Modification d'une table sans rechargement
+# Renvoie :
+#  0 si creation OK
+#  1 si creation NOK
+#  2 si creation deja traitee
+#  3 si creation OK mais avec messages d'erreur
+##############################################
+
+if ( $#argv != 3 ) then
+        echo "usage : `basename $0` <rep> <serveur> <dbo>"
+        exit 1
+endif
+
+set v_rep = $1
+
+setenv DSQUERY $2
+
+set v_dbo = $3
+
+if ( ! -d ${v_rep} ) then
+	echo "ERREUR : repertoire non trouve ${v_rep}"
+	exit 1
+endif
+
+set f_cre = a_cre_ad63_12169.msql
+
+if ( ! -f ${v_rep}/${f_cre} ) then
+        echo ERREUR fichier non trouve ${v_rep}/$f_cre
+        exit 1
+endif
+
+set f_ini = a_ini_ad63_12169.msql
+
+if ( ! -f ${v_rep}/${f_ini} ) then
+        echo ERREUR fichier non trouve ${v_rep}/$f_ini
+        exit 1
+endif
+
+echo ""
+echo "--------------- `date` DEBUT MIGRATION ad63 pour la DA 12169 sur ${DSQUERY}" 
+
+#============================================================================================
+# l'installation de la table pour la DA a-t'elle ete deja traitee (table UTILS..xins) ?
+#============================================================================================
+
+echo "------------------ Controles du contexte : "
+
+$ETC_TAB/verifie_install.csh 12169 ad63 MOD ADMIN
+
+if ( $status > 0 ) then
+	exit 2
+endif
+
+#============================================================================================
+# controles specifiques : la table ADMIN..ad63 doit exister
+#============================================================================================
+
+$ETC_TAB/existe_table.csh ADMIN ad63
+if ( $status == 1 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bidic4 ne doit pas exister dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ad63 bidic4
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bidic5 ne doit pas exister dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/existe_col.csh ADMIN ad63 bidic5
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bidi85 ne doit pas avoir la definition char (1 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bidi85 char 1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bcei95 ne doit pas avoir la definition char (30 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bcei95 char 30
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne blgia6 ne doit pas avoir la definition varchar (1 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 blgia6 varchar 1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne blgia7 ne doit pas avoir la definition varchar (2 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 blgia7 varchar 2
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne blgia8 ne doit pas avoir la definition varchar (1 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 blgia8 varchar 1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne blgib0 ne doit pas avoir la definition varchar (1 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 blgib0 varchar 1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne blgib2 ne doit pas avoir la definition varchar (15 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 blgib2 varchar 15
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bcdib4 ne doit pas avoir la definition char (1 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bcdib4 char 1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bidib6 ne doit pas avoir la definition char (1 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bidib6 char 1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bliib7 ne doit pas avoir la definition varchar (255 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bliib7 varchar 255
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bidic0 ne doit pas avoir la definition char (1 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bidic0 char 1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bidi60 ne doit pas avoir la definition char (3 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bidi60 char 3
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bliic1 ne doit pas avoir la definition varchar (255 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bliic1 varchar 255
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bcdi69 ne doit pas avoir la definition char (2 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bcdi69 char 2
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+#============================================================================================
+# controles specifiques : la colonne bidi82 ne doit pas avoir la definition char (1 ,0) dans la table ADMIN..ad63
+#============================================================================================
+
+$ETC_TAB/verifie_col.csh ADMIN ad63 bidi82 char 1
+if ( $status == 0 ) then
+	echo ERREUR
+	exit 1
+endif
+ 
+
+#============================================================================================
+# soumission scripts SQL 
+#============================================================================================
+
+set f_tmp =  $PRD_TMP/a_maj_ad63_12169_$$.tmp
+if ( -f ${f_tmp} ) then
+	rm -f  ${f_tmp}
+endif
+
+echo "------------------ Initialisation : ${v_rep}/$f_ini" 
+
+isquc -U$v_dbo < ${v_rep}/$f_ini  |& tee  ${f_tmp}
+
+echo "------------------ Creation de la table : ${v_rep}/$f_cre" 
+
+isquc -U$v_dbo < ${v_rep}/$f_cre  |& tee  ${f_tmp}
+
+if ( `grep ERREUR ${f_tmp} | wc -l` != 0 ) then
+	rm -f  ${f_tmp}
+	exit 1
+endif
+
+echo "--------------- `date` FIN MIGRATION ad63 pour la DA 12169" 
+echo ""
+
+if ( `grep Msg ${f_tmp} | wc -l` != 0 ) then
+        echo "WARNING : des messages d'erreur ont ete generes"
+	rm -f ${f_tmp}
+	exit 3
+endif
+
+rm -f ${f_tmp}
+exit 0

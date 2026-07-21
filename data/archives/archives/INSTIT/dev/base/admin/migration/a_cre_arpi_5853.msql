@@ -1,0 +1,76 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_arpi_5853.msvl   1.0   23 Mar 2006 15:32:36   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name = 'arpi' and type = 'U')
+        drop table arpi
+go
+
+create table arpi
+/*	lien entre portefeuille et son traitement de rapprochement	*/
+(
+		/*	code portefeuille		*/
+	aidprt		char(7),
+		/*	type de traitement presaisie	*/
+	aidrpo		char(4),
+		/*	cle de rapprochement		*/
+		/*	0= sans cle			*/
+		/*		portefeuille	alig.aidprt		*/
+		/*		ISIN		bval.rcevalv		*/
+		/*		devise de cot	bval.rcedev		*/
+		/*		mouvement	amad.aidcma		*/
+		/*		date nego	ama1.adtng		*/
+		/*		qte en devcot	ama1.aqt1cot            */
+		/*	1= amad.aznpmad			*/
+		/*	2= amad.azromad			*/
+	acdrap		tinyint,
+		/*	niveau de mise a jour automatique 	*/
+		/*	G ou C	; blanc = jamais		*/
+	aznsra		char(1)
+)
+go
+
+create unique clustered index arpi_c on arpi( aidprt, aidrpo )
+go
+
+grant	all on arpi to public
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arpi to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arpi' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arpi et 5853 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5853
+	and nom_tab = 'arpi'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arpi non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

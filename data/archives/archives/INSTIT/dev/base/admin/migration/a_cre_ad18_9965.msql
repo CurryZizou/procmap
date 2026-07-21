@@ -1,0 +1,96 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad18_9965.msvl   1.1   09 Dec 2013 14:15:30   bli  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd18_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd18_ty')
+exec sp_droptype aidd18_ty
+exec sp_addtype aidd18_ty,'char(25)'
+go
+print "*** DATATYPE : rcedevx_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'rcedevx_ty')
+exec sp_droptype rcedevx_ty
+exec sp_addtype rcedevx_ty,'char(3)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad18 (NUMERO : 1)"
+create table ad18 (
+         aidd18    aidd18_ty      ,
+         rdtexd    rdate_ty       ,
+         rdtexf    rdate_ty       ,
+         rnbti1    rnbti1_ty      ,
+         aide05c   aide05_ty      ,
+         rnbti2    rnbti2_ty      ,
+         rcedevx   rcedevx_ty     ,
+         rmtpxo    rmtpxo_ty      ,
+         xidutig   xiduti_ty      ,
+         xdtcreg   xdate_ty       ,
+         xdtmajg   xdate_ty       ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad18 (NUMERO : 1)"
+create unique clustered index ad18_c on ad18 (aidd18)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad18 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad18' and sysobjects.type='U')
+        execute sp_dropkey primary, ad18
+execute sp_primarykey ad18, aidd18
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad18 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad18' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad18 et 9965 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9965
+	and nom_tab = 'ad18'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad18 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,96 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_actn_7792.msvl   1.0   01 Sep 2009 12:17:54   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidctn_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidctn_ty')
+exec sp_droptype aidctn_ty
+exec sp_addtype aidctn_ty,'char(18)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : actn (NUMERO : 1)"
+create table actn (
+         aidctn    aidctn_ty      ,
+         aidprt    aidprt_ty      ,
+         adtcri    adate_ty       ,
+         riddevz   riddev_ty      ,
+         ridintz   ridint_ty      ,
+         acinsit   acinsit_ty     ,
+         amtcrer   amtcrer_ty     ,
+         amtdebr   amtdebr_ty     ,
+         amtdisr   amtdisr_ty     ,
+         amtcrez   amtcrez_ty     ,
+         amtdebz   amtdebz_ty     ,
+         amtdisz   amtdisz_ty     ,
+         ridplat   ridpla_ty      ,
+         ridtcu    ridtcu_ty      ,
+         ridorit   ridori_ty      ,
+         adtcha    adate_ty       ,
+         rmtcou    rmtcou_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : actn (NUMERO : 1)"
+create unique clustered index actn_c on actn (aidctn)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : actn (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actn' and sysobjects.type='U')
+        execute sp_dropkey primary, actn
+execute sp_primarykey actn, aidctn
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on actn to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='actn' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..actn et 7792 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7792
+	and nom_tab = 'actn'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : actn non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

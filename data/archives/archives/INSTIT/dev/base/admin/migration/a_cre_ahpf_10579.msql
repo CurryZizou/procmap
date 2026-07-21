@@ -1,0 +1,113 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ahpf_10579.msvl   1.0   22 Oct 2014 09:37:38   prei2  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ahpf en ahpf_sav'
+print '*********************************'
+
+exec sp_rename ahpf, ahpf_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ahpf_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ahpf_upd_tg" and type = "TR")
+        drop trigger ahpf_upd_tg
+go
+if exists (select * from sysobjects where name = "ahpf_ins_tg" and type = "TR")
+        drop trigger ahpf_ins_tg
+go
+if exists (select * from sysobjects where name = "ahpf_del_tg" and type = "TR")
+        drop trigger ahpf_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ahpf (NUMERO : 1)"
+create table ahpf (
+         aidhpf    aidhpf_ty      ,
+         aidprt    aidprt_ty      ,
+         aidcla    aidcla_ty      ,
+         aidnfr    aidnfr_ty      ,
+         aidbtx    aidbtx_ty      ,
+         adthpf    adate_ty       ,
+         azidhpf   azidhpf_ty     ,
+         aidarr    aidarr_ty      ,
+         aidmoc    aidmoc_ty      ,
+         aidact    aidact_ty      ,
+         acdpos    acdpos_ty      ,
+         aidatxf   aidatx_ty      ,
+         rqtbcjg   rqtbcjg_ty     ,
+         aidmoy    aidmoy_ty      ,
+         anbvle    anbvle_ty      ,
+         aidper    aidper_ty      ,
+         aidfree   aidfre_ty      ,
+         aidfred   aidfre_ty      ,
+         anbvlp    anbvlp_ty      ,
+         aidppr    aidppr_ty      ,
+         anbprof   anbprof_ty     ,
+         ridintp   ridint_ty      ,
+         aid01dr   xid01_ty       ,
+         adtdpe    adate_ty       ,
+         adtfpe    adate_ty       ,
+         aid01tv   xid01_ty       ,
+         btxtva    btxtva_ty      ,
+         amtfmin   amtfmin_ty     ,
+         amtfmax   amtfmax_ty     ,
+         riddevk   riddev_ty      ,
+         amtffix   amtffix_ty     ,
+         aid01tf   xid01_ty       ,
+         aid01pr   xid01_ty       ,
+         aid01td   xid01_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ahpf (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahpf' and sysobjects.type='U')
+        execute sp_dropkey primary, ahpf
+execute sp_primarykey ahpf, aidhpf
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ahpf to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ahpf' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ahpf et 10579 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10579
+	and nom_tab = 'ahpf'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ahpf non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

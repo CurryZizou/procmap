@@ -1,0 +1,105 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ae60_9762.msvl   1.0   23 Jul 2013 15:38:18   ihdo  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ae60 en ae60_sav'
+print '*********************************'
+
+exec sp_rename ae60, ae60_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ae60_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ae60_upd_tg" and type = "TR")
+        drop trigger ae60_upd_tg
+go
+if exists (select * from sysobjects where name = "ae60_ins_tg" and type = "TR")
+        drop trigger ae60_ins_tg
+go
+if exists (select * from sysobjects where name = "ae60_del_tg" and type = "TR")
+        drop trigger ae60_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae60 (NUMERO : 1)"
+create table ae60 (
+         aide60    aide60_ty      ,
+         aide15    aide15_ty      ,
+         aide05    aide05_ty      ,
+         anopr     anopr_ty       ,
+         adtpo     adate_ty       ,
+         adtges    adate_ty       ,
+         anoges    anoges_ty      ,
+         acinsit   acinsit_ty     ,
+         aqtc      aqtc_ty        ,
+         rmtcouv   rmtcouv_ty     ,
+         ridmex    ridmex_ty      ,
+         atxcotr   atxcotr_ty     ,
+         amtpo     amtpo_ty       ,
+         aprx      aprx_ty        ,
+         amtvb     amtvb_ty       ,
+         aidcma    aidcma_ty      ,
+         amtpsn    amtpsn_ty      ,
+         amtprn    amtprn_ty      ,
+         rdtvddc   rdate_ty       ,
+         rdtvdfc   rdate_ty       ,
+         ridval    ridval_ty      ,
+         bidtie    bidtie_ty      ,
+         blltie    blltie_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae60 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae60' and sysobjects.type='U')
+        execute sp_dropkey primary, ae60
+execute sp_primarykey ae60, aide60
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae60 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae60' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae60 et 9762 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9762
+	and nom_tab = 'ae60'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae60 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

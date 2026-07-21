@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_awqr_5919.msvl   1.0   04 Apr 2006 13:36:28   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='awqr' and no_int_da = 5919 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..awqr et 5919 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		5919,
+		'awqr',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

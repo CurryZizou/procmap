@@ -1,0 +1,9 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/ades.inv   1.0   30 Apr 2003 17:55:46   gd  $ ***/ 
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'ades_nc1')
+        drop index ades.ades_nc1
+go
+
+create index ades_nc1 on ades (aidmela)
+go

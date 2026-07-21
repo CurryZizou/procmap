@@ -1,0 +1,96 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_awqr_5919.msvl   1.0   04 Apr 2006 13:36:30   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='awqr' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..awqr'
+	print '*********************************'
+
+	drop table awqr
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aprfipr_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'aprfipr_ty')
+exec sp_droptype aprfipr_ty
+exec sp_addtype aprfipr_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : awqr (NUMERO : 1)"
+create table awqr (
+         aidwqr    aidmel_ty      ,
+         acisme    acisme_ty      ,
+         aqtres    aqtres_ty      ,
+         aprres    aprres_ty      ,
+         aprhres   aprhres_ty     ,
+         abrres    abrres_ty      ,
+         apreres   apreres_ty     ,
+         aqtresp   aqtresp_ty     ,
+         aprfipr   aprfipr_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : awqr (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'awqr_c')
+    drop index awqr.awqr_c
+create unique clustered index awqr_c on awqr (aidwqr)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : awqr (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awqr' and sysobjects.type='U')
+        execute sp_dropkey primary, awqr
+execute sp_primarykey awqr, aidwqr
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on awqr to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awqr' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awqr et 5919 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5919
+	and nom_tab = 'awqr'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awqr non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,102 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_arvd_6371.msvl   1.0   01 Jan 2007 19:33:54   icpe  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrvd_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrvd_ty')
+exec sp_droptype aidrvd_ty
+exec sp_addtype aidrvd_ty,'char(13)'
+go
+print "*** DATATYPE : aidrvb_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'aidrvb_ty')
+exec sp_droptype aidrvb_ty
+exec sp_addtype aidrvb_ty,'char(11)'
+go
+print "*** DATATYPE : anorvd_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'anorvd_ty')
+exec sp_droptype anorvd_ty
+exec sp_addtype anorvd_ty,'smallint'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arvd (NUMERO : 1)"
+create table arvd (
+         aidrvd    aidrvd_ty      ,
+         aidrvb    aidrvb_ty      ,
+         anorvd    anorvd_ty      ,
+         acirej    acirej_ty      ,
+         aidpcd    aidpcd_ty      ,
+         ridval    ridval_ty      ,
+         ridgvl    ridgvl_ty      ,
+         aqtc      aqtc_ty        ,
+         aqtcar    aqtcar_ty      ,
+         amtvb     amtvb_ty       ,
+         amtvbar   amtvbar_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arvd (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'arvd_c')
+    drop index arvd.arvd_c
+create unique clustered index arvd_c on arvd (aidrvd)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arvd (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arvd' and sysobjects.type='U')
+        execute sp_dropkey primary, arvd
+execute sp_primarykey arvd, aidrvd
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arvd to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arvd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arvd et 6371 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6371
+	and nom_tab = 'arvd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arvd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

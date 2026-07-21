@@ -1,0 +1,58 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_adra_6743.msvl   1.0   12 Jul 2007 11:39:08   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+
+/*	valeurs ne devant pas etre traitees en batch	*/
+create table adra
+(
+	/*	aidlig du reel	*/
+	aidlig	char(12)
+)
+go
+
+
+create unique clustered index adra_c on adra( aidlig )
+go
+
+grant select on adra to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on adra to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='adra' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..adra et 6743 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6743
+	and nom_tab = 'adra'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : adra non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

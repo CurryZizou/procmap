@@ -1,0 +1,153 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_atri_14204.msql-arc   1.1   28 Nov 2019 13:53:28   mothabet  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..atri en atri_sav'
+print '*********************************'
+
+exec sp_rename atri, atri_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..atri_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "atri_upd_tg" and type = "TR")
+        drop trigger atri_upd_tg
+go
+if exists (select * from sysobjects where name = "atri_ins_tg" and type = "TR")
+        drop trigger atri_ins_tg
+go
+if exists (select * from sysobjects where name = "atri_del_tg" and type = "TR")
+        drop trigger atri_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : atri (NUMERO : 1)"
+create table atri (
+         aidtri    aidtri_ty      ,
+         adtclo    adate_ty       ,
+         aidtcn    aidtcn_ty      ,
+         aidprt    aidprt_ty      ,
+         ridval    ridval_ty      ,
+         anultri   anultri_ty     ,
+         acetcn    acetcn_ty      ,
+         allprt    allprt_ty      ,
+         aidlot    aidlot_ty      ,
+         alllot    alllot_ty      ,
+         xidcev    xidcev_ty      ,
+         rceval    rceval_ty      ,
+         rllgvl    rllgvl_ty      ,
+         ridori    ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         ridtin    ridtin_ty      ,
+         rlctin    rlctin_ty      ,
+         adtng     adate_ty       ,
+         aidcma    aidcma_ty      ,
+         aqtc      aqtc_ty        ,
+         acc       acc_ty         ,
+         asu       asu_ty         ,
+         adfin     adfin_ty       ,
+         asucr     asucr_ty       ,
+         ade       ade_ty         ,
+         adfi      adfi_ty        ,
+         adecr     adecr_ty       ,
+         acach     acach_ty       ,
+         acven     acven_ty       ,
+         acper     acper_ty       ,
+         amtied    amtied_ty      ,
+         asuce     asuce_ty       ,
+         asucecr   asucecr_ty     ,
+         adece     adece_ty       ,
+         adececr   adececr_ty     ,
+         bcecmo    bcecmo_ty      ,
+         blctcr    blctcr_ty      ,
+         amtswip   amtswip_ty     ,
+         amtswir   amtswir_ty     ,
+         amtswas   amtswas_ty     ,
+         amtswre   amtswre_ty     ,
+         amtswrd   amtswrd_ty     ,
+         amtswcp   amtswcp_ty     ,
+         accn1     accn1_ty       ,
+         asun1     asun1_ty       ,
+         adfinn1   adfinn1_ty     ,
+         asucrn1   asucrn1_ty     ,
+         aden1     aden1_ty       ,
+         adfin1    adfin1_ty      ,
+         adecrn1   adecrn1_ty     ,
+         amtidn1   amtidn1_ty     ,
+         amtipn1   amtipn1_ty     ,
+         amtirn1   amtirn1_ty     ,
+         amtasn1   amtasn1_ty     ,
+         amtcpn1   amtcpn1_ty     ,
+         amtres    amtres_ty      ,
+         aprxact   aprxact_ty     ,
+         atxtrc    atxtrc_ty      ,
+         atxtri    atxtri_ty      ,
+         btxvarv   btxvarv_ty     ,
+         btxsw     btxsw_ty       ,
+         atxsem    atxsem_ty      ,
+         atxsei    atxsei_ty      ,
+         atxecar   atxecar_ty     ,
+         xllcom    xllcom_ty      ,
+         rcdtaux   rcdtaux_ty     ,
+         btxvar    btxvar_ty      ,
+         adtfic    adate_ty       ,
+         aprxr     aprxr_ty       ,
+         aznpmad   aznpmad_ty     ,
+         aidmel    aidmel_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : atri (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atri' and sysobjects.type='U')
+        execute sp_dropkey primary, atri
+execute sp_primarykey atri, aidtri
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on atri to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='atri' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..atri et 14204 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14204
+	and nom_tab = 'atri'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : atri non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,134 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_amt2_6032.msvl   1.0   12 Jun 2006 17:11:54   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='amt2' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..amt2'
+	print '*********************************'
+
+	drop table amt2
+end
+go
+print "*******************"
+print "SP_RENAME"
+print "*******************"
+exec sp_rename rnbqoex_ty, rnbqoec_ty
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amt2 (NUMERO : 1)"
+create table amt2 (
+         aidmt2    aidmte_ty      ,
+         aiscev    aiscev_ty      ,
+         acecev    acecev_ty      ,
+         aisori    aisori_ty      ,
+         acepla    acepla_ty      ,
+         aisspr1   aisspr1_ty     ,
+         acesta1   acesta1_ty     ,
+         risintd   risintd_ty     ,
+         risintn   risintn_ty     ,
+         risintb   risintb_ty     ,
+         adsdp     adsdp_ty       ,
+         adsng     adsng_ty       ,
+         rcedevb   rcedevb_ty     ,
+         adsvalb   adsvalb_ty     ,
+         aqs1cot   aqs1cot_ty     ,
+         aqs1ref   aqs1ref_ty     ,
+         aqs2cot   aqs2cot_ty     ,
+         aqs2ref   aqs2ref_ty     ,
+         acs1cot   acs1cot_ty     ,
+         acs1ref   acs1ref_ty     ,
+         rismex1   rismex1_ty     ,
+         acs2cot   acs2cot_ty     ,
+         acs2ref   acs2ref_ty     ,
+         rismex2   rismex2_ty     ,
+         anspar1   anspar1_ty     ,
+         anspar2   anspar2_ty     ,
+         ams1cot   ams1cot_ty     ,
+         ams1pai   ams1pai_ty     ,
+         ams1ref   ams1ref_ty     ,
+         amsucot   amsucot_ty     ,
+         amsupai   amsupai_ty     ,
+         amsuref   amsuref_ty     ,
+         azrfost   azrfost_ty     ,
+         ais01is   ais01is_ty     ,
+         amsccot   amsccot_ty     ,
+         amscref   amscref_ty     ,
+         adscpn    adscpn_ty      ,
+         risint2   risint2_ty     ,
+         risint8   risint8_ty     ,
+         ace01bi   ace01bi_ty     ,
+         aidlig1   aidlig_ty      ,
+         aidlig2   aidlig_ty      ,
+         rmscour   rmscour_ty     ,
+         rsxccn    rsxccn_ty      ,
+         ristitr   ristitr_ty     ,
+         rnbqoec   rnbqoec_ty     ,
+         asxpair   asxpair_ty     ,
+         asxcotr   asxcotr_ty     ,
+         asxconv   asxconv_ty     ,
+         aceplar   aceplar_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amt2 (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'amt2_c')
+    drop index amt2.amt2_c
+create unique clustered index amt2_c on amt2 (aidmt2)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amt2 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amt2' and sysobjects.type='U')
+        execute sp_dropkey primary, amt2
+execute sp_primarykey amt2, aidmt2
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amt2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amt2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amt2 et 6032 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6032
+	and nom_tab = 'amt2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amt2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

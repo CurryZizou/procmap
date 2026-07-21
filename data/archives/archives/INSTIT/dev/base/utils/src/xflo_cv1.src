@@ -1,0 +1,146 @@
+/*	Transformation de float en char selon un nombre de decimales	*/
+/*	ThF	01/09/98	9 decimales, toujours sans arrondi	*/
+/*		07/09/98 	nbdec par defaut = 9 pour ne rien perdre*/
+/*		21/04/99 	parametre @longueur facultatif		*/
+/*		23/04/99 	cas extreme : 28.999999999999993	*/
+/*		03/05/99 	utilisation de xflo_cv1.inc		*/
+/*		17/07/2000	(JL) V12 Sybase @sortiech doit etre en  */
+/*				varchar					*/
+/*		03/04/2001	V12 Sybase Pb gestion de chaine de car  */
+/************************************************************************/
+
+use UTILS
+go
+
+if exists(
+	select *
+	from sysobjects
+	where name = 'xflo_cv1'
+	and type = 'P' )
+drop proc xflo_cv1
+go
+
+create	proc xflo_cv1
+	@entreefl	float		= null,		/*float en entree*/
+	@nbdec		tinyint		= 9,		/*nombre de decimales*/
+	@sortiech	varchar(31)	= null	out,	/*chaine en  en sortie*/
+	@longueur	tinyint		= 0		/*longueur FACULTATIVE de la zone en sortie*/
+							/*dans ce cas: pas de blancs separateurs dans la partie entiere*/
+as
+/* IG : $ig$ */
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/utils/src/xflo_cv1.src-arc   1.3   10 Apr 2019 10:33:56   cavalentin  $ */
+declare
+
+	@a	float,			/*partie entiere*/
+	@b	float,			/*9 premiers chiffres de la partie decimale*/
+	@c		char(16),	/*partie entiere en char*/
+	@d		char(9),	/*partie decimale*/
+	@lg		tinyint,	/*longueur finale en sortie*/
+	@plus		char(1),	/*signe moins eventuel*/
+	@position	tinyint,
+	@apadder	smallint,	/*nb zeros a rajouter devant la partie entiere*/
+	@toto		varchar(20)
+
+select	@sortiech	= ''
+
+if @nbdec > 9
+	select	@nbdec	= 9
+
+
+if @nbdec = 0	/*sans decimales*/
+	select  @lg     = 20
+else	/*avec decimales*/
+	select	@lg	= 30
+
+if @entreefl is not null
+begin
+	select	@plus = ''
+	if	sign( @entreefl ) = $0
+		select	@sortiech	= '                   0.000000000'
+	else
+	begin
+		if sign( @entreefl ) = $1
+			select	@plus	= ''
+		else
+			select	@plus	= '-',
+				@entreefl	= - @entreefl
+
+		if	@nbdec > 0
+		begin
+			/*traitement de la partie decimale*/
+			select	@b	= ( @entreefl - floor( @entreefl ) ) * 1000000000
+			/*avec arrondi subtil*/
+			select	@b	= @b + power( 10, 8 - @nbdec )
+			select	@toto	= str( @b, 9, 0 )
+
+			if	substring( @toto, 1, 1 ) = "*"
+			begin
+				select	@d		= "0000000000",
+					@entreefl	= @entreefl + 1
+			end
+			else
+			begin
+				select	@d	= right( replicate( '0', 9 ) + ltrim( @toto ), 9 )
+
+				select	@position	= charindex( "-", @d )
+
+				if	@position != 0
+					select	@d	= substring( @d, 1, @position-1 )
+							+ '0'
+							+ substring( @d, @position + 1, 8-@position )
+			end
+
+			select	@d	= substring( @d, 1, @nbdec)
+		end
+
+		/*traitement de la partie entiere*/
+		select	@a	= floor( @entreefl )
+		select	@c	= str( @a, 16, 0 )
+
+		select	@position	= charindex( "-", @c )
+		if	@position != 0
+			select	@c	= substring( @c, 1, @position-1 )
+					+ ' '
+					+ substring( @c, @position + 1, 16-@position )
+
+		if	@longueur > 0
+		begin
+			select	@sortiech	= rtrim( @c )
+		end
+		else
+		begin
+			/*	blancs separateurs	*/
+			select	@sortiech	= substring( @c, 1, 4 ) + ' '
+						+ substring( @c, 5, 3 ) + ' '
+						+ substring( @c, 8, 3 ) + ' '
+						+ substring( @c, 11, 3 ) + ' '
+						+ substring( @c, 14, 3 )
+		end
+
+		if	@nbdec > 0
+		begin
+			select	@sortiech	= @sortiech + '.' + @d
+		end
+	end
+	select	@sortiech	= @plus + ltrim( @sortiech )
+	select	@sortiech	= rtrim(ltrim( substring( @sortiech, 1, @lg ) ) )
+end
+
+if	@longueur > 0
+begin
+	/*	padding a gauche	*/
+	select	@apadder	= @longueur - datalength( @sortiech )
+
+	if	@apadder >= 0
+	begin
+		select	@sortiech	= replicate( '0', @apadder ) + @sortiech                	
+	end
+	else
+	begin
+		/* 	on perdra donc eventuellement de la precision */
+		select	@sortiech 	= substring( @sortiech, 1, @longueur )
+	end
+end
+
+return
+go

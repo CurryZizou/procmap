@@ -1,0 +1,98 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_amae_9559.msvl   1.0   22 Jan 2013 09:37:58   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidmae_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidmae_ty')
+exec sp_droptype aidmae_ty
+exec sp_addtype aidmae_ty,'char(13)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amae (NUMERO : 1)"
+create table amae (
+         aidmae    aidmae_ty      ,
+         aidprt    aidprt_ty      ,
+         adtges    adate_ty       ,
+         anoges    anoges_ty      ,
+         riddeva   riddev_ty      ,
+         riddevw   riddev_ty      ,
+         adtng     adate_ty       ,
+         adtvala   adate_ty       ,
+         adtvalv   adate_ty       ,
+         ridinta   ridint_ty      ,
+         ridintv   ridint_ty      ,
+         ridintb   ridint_ty      ,
+         riddevb   riddev_ty      ,
+         aprea     aprea_ty       ,
+         aprev     aprev_ty       ,
+         apreref   apreref_ty     ,
+         amtlref   amtlref_ty     ,
+         afrfpai   afrfpai_ty     ,
+         afrfref   afrfref_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amae (NUMERO : 1)"
+create unique clustered index amae_c on amae (aidmae)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amae (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amae' and sysobjects.type='U')
+        execute sp_dropkey primary, amae
+execute sp_primarykey amae, aidmae
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amae to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amae' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amae et 9559 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9559
+	and nom_tab = 'amae'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amae non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,536 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ahvd_5661.msvl   1.0   21 Nov 2005 14:33:08   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidhvd_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidhvd_ty')
+exec sp_droptype aidhvd_ty
+exec sp_addtype aidhvd_ty,'char(13)'
+go
+print "*** DATATYPE : azidhvd_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'azidhvd_ty')
+exec sp_droptype azidhvd_ty
+exec sp_addtype azidhvd_ty,'char(13)'
+go
+print "*** DATATYPE : amtdisr_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'amtdisr_ty')
+exec sp_droptype amtdisr_ty
+exec sp_addtype amtdisr_ty,'money'
+go
+print "*** DATATYPE : amtdisz_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'amtdisz_ty')
+exec sp_droptype amtdisz_ty
+exec sp_addtype amtdisz_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ahvd (NUMERO : 1)"
+create table ahvd (
+         aidhvd    aidhvd_ty      ,
+         aidprt    aidprt_ty      ,
+         adtvl     adate_ty       ,
+         riddevz   riddev_ty      ,
+         azidhvd   azidhvd_ty     ,
+         amtdisr   amtdisr_ty     ,
+         amtdisz   amtdisz_ty     ,
+         ridplat   ridpla_ty      ,
+         ridtcu    ridtcu_ty      ,
+         ridorit   ridori_ty      ,
+         adtcha    adate_ty       ,
+         rmtcou    rmtcou_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ahvd (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'ahvd_c')
+    drop index ahvd.ahvd_c
+create unique clustered index ahvd_c on ahvd (aidhvd)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ahvd (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahvd' and sysobjects.type='U')
+        execute sp_dropkey primary, ahvd
+execute sp_primarykey ahvd, aidhvd
+go
+print "*******************"
+print "CREATE PROC majins"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'ahvd_ins' and type = 'P')
+drop proc ahvd_ins
+go
+create proc ahvd_ins
+    @aidhvd char(13) = null out ,
+    @aidprt char(7) = '' ,
+    @adtvl smalldatetime = '' ,
+    @riddevz smallint = 0 ,
+    @azidhvd char(13) = '' ,
+    @amtdisr money = $0 , @amtdisr_c char(25) = null ,
+    @amtdisz money = $0 , @amtdisz_c char(25) = null ,
+    @ridplat smallint = 0 ,
+    @ridtcu tinyint = 0 ,
+    @ridorit char(1) = '' ,
+    @adtcha smalldatetime = '' ,
+    @rmtcou float = 0 , @rmtcou_c char(29) = null ,
+    @insner tinyint = 0
+as
+declare @val char(60), @status int
+if @aidhvd is null
+    select @aidhvd = @aidprt + convert(char(4),convert(binary(4),@adtvl)) + convert(char(2),convert(binary(2),@riddevz))
+if @amtdisr_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@amtdisr_c , @sortiemo=@amtdisr out
+    if @status != 0 goto finano
+end
+if @amtdisz_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@amtdisz_c , @sortiemo=@amtdisz out
+    if @status != 0 goto finano
+end
+if @rmtcou_c is not null
+begin
+    exec @status = UTILS..xflo_cv2 @entreech=@rmtcou_c , @sortiefl=@rmtcou out
+    if @status != 0 goto finano
+end
+if exists (select * from ahvd where aidhvd = @aidhvd)
+begin select @status = 2 goto finano end
+insert ahvd (aidhvd ,
+        aidprt ,
+        adtvl ,
+        riddevz ,
+        azidhvd ,
+        amtdisr ,
+        amtdisz ,
+        ridplat ,
+        ridtcu ,
+        ridorit ,
+        adtcha ,
+        rmtcou)
+    values (@aidhvd ,
+        @aidprt ,
+        @adtvl ,
+        @riddevz ,
+        @azidhvd ,
+        @amtdisr ,
+        @amtdisz ,
+        @ridplat ,
+        @ridtcu ,
+        @ridorit ,
+        @adtcha ,
+        @rmtcou)
+return
+finano:
+if not (@insner = 1 and @status = 2)
+begin
+    select @val=convert(char(60),@aidhvd)
+    exec UTILS..xmaj_err @status, 'ins', 'ahvd', 'aidhvd', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majupd"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'ahvd_upd' and type = 'P')
+drop proc ahvd_upd
+go
+create proc ahvd_upd
+    @ts char(24) = null ,
+    @aidhvd char(13) = null out ,
+    @aidprt char(7) = null ,
+    @adtvl smalldatetime = null ,
+    @riddevz smallint = null ,
+    @azidhvd char(13) = null ,
+    @amtdisr money = null , @amtdisr_c char(25) = null ,
+    @amtdisz money = null , @amtdisz_c char(25) = null ,
+    @ridplat smallint = null ,
+    @ridtcu tinyint = null ,
+    @ridorit char(1) = null ,
+    @adtcha smalldatetime = null ,
+    @rmtcou float = null , @rmtcou_c char(29) = null ,
+    @updint tinyint = 0 , @updner tinyint = 0 ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8) ,
+        @status int ,
+        @azidhvd_old char(13) ,
+        @amtdisr_old money ,
+        @amtdisz_old money ,
+        @ridplat_old smallint ,
+        @ridtcu_old tinyint ,
+        @ridorit_old char(1) ,
+        @adtcha_old smalldatetime ,
+        @rmtcou_old float
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+if @aidhvd is null
+    select @aidhvd = @aidprt + convert(char(4),convert(binary(4),@adtvl)) + convert(char(2),convert(binary(2),@riddevz))
+if @amtdisr_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@amtdisr_c , @sortiemo=@amtdisr out
+    if @status != 0 goto finano
+end
+if @amtdisz_c is not null
+begin
+    exec @status = UTILS..xmon_cv2 @entreech=@amtdisz_c , @sortiemo=@amtdisz out
+    if @status != 0 goto finano
+end
+if @rmtcou_c is not null
+begin
+    exec @status = UTILS..xflo_cv2 @entreech=@rmtcou_c , @sortiefl=@rmtcou out
+    if @status != 0 goto finano
+end
+select @timestamp_ctr=timestamp ,
+       @azidhvd_old=azidhvd ,
+       @amtdisr_old=amtdisr ,
+       @amtdisz_old=amtdisz ,
+       @ridplat_old=ridplat ,
+       @ridtcu_old=ridtcu ,
+       @ridorit_old=ridorit ,
+       @adtcha_old=adtcha ,
+       @rmtcou_old=rmtcou
+    from ahvd
+    where aidhvd = @aidhvd
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts = '' goto suit
+if @timestamp is null
+begin
+     exec @status = UTILS..timestamp_cv2 @ts, @timestamp out
+     if @status != 0 goto finano
+end
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+suit:
+if @azidhvd is null select @azidhvd = @azidhvd_old
+if @amtdisr is null select @amtdisr = @amtdisr_old
+if @amtdisz is null select @amtdisz = @amtdisz_old
+if @ridplat is null select @ridplat = @ridplat_old
+if @ridtcu is null select @ridtcu = @ridtcu_old
+if @ridorit is null select @ridorit = @ridorit_old
+if @adtcha is null select @adtcha = @adtcha_old
+if @rmtcou is null select @rmtcou = @rmtcou_old
+update ahvd
+    set
+        azidhvd = @azidhvd ,
+        amtdisr = @amtdisr ,
+        amtdisz = @amtdisz ,
+        ridplat = @ridplat ,
+        ridtcu = @ridtcu ,
+        ridorit = @ridorit ,
+        adtcha = @adtcha ,
+        rmtcou = @rmtcou
+    where aidhvd = @aidhvd and timestamp = @timestamp_ctr
+if @@rowcount != 1 begin select @status = 3 goto finano end
+return
+finano:
+if not (@updner = 1 and @status = 3)
+begin
+    select @val=convert(char(60),@aidhvd)
+    exec UTILS..xmaj_err @status, 'upd', 'ahvd', 'aidhvd', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majdel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'ahvd_del' and type = 'P')
+drop proc ahvd_del
+go
+create proc ahvd_del
+    @ts char(24) = null ,
+    @aidhvd char(13) = null out ,
+    @aidprt char(7) = null ,
+    @adtvl smalldatetime = null ,
+    @riddevz smallint = null ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8),
+        @ts_ctr char(24),
+        @status int
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+if @aidhvd is null
+    select @aidhvd = @aidprt + convert(char(4),convert(binary(4),@adtvl)) + convert(char(2),convert(binary(2),@riddevz))
+select @timestamp_ctr=timestamp from ahvd holdlock
+       where aidhvd = @aidhvd
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts='' goto suit
+if @timestamp is not null
+begin
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+end
+else
+begin
+exec @status = UTILS..timestamp_cv @timestamp_ctr, @ts_ctr out
+if @status != 0 goto finano
+if (@ts != @ts_ctr)
+begin select @status = 3 goto finano end
+end
+suit:
+delete ahvd where aidhvd = @aidhvd
+return
+finano:
+select @val=convert(char(60),@aidhvd)
+exec UTILS..xmaj_err @status, 'del', 'ahvd', 'aidhvd', @val
+return @status
+go
+print "*******************"
+print "CREATE PROC sel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'ahvd_sel' and type = 'P')
+drop proc ahvd_sel
+go
+create proc ahvd_sel
+    @ts char(24) = null out ,
+    @aidhvd char(13) = null out ,
+    @aidprt char(7) = null out ,
+    @adtvl smalldatetime = null out ,
+    @riddevz smallint = null out ,
+    @azidhvd char(13) = null out ,
+    @amtdisr money = null out ,
+    @amtdisz money = null out ,
+    @ridplat smallint = null out ,
+    @ridtcu tinyint = null out ,
+    @ridorit char(1) = null out ,
+    @adtcha smalldatetime = null out ,
+    @rmtcou float = null out ,
+    @timestamp varbinary(8) = null out ,
+    @selint tinyint = 0 , @selner tinyint = 0 ,
+    @stdt int = 103
+as
+declare @val char(60) ,
+        @adtvl_c char(10) ,
+        @amtdisr_c char(25) ,
+        @amtdisz_c char(25) ,
+        @adtcha_c char(10) ,
+        @rmtcou_c char(29) ,
+        @status int
+if @aidhvd is null
+    select @aidhvd = @aidprt + convert(char(4),convert(binary(4),@adtvl)) + convert(char(2),convert(binary(2),@riddevz))
+select @timestamp=timestamp, @ts=null ,
+       @aidprt=aidprt ,
+       @adtvl=adtvl ,
+       @riddevz=riddevz ,
+       @azidhvd=azidhvd ,
+       @amtdisr=amtdisr ,
+       @amtdisz=amtdisz ,
+       @ridplat=ridplat ,
+       @ridtcu=ridtcu ,
+       @ridorit=ridorit ,
+       @adtcha=adtcha ,
+       @rmtcou=rmtcou
+    from ahvd
+    where aidhvd = @aidhvd
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @selint != 1
+begin
+exec @status = UTILS..timestamp_cv @timestamp, @ts out
+if @status != 0 goto finano
+if @selint != 2
+begin
+if @stdt is null
+begin
+exec @status = UTILS..xzstdt_get @stdt out
+if @status != 0 goto finano
+end
+if @adtvl != '19000101' select @adtvl_c = convert(char(10),@adtvl,@stdt)
+    else select @adtvl_c = null
+exec @status = UTILS..xmon_cv1 @entreemo=@amtdisr , @sortiech=@amtdisr_c out
+if @status != 0 goto finano
+exec @status = UTILS..xmon_cv1 @entreemo=@amtdisz , @sortiech=@amtdisz_c out
+if @status != 0 goto finano
+if @adtcha != '19000101' select @adtcha_c = convert(char(10),@adtcha,@stdt)
+    else select @adtcha_c = null
+exec @status = UTILS..xflo_cv1 @entreefl=@rmtcou , @sortiech=@rmtcou_c out
+if @status != 0 goto finano
+select ahvd_aidhvd = @aidhvd ,
+    ahvd_aidprt = @aidprt ,
+    ahvd_adtvl = @adtvl_c ,
+    ahvd_riddevz = @riddevz ,
+    ahvd_azidhvd = @azidhvd ,
+    ahvd_amtdisr = @amtdisr ,
+    ahvd_amtdisr_c = @amtdisr_c ,
+    ahvd_amtdisz = @amtdisz ,
+    ahvd_amtdisz_c = @amtdisz_c ,
+    ahvd_ridplat = @ridplat ,
+    ahvd_ridtcu = @ridtcu ,
+    ahvd_ridorit = @ridorit ,
+    ahvd_adtcha = @adtcha_c ,
+    ahvd_rmtcou = @rmtcou ,
+    ahvd_rmtcou_c = @rmtcou_c ,
+    ahvd_told = @ts
+end
+end
+return
+finano:
+if not (@selner = 1 and @status = 1)
+begin
+    select @val=convert(char(60),@aidhvd)
+    exec UTILS..xmaj_err @status, 'sel', 'ahvd', 'aidhvd', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC trs"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'ahvd_trs' and type = 'P')
+drop proc ahvd_trs
+go
+create proc ahvd_trs
+    @sft char(1) = null ,
+    @ts char(24) = null ,
+    @aidhvd char(13) = null out ,
+    @aidprt char(7) = null ,
+    @adtvl smalldatetime = null ,
+    @riddevz smallint = null ,
+    @azidhvd char(13) = null ,
+    @amtdisr money = null , @amtdisr_c char(25) = null ,
+    @amtdisz money = null , @amtdisz_c char(25) = null ,
+    @ridplat smallint = null ,
+    @ridtcu tinyint = null ,
+    @ridorit char(1) = null ,
+    @adtcha smalldatetime = null ,
+    @rmtcou float = null , @rmtcou_c char(29) = null
+as
+declare @status int
+begin tran
+if @sft = 'C'
+begin
+    exec @status = ahvd_ins @aidhvd=@aidhvd ,
+        @aidprt=@aidprt ,
+        @adtvl=@adtvl ,
+        @riddevz=@riddevz ,
+        @azidhvd=@azidhvd ,
+        @amtdisr=@amtdisr , @amtdisr_c=@amtdisr_c ,
+        @amtdisz=@amtdisz , @amtdisz_c=@amtdisz_c ,
+        @ridplat=@ridplat ,
+        @ridtcu=@ridtcu ,
+        @ridorit=@ridorit ,
+        @adtcha=@adtcha ,
+        @rmtcou=@rmtcou , @rmtcou_c=@rmtcou_c
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'M'
+begin
+    exec @status = ahvd_upd @ts=@ts, @aidhvd=@aidhvd ,
+        @aidprt=@aidprt ,
+        @adtvl=@adtvl ,
+        @riddevz=@riddevz ,
+        @azidhvd=@azidhvd ,
+        @amtdisr=@amtdisr , @amtdisr_c=@amtdisr_c ,
+        @amtdisz=@amtdisz , @amtdisz_c=@amtdisz_c ,
+        @ridplat=@ridplat ,
+        @ridtcu=@ridtcu ,
+        @ridorit=@ridorit ,
+        @adtcha=@adtcha ,
+        @rmtcou=@rmtcou , @rmtcou_c=@rmtcou_c
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'A'
+begin
+    exec @status = ahvd_del @ts=@ts, @aidhvd=@aidhvd ,
+        @aidprt=@aidprt ,
+        @adtvl=@adtvl ,
+        @riddevz=@riddevz
+    if @status != 0 goto finano
+    goto fin
+end
+fin:
+commit tran
+return
+finano:
+rollback tran
+return @status
+go
+print "*******************"
+print "CREATE PROC vks"
+print "*******************"
+use ADMIN
+go
+
+print "*******************"
+print "CREATE PROC lss"
+print "*******************"
+use ADMIN
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ahvd to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT EXEC'
+print '*********************************'
+
+grant exec on ahvd_ins to public
+grant exec on ahvd_upd to public
+grant exec on ahvd_del to public
+grant exec on ahvd_sel to public
+grant exec on ahvd_trs to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ahvd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ahvd et 5661 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5661
+	and nom_tab = 'ahvd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ahvd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

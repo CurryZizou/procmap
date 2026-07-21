@@ -1,0 +1,90 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aevn_12966.msql-arc   1.0   10 Nov 2017 17:27:08   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidevn_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidevn_ty')
+exec sp_droptype aidevn_ty
+exec sp_addtype aidevn_ty,'tinyint'
+go
+print "*** DATATYPE : anuevn_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'anuevn_ty')
+exec sp_droptype anuevn_ty
+exec sp_addtype anuevn_ty,'tinyint'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aevn (NUMERO : 1)"
+create table aevn (
+         aidevn    aidevn_ty      ,
+         aidmod    aidmod_ty      ,
+         anuevn    anuevn_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aevn (NUMERO : 1)"
+create unique clustered index aevn_c on aevn (aidevn)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aevn (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevn' and sysobjects.type='U')
+        execute sp_dropkey primary, aevn
+execute sp_primarykey aevn, aidevn
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aevn to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aevn' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aevn et 12966 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12966
+	and nom_tab = 'aevn'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aevn non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

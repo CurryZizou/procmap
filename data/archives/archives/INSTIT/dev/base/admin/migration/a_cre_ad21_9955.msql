@@ -1,0 +1,102 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad21_9955.msvl   1.3   12 Dec 2013 14:53:48   bli  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd21_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd21_ty')
+exec sp_droptype aidd21_ty
+exec sp_addtype aidd21_ty,'char(4)'
+go
+print "*** DATATYPE : rzacr_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'rzacr_ty')
+exec sp_droptype rzacr_ty
+exec sp_addtype rzacr_ty,'char(10)'
+go
+print "*** DATATYPE : rzville_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'rzville_ty')
+exec sp_droptype rzville_ty
+exec sp_addtype rzville_ty,'varchar(32)'
+go
+print "*** DATATYPE : rcepay2_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'rcepay2_ty')
+exec sp_droptype rcepay2_ty
+exec sp_addtype rcepay2_ty,'char(2)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad21 (NUMERO : 1)"
+create table ad21 (
+         aidd21    aidd21_ty      ,
+         aidd20    aidd20_ty      ,
+         rzacr     rzacr_ty       ,
+         rdemic    rdemic_ty      ,
+         rce01mr   rce01mr_ty     ,
+         rzville   rzville_ty     ,
+         rcepay2   rcepay2_ty     ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad21 (NUMERO : 1)"
+create unique clustered index ad21_c on ad21 (aidd21)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad21 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad21' and sysobjects.type='U')
+        execute sp_dropkey primary, ad21
+execute sp_primarykey ad21, aidd21
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad21 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad21' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad21 et 9955 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9955
+	and nom_tab = 'ad21'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad21 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

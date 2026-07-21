@@ -1,0 +1,94 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_alif_5933.msvl   1.0   24 Apr 2006 17:48:18   gd  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidlif_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidlif_ty')
+exec sp_droptype aidlif_ty
+exec sp_addtype aidlif_ty,'char(38)'
+go
+print "*** DATATYPE : azlici_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'azlici_ty')
+exec sp_droptype azlici_ty
+exec sp_addtype azlici_ty,'char(19)'
+go
+print "*** DATATYPE : azlicf_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'azlicf_ty')
+exec sp_droptype azlicf_ty
+exec sp_addtype azlicf_ty,'char(19)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : alif (NUMERO : 1)"
+create table alif (
+         aidlif    aidlif_ty      ,
+         azlici    azlici_ty      ,
+         azlicf    azlicf_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : alif (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'alif_c')
+    drop index alif.alif_c
+create unique clustered index alif_c on alif (aidlif)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : alif (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alif' and sysobjects.type='U')
+        execute sp_dropkey primary, alif
+execute sp_primarykey alif, aidlif
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on alif to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='alif' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..alif et 5933 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5933
+	and nom_tab = 'alif'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : alif non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,100 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_alic_7339.msvl   1.1   05 Sep 2008 16:42:14   gd  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..alic en alic_sav'
+print '*********************************'
+
+exec sp_rename alic, alic_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..alic_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "alic_upd_tg" and type = "TR")
+        drop trigger alic_upd_tg
+go
+if exists (select * from sysobjects where name = "alic_ins_tg" and type = "TR")
+        drop trigger alic_ins_tg
+go
+if exists (select * from sysobjects where name = "alic_del_tg" and type = "TR")
+        drop trigger alic_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aidaci_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'aidaci_ty')
+exec sp_droptype aidaci_ty
+exec sp_addtype aidaci_ty,'char(1)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : alic (NUMERO : 1)"
+create table alic (
+         aidlic    aidlic_ty      ,
+         aidlib    aidlig_ty      ,
+         aidprt    aidprt_ty      ,
+         bidatu0   bidatu_ty      ,
+         bidatu1   bidatu_ty      ,
+         bidatu2   bidatu_ty      ,
+         bidatu3   bidatu_ty      ,
+         bidatu4   bidatu_ty      ,
+         bidatu5   bidatu_ty      ,
+         aidaci    aidaci_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : alic (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alic' and sysobjects.type='U')
+        execute sp_dropkey primary, alic
+execute sp_primarykey alic, aidlic
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on alic to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='alic' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..alic et 7339 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7339
+	and nom_tab = 'alic'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : alic non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

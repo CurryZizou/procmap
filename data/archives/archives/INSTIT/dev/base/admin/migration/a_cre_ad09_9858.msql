@@ -1,0 +1,141 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad09_9858.msvl   1.1   30 Sep 2013 17:51:38   kmg  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd09_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd09_ty')
+exec sp_droptype aidd09_ty
+exec sp_addtype aidd09_ty,'char(25)'
+go
+print "*** DATATYPE : bzmntb1_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'bzmntb1_ty')
+exec sp_droptype bzmntb1_ty
+exec sp_addtype bzmntb1_ty,'float'
+go
+print "*** DATATYPE : bzmntb3_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'bzmntb3_ty')
+exec sp_droptype bzmntb3_ty
+exec sp_addtype bzmntb3_ty,'float'
+go
+print "*** DATATYPE : bzmntb2_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'bzmntb2_ty')
+exec sp_droptype bzmntb2_ty
+exec sp_addtype bzmntb2_ty,'float'
+go
+print "*** DATATYPE : bzmntb4_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'bzmntb4_ty')
+exec sp_droptype bzmntb4_ty
+exec sp_addtype bzmntb4_ty,'float'
+go
+print "*** DATATYPE : bzmntb5_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'bzmntb5_ty')
+exec sp_droptype bzmntb5_ty
+exec sp_addtype bzmntb5_ty,'float'
+go
+print "*** DATATYPE : bzmntb6_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'bzmntb6_ty')
+exec sp_droptype bzmntb6_ty
+exec sp_addtype bzmntb6_ty,'float'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad09 (NUMERO : 1)"
+create table ad09 (
+         aidd09    aidd09_ty      ,
+         bzmntb1   bzmntb1_ty     ,
+         bdtdva1   bdate_ty       ,
+         bdfdva1   bdate_ty       ,
+         xiduts1   xiduti_ty      ,
+         xdtma1    xdate_ty       ,
+         bzmntb3   bzmntb3_ty     ,
+         bdtdva3   bdate_ty       ,
+         bdfdva3   bdate_ty       ,
+         xiduti3   xiduti_ty      ,
+         xdtma3    xdate_ty       ,
+         bzmntb2   bzmntb2_ty     ,
+         bdtdva2   bdate_ty       ,
+         bdfdva2   bdate_ty       ,
+         xidutp2   xiduti_ty      ,
+         xdtma2    xdate_ty       ,
+         bzmntb4   bzmntb4_ty     ,
+         bdtdva4   bdate_ty       ,
+         bdfdva4   bdate_ty       ,
+         xiduti4   xiduti_ty      ,
+         xdtma4    xdate_ty       ,
+         bzmntb5   bzmntb5_ty     ,
+         bdtdva5   bdate_ty       ,
+         bdfdva5   bdate_ty       ,
+         xiduti5   xiduti_ty      ,
+         xdtma5    xdate_ty       ,
+         bzmntb6   bzmntb6_ty     ,
+         bdtdva6   bdate_ty       ,
+         bdfdva6   bdate_ty       ,
+         xiduti6   xiduti_ty      ,
+         xdtma6    xdate_ty       ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad09 (NUMERO : 1)"
+create unique clustered index ad09_c on ad09 (aidd09)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad09 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad09' and sysobjects.type='U')
+        execute sp_dropkey primary, ad09
+execute sp_primarykey ad09, aidd09
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad09 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad09' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad09 et 9858 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9858
+	and nom_tab = 'ad09'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad09 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

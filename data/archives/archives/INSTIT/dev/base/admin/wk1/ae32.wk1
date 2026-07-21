@@ -1,0 +1,73 @@
+ae32 *------------------------*EXTRACTION MVTS STOCK R/P     *
+     *1*aide32 *char      * 40*CLE AE32 - MVTS STOCK R/P     *
+     *2*aide15 *char      *  7*CLE AE15 - PORTEFEUILLE       *
+     *3*aide05 *char      * 25*CLE AE05 - CGV                *
+     *4*aidtrp *char      *  1*TYPE REEL OU PREVISIONNEL     *
+     *5*anopr  *char      *  1*NUMERO DE PRIX DE REVIENT     *
+     *6*adtng  *smalldate *   *DATE DE NEGOCIATION           *
+     *7*anong  *smallint  *   *NUMERO D'ORDRE DE NEGOCIATION *
+     * *rdtvddc*smalldate *   *DATE DEB VALIDITE RVAL        *
+     * *rdtvdfc*smalldate *   *DATE FIN VALIDITE RVAL        *
+     * *aidgrp *char      *  4*CODE GROUPE DE PORTEFEUILLE  #*
+     * *acdprt *char      *  3*CODE PORTEFEUILLE            #*
+     * *rcevalt*char      * 15*CE VAL.POUR TRI(CADRE A DRTE)#*
+     * *ridoriv*char      *  1*ORIGINE CARACTERISTIQUE VAL. #*
+     * *rcepla *char      *  5*CE PLACE DE COTATION         #*
+     * *aciomel*char      *  1*CODE ORIGINE MVT ELEMENTAIRE #*
+     * *aidgrpm*char      *  4*CODE GROUPE DE PORT. (AIDMAD)#*
+     * *acdprtm*char      *  3*CODE PORTEFEUILLE    (AIDMAD)#*
+     * *adtges *smalldate *   *DATE DE GESTION              #*
+     * *anoges *smallint  *   *NO D'ORDRE DU MVT ADMIN.     #*
+     * *ridintn*char      *  4*INTERMEDIAIRE DE NEGOCIATION #*
+     * *ridintd*char      *  4*INTERMEDIAIRE DE DEPOT       #*
+     * *ridintb*char      *  4*INT DE BQUE        TRANSACTIO#*
+     * *aznpmad*char      * 16*NUMERO DE PIECE COMPTABLE    #*
+     * *amtnref*money     *   *MT NEGOCIATION (BRUT)  DEV.RE#*
+     * *amtbref*money     *   *MONTANT NET            DEV.RE#*
+     * *rcedevb*char      *  3*DEVISE DE PAI.SAISIE  TRANSAC#*
+     * *atxpair*float     *   *TX DE CHANGE DEV.PAI/DEV.REF #*
+     * *atxcotr*float     *   *TX DE CHANGE DEV.COT/DEV.REF #*
+     * *adtcta *smalldate *   *DATE COMPTABLE               #*
+     * *adtvalb*smalldate *   *DATE DE VALEUR     TRANSACTIO#*
+     * *amtcref*money     *   *CC GLOBAL DU MVT       DEV.RE#*
+     * *ridinto*char      *  4*INT DE NEGO       FR.COURTAGE#*
+     * *afroref*money     *   *FRAIS COURTAGES        DEV.RE#*
+     * *ridintl*char      *  4*INT DE NEGO     FR.COMMISSION#*
+     * *afrlref*money     *   *FRAIS COMMISSIONS      DEV.RE#*
+     * *ridinti*char      *  4*INT DE NEGO          FR.IMPOT#*
+     * *afriref*money     *   *FRAIS IMPOTS           DEV.RE#*
+     * *ridintt*char      *  4*INT DE NEGO           FR.TAXE#*
+     * *afrtref*money     *   *FRAIS TAXES            DEV.RE#*
+     * *ridints*char      *  4*INT DE NEGO          FR.DIVER#*
+     * *amtsref*money     *   *FRAID DIVERS AUTR.DEV. DEV.RE#*
+     * *afrfref*money     *   *FRAIS GENERAUX         DEV.RE#*
+     * *amt1ref*money     *   *MONTANT SOULTE         DEV.RE#*
+     * *adtngp *smalldate *   *DATE DE NEGOCIATION POINTEE  #*
+     * *aidcma *char      *  3*CODE MVT ADMINISTRATIF INTERN#*
+     * *aidcme1*char      *  3*CODE MVT ELEMENT.INT. VAL. 1 #*
+     * *acisme *char      *  1*SENS DU MOUVEMENT ELEMENTAIRE#*
+     * *atxsbrc*smallmoney*   *TX SUPERBRUT RESERVE CAPI    #*
+     * *atxsbsd*smallmoney*   *TX SUPERBRUT SURCOTE/DECOTE  #*
+     * *aqtc   *num(26,09)*   *QUANTITE                     #*
+     * *aprx   *money     *   *PRIX DE REVIENT              #*
+     * *aqtcn  *num(26,09)*   *N.QTT CUMULEE                #*
+     * *aprxn  *money     *   *N.QTT CUMULEE                #*
+     * *asuc   *money     *   *CUM. SURCOTE COURUE          #*
+     * *adec   *money     *   *CUM. DECOTE  COURUE          #*
+     * *adfic  *money     *   *CUM. DIFFERENTIEL INDEX POS. #*
+     * *adfinc *money     *   *CUM. DIFFERENTIEL INDEX NEG. #*
+     * *asdcpr *money     *   *CUM. PRIME OU PERTE SUR RBST #*
+     * *arcprec*money     *   *CUM. PRELEVEMENT RESERVE CAPI#*
+     * *arcdotc*money     *   *CUM. DOTATION    RESERVE CAPI#*
+     * *apmcl  *money     *   *PLUS/MOINS VALUE CUMULEE LT  #*
+     * *apmcc  *money     *   *PLUS/MOINS VALUE CUMULEE CT  #*
+     * *amtec1e*money     *   *MONTANT ECART 1    EUR DEV.REF*
+     * *ridval *int       *   *CI VALEUR / PLACE            #*
+     * *acrncot*float     *   *COURS NEGO             DEV.COT*
+     * *xidutio*char      *  5*CODE UTIL. CREAT./MAJ ORIGINE#*
+     * *xdtcreo*smalldate *   *DATE DE CREATION      ORIGINE#*
+     * *xdtmajo*smalldate *   *DATE DE MISE A JOUR   ORIGINE#*
+     * *atypmvt*char      *  1*IDENTIFICATION TYPE MOUVEMENT *
+     * *astmvt *char      *  1*STATUT DU MOUVEMENT           *
+     * *aznpmao*char      * 16*	CLEF DE RAPPROCHEMENT        *
+     * *azromad*varchar   * 60*REFERENCE CLIENT              *

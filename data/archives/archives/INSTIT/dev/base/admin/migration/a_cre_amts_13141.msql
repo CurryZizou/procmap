@@ -1,0 +1,164 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_amts_13141.msql-arc   1.0   07 Mar 2018 16:25:44   megouia  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..amts en amts_sav'
+print '*********************************'
+
+exec sp_rename amts, amts_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..amts_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "amts_upd_tg" and type = "TR")
+        drop trigger amts_upd_tg
+go
+if exists (select * from sysobjects where name = "amts_ins_tg" and type = "TR")
+        drop trigger amts_ins_tg
+go
+if exists (select * from sysobjects where name = "amts_del_tg" and type = "TR")
+        drop trigger amts_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amsfvni_ty (NUMERO : 20)"
+if exists (select * from systypes where name = 'amsfvni_ty')
+exec sp_droptype amsfvni_ty
+exec sp_addtype amsfvni_ty,'char(20)'
+go
+print "*** DATATYPE : amshvni_ty (NUMERO : 30)"
+if exists (select * from systypes where name = 'amshvni_ty')
+exec sp_droptype amshvni_ty
+exec sp_addtype amshvni_ty,'char(20)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amts (NUMERO : 1)"
+create table amts (
+         aidmts    aidmts_ty      ,
+         xiduti    xiduti_ty      ,
+         aidprt    aidprt_ty      ,
+         adtmes    adate_ty       ,
+         anomes    anomes_ty      ,
+         aisord    aisord_ty      ,
+         xissft    xissft_ty      ,
+         adsvl     adsvl_ty       ,
+         aistsr    aistsr_ty      ,
+         aiscls    aiscls_ty      ,
+         aiscla    aiscla_ty      ,
+         risintc   risintc_ty     ,
+         aisinc    aisinc_ty      ,
+         adscta    adscta_ty      ,
+         risintf   risintf_ty     ,
+         aiscedf   aiscedf_ty     ,
+         risdevf   risdevf_ty     ,
+         amsfpai   amsfpai_ty     ,
+         amsfref   amsfref_ty     ,
+         amsfvni   amsfvni_ty     ,
+         anbpars   anbpars_ty     ,
+         aismref   aismref_ty     ,
+         adsvalf   adsvalf_ty     ,
+         amsarer   amsarer_ty     ,
+         risinth   risinth_ty     ,
+         aiscedh   aiscedh_ty     ,
+         risdevh   risdevh_ty     ,
+         amshpai   amshpai_ty     ,
+         amshref   amshref_ty     ,
+         amshvni   amshvni_ty     ,
+         aismreh   aismreh_ty     ,
+         adsvalh   adsvalh_ty     ,
+         risint3   risint3_ty     ,
+         aisced3   aisced3_ty     ,
+         risdev3   risdev3_ty     ,
+         amsr3pi   amsr3pi_ty     ,
+         amsr3rf   amsr3rf_ty     ,
+         aismre3   aismre3_ty     ,
+         adsval3   adsval3_ty     ,
+         risint4   risint4_ty     ,
+         aisced4   aisced4_ty     ,
+         risdev4   risdev4_ty     ,
+         amsr4pi   amsr4pi_ty     ,
+         amsr4rf   amsr4rf_ty     ,
+         aismre4   aismre4_ty     ,
+         adsval4   adsval4_ty     ,
+         risint5   risint5_ty     ,
+         aisced5   aisced5_ty     ,
+         risdev5   risdev5_ty     ,
+         amsr5pi   amsr5pi_ty     ,
+         amsr5rf   amsr5rf_ty     ,
+         aismre5   aismre5_ty     ,
+         adsval5   adsval5_ty     ,
+         risint7   risint7_ty     ,
+         aisced7   aisced7_ty     ,
+         risdev7   risdev7_ty     ,
+         amsr7pi   amsr7pi_ty     ,
+         amsr7rf   amsr7rf_ty     ,
+         aismre7   aismre7_ty     ,
+         adsval7   adsval7_ty     ,
+         aisnsr    aisnsr_ty      ,
+         risintj   risintj_ty     ,
+         aiscedj   aiscedj_ty     ,
+         risdevj   risdevj_ty     ,
+         aismrej   aismrej_ty     ,
+         adsvalj   adsvalj_ty     ,
+         amsjpai   amsjpai_ty     ,
+         amsjref   amsjref_ty     ,
+         azromad   azromad_ty     ,
+         aznpmad   aznpmad_ty     ,
+         azrpsr    azrpsr_ty      ,
+         azrpsro   azrpsro_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amts (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amts' and sysobjects.type='U')
+        execute sp_dropkey primary, amts
+execute sp_primarykey amts, aidmts
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amts to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amts' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amts et 13141 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13141
+	and nom_tab = 'amts'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amts non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

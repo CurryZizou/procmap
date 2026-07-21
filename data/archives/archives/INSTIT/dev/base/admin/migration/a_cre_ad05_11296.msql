@@ -1,0 +1,196 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ad05' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ad05'
+	print '*********************************'
+
+	drop table ad05
+end
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename rcesocd_ty, rcesocd_ty_sav
+go
+exec sp_rename rcesoco_ty, rcesoco_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : rdevar_ty (NUMERO : 82)"
+if exists (select * from systypes where name = 'rdevar_ty')
+exec sp_droptype rdevar_ty
+exec sp_addtype rdevar_ty,'varchar(100)'
+go
+print "*** DATATYPE : bposeqv_ty (NUMERO : 83)"
+if exists (select * from systypes where name = 'bposeqv_ty')
+exec sp_droptype bposeqv_ty
+exec sp_addtype bposeqv_ty,'char(2)'
+go
+print "*** DATATYPE : rcesoco_ty (NUMERO : 48)"
+if exists (select * from systypes where name = 'rcesoco_ty')
+exec sp_droptype rcesoco_ty
+exec sp_addtype rcesoco_ty,'char(20)'
+go
+print "*** DATATYPE : rcesocd_ty (NUMERO : 50)"
+if exists (select * from systypes where name = 'rcesocd_ty')
+exec sp_droptype rcesocd_ty
+exec sp_addtype rcesocd_ty,'char(20)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad05 (NUMERO : 1)"
+create table ad05 (
+         aidd05    aidd05_ty      ,
+         rllpla    rllpla_ty      ,
+         rcepayc   rcepayc_ty     ,
+         rllpayc   rllpayc_ty     ,
+         rlltin    rlltin_ty      ,
+         rlltvl    rlltvl_ty      ,
+         rllmcp    rllmcp_ty      ,
+         rllmvi    rllmvi_ty      ,
+         rllgso    rllgso_ty      ,
+         rllmexf   rllmexf_ty     ,
+         rllmam    rllmam_ty      ,
+         rllmex    rllmex_ty      ,
+         rlltbo    rlltbo_ty      ,
+         rlltpo    rlltpo_ty      ,
+         rlltga    rlltga_ty      ,
+         rlltob    rlltob_ty      ,
+         bllcnc    bllcnc_ty      ,
+         rllcnv    rllcnv_ty      ,
+         rlltfi    rlltfi_ty      ,
+         ridmca    ridmca_ty      ,
+         rllmca    rllmca_ty      ,
+         ridtch    ridtch_ty      ,
+         rlltch    rlltch_ty      ,
+         rce011b   rce011b_ty     ,
+         rce01db   rce01db_ty     ,
+         ridmka    ridmka_ty      ,
+         rllmka    rllmka_ty      ,
+         rce01ca   rce01ca_ty     ,
+         rnbdicc   rnbdicc_ty     ,
+         ridcfi    ridcfi_ty      ,
+         rllcfi    rllcfi_ty      ,
+         rceyos    rceyos_ty      ,
+         rllyos    rllyos_ty      ,
+         ridcrb    ridcrb_ty      ,
+         rllcrb    rllcrb_ty      ,
+         ridora    ridora_ty      ,
+         rllora    rllora_ty      ,
+         ridtnm    ridtnm_ty      ,
+         rlltnm    rlltnm_ty      ,
+         ridrsd    ridrsd_ty      ,
+         rllrsd    rllrsd_ty      ,
+         ridngt    ridngt_ty      ,
+         rllngt    rllngt_ty      ,
+         rcdcla    rcdcla_ty      ,
+         rllcla    rllcla_ty      ,
+         ridcl2    ridcl2_ty      ,
+         rllcl2    rllcl2_ty      ,
+         rcesoco   rcesoco_ty     ,
+         rllsoco   rllsoco_ty     ,
+         rcesocd   rcesocd_ty     ,
+         rllsocd   rllsocd_ty     ,
+         ridpbl    ridpbl_ty      ,
+         rllpbl    rllpbl_ty      ,
+         rcepvl    rcepvl_ty      ,
+         rllpvl    rllpvl_ty      ,
+         ridmic    ridmic_ty      ,
+         rdemic    rdemic_ty      ,
+         rce01mr   rce01mr_ty     ,
+         rllsso    rllsso_ty      ,
+         rlltpe    rlltpe_ty      ,
+         ridmre    ridmre_ty      ,
+         rllmre    rllmre_ty      ,
+         rmtdepn   rmtdepn_ty     ,
+         rmtdepm   rmtdepm_ty     ,
+         rmtdepr   rmtdepr_ty     ,
+         rdtliv    rdate_ty       ,
+         bcecim    bcecim_ty      ,
+         bllcim    bllcim_ty      ,
+         blctcr    blctcr_ty      ,
+         rdttero   rdate_ty       ,
+         rdtecho   rdate_ty       ,
+         rdtechf   rdate_ty       ,
+         rcdperp   rcdperp_ty     ,
+         rcdtcr    rcdtcr_ty      ,
+         adtpal    adate_ty       ,
+         bcded4    bcded4_ty      ,
+         rcdrgp    rcdrgp_ty      ,
+         bcdprt    bcdprt_ty      ,
+         bcdpos    bcdpos_ty      ,
+         ridgsog   ridgso_ty      ,
+         rllgsog   rllgsog_ty     ,
+         ridnix    ridnix_ty      ,
+         rllnix    rllnix_ty      ,
+         rcdrgc    rcdrgc_ty      ,
+         rdevar    rdevar_ty      ,
+         bposeqv   bposeqv_ty     ,
+         bidstv    bidstv_ty      ,
+         bdtsom    bdate_ty       ,
+         bdtreve   bdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad05 (NUMERO : 1)"
+create unique clustered index ad05_c on ad05 (aidd05)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad05 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad05' and sysobjects.type='U')
+        execute sp_dropkey primary, ad05
+execute sp_primarykey ad05, aidd05
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad05 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad05' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad05 et 11296 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11296
+	and nom_tab = 'ad05'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad05 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

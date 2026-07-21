@@ -1,0 +1,97 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_adtr_13870.msql-arc   1.0   25 Jun 2019 11:49:40   mothabet  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aiddtr_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aiddtr_ty')
+exec sp_droptype aiddtr_ty
+exec sp_addtype aiddtr_ty,'char(3)'
+go
+print "*** DATATYPE : anoctr_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'anoctr_ty')
+exec sp_droptype anoctr_ty
+exec sp_addtype anoctr_ty,'tinyint'
+go
+print "*** DATATYPE : acdsig_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'acdsig_ty')
+exec sp_droptype acdsig_ty
+exec sp_addtype acdsig_ty,'char(1)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : adtr (NUMERO : 1)"
+create table adtr (
+         aiddtr    aiddtr_ty      ,
+         aidctr    aidctr_ty      ,
+         anoctr    anoctr_ty      ,
+         acdsig    acdsig_ty      ,
+         aidmtr    aidmtr_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : adtr (NUMERO : 1)"
+create unique clustered index adtr_c on adtr (aiddtr)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : adtr (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adtr' and sysobjects.type='U')
+        execute sp_dropkey primary, adtr
+execute sp_primarykey adtr, aiddtr
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on adtr to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='adtr' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..adtr et 13870 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13870
+	and nom_tab = 'adtr'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : adtr non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

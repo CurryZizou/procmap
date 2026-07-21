@@ -1,0 +1,5 @@
+alte *------------------------*TABLE  LT EQUITY INVESTMENT   *
+     *1*aidlte *char      *  2*CLE ALTE                      *
+     * *xidutim*char      *  5*CODE UTILISATEUR CREATION/MAJ *
+     * *xdtcre *smalldate *   *DATE DE CREATION              *
+     * *xdtmaj *smalldate *   *DATE DE MISE A JOUR           *

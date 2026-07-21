@@ -1,0 +1,157 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arca_14102.msql-arc   1.1   17 Oct 2019 17:20:20   mothabet  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrca_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrca_ty')
+exec sp_droptype aidrca_ty
+exec sp_addtype aidrca_ty,'char(17)'
+go
+print "*** DATATYPE : anmradc_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'anmradc_ty')
+exec sp_droptype anmradc_ty
+exec sp_addtype anmradc_ty,'int'
+go
+print "*** DATATYPE : amtsdb_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'amtsdb_ty')
+exec sp_droptype amtsdb_ty
+exec sp_addtype amtsdb_ty,'money'
+go
+print "*** DATATYPE : amtsdc_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'amtsdc_ty')
+exec sp_droptype amtsdc_ty
+exec sp_addtype amtsdc_ty,'money'
+go
+print "*** DATATYPE : amtsadv_ty (NUMERO : 18)"
+if exists (select * from systypes where name = 'amtsadv_ty')
+exec sp_droptype amtsadv_ty
+exec sp_addtype amtsadv_ty,'money'
+go
+print "*** DATATYPE : amtsodv_ty (NUMERO : 19)"
+if exists (select * from systypes where name = 'amtsodv_ty')
+exec sp_droptype amtsodv_ty
+exec sp_addtype amtsodv_ty,'money'
+go
+print "*** DATATYPE : amtsan_ty (NUMERO : 20)"
+if exists (select * from systypes where name = 'amtsan_ty')
+exec sp_droptype amtsan_ty
+exec sp_addtype amtsan_ty,'money'
+go
+print "*** DATATYPE : amtsan1_ty (NUMERO : 21)"
+if exists (select * from systypes where name = 'amtsan1_ty')
+exec sp_droptype amtsan1_ty
+exec sp_addtype amtsan1_ty,'money'
+go
+print "*** DATATYPE : amtsar_ty (NUMERO : 22)"
+if exists (select * from systypes where name = 'amtsar_ty')
+exec sp_droptype amtsar_ty
+exec sp_addtype amtsar_ty,'money'
+go
+print "*** DATATYPE : amtecrc_ty (NUMERO : 23)"
+if exists (select * from systypes where name = 'amtecrc_ty')
+exec sp_droptype amtecrc_ty
+exec sp_addtype amtecrc_ty,'money'
+go
+print "*** DATATYPE : amtecra_ty (NUMERO : 24)"
+if exists (select * from systypes where name = 'amtecra_ty')
+exec sp_droptype amtecra_ty
+exec sp_addtype amtecra_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arca (NUMERO : 1)"
+create table arca (
+         aidrca    aidrca_ty      ,
+         adtclo    adate_ty       ,
+         aidtcn    aidtcn_ty      ,
+         aidprt    aidprt_ty      ,
+         anmradc   anmradc_ty     ,
+         acetcn    acetcn_ty      ,
+         allprt    allprt_ty      ,
+         aidlot    aidlot_ty      ,
+         alllot    alllot_ty      ,
+         cidpla    cidpla_ty      ,
+         cnocplc   cnocpl_ty      ,
+         cnocplb   cnocpl_ty      ,
+         cllcptb   cllcpt_ty      ,
+         amtsdb    amtsdb_ty      ,
+         amtsdc    amtsdc_ty      ,
+         bcdatu    bcdatu_ty      ,
+         bllatu    bllatu_ty      ,
+         amtsadv   amtsadv_ty     ,
+         amtsodv   amtsodv_ty     ,
+         amtsan    amtsan_ty      ,
+         amtsan1   amtsan1_ty     ,
+         amtsar    amtsar_ty      ,
+         amtecrc   amtecrc_ty     ,
+         amtecra   amtecra_ty     ,
+         allcom    allcom_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arca (NUMERO : 1)"
+create unique clustered index arca_c on arca (aidrca)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arca (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arca' and sysobjects.type='U')
+        execute sp_dropkey primary, arca
+execute sp_primarykey arca, aidrca
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arca to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arca' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arca et 14102 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14102
+	and nom_tab = 'arca'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arca non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,91 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_abmdm_13438.msql-arc   1.0   01 Oct 2018 16:32:54   mabellalouna  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidbmdm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidbmdm_ty')
+exec sp_droptype aidbmdm_ty
+exec sp_addtype aidbmdm_ty,'char(7)'
+go
+print "*** DATATYPE : allbmd_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'allbmd_ty')
+exec sp_droptype allbmd_ty
+exec sp_addtype allbmd_ty,'char(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : abmdm (NUMERO : 1)"
+create table abmdm (
+         aidbmdm   aidbmdm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidbmd    aidbmd_ty      ,
+         allbmd    allbmd_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : abmdm (NUMERO : 1)"
+create unique clustered index abmdm_c on abmdm (aidbmdm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : abmdm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='abmdm' and sysobjects.type='U')
+        execute sp_dropkey primary, abmdm
+execute sp_primarykey abmdm, aidbmdm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on abmdm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='abmdm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..abmdm et 13438 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13438
+	and nom_tab = 'abmdm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : abmdm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,107 @@
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..arvd en arvd_sav'
+print '*********************************'
+
+exec sp_rename arvd, arvd_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..arvd_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "arvd_upd_tg" and type = "TR")
+        drop trigger arvd_upd_tg
+go
+if exists (select * from sysobjects where name = "arvd_ins_tg" and type = "TR")
+        drop trigger arvd_ins_tg
+go
+if exists (select * from sysobjects where name = "arvd_del_tg" and type = "TR")
+        drop trigger arvd_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqtda_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'aqtda_ty')
+exec sp_droptype aqtda_ty
+exec sp_addtype aqtda_ty,'money'
+go
+print "*** DATATYPE : amtvbac_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'amtvbac_ty')
+exec sp_droptype amtvbac_ty
+exec sp_addtype amtvbac_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arvd (NUMERO : 1)"
+create table arvd (
+         aidrvd    aidrvd_ty      ,
+         aidrvb    aidrvb_ty      ,
+         anorvd    anorvd_ty      ,
+         acirej    acirej_ty      ,
+         aidpcd    aidpcd_ty      ,
+         ridval    ridval_ty      ,
+         ridgvl    ridgvl_ty      ,
+         aqtc      aqtc_ty        ,
+         aqtcar    aqtcar_ty      ,
+         amtvb     amtvb_ty       ,
+         amtvbar   amtvbar_ty     ,
+         amtcou    amtcou_ty      ,
+         amtcor    amtcor_ty      ,
+         amtvbdu   amtvb_ty       ,
+         aqtda     aqtda_ty       ,
+         amtvbac   amtvbac_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arvd (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arvd' and sysobjects.type='U')
+        execute sp_dropkey primary, arvd
+execute sp_primarykey arvd, aidrvd
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arvd to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arvd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arvd et 13422 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13422
+	and nom_tab = 'arvd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arvd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

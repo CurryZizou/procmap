@@ -1,0 +1,89 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arcn_12430.msql-arc   1.1   24 Jan 2017 10:12:48   isbahrini  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrcn_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrcn_ty')
+exec sp_droptype aidrcn_ty
+exec sp_addtype aidrcn_ty,'char(2)'
+go
+print "*** DATATYPE : acercn_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'acercn_ty')
+exec sp_droptype acercn_ty
+exec sp_addtype acercn_ty,'char(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arcn (NUMERO : 1)"
+create table arcn (
+         aidrcn    aidrcn_ty      ,
+         acercn    acercn_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arcn (NUMERO : 1)"
+create unique clustered index arcn_c on arcn (aidrcn)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arcn (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arcn' and sysobjects.type='U')
+        execute sp_dropkey primary, arcn
+execute sp_primarykey arcn, aidrcn
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arcn to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arcn' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arcn et 12430 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12430
+	and nom_tab = 'arcn'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arcn non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

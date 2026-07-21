@@ -1,0 +1,82 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ae07f_10350.msvl   1.0   18 Jun 2014 18:30:50   oc  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aide07f_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aide07f_ty')
+exec sp_droptype aide07f_ty
+exec sp_addtype aide07f_ty,'char(16)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae07f (NUMERO : 1)"
+create table ae07f (
+         aide07f   aide07f_ty     ,
+         aidlig    aidlig_ty      ,
+         anoidm    anoidm_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae07f (NUMERO : 1)"
+create unique clustered index ae07f_c on ae07f (aide07f)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae07f (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae07f' and sysobjects.type='U')
+        execute sp_dropkey primary, ae07f
+execute sp_primarykey ae07f, aide07f
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae07f to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae07f' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae07f et 10350 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10350
+	and nom_tab = 'ae07f'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae07f non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

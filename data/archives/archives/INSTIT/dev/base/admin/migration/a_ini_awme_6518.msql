@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_awme_6518.msvl   1.0   09 Mar 2007 14:16:20   icpe  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='awme' and no_int_da = 6518 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..awme et 6518 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		6518,
+		'awme',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

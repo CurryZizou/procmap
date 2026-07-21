@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_aevs_7097.msvl   1.0   28 Feb 2008 15:51:26   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='aevs' and no_int_da = 7097 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..aevs et 7097 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		7097,
+		'aevs',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

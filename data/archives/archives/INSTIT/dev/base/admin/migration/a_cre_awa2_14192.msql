@@ -1,0 +1,78 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_awa2_14192.msql-arc   1.0   31 Jan 2020 16:31:56   colavoux  $ */
+use ADMIN
+go
+
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table awa2 disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : awa2 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'awa2_c')
+        drop index awa2.awa2_c 
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : awa2 (NUMERO : 1)"
+
+alter table awa2 modify adtech rdtech_ty
+go
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table awa2 enable trigger
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : awa2 (NUMERO : 1)"
+if not exists (select * from sysindexes where name = 'awa2_c')
+	create unique clustered index awa2_c on awa2 (aidwa2) with sorted_data
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awa2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awa2 et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'awa2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awa2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,57 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name='ascywf' and type = 'U')
+                drop table ascywf
+go
+create table ascywf
+(
+	anuwfc  tinyint null 	,
+	aidlot	char(7)	 null	,
+	anucyclc tinyint null	,
+	adhcycl char(6) null
+)
+create unique clustered index ascywf_c on ascywf (anuwfc,aidlot,anucyclc)
+go
+grant all on ascywf to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ascywf to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ascywf' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ascywf et 10878 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10878
+	and nom_tab = 'ascywf'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ascywf non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

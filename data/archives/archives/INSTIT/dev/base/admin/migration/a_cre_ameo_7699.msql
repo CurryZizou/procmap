@@ -1,0 +1,117 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ameo_7699.msvl   1.0   12 May 2009 15:30:24   gd  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ameo en ameo_sav'
+print '*********************************'
+
+exec sp_rename ameo, ameo_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ameo_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ameo_upd_tg" and type = "TR")
+        drop trigger ameo_upd_tg
+go
+if exists (select * from sysobjects where name = "ameo_ins_tg" and type = "TR")
+        drop trigger ameo_ins_tg
+go
+if exists (select * from sysobjects where name = "ameo_del_tg" and type = "TR")
+        drop trigger ameo_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ameo (NUMERO : 1)"
+create table ameo (
+         aidmeo    aidmeo_ty      ,
+         aidsli1   aidsli_ty      ,
+         adtcam    adate_ty       ,
+         aidmela   aidmel_ty      ,
+         anochra   anochra_ty     ,
+         azidmeo   azidmeo_ty     ,
+         acinmeo   acinmeo_ty     ,
+         aidmad    aidmad_ty      ,
+         aidmado   aidmad_ty      ,
+         aidpos    aidpos_ty      ,
+         acisaf    acisaf_ty      ,
+         adtcpa    adate_ty       ,
+         amtpri    amtpri_ty      ,
+         amtpru    amtpru_ty      ,
+         amtvtu    amtvtu_ty      ,
+         amtviu    amtviu_ty      ,
+         amtvii    amtvii_ty      ,
+         amtavi    amtavi_ty      ,
+         amviap    amviap_ty      ,
+         amvian    amvian_ty      ,
+         amtvti    amtvti_ty      ,
+         amtavt    amtavt_ty      ,
+         amtavtc   amtavtc_ty     ,
+         amtvtr    amtvtr_ty      ,
+         amtvirn   amtvirn_ty     ,
+         amtvirp   amtvirp_ty     ,
+         atxtre    atxtre_ty      ,
+         atxper    atxper_ty      ,
+         aqtam     aqtam_ty       ,
+         aqtio     aqtio_ty       ,
+         aqtc      aqtc_ty        ,
+         aqtres    aqtres_ty      ,
+         aidsrd    aidsrd_ty      ,
+         apreqv    apreqv_ty      ,
+         aevbca    aevbca_ty      ,
+         aevmtm    aevmtm_ty      ,
+         amcssj    amcssj_ty      ,
+         aiddbs    aiddbs_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ameo (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ameo' and sysobjects.type='U')
+        execute sp_dropkey primary, ameo
+execute sp_primarykey ameo, aidmeo
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ameo to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ameo' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ameo et 7699 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7699
+	and nom_tab = 'ameo'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ameo non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

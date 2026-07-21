@@ -1,0 +1,104 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad62_9651.msvl   1.0   14 May 2013 16:15:36   prei2  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ad62' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ad62'
+	print '*********************************'
+
+	drop table ad62
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aidd62_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd62_ty')
+exec sp_droptype aidd62_ty
+exec sp_addtype aidd62_ty,'char(12)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad62 (NUMERO : 1)"
+create table ad62 (
+         aidd62    aidd62_ty      ,
+         aidhif    aidhif_ty      ,
+         bidetr    bidetr_ty      ,
+         biddtr1   biddtr_ty     ,
+         adtfin    adate_ty       ,
+         bmtvlb1   bmtvlb1_ty     ,
+         bmtexp1   bmtexp1_ty     ,
+         biddtr2   biddtr_ty     ,
+         bmtvlb2   bmtvlb2_ty     ,
+         bmtexp2   bmtexp2_ty     ,
+         biddtr3   biddtr_ty     ,
+         bmtvlb3   bmtvlb3_ty     ,
+         bmtexp3   bmtexp3_ty     ,
+         biddtru   biddtr_ty     ,
+         bmtvlbu   bmtvlbu_ty     ,
+         bmtexpu   bmtexpu_ty     ,
+         amtpctu   amtpctu_ty     ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad62 (NUMERO : 1)"
+create unique clustered index ad62_c on ad62 (aidd62)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad62 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad62' and sysobjects.type='U')
+        execute sp_dropkey primary, ad62
+execute sp_primarykey ad62, aidd62
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad62 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad62' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad62 et 9651 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9651
+	and nom_tab = 'ad62'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad62 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

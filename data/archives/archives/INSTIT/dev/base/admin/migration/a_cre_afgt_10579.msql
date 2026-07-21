@@ -1,0 +1,108 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_afgt_10579.msvl   1.0   22 Oct 2014 09:37:10   prei2  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..afgt en afgt_sav'
+print '*********************************'
+
+exec sp_rename afgt, afgt_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..afgt_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "afgt_upd_tg" and type = "TR")
+        drop trigger afgt_upd_tg
+go
+if exists (select * from sysobjects where name = "afgt_ins_tg" and type = "TR")
+        drop trigger afgt_ins_tg
+go
+if exists (select * from sysobjects where name = "afgt_del_tg" and type = "TR")
+        drop trigger afgt_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : afgt (NUMERO : 1)"
+create table afgt (
+         aidfgt    aidfgt_ty      ,
+         aidprt    aidprt_ty      ,
+         aidcla    aidcla_ty      ,
+         aidnfr    aidnfr_ty      ,
+         aidbtx    aidbtx_ty      ,
+         anbvle    anbvle_ty      ,
+         aidmoc    aidmoc_ty      ,
+         adtvlor   adate_ty       ,
+         amtactf   amtactf_ty     ,
+         atxperf   atxperf_ty     ,
+         amtfg     amtfg_ty       ,
+         amtfgd    amtfgd_ty      ,
+         amtfgi    amtfgi_ty      ,
+         amtfgid   amtfgid_ty     ,
+         anbvlr    anbvlr_ty      ,
+         amtfgr    amtfgr_ty      ,
+         amtfgrd   amtfgrd_ty     ,
+         adtdcg    adate_ty       ,
+         aid01dr   xid01_ty       ,
+         adtdpe    adate_ty       ,
+         adtfpe    adate_ty       ,
+         btxtva    btxtva_ty      ,
+         amtfmin   amtfmin_ty     ,
+         amtfmax   amtfmax_ty     ,
+         riddevk   riddev_ty      ,
+         aid01td   xid01_ty       ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : afgt (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afgt' and sysobjects.type='U')
+        execute sp_dropkey primary, afgt
+execute sp_primarykey afgt, aidfgt
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on afgt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='afgt' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..afgt et 10579 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10579
+	and nom_tab = 'afgt'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : afgt non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

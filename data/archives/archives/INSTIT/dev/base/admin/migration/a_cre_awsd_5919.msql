@@ -1,0 +1,94 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_awsd_5919.msvl   1.0   04 Apr 2006 13:36:38   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='awsd' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..awsd'
+	print '*********************************'
+
+	drop table awsd
+end
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : awsd (NUMERO : 1)"
+create table awsd (
+         aidwsd    aidmel_ty      ,
+         aqtres    aqtres_ty      ,
+         adtng     adate_ty       ,
+         atxsbsd   atxsbsd_ty     ,
+         aprres    aprres_ty      ,
+         aprhres   aprhres_ty     ,
+         accres    accres_ty      ,
+         acccres   acccres_ty     ,
+         avares    avares_ty      ,
+         asdcres   asdcres_ty     ,
+         arbres    arbres_ty      ,
+         aqtresp   aqtresp_ty     ,
+         adfires   adfires_ty     ,
+         asdires   asdires_ty     ,
+         aprfipr   aprfipr_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : awsd (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'awsd_c')
+    drop index awsd.awsd_c
+create unique clustered index awsd_c on awsd (aidwsd)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : awsd (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awsd' and sysobjects.type='U')
+        execute sp_dropkey primary, awsd
+execute sp_primarykey awsd, aidwsd
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on awsd to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awsd' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awsd et 5919 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5919
+	and nom_tab = 'awsd'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awsd non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

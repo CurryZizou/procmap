@@ -1,0 +1,89 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_alol_6975.msvl   1.0   20 Nov 2007 14:52:42   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidlol_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidlol_ty')
+exec sp_droptype aidlol_ty
+exec sp_addtype aidlol_ty,'char(14)'
+go
+print "*** DATATYPE : azdlot_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'azdlot_ty')
+exec sp_droptype azdlot_ty
+exec sp_addtype azdlot_ty,'char(7)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : alol (NUMERO : 1)"
+create table alol (
+         aidlol    aidlol_ty      ,
+         aidlot    aidlot_ty      ,
+         azdlot    azdlot_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : alol (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'alol_c')
+    drop index alol.alol_c
+create unique clustered index alol_c on alol (aidlol)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : alol (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alol' and sysobjects.type='U')
+        execute sp_dropkey primary, alol
+execute sp_primarykey alol, aidlol
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on alol to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='alol' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..alol et 6975 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6975
+	and nom_tab = 'alol'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : alol non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

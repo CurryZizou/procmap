@@ -1,0 +1,29 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/amsr.inv   1.1   12 Aug 2005 15:51:30   emc  $ */
+/*** Creation des index non standard sur amsr ***/
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'amsr_nc2')
+drop index amsr.amsr_nc2
+create nonclustered index amsr_nc2 on amsr ( aidcla, aidtsr, aidprt, adtvl )
+go
+
+if exists (select * from sysindexes where name = 'amsr_nc3')
+drop index amsr.amsr_nc3
+create nonclustered index amsr_nc3 on amsr ( aidprt, adtvl )
+go
+
+if exists (select * from sysindexes where name = 'amsr_nc4')
+drop index amsr.amsr_nc4
+create index amsr_nc4 on amsr (aidmsro, aidmsr)
+go
+
+if exists (select * from sysindexes where name = 'amsr_nc5')
+drop index amsr.amsr_nc5
+create nonclustered index amsr_nc5 on amsr ( azrpsr )
+go
+
+if exists (select * from sysindexes where name = 'amsr_nc6')
+drop index amsr.amsr_nc6
+create unique index amsr_nc6 on amsr ( aidprt, adtvalf, adtges ,anoger)
+go

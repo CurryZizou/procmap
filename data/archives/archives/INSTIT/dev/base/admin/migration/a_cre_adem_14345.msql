@@ -1,0 +1,107 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_adem_14345.msql-arc   1.1   07 Jul 2020 15:08:54   mojardak  $ */
+use ADMIN
+go
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table adem disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+if  exists (select * from sysindexes where name = 'adem_c')
+        drop index adem.adem_c
+go
+
+if  exists (select * from sysindexes where name = 'adem_nc1')
+        drop index adem.adem_nc1
+go
+
+exec sp_rename aqtaf_ty, aqtaf_ty_sav
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqtaf_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'aqtaf_ty')
+exec sp_droptype aqtaf_ty
+exec sp_addtype aqtaf_ty,'numeric(26,09)'
+go
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table adem modify aqtres    aqtres_ty      ,
+                        aqtaf     aqtaf_ty       
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : adem (NUMERO : 1)"
+create unique clustered index adem_c on adem (aiddem) with sorted_data
+go
+print "*******************"
+print "CREATE INDEX BIS"
+print "*******************"
+/*** 0 *** PVCS :  $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_adem_14345.msql-arc   1.1   07 Jul 2020 15:08:54   mojardak  $ ***/ 
+use ADMIN
+go
+go
+
+create index adem_nc1 on adem (aidmela)
+go
+
+print "********************"
+print "ENABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table adem enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on adem to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='adem' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..adem et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'adem'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : adem non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

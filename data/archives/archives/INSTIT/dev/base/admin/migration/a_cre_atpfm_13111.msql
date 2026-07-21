@@ -1,0 +1,103 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_atpfm_13111.msql-arc   1.0   07 Feb 2018 15:27:12   megouia  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidtpfm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidtpfm_ty')
+exec sp_droptype aidtpfm_ty
+exec sp_addtype aidtpfm_ty,'char(4)'
+go
+print "*** DATATYPE : alstpf_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alstpf_ty')
+exec sp_droptype alstpf_ty
+exec sp_addtype alstpf_ty,'char(10)'
+go
+print "*** DATATYPE : alctpf_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'alctpf_ty')
+exec sp_droptype alctpf_ty
+exec sp_addtype alctpf_ty,'char(18)'
+go
+print "*** DATATYPE : alltpf_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'alltpf_ty')
+exec sp_droptype alltpf_ty
+exec sp_addtype alltpf_ty,'varchar(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : atpfm (NUMERO : 1)"
+create table atpfm (
+         aidtpfm   aidtpfm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidtpf    aidtpf_ty      ,
+         alstpf    alstpf_ty      ,
+         alctpf    alctpf_ty      ,
+         alltpf    alltpf_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : atpfm (NUMERO : 1)"
+create unique clustered index atpfm_c on atpfm (aidtpfm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : atpfm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpfm' and sysobjects.type='U')
+        execute sp_dropkey primary, atpfm
+execute sp_primarykey atpfm, aidtpfm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on atpfm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='atpfm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..atpfm et 13111 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13111
+	and nom_tab = 'atpfm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : atpfm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

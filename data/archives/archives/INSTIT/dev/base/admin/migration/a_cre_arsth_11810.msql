@@ -1,0 +1,105 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arsth_11810.msql-arc   1.0   04 Mar 2016 17:27:52   isbahrini  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..arsth en arsth_sav'
+print '*********************************'
+
+exec sp_rename arsth, arsth_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..arsth_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "arsth_upd_tg" and type = "TR")
+        drop trigger arsth_upd_tg
+go
+if exists (select * from sysobjects where name = "arsth_ins_tg" and type = "TR")
+        drop trigger arsth_ins_tg
+go
+if exists (select * from sysobjects where name = "arsth_del_tg" and type = "TR")
+        drop trigger arsth_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT : CHORUS GESTION                                       */
+/*** 0 *** FONCTION : TABLE HISTORIQUE ARED ET AEST                       */
+/*** 0 *** PROGRAMME : arsth.tpe                                          */
+/*** 0 *** TITRE    : procedure de creation table arth pour traitement    */
+/*** 0 ***             dans AFLH des comptes rendus ARED et AEST          */
+/*** 0 *** AUTEUR   : DA:10886                                            */
+/*** 0 *** DATE CRE : 05/03/2015                                          */
+/*** 0 *** DATE MAJ :                                                     */
+/*** 0 ********************************************************************/
+use ADMIN
+go
+if exists (select * from sysobjects where name='arsth' and type='U')
+	drop table arsth
+go
+create table arsth
+(
+    atyrep          char(15)        NULL,    /* compte rendu ou rejet*/
+    atytrt          char(5)         NULL,    /* libelle traitement */
+    adttrt          smalldatetime   NULL,    /* date traitement*/
+    azcdbqe         char(5)         NULL,    /* CODE BANQUE     */
+    azcptbq         char(11)        NULL,    /* COMPTE BANCAIRE */
+    aidprt          char(7)         NULL,    /* CLE APRT */
+    allprt          varchar(30)     NULL,    /* LIBELLE LONG DU PORTEFEUILLE*/
+    ridint          char(4)         NULL,    /* INTERMEDIAIRE */
+    rllint          varchar(32)     NULL,    /* LIBELLE LONG INTERMEDIAIRE*/
+    rcedev          char(3)         NULL,    /* CE DEVISE */
+    rcevalv         char(18)        NULL,    /* Code valeur */
+    allsus          char(30)        NULL,    /* SUSPENS CHORUS OU DEPOSITAIRE*/
+    amtftd          money           NULL,    /* MONTANT */
+    acamtfin        money           NULL,    /* CHORUS SOLDE FIN */
+    abamtfin        money           NULL,    /* BANQUE SOLDE FIN */
+    aeamtfin        money           NULL,    /* ECART  SOLDE FIN */
+    adtneg          smalldatetime   NULL,    /* DATE DE NEGOCIATION */
+    amsg            varchar(140)    NULL,    /* Message AEST */
+    adtval          smalldatetime   NULL,    /* DATE DE VALEUR */
+    allint          char(31)        NULL,    /* LIBELLE INTERNE */
+    aidges          char(3)         NULL,    /* GESTIONNAIRE */
+    alcges          char(12)        NULL,    /* LIBELLE COURT GESTIONNAIRE */
+    anuwfc          tinyint         NULL,    /* Numero de Workflow             */
+    anucycl         tinyint         NULL     /* Numero du cycle de Workflow    */
+)
+go
+grant all on arsth to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arsth to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arsth' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arsth et 11810 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11810
+	and nom_tab = 'arsth'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arsth non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

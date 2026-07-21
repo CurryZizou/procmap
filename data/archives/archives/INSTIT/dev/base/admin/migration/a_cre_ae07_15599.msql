@@ -1,0 +1,258 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ae07_15599.msql-arc   1.2   16 Feb 2023 17:39:24   anbenhassine  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='ae07' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..ae07'
+	print '*********************************'
+
+	drop table ae07
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae07 (NUMERO : 1)"
+create table ae07 (
+         aide07    aide07_ty      ,
+         aide15    aide15_ty      ,
+         aide05    aide05_ty      ,
+         rcevalt   rcevalt_ty     ,
+         ridoriv   ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         rllgvl    rllgvl_ty      ,
+         rdtvddc   rdate_ty       ,
+         rdtvdfc   rdate_ty       ,
+         aze05w    aze05w_ty      ,
+         rcedevc   rcedevc_ty     ,
+         aidcev    xidcev_ty      ,
+         aidcec    xidcec_ty      ,
+         aidoco    aidoco_ty      ,
+         ridtcu    ridtcu_ty      ,
+         aidcev1   xidcev_ty      ,
+         rceval1   rceval1_ty     ,
+         ridori1   ridori_ty      ,
+         rcepla1   rcepla1_ty     ,
+         rdtvdd1   rdate_ty       ,
+         rdtvdf1   rdate_ty       ,
+         aidtaf    aidtaf_ty      ,
+         adtcl1    adate_ty       ,
+         azcl2     azcl2_ty       ,
+         azcl3     azcl3_ty       ,
+         bidgri    bidgri_ty      ,
+         anbdpr    anbdpr_ty      ,
+         anbdqt    anbdqt_ty      ,
+         aidalg    aidalg_ty      ,
+         aidnat    aidnat_ty      ,
+         azrat     azrat_ty       ,
+         aidmsw    aidmsw_ty      ,
+         ridmex    ridmex_ty      ,
+         adtvald   adate_ty       ,
+         rmtcouv   rmtcouv_ty     ,
+         aqtcavb   aqtcavb_ty     ,
+         aqtcvvb   aqtcvvb_ty     ,
+         azdurct   azdurct_ty     ,
+         rnbcris   rnbcris_ty     ,
+         aid01sd   xid01_ty       ,
+         aid01pm   xid01_ty       ,
+         aid01li   xid01_ty       ,
+         aidtcac   aidtca_ty      ,
+         aidtcaf   aidtca_ty      ,
+         aid01dm   xid01_ty       ,
+         anbjant   anbjant_ty     ,
+         aidmtt    aidmtt_ty      ,
+         aid01am   xid01_ty       ,
+         bcdatu0   bcdatu0_ty     ,
+         bcdatu1   bcdatu1_ty     ,
+         bcdatu2   bcdatu2_ty     ,
+         bcdatu3   bcdatu3_ty     ,
+         bcdatu4   bcdatu4_ty     ,
+         bcdatu5   bcdatu5_ty     ,
+         bidctr    bidctr_ty      ,
+         bidstr    bidstr_ty      ,
+         bidea5    bidea5_ty      ,
+         bidca5    bidca5_ty      ,
+         bidsa5    bidsa5_ty      ,
+         bidaa5    bidaa5_ty      ,
+         bid01rc   xid01_ty       ,
+         bidch2    bidch2_ty      ,
+         bidch4    bidch4_ty      ,
+         bidch5    bidch5_ty      ,
+         aidmops   aidmop_ty      ,
+         aidmopp   aidmop_ty      ,
+         aidmopc   aidmop_ty      ,
+         aidmopv   aidmop_ty      ,
+         aid01pp   xid01_ty       ,
+         adtpp     adate_ty       ,
+         bcdvd2    bcdvd2_ty      ,
+         bcdfg2    bcdfg2_ty      ,
+         bcdve2    bcdve2_ty      ,
+         aidtcr    aidtcr_ty      ,
+         adtvld    adate_ty       ,
+         ridtin    ridtin_ty      ,
+         ridtvl    ridtvl_ty      ,
+         aide05j   aide05_ty      ,
+         aze05wj   aze05wj_ty     ,
+         rcevalj   rcevalj_ty     ,
+         ridorij   ridori_ty      ,
+         rceplaj   rceplaj_ty     ,
+         rdtvddj   rdate_ty       ,
+         rdtvdfj   rdate_ty       ,
+         ridtinj   ridtin_ty      ,
+         bcdati    bcdati_ty      ,
+         bllati    bllati_ty      ,
+         bcdpmv    bcdpmv_ty      ,
+         bllpmv    bllpmv_ty      ,
+         bcdpmr    bcdpmr_ty      ,
+         bllpmr    bllpmr_ty      ,
+         bidcti    bidcti_ty      ,
+         bllcti    bllcti_ty      ,
+         cnocpl    cnocpl_ty      ,
+         anopla    anopla_ty      ,
+         ridval    ridval_ty      ,
+         xidtfc    xidtfc_ty      ,
+         xlltfc    xlltfc_ty      ,
+         xidtcp    xidtcp_ty      ,
+         xlltcp    xlltcp_ty      ,
+         xidtdp    xidtdp_ty      ,
+         xlltdp    xlltdp_ty      ,
+         bcdcre    bcdcre_ty      ,
+         bllcre    bllcre_ty      ,
+         bidssg    bidssg_ty      ,
+         bllssg    bllssg_ty      ,
+         bidt06    bidt06_ty      ,
+         blltr06   blltr06_ty     ,
+         bidt07    bidt07_ty      ,
+         blltr07   blltr07_ty     ,
+         bidt08    bidt08_ty      ,
+         blltr08   blltr08_ty     ,
+         bidt09    bidt09_ty      ,
+         blltr09   blltr09_ty     ,
+         bidt10    bidt10_ty      ,
+         blltr10   blltr10_ty     ,
+         bidt11    bidt11_ty      ,
+         blltr11   blltr11_ty     ,
+         aid01sa   xid01_ty       ,
+         alc01sa   alc01sa_ty     ,
+         adteff    adate_ty       ,
+         aidmopd   aidmop_ty      ,
+         aidaci    aidaci_ty      ,
+         aze07w    aze07w_ty      ,
+         acdac0    acdac0_ty      ,
+         acdac1    acdac1_ty      ,
+         acdac2    acdac2_ty      ,
+         acdac3    acdac3_ty      ,
+         acdac4    acdac4_ty      ,
+         acdac5    acdac5_ty      ,
+         aidtep    aidtep_ty      ,
+         algtep    algtep_ty      ,
+         aidmcp    aidmcp_ty      ,
+         algmcp    algmcp_ty      ,
+         aidcar    aidcar_ty      ,
+         algcar    algcar_ty      ,
+         aidpig    aidpig_ty      ,
+         allpig    allpig_ty      ,
+         aidmvu    aidmvu_ty      ,
+         allmvu    allmvu_ty      ,
+         aidtst    aidtst_ty      ,
+         alltst    alltst_ty      ,
+         bidat5    bidat5_ty      ,
+         blgat5    blgat5_ty      ,
+         xiduti1   xiduti_ty      ,
+         xdtcre1   xdate_ty       ,
+         xdtmaj1   xdate_ty       ,
+         aidtpa    aidtpa_ty      ,
+         alltpa    alltpa_ty      ,
+         aidva1    aidva1_ty      ,
+         allva1    allva1_ty      ,
+         aidva2    aidva2_ty      ,
+         allva2    allva2_ty      ,
+         aidva3    aidva3_ty      ,
+         allva3    allva3_ty      ,
+         aidsut    aidsut_ty      ,
+         allsut    allsut_ty      ,
+         aidlte    aidlte_ty      ,
+         alllte    alllte_ty      ,
+         xiduti2   xiduti_ty      ,
+         xdtcre2   xdate_ty       ,
+         xdtmaj2   xdate_ty       ,
+         bidsc1    bidsc1_ty      ,
+         blgsc1    blgsc1_ty      ,
+         adtpal    adate_ty       ,
+         adccar    adccar_ty      ,
+         bllatu0   bllatu0_ty     ,
+         blcatu0   blcatu0_ty     ,
+         bllatu1   bllatu1_ty     ,
+         blcatu1   blcatu1_ty     ,
+         aidlig    aidlig_ty      ,
+         areeqv    areeqv_ty      ,
+         avleqv    avleqv_ty      ,
+         apaeqv    apaeqv_ty      ,
+         apdeqv    apdeqv_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae07 (NUMERO : 1)"
+create unique clustered index ae07_c on ae07 (aide07)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae07 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae07' and sysobjects.type='U')
+        execute sp_dropkey primary, ae07
+execute sp_primarykey ae07, aide07
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae07 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae07' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae07 et 15599 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 15599
+	and nom_tab = 'ae07'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae07 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

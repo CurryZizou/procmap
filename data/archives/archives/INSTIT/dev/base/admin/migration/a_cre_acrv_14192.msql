@@ -1,0 +1,82 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_acrv_14192.msql-arc   1.0   31 Jan 2020 14:38:26   colavoux  $ */
+use ADMIN
+go
+
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table acrv disable trigger
+go
+
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : acrv (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'acrv_c')
+        drop index acrv.acrv_c 
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acrv (NUMERO : 1)"
+alter table acrv modify bdtter rdtter_ty
+go
+
+
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table acrv enable trigger
+go
+
+
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acrv (NUMERO : 1)"
+if not exists (select * from sysindexes where name = 'acrv_c')
+	create unique clustered index acrv_c on acrv (aidcrv) with sorted_data
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acrv' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acrv et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'acrv'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acrv non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

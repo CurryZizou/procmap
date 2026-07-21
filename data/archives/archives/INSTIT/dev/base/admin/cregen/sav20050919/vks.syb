@@ -1,0 +1,4098 @@
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'aact_vks_apt' and type = 'P')
+drop proc aact_vks_apt
+go
+create proc aact_vks_apt
+@aidact aidact_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidact=upper(@aidact)
+if @debbla = 0
+begin
+select ' ' = aidact
+    from aact
+where aidact like rtrim(@aidact) + '%'
+ and aidact != ' '
+end
+else
+begin
+select ' ' = aidact
+    from aact
+where aidact like rtrim(@aidact) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aactm_vks_apt' and type = 'P')
+drop proc aactm_vks_apt
+go
+create proc aactm_vks_apt
+@aidact aidact_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidact=upper(@aidact)
+if @debbla = 0
+begin
+select ' ' = aidact , '  ' = allact
+    from aactm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidactm like UTILS..xuti.xidclg + rtrim(@aidact) + '%'
+ and aidact != ' '
+end
+else
+begin
+select ' ' = aidact , '  ' = allact
+    from aactm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidactm like UTILS..xuti.xidclg + rtrim(@aidact) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aalg_vks_apt' and type = 'P')
+drop proc aalg_vks_apt
+go
+create proc aalg_vks_apt
+@aidalg aidalg_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidalg=upper(@aidalg)
+if @debbla = 0
+begin
+select ' ' = aidalg
+    from aalg
+where aidalg like rtrim(@aidalg) + '%'
+ and aidalg != ' '
+end
+else
+begin
+select ' ' = aidalg
+    from aalg
+where aidalg like rtrim(@aidalg) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aalgm_vks_apt' and type = 'P')
+drop proc aalgm_vks_apt
+go
+create proc aalgm_vks_apt
+@aidalg aidalg_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidalg=upper(@aidalg)
+if @debbla = 0
+begin
+select ' ' = aidalg , '  ' = allalg
+    from aalgm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidalgm like UTILS..xuti.xidclg + rtrim(@aidalg) + '%'
+ and aidalg != ' '
+end
+else
+begin
+select ' ' = aidalg , '  ' = allalg
+    from aalgm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidalgm like UTILS..xuti.xidclg + rtrim(@aidalg) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aama_vks_apt' and type = 'P')
+drop proc aama_vks_apt
+go
+create proc aama_vks_apt
+@aidama aidama_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidama=upper(@aidama)
+if @debbla = 0
+begin
+select ' ' = aidama
+    from aama
+where aidama like rtrim(@aidama) + '%'
+ and aidama != ' '
+end
+else
+begin
+select ' ' = aidama
+    from aama
+where aidama like rtrim(@aidama) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aarr_vks_apt' and type = 'P')
+drop proc aarr_vks_apt
+go
+create proc aarr_vks_apt
+@aidarr aidarr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidarr=upper(@aidarr)
+if @debbla = 0
+begin
+select ' ' = aidarr
+    from aarr
+where aidarr like rtrim(@aidarr) + '%'
+ and aidarr != ' '
+end
+else
+begin
+select ' ' = aidarr
+    from aarr
+where aidarr like rtrim(@aidarr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aarrm_vks_apt' and type = 'P')
+drop proc aarrm_vks_apt
+go
+create proc aarrm_vks_apt
+@aidarr aidarr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidarr=upper(@aidarr)
+if @debbla = 0
+begin
+select ' ' = aidarr , '  ' = alcarr
+    from aarrm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidarrm like UTILS..xuti.xidclg + rtrim(@aidarr) + '%'
+ and aidarr != ' '
+end
+else
+begin
+select ' ' = aidarr , '  ' = alcarr
+    from aarrm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidarrm like UTILS..xuti.xidclg + rtrim(@aidarr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aatx_vks_apt' and type = 'P')
+drop proc aatx_vks_apt
+go
+create proc aatx_vks_apt
+@aidatx aidatx_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidatx=upper(@aidatx)
+if @debbla = 0
+begin
+select ' ' = aidatx
+    from aatx
+where aidatx like rtrim(@aidatx) + '%'
+ and aidatx != ' '
+end
+else
+begin
+select ' ' = aidatx
+    from aatx
+where aidatx like rtrim(@aidatx) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aatxm_vks_apt' and type = 'P')
+drop proc aatxm_vks_apt
+go
+create proc aatxm_vks_apt
+@aidatx aidatx_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidatx=upper(@aidatx)
+if @debbla = 0
+begin
+select ' ' = aidatx , '  ' = alcatx
+    from aatxm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidatxm like UTILS..xuti.xidclg + rtrim(@aidatx) + '%'
+ and aidatx != ' '
+end
+else
+begin
+select ' ' = aidatx , '  ' = alcatx
+    from aatxm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidatxm like UTILS..xuti.xidclg + rtrim(@aidatx) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'abag_vks_apt' and type = 'P')
+drop proc abag_vks_apt
+go
+create proc abag_vks_apt
+@aidbag aidbag_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidbag=upper(@aidbag)
+if @debbla = 0
+begin
+select ' ' = aidbag , '  ' = allbag
+    from abag
+where aidbag like rtrim(@aidbag) + '%'
+ and aidbag != ' '
+end
+else
+begin
+select ' ' = aidbag , '  ' = allbag
+    from abag
+where aidbag like rtrim(@aidbag) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'abtx_vks_apt' and type = 'P')
+drop proc abtx_vks_apt
+go
+create proc abtx_vks_apt
+@aidbtx aidbtx_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidbtx=upper(@aidbtx)
+if @debbla = 0
+begin
+select ' ' = aidbtx
+    from abtx
+where aidbtx like rtrim(@aidbtx) + '%'
+ and aidbtx != ' '
+end
+else
+begin
+select ' ' = aidbtx
+    from abtx
+where aidbtx like rtrim(@aidbtx) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'abtxm_vks_apt' and type = 'P')
+drop proc abtxm_vks_apt
+go
+create proc abtxm_vks_apt
+@aidbtx aidbtx_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidbtx=upper(@aidbtx)
+if @debbla = 0
+begin
+select ' ' = aidbtx , '  ' = alcbtx
+    from abtxm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidbtxm like UTILS..xuti.xidclg + rtrim(@aidbtx) + '%'
+ and aidbtx != ' '
+end
+else
+begin
+select ' ' = aidbtx , '  ' = alcbtx
+    from abtxm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidbtxm like UTILS..xuti.xidclg + rtrim(@aidbtx) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acatm_vks_apt' and type = 'P')
+drop proc acatm_vks_apt
+go
+create proc acatm_vks_apt
+@aidcat aidcat_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcat=upper(@aidcat)
+if @debbla = 0
+begin
+select ' ' = aidcat , '  ' = allcat
+    from acatm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcatm like UTILS..xuti.xidclg + rtrim(@aidcat) + '%'
+ and aidcat != ' '
+end
+else
+begin
+select ' ' = aidcat , '  ' = allcat
+    from acatm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcatm like UTILS..xuti.xidclg + rtrim(@aidcat) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acer_vks_apt' and type = 'P')
+drop proc acer_vks_apt
+go
+create proc acer_vks_apt
+@aidcer aidcer_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcer=upper(@aidcer)
+if @debbla = 0
+begin
+select ' ' = aidcer
+    from acer
+where aidcer like rtrim(@aidcer) + '%'
+ and aidcer != ' '
+end
+else
+begin
+select ' ' = aidcer
+    from acer
+where aidcer like rtrim(@aidcer) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acerm_vks_apt' and type = 'P')
+drop proc acerm_vks_apt
+go
+create proc acerm_vks_apt
+@aidcer aidcer_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcer=upper(@aidcer)
+if @debbla = 0
+begin
+select ' ' = aidcer , '  ' = alccer
+    from acerm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcerm like UTILS..xuti.xidclg + rtrim(@aidcer) + '%'
+ and aidcer != ' '
+end
+else
+begin
+select ' ' = aidcer , '  ' = alccer
+    from acerm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcerm like UTILS..xuti.xidclg + rtrim(@aidcer) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acgm_vks_apt' and type = 'P')
+drop proc acgm_vks_apt
+go
+create proc acgm_vks_apt
+@aidcgm aidcgm_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcgm=upper(@aidcgm)
+if @debbla = 0
+begin
+select ' ' = aidcgm
+    from acgm
+where aidcgm like rtrim(@aidcgm) + '%'
+ and aidcgm != ' '
+end
+else
+begin
+select ' ' = aidcgm
+    from acgm
+where aidcgm like rtrim(@aidcgm) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acla_vks_apt' and type = 'P')
+drop proc acla_vks_apt
+go
+create proc acla_vks_apt
+@aidcla aidcla_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcla=upper(@aidcla)
+if @debbla = 0
+begin
+select ' ' = aidcla
+    from acla
+where aidcla like rtrim(@aidcla) + '%'
+ and aidcla != ' '
+end
+else
+begin
+select ' ' = aidcla
+    from acla
+where aidcla like rtrim(@aidcla) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acla_vks_apt' and type = 'P')
+drop proc acla_vks_apt
+go
+create proc acla_vks_apt
+@aidcla aidcla_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcla=upper(@aidcla)
+if @debbla = 0
+begin
+select ' ' = aidcla
+    from acla
+where aidcla like rtrim(@aidcla) + '%'
+ and aidcla != ' '
+end
+else
+begin
+select ' ' = aidcla
+    from acla
+where aidcla like rtrim(@aidcla) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aclam_vks_apt' and type = 'P')
+drop proc aclam_vks_apt
+go
+create proc aclam_vks_apt
+@acecla acecla_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acecla=upper(@acecla)
+if @debbla = 0
+begin
+select ' ' = acecla , '  ' = alccla
+    from aclam , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidclam like UTILS..xuti.xidclg + '%'
+and acecla like rtrim(@acecla) + '%'
+ and aidcla != ' '
+end
+else
+begin
+select ' ' = acecla , '  ' = alccla
+    from aclam , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidclam like UTILS..xuti.xidclg + '%'
+and acecla like rtrim(@acecla) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acma_vks_apt' and type = 'P')
+drop proc acma_vks_apt
+go
+create proc acma_vks_apt
+@aidcma aidcma_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcma=upper(@aidcma)
+if @debbla = 0
+begin
+select ' ' = aidcma
+    from acma
+where aidcma like rtrim(@aidcma) + '%'
+ and aidcma != ' '
+end
+else
+begin
+select ' ' = aidcma
+    from acma
+where aidcma like rtrim(@aidcma) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acmam_vks_apt' and type = 'P')
+drop proc acmam_vks_apt
+go
+create proc acmam_vks_apt
+@acecma acecma_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acecma=upper(@acecma)
+if @debbla = 0
+begin
+select ' ' = acecma , '  ' = allcma
+    from acmam , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcmam like UTILS..xuti.xidclg + '%'
+and acecma like rtrim(@acecma) + '%'
+ and aidcma != ' '
+end
+else
+begin
+select ' ' = acecma , '  ' = allcma
+    from acmam , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcmam like UTILS..xuti.xidclg + '%'
+and acecma like rtrim(@acecma) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acme_vks_apt' and type = 'P')
+drop proc acme_vks_apt
+go
+create proc acme_vks_apt
+@aidcme aidcme_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcme=upper(@aidcme)
+if @debbla = 0
+begin
+select ' ' = aidcme
+    from acme
+where aidcme like rtrim(@aidcme) + '%'
+ and aidcme != ' '
+end
+else
+begin
+select ' ' = aidcme
+    from acme
+where aidcme like rtrim(@aidcme) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acmem_vks_apt' and type = 'P')
+drop proc acmem_vks_apt
+go
+create proc acmem_vks_apt
+@acecme acecme_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acecme=upper(@acecme)
+if @debbla = 0
+begin
+select ' ' = acecme , '  ' = alccme
+    from acmem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcmem like UTILS..xuti.xidclg + '%'
+and acecme like rtrim(@acecme) + '%'
+ and aidcme != ' '
+end
+else
+begin
+select ' ' = acecme , '  ' = alccme
+    from acmem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcmem like UTILS..xuti.xidclg + '%'
+and acecme like rtrim(@acecme) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acopm_vks_apt' and type = 'P')
+drop proc acopm_vks_apt
+go
+create proc acopm_vks_apt
+@aidcop aidcop_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcop=upper(@aidcop)
+if @debbla = 0
+begin
+select ' ' = aidcop , '  ' = allcop
+    from acopm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcopm like UTILS..xuti.xidclg + rtrim(@aidcop) + '%'
+ and aidcop != ' '
+end
+else
+begin
+select ' ' = aidcop , '  ' = allcop
+    from acopm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcopm like UTILS..xuti.xidclg + rtrim(@aidcop) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'actv_vks_apt' and type = 'P')
+drop proc actv_vks_apt
+go
+create proc actv_vks_apt
+@aidctv ridtvl_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidctv=upper(@aidctv)
+if @debbla = 0
+begin
+select ' ' = aidctv
+    from actv
+where aidctv like rtrim(@aidctv) + '%'
+ and aidctv != ' '
+end
+else
+begin
+select ' ' = aidctv
+    from actv
+where aidctv like rtrim(@aidctv) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acum_vks_apt' and type = 'P')
+drop proc acum_vks_apt
+go
+create proc acum_vks_apt
+@aidcum aidcum_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcum=upper(@aidcum)
+if @debbla = 0
+begin
+select ' ' = aidcum
+    from acum
+where aidcum like rtrim(@aidcum) + '%'
+ and aidcum != ' '
+end
+else
+begin
+select ' ' = aidcum
+    from acum
+where aidcum like rtrim(@aidcum) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acumm_vks_apt' and type = 'P')
+drop proc acumm_vks_apt
+go
+create proc acumm_vks_apt
+@aidcum aidcum_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcum=upper(@aidcum)
+if @debbla = 0
+begin
+select ' ' = aidcum , '  ' = allcum
+    from acumm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcumm like UTILS..xuti.xidclg + rtrim(@aidcum) + '%'
+ and aidcum != ' '
+end
+else
+begin
+select ' ' = aidcum , '  ' = allcum
+    from acumm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcumm like UTILS..xuti.xidclg + rtrim(@aidcum) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'adtb_vks_apt' and type = 'P')
+drop proc adtb_vks_apt
+go
+create proc adtb_vks_apt
+as
+select ' ' = convert(char(6),aiddtb)
+    from adtb
+return
+go
+if exists (select * from sysobjects where name = 'adtg_vks_apt' and type = 'P')
+drop proc adtg_vks_apt
+go
+create proc adtg_vks_apt
+@aiddtg aiddtg_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aiddtg=upper(@aiddtg)
+if @debbla = 0
+begin
+select ' ' = aiddtg
+    from adtg
+where aiddtg like rtrim(@aiddtg) + '%'
+ and aiddtg != ' '
+end
+else
+begin
+select ' ' = aiddtg
+    from adtg
+where aiddtg like rtrim(@aiddtg) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'afor_vks_apt' and type = 'P')
+drop proc afor_vks_apt
+go
+create proc afor_vks_apt
+@aidfor aidfor_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidfor=upper(@aidfor)
+if @debbla = 0
+begin
+select ' ' = aidfor
+    from afor
+where aidfor like rtrim(@aidfor) + '%'
+ and aidfor != ' '
+end
+else
+begin
+select ' ' = aidfor
+    from afor
+where aidfor like rtrim(@aidfor) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'afre_vks_apt' and type = 'P')
+drop proc afre_vks_apt
+go
+create proc afre_vks_apt
+@aidfre aidfre_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidfre=upper(@aidfre)
+if @debbla = 0
+begin
+select ' ' = aidfre
+    from afre
+where aidfre like rtrim(@aidfre) + '%'
+ and aidfre != ' '
+end
+else
+begin
+select ' ' = aidfre
+    from afre
+where aidfre like rtrim(@aidfre) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'afrem_vks_apt' and type = 'P')
+drop proc afrem_vks_apt
+go
+create proc afrem_vks_apt
+@acefre acefre_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acefre=upper(@acefre)
+if @debbla = 0
+begin
+select ' ' = acefre , '  ' = alcfre
+    from afrem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidfrem like UTILS..xuti.xidclg + '%'
+and acefre like rtrim(@acefre) + '%'
+ and aidfre != ' '
+end
+else
+begin
+select ' ' = acefre , '  ' = alcfre
+    from afrem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidfrem like UTILS..xuti.xidclg + '%'
+and acefre like rtrim(@acefre) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'afrt_vks_apt' and type = 'P')
+drop proc afrt_vks_apt
+go
+create proc afrt_vks_apt
+@aidfrt aidfrt_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidfrt=upper(@aidfrt)
+if @debbla = 0
+begin
+select ' ' = aidfrt
+    from afrt
+where aidfrt like rtrim(@aidfrt) + '%'
+ and aidfrt != ' '
+end
+else
+begin
+select ' ' = aidfrt
+    from afrt
+where aidfrt like rtrim(@aidfrt) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'afrtm_vks_apt' and type = 'P')
+drop proc afrtm_vks_apt
+go
+create proc afrtm_vks_apt
+@aidfrt aidfrt_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidfrt=upper(@aidfrt)
+if @debbla = 0
+begin
+select ' ' = aidfrt , '  ' = allfrt
+    from afrtm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidfrtm like UTILS..xuti.xidclg + rtrim(@aidfrt) + '%'
+ and aidfrt != ' '
+end
+else
+begin
+select ' ' = aidfrt , '  ' = allfrt
+    from afrtm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidfrtm like UTILS..xuti.xidclg + rtrim(@aidfrt) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'agmp_vks_apt' and type = 'P')
+drop proc agmp_vks_apt
+go
+create proc agmp_vks_apt
+@aidgmp aidgmp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidgmp=upper(@aidgmp)
+if @debbla = 0
+begin
+select ' ' = aidgmp , '  ' = allgmp
+    from agmp
+where aidgmp like rtrim(@aidgmp) + '%'
+ and aidgmp != ' '
+end
+else
+begin
+select ' ' = aidgmp , '  ' = allgmp
+    from agmp
+where aidgmp like rtrim(@aidgmp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'altv_vks_apt' and type = 'P')
+drop proc altv_vks_apt
+go
+create proc altv_vks_apt
+@aidltv aidltv_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidltv=upper(@aidltv)
+if @debbla = 0
+begin
+select ' ' = aidltv , '  ' = allltv
+    from altv
+where aidltv like rtrim(@aidltv) + '%'
+ and aidltv != ' '
+end
+else
+begin
+select ' ' = aidltv , '  ' = allltv
+    from altv
+where aidltv like rtrim(@aidltv) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amef_vks_apt' and type = 'P')
+drop proc amef_vks_apt
+go
+create proc amef_vks_apt
+@aidmef aidmef_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmef=upper(@aidmef)
+if @debbla = 0
+begin
+select ' ' = aidmef
+    from amef
+where aidmef like rtrim(@aidmef) + '%'
+ and aidmef != ' '
+end
+else
+begin
+select ' ' = aidmef
+    from amef
+where aidmef like rtrim(@aidmef) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amefm_vks_apt' and type = 'P')
+drop proc amefm_vks_apt
+go
+create proc amefm_vks_apt
+@aidmef aidmef_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmef=upper(@aidmef)
+if @debbla = 0
+begin
+select ' ' = aidmef , '  ' = alcmef
+    from amefm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmefm like UTILS..xuti.xidclg + rtrim(@aidmef) + '%'
+ and aidmef != ' '
+end
+else
+begin
+select ' ' = aidmef , '  ' = alcmef
+    from amefm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmefm like UTILS..xuti.xidclg + rtrim(@aidmef) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amoc_vks_apt' and type = 'P')
+drop proc amoc_vks_apt
+go
+create proc amoc_vks_apt
+@aidmoc aidmoc_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmoc=upper(@aidmoc)
+if @debbla = 0
+begin
+select ' ' = aidmoc
+    from amoc
+where aidmoc like rtrim(@aidmoc) + '%'
+ and aidmoc != ' '
+end
+else
+begin
+select ' ' = aidmoc
+    from amoc
+where aidmoc like rtrim(@aidmoc) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amocm_vks_apt' and type = 'P')
+drop proc amocm_vks_apt
+go
+create proc amocm_vks_apt
+@aidmoc aidmoc_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmoc=upper(@aidmoc)
+if @debbla = 0
+begin
+select ' ' = aidmoc , '  ' = alcmoc
+    from amocm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmocm like UTILS..xuti.xidclg + rtrim(@aidmoc) + '%'
+ and aidmoc != ' '
+end
+else
+begin
+select ' ' = aidmoc , '  ' = alcmoc
+    from amocm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmocm like UTILS..xuti.xidclg + rtrim(@aidmoc) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amoi_vks_apt' and type = 'P')
+drop proc amoi_vks_apt
+go
+create proc amoi_vks_apt
+@aidmoi aidmoi_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmoi=upper(@aidmoi)
+if @debbla = 0
+begin
+select ' ' = aidmoi
+    from amoi
+where aidmoi like rtrim(@aidmoi) + '%'
+ and aidmoi != ' '
+end
+else
+begin
+select ' ' = aidmoi
+    from amoi
+where aidmoi like rtrim(@aidmoi) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amoim_vks_apt' and type = 'P')
+drop proc amoim_vks_apt
+go
+create proc amoim_vks_apt
+@aidmoi aidmoi_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmoi=upper(@aidmoi)
+if @debbla = 0
+begin
+select ' ' = aidmoi , '  ' = allmoi
+    from amoim , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmoim like UTILS..xuti.xidclg + rtrim(@aidmoi) + '%'
+ and aidmoi != ' '
+end
+else
+begin
+select ' ' = aidmoi , '  ' = allmoi
+    from amoim , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmoim like UTILS..xuti.xidclg + rtrim(@aidmoi) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amopm_vks_apt' and type = 'P')
+drop proc amopm_vks_apt
+go
+create proc amopm_vks_apt
+@aidmop aidmop_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmop=upper(@aidmop)
+if @debbla = 0
+begin
+select ' ' = aidmop , '  ' = allmop
+    from amopm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmopm like UTILS..xuti.xidclg + rtrim(@aidmop) + '%'
+ and aidmop != ' '
+end
+else
+begin
+select ' ' = aidmop , '  ' = allmop
+    from amopm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmopm like UTILS..xuti.xidclg + rtrim(@aidmop) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amoy_vks_apt' and type = 'P')
+drop proc amoy_vks_apt
+go
+create proc amoy_vks_apt
+@aidmoy aidmoy_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmoy=upper(@aidmoy)
+if @debbla = 0
+begin
+select ' ' = aidmoy
+    from amoy
+where aidmoy like rtrim(@aidmoy) + '%'
+ and aidmoy != ' '
+end
+else
+begin
+select ' ' = aidmoy
+    from amoy
+where aidmoy like rtrim(@aidmoy) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amoym_vks_apt' and type = 'P')
+drop proc amoym_vks_apt
+go
+create proc amoym_vks_apt
+@aidmoy aidmoy_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmoy=upper(@aidmoy)
+if @debbla = 0
+begin
+select ' ' = aidmoy , '  ' = alcmoy
+    from amoym , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmoym like UTILS..xuti.xidclg + rtrim(@aidmoy) + '%'
+ and aidmoy != ' '
+end
+else
+begin
+select ' ' = aidmoy , '  ' = alcmoy
+    from amoym , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmoym like UTILS..xuti.xidclg + rtrim(@aidmoy) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amre_vks_apt' and type = 'P')
+drop proc amre_vks_apt
+go
+create proc amre_vks_apt
+@aidmre aidmre_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmre=upper(@aidmre)
+if @debbla = 0
+begin
+select ' ' = aidmre
+    from amre
+where aidmre like rtrim(@aidmre) + '%'
+ and aidmre != ' '
+end
+else
+begin
+select ' ' = aidmre
+    from amre
+where aidmre like rtrim(@aidmre) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amrem_vks_apt' and type = 'P')
+drop proc amrem_vks_apt
+go
+create proc amrem_vks_apt
+@aidmre aidmre_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmre=upper(@aidmre)
+if @debbla = 0
+begin
+select ' ' = aidmre , '  ' = allmre
+    from amrem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmrem like UTILS..xuti.xidclg + rtrim(@aidmre) + '%'
+ and aidmre != ' '
+end
+else
+begin
+select ' ' = aidmre , '  ' = allmre
+    from amrem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmrem like UTILS..xuti.xidclg + rtrim(@aidmre) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amsw_vks_apt' and type = 'P')
+drop proc amsw_vks_apt
+go
+create proc amsw_vks_apt
+@aidmsw aidmsw_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmsw=upper(@aidmsw)
+if @debbla = 0
+begin
+select ' ' = aidmsw
+    from amsw
+where aidmsw like rtrim(@aidmsw) + '%'
+ and aidmsw != ' '
+end
+else
+begin
+select ' ' = aidmsw
+    from amsw
+where aidmsw like rtrim(@aidmsw) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amswm_vks_apt' and type = 'P')
+drop proc amswm_vks_apt
+go
+create proc amswm_vks_apt
+@aidmsw aidmsw_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmsw=upper(@aidmsw)
+if @debbla = 0
+begin
+select ' ' = aidmsw , '  ' = allmsw
+    from amswm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmswm like UTILS..xuti.xidclg + rtrim(@aidmsw) + '%'
+ and aidmsw != ' '
+end
+else
+begin
+select ' ' = aidmsw , '  ' = allmsw
+    from amswm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmswm like UTILS..xuti.xidclg + rtrim(@aidmsw) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amtt_vks_apt' and type = 'P')
+drop proc amtt_vks_apt
+go
+create proc amtt_vks_apt
+@aidmtt aidmtt_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmtt=upper(@aidmtt)
+if @debbla = 0
+begin
+select ' ' = aidmtt
+    from amtt
+where aidmtt like rtrim(@aidmtt) + '%'
+ and aidmtt != ' '
+end
+else
+begin
+select ' ' = aidmtt
+    from amtt
+where aidmtt like rtrim(@aidmtt) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amttm_vks_apt' and type = 'P')
+drop proc amttm_vks_apt
+go
+create proc amttm_vks_apt
+@aidmtt aidmtt_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmtt=upper(@aidmtt)
+if @debbla = 0
+begin
+select ' ' = aidmtt , '  ' = allmtt
+    from amttm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmttm like UTILS..xuti.xidclg + rtrim(@aidmtt) + '%'
+ and aidmtt != ' '
+end
+else
+begin
+select ' ' = aidmtt , '  ' = allmtt
+    from amttm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidmttm like UTILS..xuti.xidclg + rtrim(@aidmtt) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'anar_vks_apt' and type = 'P')
+drop proc anar_vks_apt
+go
+create proc anar_vks_apt
+@aidnar aidnar_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidnar=upper(@aidnar)
+if @debbla = 0
+begin
+select ' ' = aidnar
+    from anar
+where aidnar like rtrim(@aidnar) + '%'
+ and aidnar != ' '
+end
+else
+begin
+select ' ' = aidnar
+    from anar
+where aidnar like rtrim(@aidnar) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'anarm_vks_apt' and type = 'P')
+drop proc anarm_vks_apt
+go
+create proc anarm_vks_apt
+@aidnar aidnar_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidnar=upper(@aidnar)
+if @debbla = 0
+begin
+select ' ' = aidnar , '  ' = alcnar
+    from anarm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidnarm like UTILS..xuti.xidclg + rtrim(@aidnar) + '%'
+ and aidnar != ' '
+end
+else
+begin
+select ' ' = aidnar , '  ' = alcnar
+    from anarm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidnarm like UTILS..xuti.xidclg + rtrim(@aidnar) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'anat_vks_apt' and type = 'P')
+drop proc anat_vks_apt
+go
+create proc anat_vks_apt
+@aidnat aidnat_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidnat=upper(@aidnat)
+if @debbla = 0
+begin
+select ' ' = aidnat
+    from anat
+where aidnat like rtrim(@aidnat) + '%'
+ and aidnat != ' '
+end
+else
+begin
+select ' ' = aidnat
+    from anat
+where aidnat like rtrim(@aidnat) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'anatm_vks_apt' and type = 'P')
+drop proc anatm_vks_apt
+go
+create proc anatm_vks_apt
+@aidnat aidnat_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidnat=upper(@aidnat)
+if @debbla = 0
+begin
+select ' ' = aidnat , '  ' = allnat
+    from anatm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidnatm like UTILS..xuti.xidclg + rtrim(@aidnat) + '%'
+ and aidnat != ' '
+end
+else
+begin
+select ' ' = aidnat , '  ' = allnat
+    from anatm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidnatm like UTILS..xuti.xidclg + rtrim(@aidnat) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aocf_vks_apt' and type = 'P')
+drop proc aocf_vks_apt
+go
+create proc aocf_vks_apt
+@aidocf aidocf_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidocf=upper(@aidocf)
+if @debbla = 0
+begin
+select ' ' = aidocf
+    from aocf
+where aidocf like rtrim(@aidocf) + '%'
+ and aidocf != ' '
+end
+else
+begin
+select ' ' = aidocf
+    from aocf
+where aidocf like rtrim(@aidocf) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aocfm_vks_apt' and type = 'P')
+drop proc aocfm_vks_apt
+go
+create proc aocfm_vks_apt
+@aceocf aceocf_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aceocf=upper(@aceocf)
+if @debbla = 0
+begin
+select ' ' = aceocf , '  ' = alcocf
+    from aocfm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidocfm like UTILS..xuti.xidclg + '%'
+and aceocf like rtrim(@aceocf) + '%'
+ and aidocf != ' '
+end
+else
+begin
+select ' ' = aceocf , '  ' = alcocf
+    from aocfm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidocfm like UTILS..xuti.xidclg + '%'
+and aceocf like rtrim(@aceocf) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aoco_vks_apt' and type = 'P')
+drop proc aoco_vks_apt
+go
+create proc aoco_vks_apt
+@aidoco aidoco_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidoco=upper(@aidoco)
+if @debbla = 0
+begin
+select ' ' = aidoco
+    from aoco
+where aidoco like rtrim(@aidoco) + '%'
+ and aidoco != ' '
+end
+else
+begin
+select ' ' = aidoco
+    from aoco
+where aidoco like rtrim(@aidoco) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aocom_vks_apt' and type = 'P')
+drop proc aocom_vks_apt
+go
+create proc aocom_vks_apt
+@aceoco aceoco_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aceoco=upper(@aceoco)
+if @debbla = 0
+begin
+select ' ' = aceoco , '  ' = alcoco
+    from aocom , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidocom like UTILS..xuti.xidclg + '%'
+and aceoco like rtrim(@aceoco) + '%'
+ and aidoco != ' '
+end
+else
+begin
+select ' ' = aceoco , '  ' = alcoco
+    from aocom , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidocom like UTILS..xuti.xidclg + '%'
+and aceoco like rtrim(@aceoco) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aocp_vks_apt' and type = 'P')
+drop proc aocp_vks_apt
+go
+create proc aocp_vks_apt
+@aidocp aidocp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidocp=upper(@aidocp)
+if @debbla = 0
+begin
+select ' ' = aidocp
+    from aocp
+where aidocp like rtrim(@aidocp) + '%'
+ and aidocp != ' '
+end
+else
+begin
+select ' ' = aidocp
+    from aocp
+where aidocp like rtrim(@aidocp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aocpm_vks_apt' and type = 'P')
+drop proc aocpm_vks_apt
+go
+create proc aocpm_vks_apt
+@aceocp aceocp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aceocp=upper(@aceocp)
+if @debbla = 0
+begin
+select ' ' = aceocp , '  ' = allocp
+    from aocpm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidocpm like UTILS..xuti.xidclg + '%'
+and aceocp like rtrim(@aceocp) + '%'
+ and aidocp != ' '
+end
+else
+begin
+select ' ' = aceocp , '  ' = allocp
+    from aocpm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidocpm like UTILS..xuti.xidclg + '%'
+and aceocp like rtrim(@aceocp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aocr_vks_apt' and type = 'P')
+drop proc aocr_vks_apt
+go
+create proc aocr_vks_apt
+@aidocr aidocr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidocr=upper(@aidocr)
+if @debbla = 0
+begin
+select ' ' = aidocr
+    from aocr
+where aidocr like rtrim(@aidocr) + '%'
+ and aidocr != ' '
+end
+else
+begin
+select ' ' = aidocr
+    from aocr
+where aidocr like rtrim(@aidocr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aocrm_vks_apt' and type = 'P')
+drop proc aocrm_vks_apt
+go
+create proc aocrm_vks_apt
+@aceocr aceocr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aceocr=upper(@aceocr)
+if @debbla = 0
+begin
+select ' ' = aceocr , '  ' = alcocr
+    from aocrm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidocrm like UTILS..xuti.xidclg + '%'
+and aceocr like rtrim(@aceocr) + '%'
+ and aidocr != ' '
+end
+else
+begin
+select ' ' = aceocr , '  ' = alcocr
+    from aocrm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidocrm like UTILS..xuti.xidclg + '%'
+and aceocr like rtrim(@aceocr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aord_vks_apt' and type = 'P')
+drop proc aord_vks_apt
+go
+create proc aord_vks_apt
+@aidord aidord_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidord=upper(@aidord)
+if @debbla = 0
+begin
+select ' ' = aidord
+    from aord
+where aidord like rtrim(@aidord) + '%'
+ and aidord != ' '
+end
+else
+begin
+select ' ' = aidord
+    from aord
+where aidord like rtrim(@aidord) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aordm_vks_apt' and type = 'P')
+drop proc aordm_vks_apt
+go
+create proc aordm_vks_apt
+@aidord aidord_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidord=upper(@aidord)
+if @debbla = 0
+begin
+select ' ' = aidord , '  ' = allord
+    from aordm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidordm like UTILS..xuti.xidclg + rtrim(@aidord) + '%'
+ and aidord != ' '
+end
+else
+begin
+select ' ' = aidord , '  ' = allord
+    from aordm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidordm like UTILS..xuti.xidclg + rtrim(@aidord) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aper_vks_apt' and type = 'P')
+drop proc aper_vks_apt
+go
+create proc aper_vks_apt
+@aidper aidper_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidper=upper(@aidper)
+if @debbla = 0
+begin
+select ' ' = aidper
+    from aper
+where aidper like rtrim(@aidper) + '%'
+ and aidper != ' '
+end
+else
+begin
+select ' ' = aidper
+    from aper
+where aidper like rtrim(@aidper) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aperm_vks_apt' and type = 'P')
+drop proc aperm_vks_apt
+go
+create proc aperm_vks_apt
+@aidper aidper_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidper=upper(@aidper)
+if @debbla = 0
+begin
+select ' ' = aidper , '  ' = alcper
+    from aperm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidperm like UTILS..xuti.xidclg + rtrim(@aidper) + '%'
+ and aidper != ' '
+end
+else
+begin
+select ' ' = aidper , '  ' = alcper
+    from aperm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidperm like UTILS..xuti.xidclg + rtrim(@aidper) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'apor_vks_apt' and type = 'P')
+drop proc apor_vks_apt
+go
+create proc apor_vks_apt
+@aidpor aidpor_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidpor=upper(@aidpor)
+if @debbla = 0
+begin
+select ' ' = aidpor
+    from apor
+where aidpor like rtrim(@aidpor) + '%'
+ and aidpor != ' '
+end
+else
+begin
+select ' ' = aidpor
+    from apor
+where aidpor like rtrim(@aidpor) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aporm_vks_apt' and type = 'P')
+drop proc aporm_vks_apt
+go
+create proc aporm_vks_apt
+@aidpor aidpor_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidpor=upper(@aidpor)
+if @debbla = 0
+begin
+select ' ' = aidpor
+    from aporm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidporm like UTILS..xuti.xidclg + rtrim(@aidpor) + '%'
+ and aidpor != ' '
+end
+else
+begin
+select ' ' = aidpor
+    from aporm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidporm like UTILS..xuti.xidclg + rtrim(@aidpor) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'apos_vks_apt' and type = 'P')
+drop proc apos_vks_apt
+go
+create proc apos_vks_apt
+@aidpos aidpos_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidpos=upper(@aidpos)
+if @debbla = 0
+begin
+select ' ' = aidpos
+    from apos
+where aidpos like rtrim(@aidpos) + '%'
+ and aidpos != ' '
+end
+else
+begin
+select ' ' = aidpos
+    from apos
+where aidpos like rtrim(@aidpos) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aposm_vks_apt' and type = 'P')
+drop proc aposm_vks_apt
+go
+create proc aposm_vks_apt
+@acepos acepos_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acepos=upper(@acepos)
+if @debbla = 0
+begin
+select ' ' = acepos , '  ' = alcpos
+    from aposm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidposm like UTILS..xuti.xidclg + '%'
+and acepos like rtrim(@acepos) + '%'
+ and aidpos != ' '
+end
+else
+begin
+select ' ' = acepos , '  ' = alcpos
+    from aposm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidposm like UTILS..xuti.xidclg + '%'
+and acepos like rtrim(@acepos) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'appr_vks_apt' and type = 'P')
+drop proc appr_vks_apt
+go
+create proc appr_vks_apt
+@aidppr aidppr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidppr=upper(@aidppr)
+if @debbla = 0
+begin
+select ' ' = aidppr
+    from appr
+where aidppr like rtrim(@aidppr) + '%'
+ and aidppr != ' '
+end
+else
+begin
+select ' ' = aidppr
+    from appr
+where aidppr like rtrim(@aidppr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'apprm_vks_apt' and type = 'P')
+drop proc apprm_vks_apt
+go
+create proc apprm_vks_apt
+@aceppr aceppr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aceppr=upper(@aceppr)
+if @debbla = 0
+begin
+select ' ' = aceppr , '  ' = allppr
+    from apprm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidpprm like UTILS..xuti.xidclg + '%'
+and aceppr like rtrim(@aceppr) + '%'
+ and aidppr != ' '
+end
+else
+begin
+select ' ' = aceppr , '  ' = allppr
+    from apprm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidpprm like UTILS..xuti.xidclg + '%'
+and aceppr like rtrim(@aceppr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'apre_vks_apt' and type = 'P')
+drop proc apre_vks_apt
+go
+create proc apre_vks_apt
+@aidpre aidpre_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidpre=upper(@aidpre)
+if @debbla = 0
+begin
+select ' ' = aidpre
+    from apre
+where aidpre like rtrim(@aidpre) + '%'
+ and aidpre != ' '
+end
+else
+begin
+select ' ' = aidpre
+    from apre
+where aidpre like rtrim(@aidpre) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aprem_vks_apt' and type = 'P')
+drop proc aprem_vks_apt
+go
+create proc aprem_vks_apt
+@acepre acepre_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acepre=upper(@acepre)
+if @debbla = 0
+begin
+select ' ' = acepre , '  ' = alcpre
+    from aprem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidprem like UTILS..xuti.xidclg + '%'
+and acepre like rtrim(@acepre) + '%'
+ and aidpre != ' '
+end
+else
+begin
+select ' ' = acepre , '  ' = alcpre
+    from aprem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidprem like UTILS..xuti.xidclg + '%'
+and acepre like rtrim(@acepre) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'apve_vks_apt' and type = 'P')
+drop proc apve_vks_apt
+go
+create proc apve_vks_apt
+@aidpve aidpve_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidpve=upper(@aidpve)
+if @debbla = 0
+begin
+select ' ' = aidpve
+    from apve
+where aidpve like rtrim(@aidpve) + '%'
+ and aidpve != ' '
+end
+else
+begin
+select ' ' = aidpve
+    from apve
+where aidpve like rtrim(@aidpve) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'apvem_vks_apt' and type = 'P')
+drop proc apvem_vks_apt
+go
+create proc apvem_vks_apt
+@aidpve aidpve_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidpve=upper(@aidpve)
+if @debbla = 0
+begin
+select ' ' = aidpve , '  ' = allpve
+    from apvem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidpvem like UTILS..xuti.xidclg + rtrim(@aidpve) + '%'
+ and aidpve != ' '
+end
+else
+begin
+select ' ' = aidpve , '  ' = allpve
+    from apvem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidpvem like UTILS..xuti.xidclg + rtrim(@aidpve) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'arec_vks_apt' and type = 'P')
+drop proc arec_vks_apt
+go
+create proc arec_vks_apt
+@aidrec aidrec_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidrec=upper(@aidrec)
+if @debbla = 0
+begin
+select ' ' = aidrec
+    from arec
+where aidrec like rtrim(@aidrec) + '%'
+ and aidrec != ' '
+end
+else
+begin
+select ' ' = aidrec
+    from arec
+where aidrec like rtrim(@aidrec) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'arecm_vks_apt' and type = 'P')
+drop proc arecm_vks_apt
+go
+create proc arecm_vks_apt
+@acerec acerec_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acerec=upper(@acerec)
+if @debbla = 0
+begin
+select ' ' = acerec , '  ' = alcrec
+    from arecm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidrecm like UTILS..xuti.xidclg + '%'
+and acerec like rtrim(@acerec) + '%'
+ and aidrec != ' '
+end
+else
+begin
+select ' ' = acerec , '  ' = alcrec
+    from arecm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidrecm like UTILS..xuti.xidclg + '%'
+and acerec like rtrim(@acerec) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'argu_vks_apt' and type = 'P')
+drop proc argu_vks_apt
+go
+create proc argu_vks_apt
+@aidrgu aidrgu_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidrgu=upper(@aidrgu)
+if @debbla = 0
+begin
+select ' ' = aidrgu
+    from argu
+where aidrgu like rtrim(@aidrgu) + '%'
+ and aidrgu != ' '
+end
+else
+begin
+select ' ' = aidrgu
+    from argu
+where aidrgu like rtrim(@aidrgu) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'argum_vks_apt' and type = 'P')
+drop proc argum_vks_apt
+go
+create proc argum_vks_apt
+@aidrgu aidrgu_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidrgu=upper(@aidrgu)
+if @debbla = 0
+begin
+select ' ' = aidrgu , '  ' = allrgu
+    from argum , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidrgum like UTILS..xuti.xidclg + rtrim(@aidrgu) + '%'
+ and aidrgu != ' '
+end
+else
+begin
+select ' ' = aidrgu , '  ' = allrgu
+    from argum , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidrgum like UTILS..xuti.xidclg + rtrim(@aidrgu) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'asaf_vks_apt' and type = 'P')
+drop proc asaf_vks_apt
+go
+create proc asaf_vks_apt
+@aidsaf aidsaf_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidsaf=upper(@aidsaf)
+if @debbla = 0
+begin
+select ' ' = aidsaf
+    from asaf
+where aidsaf like rtrim(@aidsaf) + '%'
+ and aidsaf != ' '
+end
+else
+begin
+select ' ' = aidsaf
+    from asaf
+where aidsaf like rtrim(@aidsaf) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'asafm_vks_apt' and type = 'P')
+drop proc asafm_vks_apt
+go
+create proc asafm_vks_apt
+@aidsaf aidsaf_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidsaf=upper(@aidsaf)
+if @debbla = 0
+begin
+select ' ' = aidsaf , '  ' = alcsaf
+    from asafm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidsafm like UTILS..xuti.xidclg + rtrim(@aidsaf) + '%'
+ and aidsaf != ' '
+end
+else
+begin
+select ' ' = aidsaf , '  ' = alcsaf
+    from asafm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidsafm like UTILS..xuti.xidclg + rtrim(@aidsaf) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'asta_vks_apt' and type = 'P')
+drop proc asta_vks_apt
+go
+create proc asta_vks_apt
+@aidsta aidsta_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidsta=upper(@aidsta)
+if @debbla = 0
+begin
+select ' ' = aidsta
+    from asta
+where aidsta like rtrim(@aidsta) + '%'
+ and aidsta != ' '
+end
+else
+begin
+select ' ' = aidsta
+    from asta
+where aidsta like rtrim(@aidsta) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'astam_vks_apt' and type = 'P')
+drop proc astam_vks_apt
+go
+create proc astam_vks_apt
+@acesta acesta_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acesta=upper(@acesta)
+if @debbla = 0
+begin
+select ' ' = acesta , '  ' = alcsta
+    from astam , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidstam like UTILS..xuti.xidclg + '%'
+and acesta like rtrim(@acesta) + '%'
+ and aidsta != ' '
+end
+else
+begin
+select ' ' = acesta , '  ' = alcsta
+    from astam , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidstam like UTILS..xuti.xidclg + '%'
+and acesta like rtrim(@acesta) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'ataf_vks_apt' and type = 'P')
+drop proc ataf_vks_apt
+go
+create proc ataf_vks_apt
+@aidtaf aidtaf_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtaf=upper(@aidtaf)
+if @debbla = 0
+begin
+select ' ' = aidtaf
+    from ataf
+where aidtaf like rtrim(@aidtaf) + '%'
+ and aidtaf != ' '
+end
+else
+begin
+select ' ' = aidtaf
+    from ataf
+where aidtaf like rtrim(@aidtaf) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atafm_vks_apt' and type = 'P')
+drop proc atafm_vks_apt
+go
+create proc atafm_vks_apt
+@aidtaf aidtaf_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtaf=upper(@aidtaf)
+if @debbla = 0
+begin
+select ' ' = aidtaf , '  ' = alctaf
+    from atafm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtafm like UTILS..xuti.xidclg + rtrim(@aidtaf) + '%'
+ and aidtaf != ' '
+end
+else
+begin
+select ' ' = aidtaf , '  ' = alctaf
+    from atafm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtafm like UTILS..xuti.xidclg + rtrim(@aidtaf) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atap_vks_apt' and type = 'P')
+drop proc atap_vks_apt
+go
+create proc atap_vks_apt
+@aidtap aidtap_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtap=upper(@aidtap)
+if @debbla = 0
+begin
+select ' ' = aidtap
+    from atap
+where aidtap like rtrim(@aidtap) + '%'
+ and aidtap != ' '
+end
+else
+begin
+select ' ' = aidtap
+    from atap
+where aidtap like rtrim(@aidtap) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atapm_vks_apt' and type = 'P')
+drop proc atapm_vks_apt
+go
+create proc atapm_vks_apt
+@acetap acetap_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acetap=upper(@acetap)
+if @debbla = 0
+begin
+select ' ' = acetap , '  ' = alctap
+    from atapm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtapm like UTILS..xuti.xidclg + '%'
+and acetap like rtrim(@acetap) + '%'
+ and aidtap != ' '
+end
+else
+begin
+select ' ' = acetap , '  ' = alctap
+    from atapm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtapm like UTILS..xuti.xidclg + '%'
+and acetap like rtrim(@acetap) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atbd_vks_apt' and type = 'P')
+drop proc atbd_vks_apt
+go
+create proc atbd_vks_apt
+@aidtbd aidtbd_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtbd=upper(@aidtbd)
+if @debbla = 0
+begin
+select ' ' = aidtbd
+    from atbd
+where aidtbd like rtrim(@aidtbd) + '%'
+ and aidtbd != ' '
+end
+else
+begin
+select ' ' = aidtbd
+    from atbd
+where aidtbd like rtrim(@aidtbd) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atbdm_vks_apt' and type = 'P')
+drop proc atbdm_vks_apt
+go
+create proc atbdm_vks_apt
+@aidtbd aidtbd_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtbd=upper(@aidtbd)
+if @debbla = 0
+begin
+select ' ' = aidtbd , '  ' = alctbd
+    from atbdm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtbdm like UTILS..xuti.xidclg + rtrim(@aidtbd) + '%'
+ and aidtbd != ' '
+end
+else
+begin
+select ' ' = aidtbd , '  ' = alctbd
+    from atbdm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtbdm like UTILS..xuti.xidclg + rtrim(@aidtbd) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atcam_vks_apt' and type = 'P')
+drop proc atcam_vks_apt
+go
+create proc atcam_vks_apt
+@aidtca aidtca_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtca=upper(@aidtca)
+if @debbla = 0
+begin
+select ' ' = aidtca , '  ' = alltca
+    from atcam , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtcam like UTILS..xuti.xidclg + rtrim(@aidtca) + '%'
+ and aidtca != ' '
+end
+else
+begin
+select ' ' = aidtca , '  ' = alltca
+    from atcam , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtcam like UTILS..xuti.xidclg + rtrim(@aidtca) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atfg_vks_apt' and type = 'P')
+drop proc atfg_vks_apt
+go
+create proc atfg_vks_apt
+@aidtfg aidtfg_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtfg=upper(@aidtfg)
+if @debbla = 0
+begin
+select ' ' = aidtfg
+    from atfg
+where aidtfg like rtrim(@aidtfg) + '%'
+ and aidtfg != ' '
+end
+else
+begin
+select ' ' = aidtfg
+    from atfg
+where aidtfg like rtrim(@aidtfg) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atfgm_vks_apt' and type = 'P')
+drop proc atfgm_vks_apt
+go
+create proc atfgm_vks_apt
+@aidtfg aidtfg_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtfg=upper(@aidtfg)
+if @debbla = 0
+begin
+select ' ' = aidtfg , '  ' = alctfg
+    from atfgm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtfgm like UTILS..xuti.xidclg + rtrim(@aidtfg) + '%'
+ and aidtfg != ' '
+end
+else
+begin
+select ' ' = aidtfg , '  ' = alctfg
+    from atfgm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtfgm like UTILS..xuti.xidclg + rtrim(@aidtfg) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atgp_vks_apt' and type = 'P')
+drop proc atgp_vks_apt
+go
+create proc atgp_vks_apt
+@aidtgp aidtgp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtgp=upper(@aidtgp)
+if @debbla = 0
+begin
+select ' ' = aidtgp
+    from atgp
+where aidtgp like rtrim(@aidtgp) + '%'
+ and aidtgp != ' '
+end
+else
+begin
+select ' ' = aidtgp
+    from atgp
+where aidtgp like rtrim(@aidtgp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atgpm_vks_apt' and type = 'P')
+drop proc atgpm_vks_apt
+go
+create proc atgpm_vks_apt
+@aidtgp aidtgp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtgp=upper(@aidtgp)
+if @debbla = 0
+begin
+select ' ' = aidtgp , '  ' = alctgp
+    from atgpm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtgpm like UTILS..xuti.xidclg + rtrim(@aidtgp) + '%'
+ and aidtgp != ' '
+end
+else
+begin
+select ' ' = aidtgp , '  ' = alctgp
+    from atgpm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtgpm like UTILS..xuti.xidclg + rtrim(@aidtgp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atpc_vks_apt' and type = 'P')
+drop proc atpc_vks_apt
+go
+create proc atpc_vks_apt
+@aidtpc aidtpc_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtpc=upper(@aidtpc)
+if @debbla = 0
+begin
+select ' ' = aidtpc
+    from atpc
+where aidtpc like rtrim(@aidtpc) + '%'
+ and aidtpc != ' '
+end
+else
+begin
+select ' ' = aidtpc
+    from atpc
+where aidtpc like rtrim(@aidtpc) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atpcm_vks_apt' and type = 'P')
+drop proc atpcm_vks_apt
+go
+create proc atpcm_vks_apt
+@aidtpc aidtpc_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtpc=upper(@aidtpc)
+if @debbla = 0
+begin
+select ' ' = aidtpc , '  ' = alctpc
+    from atpcm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtpcm like UTILS..xuti.xidclg + rtrim(@aidtpc) + '%'
+ and aidtpc != ' '
+end
+else
+begin
+select ' ' = aidtpc , '  ' = alctpc
+    from atpcm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtpcm like UTILS..xuti.xidclg + rtrim(@aidtpc) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atpom_vks_apt' and type = 'P')
+drop proc atpom_vks_apt
+go
+create proc atpom_vks_apt
+@aidtpo aidtpo_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtpo=upper(@aidtpo)
+if @debbla = 0
+begin
+select ' ' = aidtpo , '  ' = alltpo
+    from atpom , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtpom like UTILS..xuti.xidclg + rtrim(@aidtpo) + '%'
+ and aidtpo != ' '
+end
+else
+begin
+select ' ' = aidtpo , '  ' = alltpo
+    from atpom , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtpom like UTILS..xuti.xidclg + rtrim(@aidtpo) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atpr_vks_apt' and type = 'P')
+drop proc atpr_vks_apt
+go
+create proc atpr_vks_apt
+@aidtpr aidtpr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtpr=upper(@aidtpr)
+if @debbla = 0
+begin
+select ' ' = aidtpr
+    from atpr
+where aidtpr like rtrim(@aidtpr) + '%'
+ and aidtpr != ' '
+end
+else
+begin
+select ' ' = aidtpr
+    from atpr
+where aidtpr like rtrim(@aidtpr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atprm_vks_apt' and type = 'P')
+drop proc atprm_vks_apt
+go
+create proc atprm_vks_apt
+@aidtpr aidtpr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtpr=upper(@aidtpr)
+if @debbla = 0
+begin
+select ' ' = aidtpr , '  ' = alctpr
+    from atprm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtprm like UTILS..xuti.xidclg + rtrim(@aidtpr) + '%'
+ and aidtpr != ' '
+end
+else
+begin
+select ' ' = aidtpr , '  ' = alctpr
+    from atprm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtprm like UTILS..xuti.xidclg + rtrim(@aidtpr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrc_vks_apt' and type = 'P')
+drop proc atrc_vks_apt
+go
+create proc atrc_vks_apt
+@aidtrc aidtrc_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtrc=upper(@aidtrc)
+if @debbla = 0
+begin
+select ' ' = aidtrc
+    from atrc
+where aidtrc like rtrim(@aidtrc) + '%'
+ and aidtrc != ' '
+end
+else
+begin
+select ' ' = aidtrc
+    from atrc
+where aidtrc like rtrim(@aidtrc) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrcm_vks_apt' and type = 'P')
+drop proc atrcm_vks_apt
+go
+create proc atrcm_vks_apt
+@aidtrc aidtrc_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtrc=upper(@aidtrc)
+if @debbla = 0
+begin
+select ' ' = aidtrc , '  ' = alctrc
+    from atrcm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrcm like UTILS..xuti.xidclg + rtrim(@aidtrc) + '%'
+ and aidtrc != ' '
+end
+else
+begin
+select ' ' = aidtrc , '  ' = alctrc
+    from atrcm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrcm like UTILS..xuti.xidclg + rtrim(@aidtrc) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atre_vks_apt' and type = 'P')
+drop proc atre_vks_apt
+go
+create proc atre_vks_apt
+@aidtre aidtre_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtre=upper(@aidtre)
+if @debbla = 0
+begin
+select ' ' = aidtre
+    from atre
+where aidtre like rtrim(@aidtre) + '%'
+ and aidtre != ' '
+end
+else
+begin
+select ' ' = aidtre
+    from atre
+where aidtre like rtrim(@aidtre) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrem_vks_apt' and type = 'P')
+drop proc atrem_vks_apt
+go
+create proc atrem_vks_apt
+@aidtre aidtre_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtre=upper(@aidtre)
+if @debbla = 0
+begin
+select ' ' = aidtre , '  ' = alctre
+    from atrem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrem like UTILS..xuti.xidclg + rtrim(@aidtre) + '%'
+ and aidtre != ' '
+end
+else
+begin
+select ' ' = aidtre , '  ' = alctre
+    from atrem , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrem like UTILS..xuti.xidclg + rtrim(@aidtre) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrg_vks_apt' and type = 'P')
+drop proc atrg_vks_apt
+go
+create proc atrg_vks_apt
+@aidtrg aidtrg_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtrg=upper(@aidtrg)
+if @debbla = 0
+begin
+select ' ' = aidtrg
+    from atrg
+where aidtrg like rtrim(@aidtrg) + '%'
+ and aidtrg != ' '
+end
+else
+begin
+select ' ' = aidtrg
+    from atrg
+where aidtrg like rtrim(@aidtrg) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrgm_vks_apt' and type = 'P')
+drop proc atrgm_vks_apt
+go
+create proc atrgm_vks_apt
+@aidtrg aidtrg_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtrg=upper(@aidtrg)
+if @debbla = 0
+begin
+select ' ' = aidtrg , '  ' = alltrg
+    from atrgm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrgm like UTILS..xuti.xidclg + rtrim(@aidtrg) + '%'
+ and aidtrg != ' '
+end
+else
+begin
+select ' ' = aidtrg , '  ' = alltrg
+    from atrgm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrgm like UTILS..xuti.xidclg + rtrim(@aidtrg) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrp_vks_apt' and type = 'P')
+drop proc atrp_vks_apt
+go
+create proc atrp_vks_apt
+@aidtrp aidtrp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtrp=upper(@aidtrp)
+if @debbla = 0
+begin
+select ' ' = aidtrp
+    from atrp
+where aidtrp like rtrim(@aidtrp) + '%'
+ and aidtrp != ' '
+end
+else
+begin
+select ' ' = aidtrp
+    from atrp
+where aidtrp like rtrim(@aidtrp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrpm_vks_apt' and type = 'P')
+drop proc atrpm_vks_apt
+go
+create proc atrpm_vks_apt
+@acetrp acetrp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acetrp=upper(@acetrp)
+if @debbla = 0
+begin
+select ' ' = acetrp , '  ' = alctrp
+    from atrpm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrpm like UTILS..xuti.xidclg + '%'
+and acetrp like rtrim(@acetrp) + '%'
+ and aidtrp != ' '
+end
+else
+begin
+select ' ' = acetrp , '  ' = alctrp
+    from atrpm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrpm like UTILS..xuti.xidclg + '%'
+and acetrp like rtrim(@acetrp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrs_vks_apt' and type = 'P')
+drop proc atrs_vks_apt
+go
+create proc atrs_vks_apt
+@aidtrs aidtrs_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtrs=upper(@aidtrs)
+if @debbla = 0
+begin
+select ' ' = aidtrs
+    from atrs
+where aidtrs like rtrim(@aidtrs) + '%'
+ and aidtrs != ' '
+end
+else
+begin
+select ' ' = aidtrs
+    from atrs
+where aidtrs like rtrim(@aidtrs) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atrsm_vks_apt' and type = 'P')
+drop proc atrsm_vks_apt
+go
+create proc atrsm_vks_apt
+@aidtrs aidtrs_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtrs=upper(@aidtrs)
+if @debbla = 0
+begin
+select ' ' = aidtrs , '  ' = alltrs
+    from atrsm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrsm like UTILS..xuti.xidclg + rtrim(@aidtrs) + '%'
+ and aidtrs != ' '
+end
+else
+begin
+select ' ' = aidtrs , '  ' = alltrs
+    from atrsm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtrsm like UTILS..xuti.xidclg + rtrim(@aidtrs) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atsr_vks_apt' and type = 'P')
+drop proc atsr_vks_apt
+go
+create proc atsr_vks_apt
+@aidtsr aidtsr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtsr=upper(@aidtsr)
+if @debbla = 0
+begin
+select ' ' = aidtsr
+    from atsr
+where aidtsr like rtrim(@aidtsr) + '%'
+ and aidtsr != ' '
+end
+else
+begin
+select ' ' = aidtsr
+    from atsr
+where aidtsr like rtrim(@aidtsr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atsrm_vks_apt' and type = 'P')
+drop proc atsrm_vks_apt
+go
+create proc atsrm_vks_apt
+@aidtsr aidtsr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtsr=upper(@aidtsr)
+if @debbla = 0
+begin
+select ' ' = aidtsr , '  ' = alctsr
+    from atsrm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtsrm like UTILS..xuti.xidclg + rtrim(@aidtsr) + '%'
+ and aidtsr != ' '
+end
+else
+begin
+select ' ' = aidtsr , '  ' = alctsr
+    from atsrm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtsrm like UTILS..xuti.xidclg + rtrim(@aidtsr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'attx_vks_apt' and type = 'P')
+drop proc attx_vks_apt
+go
+create proc attx_vks_apt
+@aidttx aidttx_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidttx=upper(@aidttx)
+if @debbla = 0
+begin
+select ' ' = aidttx
+    from attx
+where aidttx like rtrim(@aidttx) + '%'
+ and aidttx != ' '
+end
+else
+begin
+select ' ' = aidttx
+    from attx
+where aidttx like rtrim(@aidttx) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'attxm_vks_apt' and type = 'P')
+drop proc attxm_vks_apt
+go
+create proc attxm_vks_apt
+@acettx acettx_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @acettx=upper(@acettx)
+if @debbla = 0
+begin
+select ' ' = acettx , '  ' = alcttx
+    from attxm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidttxm like UTILS..xuti.xidclg + '%'
+and acettx like rtrim(@acettx) + '%'
+ and aidttx != ' '
+end
+else
+begin
+select ' ' = acettx , '  ' = alcttx
+    from attxm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidttxm like UTILS..xuti.xidclg + '%'
+and acettx like rtrim(@acettx) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atyp_vks_apt' and type = 'P')
+drop proc atyp_vks_apt
+go
+create proc atyp_vks_apt
+@aidtyp aidtyp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtyp=upper(@aidtyp)
+if @debbla = 0
+begin
+select ' ' = aidtyp , '  ' = alltyp
+    from atyp
+where aidtyp like rtrim(@aidtyp) + '%'
+ and aidtyp != ' '
+end
+else
+begin
+select ' ' = aidtyp , '  ' = alltyp
+    from atyp
+where aidtyp like rtrim(@aidtyp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acta_vks_apt' and type = 'P')
+drop proc acta_vks_apt
+go
+create proc acta_vks_apt
+@aidcta aidcta_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcta=upper(@aidcta)
+if @debbla = 0
+begin
+select ' ' = aidcta , '  ' = allcta
+    from acta
+where aidcta like rtrim(@aidcta) + '%'
+ and aidcta != ' '
+end
+else
+begin
+select ' ' = aidcta , '  ' = allcta
+    from acta
+where aidcta like rtrim(@aidcta) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'adty_vks_apt' and type = 'P')
+drop proc adty_vks_apt
+go
+create proc adty_vks_apt
+as
+select ' ' = convert(char(3),aiddty)
+    from adty
+return
+go
+if exists (select * from sysobjects where name = 'ages_vks_apt' and type = 'P')
+drop proc ages_vks_apt
+go
+create proc ages_vks_apt
+@aidges aidges_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidges=upper(@aidges)
+if @debbla = 0
+begin
+select ' ' = aidges , '  ' = allges
+    from ages
+where aidges like rtrim(@aidges) + '%'
+ and aidges != ' '
+end
+else
+begin
+select ' ' = aidges , '  ' = allges
+    from ages
+where aidges like rtrim(@aidges) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'agge_vks_apt' and type = 'P')
+drop proc agge_vks_apt
+go
+create proc agge_vks_apt
+@aidgge aidgge_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidgge=upper(@aidgge)
+if @debbla = 0
+begin
+select ' ' = aidgge , '  ' = allgge
+    from agge
+where aidgge like rtrim(@aidgge) + '%'
+ and aidgge != ' '
+end
+else
+begin
+select ' ' = aidgge , '  ' = allgge
+    from agge
+where aidgge like rtrim(@aidgge) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'agrp_vks_apt' and type = 'P')
+drop proc agrp_vks_apt
+go
+create proc agrp_vks_apt
+@aidgrp aidgrp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidgrp=upper(@aidgrp)
+if @debbla = 0
+begin
+select ' ' = aidgrp , '  ' = allgrp
+    from agrp
+where aidgrp like rtrim(@aidgrp) + '%'
+ and aidgrp != ' '
+end
+else
+begin
+select ' ' = aidgrp , '  ' = allgrp
+    from agrp
+where aidgrp like rtrim(@aidgrp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'alot_vks_apt' and type = 'P')
+drop proc alot_vks_apt
+go
+create proc alot_vks_apt
+@aidlot aidlot_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidlot=upper(@aidlot)
+if @debbla = 0
+begin
+select ' ' = aidlot , '  ' = alllot
+    from alot
+where aidlot like rtrim(@aidlot) + '%'
+ and aidlot != ' '
+end
+else
+begin
+select ' ' = aidlot , '  ' = alllot
+    from alot
+where aidlot like rtrim(@aidlot) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amt1_vks_apt' and type = 'P')
+drop proc amt1_vks_apt
+go
+create proc amt1_vks_apt
+@aidmt1 aidmte_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmt1=upper(@aidmt1)
+if @debbla = 0
+begin
+select ' ' = aidmt1
+    from amt1
+where aidmt1 like rtrim(@aidmt1) + '%'
+ and aidmt1 != ' '
+end
+else
+begin
+select ' ' = aidmt1
+    from amt1
+where aidmt1 like rtrim(@aidmt1) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amt2_vks_apt' and type = 'P')
+drop proc amt2_vks_apt
+go
+create proc amt2_vks_apt
+@aidmt2 aidmte_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmt2=upper(@aidmt2)
+if @debbla = 0
+begin
+select ' ' = aidmt2
+    from amt2
+where aidmt2 like rtrim(@aidmt2) + '%'
+ and aidmt2 != ' '
+end
+else
+begin
+select ' ' = aidmt2
+    from amt2
+where aidmt2 like rtrim(@aidmt2) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amt4_vks_apt' and type = 'P')
+drop proc amt4_vks_apt
+go
+create proc amt4_vks_apt
+@aidmt4 aidmte_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmt4=upper(@aidmt4)
+if @debbla = 0
+begin
+select ' ' = aidmt4
+    from amt4
+where aidmt4 like rtrim(@aidmt4) + '%'
+ and aidmt4 != ' '
+end
+else
+begin
+select ' ' = aidmt4
+    from amt4
+where aidmt4 like rtrim(@aidmt4) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amvr_vks_apt' and type = 'P')
+drop proc amvr_vks_apt
+go
+create proc amvr_vks_apt
+@aidmvr aidmvr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmvr=upper(@aidmvr)
+if @debbla = 0
+begin
+select ' ' = aidmvr
+    from amvr
+where aidmvr like @aidmvr
+ and aidmvr != ' '
+end
+else
+begin
+select ' ' = aidmvr
+    from amvr
+where aidmvr like @aidmvr
+end
+return
+go
+if exists (select * from sysobjects where name = 'asge_vks_apt' and type = 'P')
+drop proc asge_vks_apt
+go
+create proc asge_vks_apt
+@aidsge aidsge_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidsge=upper(@aidsge)
+if @debbla = 0
+begin
+select ' ' = aidsge , '  ' = allsge
+    from asge
+where aidsge like rtrim(@aidsge) + '%'
+ and aidsge != ' '
+end
+else
+begin
+select ' ' = aidsge , '  ' = allsge
+    from asge
+where aidsge like rtrim(@aidsge) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atev_vks_apt' and type = 'P')
+drop proc atev_vks_apt
+go
+create proc atev_vks_apt
+@aidtev aidtev_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtev=upper(@aidtev)
+if @debbla = 0
+begin
+select ' ' = aidtev , '  ' = alctev
+    from atev
+where aidtev like rtrim(@aidtev) + '%'
+ and aidtev != ' '
+end
+else
+begin
+select ' ' = aidtev , '  ' = alctev
+    from atev
+where aidtev like rtrim(@aidtev) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amdp_vks_apt' and type = 'P')
+drop proc amdp_vks_apt
+go
+create proc amdp_vks_apt
+@aidmdp aidmed_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmdp=upper(@aidmdp)
+if @debbla = 0
+begin
+select ' ' = aidmdp
+    from amdp
+where aidmdp like rtrim(@aidmdp) + '%'
+ and aidmdp != ' '
+end
+else
+begin
+select ' ' = aidmdp
+    from amdp
+where aidmdp like rtrim(@aidmdp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'ame2_vks_apt' and type = 'P')
+drop proc ame2_vks_apt
+go
+create proc ame2_vks_apt
+@aidme2 aidmel_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidme2=upper(@aidme2)
+if @debbla = 0
+begin
+select ' ' = aidme2
+    from ame2
+where aidme2 like rtrim(@aidme2) + '%'
+ and aidme2 != ' '
+end
+else
+begin
+select ' ' = aidme2
+    from ame2
+where aidme2 like rtrim(@aidme2) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'ame3_vks_apt' and type = 'P')
+drop proc ame3_vks_apt
+go
+create proc ame3_vks_apt
+@aidme3 aidmel_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidme3=upper(@aidme3)
+if @debbla = 0
+begin
+select ' ' = aidme3
+    from ame3
+where aidme3 like rtrim(@aidme3) + '%'
+ and aidme3 != ' '
+end
+else
+begin
+select ' ' = aidme3
+    from ame3
+where aidme3 like rtrim(@aidme3) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'awme_vks_apt' and type = 'P')
+drop proc awme_vks_apt
+go
+create proc awme_vks_apt
+as
+select ' ' = convert(char(11),aidwme)
+    from awme
+return
+go
+if exists (select * from sysobjects where name = 'awqr_vks_apt' and type = 'P')
+drop proc awqr_vks_apt
+go
+create proc awqr_vks_apt
+@aidwqr aidmel_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidwqr=upper(@aidwqr)
+if @debbla = 0
+begin
+select ' ' = aidwqr
+    from awqr
+where aidwqr like rtrim(@aidwqr) + '%'
+ and aidwqr != ' '
+end
+else
+begin
+select ' ' = aidwqr
+    from awqr
+where aidwqr like rtrim(@aidwqr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'awqt_vks_apt' and type = 'P')
+drop proc awqt_vks_apt
+go
+create proc awqt_vks_apt
+@aidwqt aidmel_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidwqt=upper(@aidwqt)
+if @debbla = 0
+begin
+select ' ' = aidwqt
+    from awqt
+where aidwqt like rtrim(@aidwqt) + '%'
+ and aidwqt != ' '
+end
+else
+begin
+select ' ' = aidwqt
+    from awqt
+where aidwqt like rtrim(@aidwqt) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'awsd_vks_apt' and type = 'P')
+drop proc awsd_vks_apt
+go
+create proc awsd_vks_apt
+@aidwsd aidmel_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidwsd=upper(@aidwsd)
+if @debbla = 0
+begin
+select ' ' = aidwsd
+    from awsd
+where aidwsd like rtrim(@aidwsd) + '%'
+ and aidwsd != ' '
+end
+else
+begin
+select ' ' = aidwsd
+    from awsd
+where aidwsd like rtrim(@aidwsd) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'awsl_vks_apt' and type = 'P')
+drop proc awsl_vks_apt
+go
+create proc awsl_vks_apt
+@aidwsl aidsli_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidwsl=upper(@aidwsl)
+if @debbla = 0
+begin
+select ' ' = aidwsl
+    from awsl
+where aidwsl like rtrim(@aidwsl) + '%'
+ and aidwsl != ' '
+end
+else
+begin
+select ' ' = aidwsl
+    from awsl
+where aidwsl like rtrim(@aidwsl) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acmi_vks_apt' and type = 'P')
+drop proc acmi_vks_apt
+go
+create proc acmi_vks_apt
+@aidcmi cidpla_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcmi=upper(@aidcmi)
+if @debbla = 0
+begin
+select ' ' = aidcmi
+    from acmi
+where aidcmi like rtrim(@aidcmi) + '%'
+ and aidcmi != ' '
+end
+else
+begin
+select ' ' = aidcmi
+    from acmi
+where aidcmi like rtrim(@aidcmi) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acr2_vks_apt' and type = 'P')
+drop proc acr2_vks_apt
+go
+create proc acr2_vks_apt
+@aidcr2 aidcri_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcr2=upper(@aidcr2)
+if @debbla = 0
+begin
+select ' ' = aidcr2
+    from acr2
+where aidcr2 like rtrim(@aidcr2) + '%'
+ and aidcr2 != ' '
+end
+else
+begin
+select ' ' = aidcr2
+    from acr2
+where aidcr2 like rtrim(@aidcr2) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aosd_vks_apt' and type = 'P')
+drop proc aosd_vks_apt
+go
+create proc aosd_vks_apt
+@aidosd aidosd_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidosd=upper(@aidosd)
+if @debbla = 0
+begin
+select ' ' = aidosd
+    from aosd
+where aidosd like rtrim(@aidosd) + '%'
+ and aidosd != ' '
+end
+else
+begin
+select ' ' = aidosd
+    from aosd
+where aidosd like rtrim(@aidosd) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aosdm_vks_apt' and type = 'P')
+drop proc aosdm_vks_apt
+go
+create proc aosdm_vks_apt
+@aidosd aidosd_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidosd=upper(@aidosd)
+if @debbla = 0
+begin
+select ' ' = aidosd , '  ' = allosd
+    from aosdm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidosdm like UTILS..xuti.xidclg + rtrim(@aidosd) + '%'
+ and aidosd != ' '
+end
+else
+begin
+select ' ' = aidosd , '  ' = allosd
+    from aosdm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidosdm like UTILS..xuti.xidclg + rtrim(@aidosd) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acin_vks_apt' and type = 'P')
+drop proc acin_vks_apt
+go
+create proc acin_vks_apt
+@aidcin aidcin_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcin=upper(@aidcin)
+if @debbla = 0
+begin
+select ' ' = aidcin
+    from acin
+where aidcin like rtrim(@aidcin) + '%'
+ and aidcin != ' '
+end
+else
+begin
+select ' ' = aidcin
+    from acin
+where aidcin like rtrim(@aidcin) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acpt_vks_apt' and type = 'P')
+drop proc acpt_vks_apt
+go
+create proc acpt_vks_apt
+@aidcpt aidcpt_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcpt=upper(@aidcpt)
+if @debbla = 0
+begin
+select ' ' = aidcpt
+    from acpt
+where aidcpt like rtrim(@aidcpt) + '%'
+ and aidcpt != ' '
+end
+else
+begin
+select ' ' = aidcpt
+    from acpt
+where aidcpt like rtrim(@aidcpt) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'agar_vks_apt' and type = 'P')
+drop proc agar_vks_apt
+go
+create proc agar_vks_apt
+@aidgar aidgar_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidgar=upper(@aidgar)
+if @debbla = 0
+begin
+select ' ' = aidgar
+    from agar
+where aidgar like rtrim(@aidgar) + '%'
+ and aidgar != ' '
+end
+else
+begin
+select ' ' = aidgar
+    from agar
+where aidgar like rtrim(@aidgar) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'alib_vks_apt' and type = 'P')
+drop proc alib_vks_apt
+go
+create proc alib_vks_apt
+@aidlib aidlig_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidlib=upper(@aidlib)
+if @debbla = 0
+begin
+select ' ' = aidlib
+    from alib
+where aidlib like rtrim(@aidlib) + '%'
+ and aidlib != ' '
+end
+else
+begin
+select ' ' = aidlib
+    from alib
+where aidlib like rtrim(@aidlib) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'appg_vks_apt' and type = 'P')
+drop proc appg_vks_apt
+go
+create proc appg_vks_apt
+@aidppg aidlig_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidppg=upper(@aidppg)
+if @debbla = 0
+begin
+select ' ' = aidppg
+    from appg
+where aidppg like rtrim(@aidppg) + '%'
+ and aidppg != ' '
+end
+else
+begin
+select ' ' = aidppg
+    from appg
+where aidppg like rtrim(@aidppg) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acqm_vks_apt' and type = 'P')
+drop proc acqm_vks_apt
+go
+create proc acqm_vks_apt
+@aidcqm aidcqm_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcqm=upper(@aidcqm)
+if @debbla = 0
+begin
+select ' ' = aidcqm
+    from acqm
+where aidcqm like rtrim(@aidcqm) + '%'
+ and aidcqm != ' '
+end
+else
+begin
+select ' ' = aidcqm
+    from acqm
+where aidcqm like rtrim(@aidcqm) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acqmm_vks_apt' and type = 'P')
+drop proc acqmm_vks_apt
+go
+create proc acqmm_vks_apt
+@aidcqm aidcqm_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcqm=upper(@aidcqm)
+if @debbla = 0
+begin
+select ' ' = aidcqm , '  ' = allcqm
+    from acqmm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcqmm like UTILS..xuti.xidclg + rtrim(@aidcqm) + '%'
+ and aidcqm != ' '
+end
+else
+begin
+select ' ' = aidcqm , '  ' = allcqm
+    from acqmm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidcqmm like UTILS..xuti.xidclg + rtrim(@aidcqm) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'afvl_vks_apt' and type = 'P')
+drop proc afvl_vks_apt
+go
+create proc afvl_vks_apt
+@aidfvl aidfvl_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidfvl=upper(@aidfvl)
+if @debbla = 0
+begin
+select ' ' = aidfvl
+    from afvl
+where aidfvl like rtrim(@aidfvl) + '%'
+ and aidfvl != ' '
+end
+else
+begin
+select ' ' = aidfvl
+    from afvl
+where aidfvl like rtrim(@aidfvl) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'ames_vks_apt' and type = 'P')
+drop proc ames_vks_apt
+go
+create proc ames_vks_apt
+@aidmes aidmes_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmes=upper(@aidmes)
+if @debbla = 0
+begin
+select ' ' = aidmes
+    from ames
+where aidmes like rtrim(@aidmes) + '%'
+ and aidmes != ' '
+end
+else
+begin
+select ' ' = aidmes
+    from ames
+where aidmes like rtrim(@aidmes) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acmo_vks_apt' and type = 'P')
+drop proc acmo_vks_apt
+go
+create proc acmo_vks_apt
+@aidcmo aidcmo_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcmo=upper(@aidcmo)
+if @debbla = 0
+begin
+select ' ' = aidcmo
+    from acmo
+where aidcmo like rtrim(@aidcmo) + '%'
+ and aidcmo != ' '
+end
+else
+begin
+select ' ' = aidcmo
+    from acmo
+where aidcmo like rtrim(@aidcmo) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acr3_vks_apt' and type = 'P')
+drop proc acr3_vks_apt
+go
+create proc acr3_vks_apt
+@aidcr3 aidcr3_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcr3=upper(@aidcr3)
+if @debbla = 0
+begin
+select ' ' = aidcr3
+    from acr3
+where aidcr3 like rtrim(@aidcr3) + '%'
+ and aidcr3 != ' '
+end
+else
+begin
+select ' ' = aidcr3
+    from acr3
+where aidcr3 like rtrim(@aidcr3) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acr4_vks_apt' and type = 'P')
+drop proc acr4_vks_apt
+go
+create proc acr4_vks_apt
+@aidcr4 aidcri_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcr4=upper(@aidcr4)
+if @debbla = 0
+begin
+select ' ' = aidcr4
+    from acr4
+where aidcr4 like rtrim(@aidcr4) + '%'
+ and aidcr4 != ' '
+end
+else
+begin
+select ' ' = aidcr4
+    from acr4
+where aidcr4 like rtrim(@aidcr4) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acr5_vks_apt' and type = 'P')
+drop proc acr5_vks_apt
+go
+create proc acr5_vks_apt
+@aidcr5 aidcri_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcr5=upper(@aidcr5)
+if @debbla = 0
+begin
+select ' ' = aidcr5
+    from acr5
+where aidcr5 like rtrim(@aidcr5) + '%'
+ and aidcr5 != ' '
+end
+else
+begin
+select ' ' = aidcr5
+    from acr5
+where aidcr5 like rtrim(@aidcr5) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'acrw_vks_apt' and type = 'P')
+drop proc acrw_vks_apt
+go
+create proc acrw_vks_apt
+@aidcrw aidcrw_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidcrw=upper(@aidcrw)
+if @debbla = 0
+begin
+select ' ' = aidcrw
+    from acrw
+where aidcrw like rtrim(@aidcrw) + '%'
+ and aidcrw != ' '
+end
+else
+begin
+select ' ' = aidcrw
+    from acrw
+where aidcrw like rtrim(@aidcrw) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aind_vks_apt' and type = 'P')
+drop proc aind_vks_apt
+go
+create proc aind_vks_apt
+@aidind aidind_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidind=upper(@aidind)
+if @debbla = 0
+begin
+select ' ' = aidind
+    from aind
+where aidind like rtrim(@aidind) + '%'
+ and aidind != ' '
+end
+else
+begin
+select ' ' = aidind
+    from aind
+where aidind like rtrim(@aidind) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aindm_vks_apt' and type = 'P')
+drop proc aindm_vks_apt
+go
+create proc aindm_vks_apt
+@aidind aidind_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidind=upper(@aidind)
+if @debbla = 0
+begin
+select ' ' = aidind , '  ' = allind
+    from aindm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidindm like UTILS..xuti.xidclg + rtrim(@aidind) + '%'
+ and aidind != ' '
+end
+else
+begin
+select ' ' = aidind , '  ' = allind
+    from aindm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidindm like UTILS..xuti.xidclg + rtrim(@aidind) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'agin_vks_apt' and type = 'P')
+drop proc agin_vks_apt
+go
+create proc agin_vks_apt
+@aidgin aidgin_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidgin=upper(@aidgin)
+if @debbla = 0
+begin
+select ' ' = aidgin
+    from agin
+where aidgin like rtrim(@aidgin) + '%'
+ and aidgin != ' '
+end
+else
+begin
+select ' ' = aidgin
+    from agin
+where aidgin like rtrim(@aidgin) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aginm_vks_apt' and type = 'P')
+drop proc aginm_vks_apt
+go
+create proc aginm_vks_apt
+@aidgin aidgin_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidgin=upper(@aidgin)
+if @debbla = 0
+begin
+select ' ' = aidgin , '  ' = allgin
+    from aginm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidginm like UTILS..xuti.xidclg + rtrim(@aidgin) + '%'
+ and aidgin != ' '
+end
+else
+begin
+select ' ' = aidgin , '  ' = allgin
+    from aginm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidginm like UTILS..xuti.xidclg + rtrim(@aidgin) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'amto_vks_apt' and type = 'P')
+drop proc amto_vks_apt
+go
+create proc amto_vks_apt
+@aidmto aidmto_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmto=upper(@aidmto)
+if @debbla = 0
+begin
+select ' ' = aidmto
+    from amto
+where aidmto like rtrim(@aidmto) + '%'
+ and aidmto != ' '
+end
+else
+begin
+select ' ' = aidmto
+    from amto
+where aidmto like rtrim(@aidmto) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atcrm_vks_apt' and type = 'P')
+drop proc atcrm_vks_apt
+go
+create proc atcrm_vks_apt
+@aidtcr aidtcr_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtcr=upper(@aidtcr)
+if @debbla = 0
+begin
+select ' ' = aidtcr , '  ' = alltcr
+    from atcrm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtcrm like UTILS..xuti.xidclg + rtrim(@aidtcr) + '%'
+ and aidtcr != ' '
+end
+else
+begin
+select ' ' = aidtcr , '  ' = alltcr
+    from atcrm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtcrm like UTILS..xuti.xidclg + rtrim(@aidtcr) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'asra_vks_apt' and type = 'P')
+drop proc asra_vks_apt
+go
+create proc asra_vks_apt
+@aidsra aidsra_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidsra=upper(@aidsra)
+if @debbla = 0
+begin
+select ' ' = aidsra
+    from asra
+where aidsra like rtrim(@aidsra) + '%'
+ and aidsra != ' '
+end
+else
+begin
+select ' ' = aidsra
+    from asra
+where aidsra like rtrim(@aidsra) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'asram_vks_apt' and type = 'P')
+drop proc asram_vks_apt
+go
+create proc asram_vks_apt
+@aidsra aidsra_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidsra=upper(@aidsra)
+if @debbla = 0
+begin
+select ' ' = aidsra , '  ' = allsra
+    from asram , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidsram like UTILS..xuti.xidclg + rtrim(@aidsra) + '%'
+ and aidsra != ' '
+end
+else
+begin
+select ' ' = aidsra , '  ' = allsra
+    from asram , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidsram like UTILS..xuti.xidclg + rtrim(@aidsra) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atcp_vks_apt' and type = 'P')
+drop proc atcp_vks_apt
+go
+create proc atcp_vks_apt
+@aidtcp aidtcp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtcp=upper(@aidtcp)
+if @debbla = 0
+begin
+select ' ' = aidtcp
+    from atcp
+where aidtcp like rtrim(@aidtcp) + '%'
+ and aidtcp != ' '
+end
+else
+begin
+select ' ' = aidtcp
+    from atcp
+where aidtcp like rtrim(@aidtcp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'atcpm_vks_apt' and type = 'P')
+drop proc atcpm_vks_apt
+go
+create proc atcpm_vks_apt
+@aidtcp aidtcp_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidtcp=upper(@aidtcp)
+if @debbla = 0
+begin
+select ' ' = aidtcp , '  ' = alctcp
+    from atcpm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtcpm like UTILS..xuti.xidclg + rtrim(@aidtcp) + '%'
+ and aidtcp != ' '
+end
+else
+begin
+select ' ' = aidtcp , '  ' = alctcp
+    from atcpm , UTILS..xuti
+    where UTILS..xuti.xiduti = suser_name()
+    and   aidtcpm like UTILS..xuti.xidclg + rtrim(@aidtcp) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'aext_vks_apt' and type = 'P')
+drop proc aext_vks_apt
+go
+create proc aext_vks_apt
+@aidext aidext_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidext=upper(@aidext)
+if @debbla = 0
+begin
+select ' ' = aidext
+    from aext
+where aidext like rtrim(@aidext) + '%'
+ and aidext != ' '
+end
+else
+begin
+select ' ' = aidext
+    from aext
+where aidext like rtrim(@aidext) + '%'
+end
+return
+go
+if exists (select * from sysobjects where name = 'ae16_vks_apt' and type = 'P')
+drop proc ae16_vks_apt
+go
+create proc ae16_vks_apt
+@aide16 aide16_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aide16=upper(@aide16)
+if @debbla = 0
+begin
+select ' ' = aide16
+    from ae16
+where aide16 like rtrim(@aide16) + '%'
+ and aide16 != ' '
+end
+else
+begin
+select ' ' = aide16
+    from ae16
+where aide16 like rtrim(@aide16) + '%'
+end
+return
+go

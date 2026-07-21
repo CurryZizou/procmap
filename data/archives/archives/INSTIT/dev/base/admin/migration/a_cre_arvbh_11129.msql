@@ -1,0 +1,104 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..arvbh en arvbh_sav'
+print '*********************************'
+
+exec sp_rename arvbh, arvbh_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..arvbh_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "arvbh_upd_tg" and type = "TR")
+        drop trigger arvbh_upd_tg
+go
+if exists (select * from sysobjects where name = "arvbh_ins_tg" and type = "TR")
+        drop trigger arvbh_ins_tg
+go
+if exists (select * from sysobjects where name = "arvbh_del_tg" and type = "TR")
+        drop trigger arvbh_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+/*** 0 *********************** DATA FINANCE *******************************/
+/*** 0 *** PRODUIT : CHORUS GESTION                                       */
+/*** 0 *** FONCTION : TABLE HISTORIQUE ARVB                               */
+/*** 0 *** PROGRAMME : arvbh.tpe                                          */
+/*** 0 *** TITRE    : procedure de creation table arvbh pour traitement   */
+/*** 0 ***             dans AFLH des comptes rendus ARVB                  */
+/*** 0 *** AUTEUR   : DA:10886                                            */
+/*** 0 *** DATE CRE : 05/03/2015                                          */
+/*** 0 *** DATE MAJ :                                                     */
+/*** 0 ********************************************************************/
+use ADMIN
+go
+if exists (select * from sysobjects where name='arvbh' and type='U')
+	drop table arvbh
+go
+create table arvbh
+(
+    atyrep          char(15)        null,    /* compte rendu ou rejet*/
+    atytrt          char(5)         null,    /* libelle traitement */
+    adttrt          smalldatetime   null,    /* date traitement*/
+    aidprt          char(7)         null,    /* code portefeuille*/
+    allprt          varchar(30)     null,    /* LIBELLE LONG DU PORTEFEUILLE*/
+    rceval          char(15)        null,    /* code valeur*/
+    ridori          char(1)         null,    /* origine*/
+    rcepla          char(5)         null,    /* place de cotation*/
+    azcptdp         char(12)        null,    /* compte titres */
+    ridintz         char(4)         null,    /* intermediaire depot */
+    rlcgvl          char(18)        null,    /* libelle valeur */
+    aqtc            money           null,    /* quantite chorus */
+    aqtcar          money           null,    /* quantite depositaire */
+    aqtcec          money           null,    /* ecart quantite */
+    adtrap          smalldatetime   null,    /* date rapprochement */
+    amtvb           money           null,    /* v b chorus */
+    amtvbar         money           null,    /* b v depositaire */
+    aqtcecp         float           null,    /* ecart vb en % */
+    atxpcta         float           null,    /* variation autorisee */
+    atxpctc         float           null,    /* variation constatee */
+    atxpctd         float           null,    /* ecart variation */
+    anuwfc          tinyint         null,    /* Numero de Workflow            */
+    anucycl         tinyint         null     /* Numero du cycle de Workflow   */
+)
+go
+grant all on arvbh to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arvbh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arvbh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arvbh et 11129 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11129
+	and nom_tab = 'arvbh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arvbh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

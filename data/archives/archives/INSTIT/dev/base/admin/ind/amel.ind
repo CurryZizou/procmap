@@ -1,0 +1,28 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/amel.inv   1.1   19 Jul 2007 18:28:38   emc  $ */
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'amel_nc1')
+	drop index amel.amel_nc1
+go
+
+create unique index amel_nc1 on amel (azidmel)
+go
+
+if exists (select * from sysindexes where name = 'amel_nc2')
+	drop index amel.amel_nc2
+go
+
+/*  INDEX SUPPRIME LE 29/11/94 CAR REDONDANT AVEC LE PRECEDENT
+create unique index amel_nc2 on amel (azidmel,aidmad)
+*/
+
+if exists (select * from sysindexes where name = 'amel_nc_04')
+    drop index amel.amel_nc_04
+create index amel_nc_04 on amel (aidmad, aidmel, acinmel)
+go 
+
+if exists (select * from sysindexes where name = 'amel_nc_05')
+    drop index amel.amel_nc_05
+create nonclustered index amel_nc_05 on amel ( aidmel, adtng )
+go

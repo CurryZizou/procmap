@@ -1,0 +1,258 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acr2_8740.msvl   1.0   21 Mar 2011 11:08:20   gd  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..acr2 en acr2_sav'
+print '*********************************'
+
+exec sp_rename acr2, acr2_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..acr2_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "acr2_upd_tg" and type = "TR")
+        drop trigger acr2_upd_tg
+go
+if exists (select * from sysobjects where name = "acr2_ins_tg" and type = "TR")
+        drop trigger acr2_ins_tg
+go
+if exists (select * from sysobjects where name = "acr2_del_tg" and type = "TR")
+        drop trigger acr2_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : arcpria_ty (NUMERO : 161)"
+if exists (select * from systypes where name = 'arcpria_ty')
+exec sp_droptype arcpria_ty
+exec sp_addtype arcpria_ty,'money'
+go
+print "*** DATATYPE : arcdoia_ty (NUMERO : 162)"
+if exists (select * from systypes where name = 'arcdoia_ty')
+exec sp_droptype arcdoia_ty
+exec sp_addtype arcdoia_ty,'money'
+go
+print "*** DATATYPE : atxirc_ty (NUMERO : 159)"
+if exists (select * from systypes where name = 'atxirc_ty')
+exec sp_droptype atxirc_ty
+exec sp_addtype atxirc_ty,'float'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acr2 (NUMERO : 1)"
+create table acr2 (
+         aidcr2    aidcri_ty      ,
+         azdurct   azdurct_ty     ,
+         aprajc1   aprajc1_ty     ,
+         aprajc2   aprajc2_ty     ,
+         aprajc3   aprajc3_ty     ,
+         aprajc4   aprajc4_ty     ,
+         aprapc1   aprapc1_ty     ,
+         aprapc2   aprapc2_ty     ,
+         aprapc3   aprapc3_ty     ,
+         amtcaec   amtcaec_ty     ,
+         amtcasc   amtcasc_ty     ,
+         apvlc1    apvlc1_ty      ,
+         apvlc2    apvlc2_ty      ,
+         amvlc1    amvlc1_ty      ,
+         amvlc2    amvlc2_ty      ,
+         apvcc1    apvcc1_ty      ,
+         apvcc2    apvcc2_ty      ,
+         amvcc1    amvcc1_ty      ,
+         amvcc2    amvcc2_ty      ,
+         asuc1     asuc1_ty       ,
+         asuc2     asuc2_ty       ,
+         asuc3     asuc3_ty       ,
+         adec1     adec1_ty       ,
+         adec2     adec2_ty       ,
+         adec3     adec3_ty       ,
+         arcpc     arcpc_ty       ,
+         arcdc     arcdc_ty       ,
+         amnefc6   amnefc6_ty     ,
+         amnefc7   amnefc7_ty     ,
+         amnsfc7   amnsfc7_ty     ,
+         aprefc7   aprefc7_ty     ,
+         aprsfc7   aprsfc7_ty     ,
+         aprefcd   aprefcd_ty     ,
+         aprsfcd   aprsfcd_ty     ,
+         aprefct   aprefct_ty     ,
+         aprsfct   aprsfct_ty     ,
+         amtjint   amtjint_ty     ,
+         asuresf   asuresf_ty     ,
+         aderesf   aderesf_ty     ,
+         acpvbf    acpvbf_ty      ,
+         amtincf   amtincf_ty     ,
+         acdmopt   acdmopt_ty     ,
+         bid01rc   xid01_ty       ,
+         amtinec   amtinec_ty     ,
+         aprxs     aprxs_ty       ,
+         adfic     adfic_ty       ,
+         adfinc    adfinc_ty      ,
+         aidaci    aidaci_ty      ,
+         acdmopm   acdmopm_ty     ,
+         apexvcc   apexvcc_ty     ,
+         apexvcl   apexvcl_ty     ,
+         anexvcc   anexvcc_ty     ,
+         anexvcl   anexvcl_ty     ,
+         apexacc   apexacc_ty     ,
+         apexacl   apexacl_ty     ,
+         anexacc   anexacc_ty     ,
+         anexacl   anexacl_ty     ,
+         apeoc     apeoc_ty       ,
+         aneoc     aneoc_ty       ,
+         apexvca   apexvca_ty     ,
+         apexvla   apexvla_ty     ,
+         anexvca   anexvca_ty     ,
+         anexvla   anexvla_ty     ,
+         apexaca   apexaca_ty     ,
+         apexala   apexala_ty     ,
+         anexaca   anexaca_ty     ,
+         anexala   anexala_ty     ,
+         apeoa     apeoa_ty       ,
+         aneoa     aneoa_ty       ,
+         apvpatv   apvpatv_ty     ,
+         apvpvtv   apvpvtv_ty     ,
+         amvpatv   amvpatv_ty     ,
+         amvpvtv   amvpvtv_ty     ,
+         amtvbtv   amtvbtv_ty     ,
+         amtdetv   amtdetv_ty     ,
+         aprxtv    aprxtv_ty      ,
+         apvpata   apvpata_ty     ,
+         apvpvta   apvpvta_ty     ,
+         amvpata   amvpata_ty     ,
+         amvpvta   amvpvta_ty     ,
+         amtvbta   amtvbta_ty     ,
+         amtdeta   amtdeta_ty     ,
+         aprxta    aprxta_ty      ,
+         apvcco    apvcco_ty      ,
+         apvclo    apvclo_ty      ,
+         amvcco    amvcco_ty      ,
+         amvclo    amvclo_ty      ,
+         apvccoa   apvccoa_ty     ,
+         apvcloa   apvcloa_ty     ,
+         amvccoa   amvccoa_ty     ,
+         amvcloa   amvcloa_ty     ,
+         apvccs    apvccs_ty      ,
+         apvcls    apvcls_ty      ,
+         amvccs    amvccs_ty      ,
+         amvcls    amvcls_ty      ,
+         apvccsa   apvccsa_ty     ,
+         apvclsa   apvclsa_ty     ,
+         amvccsa   amvccsa_ty     ,
+         amvclsa   amvclsa_ty     ,
+         amtviao   amtviao_ty     ,
+         apvpato   apvpato_ty     ,
+         aprxiao   aprxiao_ty     ,
+         amtchao   amtchao_ty     ,
+         amvpato   amvpato_ty     ,
+         amtvivo   amtvivo_ty     ,
+         apvpvto   apvpvto_ty     ,
+         aprxivo   aprxivo_ty     ,
+         amtchvo   amtchvo_ty     ,
+         amvpvto   amvpvto_ty     ,
+         amtvbto   amtvbto_ty     ,
+         amtdeto   amtdeto_ty     ,
+         aprxto    aprxto_ty      ,
+         amtchgo   amtchgo_ty     ,
+         amtvias   amtvias_ty     ,
+         apvpats   apvpats_ty     ,
+         aprxias   aprxias_ty     ,
+         amtchas   amtchas_ty     ,
+         amvpats   amvpats_ty     ,
+         amtvivs   amtvivs_ty     ,
+         apvpvts   apvpvts_ty     ,
+         aprxivs   aprxivs_ty     ,
+         amtchvs   amtchvs_ty     ,
+         amvpvts   amvpvts_ty     ,
+         amtvbts   amtvbts_ty     ,
+         amtdets   amtdets_ty     ,
+         aprxts    aprxts_ty      ,
+         amtchgs   amtchgs_ty     ,
+         rmtcodp   rmtcodp_ty     ,
+         rdtcodp   rdate_ty       ,
+         amtviae   amtviae_ty     ,
+         apvpate   apvpate_ty     ,
+         aprxiae   aprxiae_ty     ,
+         amtchae   amtchae_ty     ,
+         amvpate   amvpate_ty     ,
+         amtvive   amtvive_ty     ,
+         apvpvte   apvpvte_ty     ,
+         aprxive   aprxive_ty     ,
+         amtchve   amtchve_ty     ,
+         amvpvte   amvpvte_ty     ,
+         amtvbte   amtvbte_ty     ,
+         amtdete   amtdete_ty     ,
+         aprxte    aprxte_ty      ,
+         amtchge   amtchge_ty     ,
+         amtviau   amtviau_ty     ,
+         apvpatu   apvpatu_ty     ,
+         aprxiau   aprxiau_ty     ,
+         amtchau   amtchau_ty     ,
+         amvpatu   amvpatu_ty     ,
+         amtvivu   amtvivu_ty     ,
+         apvpvtu   apvpvtu_ty     ,
+         aprxivu   aprxivu_ty     ,
+         amtchvu   amtchvu_ty     ,
+         amvpvtu   amvpvtu_ty     ,
+         amtvbtu   amtvbtu_ty     ,
+         amtdetu   amtdetu_ty     ,
+         aprxtu    aprxtu_ty      ,
+         amtchgu   amtchgu_ty     ,
+         atxirc    atxirc_ty      ,
+         adteff    adate_ty       ,
+         arcpria   arcpria_ty     ,
+         arcdoia   arcdoia_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acr2 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr2' and sysobjects.type='U')
+        execute sp_dropkey primary, acr2
+execute sp_primarykey acr2, aidcr2
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acr2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acr2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acr2 et 8740 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8740
+	and nom_tab = 'acr2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acr2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

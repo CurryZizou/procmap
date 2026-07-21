@@ -1,0 +1,105 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aev2_14345.msql-arc   1.1   07 Jul 2020 15:19:28   mojardak  $ */
+use ADMIN
+go
+
+
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aqti1l_ty, aqti1l_ty_sav
+go
+exec sp_rename aqtl_ty, aqtl_ty_sav
+go
+exec sp_rename aqtu1l_ty, aqtu1l_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqti1l_ty (NUMERO : 22)"
+if exists (select * from systypes where name = 'aqti1l_ty')
+exec sp_droptype aqti1l_ty
+exec sp_addtype aqti1l_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqtu1l_ty (NUMERO : 23)"
+if exists (select * from systypes where name = 'aqtu1l_ty')
+exec sp_droptype aqtu1l_ty
+exec sp_addtype aqtu1l_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqtl_ty (NUMERO : 24)"
+if exists (select * from systypes where name = 'aqtl_ty')
+exec sp_droptype aqtl_ty
+exec sp_addtype aqtl_ty,'numeric(26,09)'
+go
+
+
+print "*******************"
+print "DESACTIVATION TRIGGER"
+print "*******************"
+alter table aev2 disable trigger
+go
+print "*******************"
+print "SUPPRESSION INDEX"
+print "*******************"
+print "*** INDEX : aev2 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'aev2_c')
+        drop index aev2.aev2_c
+go
+
+
+alter table aev2 modify	aqti1l	aqti1l_ty	,
+                        aqtu1l	aqtu1l_ty	,
+			aqtl	aqtl_ty		,
+			aqtresl	aqtresl_ty	,
+			aqtcal	aqtcal_ty	,
+			aqtcvl	aqtcvl_ty      
+go 
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aev2 (NUMERO : 1)"
+create unique clustered index aev2_c on aev2 (aidev2) with sorted_data
+go
+
+print "*******************"
+print "ACTIVATION TRIGGER"
+print "*******************"
+alter table aev2 enable trigger
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aev2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aev2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aev2 et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'aev2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aev2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

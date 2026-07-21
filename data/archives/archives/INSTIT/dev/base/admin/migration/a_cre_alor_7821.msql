@@ -1,0 +1,71 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_alor_7821.msvl   1.0   26 Aug 2009 12:12:24   emc  $ */
+use ADMIN
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : alor (NUMERO : 1)"
+create table alor (
+         aidlor    aidlot_ty      ,
+         aidprtr   aidprt_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : alor (NUMERO : 1)"
+create unique clustered index alor_c on alor (aidlor)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : alor (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alor' and sysobjects.type='U')
+        execute sp_dropkey primary, alor
+execute sp_primarykey alor, aidlor
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on alor to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='alor' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..alor et 7821 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7821
+	and nom_tab = 'alor'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : alor non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

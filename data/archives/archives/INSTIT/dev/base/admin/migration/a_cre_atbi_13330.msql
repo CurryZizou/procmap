@@ -1,0 +1,114 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_atbi_13330.msql-arc   1.0   28 Jun 2018 15:19:44   itelachkhem  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidtbi_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidtbi_ty')
+exec sp_droptype aidtbi_ty
+exec sp_addtype aidtbi_ty,'char(7)'
+go
+print "*** DATATYPE : xidetb_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'xidetb_ty')
+exec sp_droptype xidetb_ty
+exec sp_addtype xidetb_ty,'char(3)'
+go
+print "*** DATATYPE : atxpbe_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'atxpbe_ty')
+exec sp_droptype atxpbe_ty
+exec sp_addtype atxpbe_ty,'float'
+go
+print "*** DATATYPE : atxisg_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'atxisg_ty')
+exec sp_droptype atxisg_ty
+exec sp_addtype atxisg_ty,'float'
+go
+print "*** DATATYPE : amtpbe_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'amtpbe_ty')
+exec sp_droptype amtpbe_ty
+exec sp_addtype amtpbe_ty,'money'
+go
+print "*** DATATYPE : amtcisg_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'amtcisg_ty')
+exec sp_droptype amtcisg_ty
+exec sp_addtype amtcisg_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : atbi (NUMERO : 1)"
+create table atbi (
+         aidtbi    aidtbi_ty      ,
+         xidetb    xidetb_ty      ,
+         adteff    adate_ty       ,
+         atxpbe    atxpbe_ty      ,
+         atxisg    atxisg_ty      ,
+         amtpbe    amtpbe_ty      ,
+         amtcisg   amtcisg_ty     ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : atbi (NUMERO : 1)"
+create unique clustered index atbi_c on atbi (aidtbi)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : atbi (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atbi' and sysobjects.type='U')
+        execute sp_dropkey primary, atbi
+execute sp_primarykey atbi, aidtbi
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on atbi to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='atbi' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..atbi et 13330 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13330
+	and nom_tab = 'atbi'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : atbi non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

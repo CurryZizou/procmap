@@ -1,0 +1,78 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_avn3_10496.msvl   1.2   22 Sep 2014 17:51:48   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name= 'avn3' and type = 'U')
+        drop table avn3
+go
+/***************************************************************************/
+/* table de stockage des arretes de frais(AHFG) traites par VNI automatisee*/
+/***************************************************************************/
+
+create table avn3 
+(
+        aidvn3          char(29)        null,
+        aidprt          char(7)         null,
+        adtvlo          smalldatetime   null,
+        anolance        smallint         null,
+	aidafg		char(16)	null,
+	typtra		char(1)		null,
+	aidnfr		char(2)		null,
+	adtafg		smalldatetime	null,
+	amtfctt		money		null,
+	amtfctv		money		null,
+	ridintw		char(4)		null,
+	atxafg1		money		null,
+	amtafg1		money		null,	
+	ridintx		char(4)		null,
+	atxafg2		money		null,
+	amtafg2		money		null,	
+	ridinty		char(4)		null,
+	atxafg3		money		null,
+	amtafg3		money		null,
+        xdtcre          smalldatetime   null,
+        xdtmaj          smalldatetime   null,
+        xidutim         char(5)         null
+
+)
+go
+create unique clustered index avn3c on avn3 (aidvn3)
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avn3 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avn3' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avn3 et 10496 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10496
+	and nom_tab = 'avn3'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avn3 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

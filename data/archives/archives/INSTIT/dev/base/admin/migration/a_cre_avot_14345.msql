@@ -1,0 +1,82 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_avot_14345.msql-arc   1.1   07 Jul 2020 15:31:56   mojardak  $ */
+use ADMIN
+go
+print "*******************"
+print "DISABLE TRIGGER"
+print "*******************"
+
+alter table avot disable trigger
+go
+
+print "*******************"
+print "DROP INDEX"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'avot_c')
+        drop index avot.avot_c
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+alter table avot
+modify aqtc aqtc_ty
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : avot (NUMERO : 1)"
+create unique clustered index avot_c on avot (aidvot) with sorted_data
+go
+
+print "*******************"
+print "ENABLE TRIGGER"
+print "*******************"
+use ADMIN
+go
+alter table avot enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on avot to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='avot' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..avot et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'avot'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : avot non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

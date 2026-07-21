@@ -1,0 +1,216 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ae80_9630.msvl   1.1   16 Apr 2013 08:38:28   clx  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ae80 en ae80_sav'
+print '*********************************'
+
+exec sp_rename ae80, ae80_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ae80_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ae80_upd_tg" and type = "TR")
+        drop trigger ae80_upd_tg
+go
+if exists (select * from sysobjects where name = "ae80_ins_tg" and type = "TR")
+        drop trigger ae80_ins_tg
+go
+if exists (select * from sysobjects where name = "ae80_del_tg" and type = "TR")
+        drop trigger ae80_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : ccedbc_ty (NUMERO : 34)"
+if exists (select * from systypes where name = 'ccedbc_ty')
+exec sp_droptype ccedbc_ty
+exec sp_addtype ccedbc_ty,'char(1)'
+go
+print "*** DATATYPE : cmtcumv_ty (NUMERO : 35)"
+if exists (select * from systypes where name = 'cmtcumv_ty')
+exec sp_droptype cmtcumv_ty
+exec sp_addtype cmtcumv_ty,'money'
+go
+print "*** DATATYPE : cllpla_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'cllpla_ty')
+exec sp_droptype cllpla_ty
+exec sp_addtype cllpla_ty,'varchar(32)'
+go
+print "*** DATATYPE : cmtsldc_ty (NUMERO : 36)"
+if exists (select * from systypes where name = 'cmtsldc_ty')
+exec sp_droptype cmtsldc_ty
+exec sp_addtype cmtsldc_ty,'money'
+go
+print "*** DATATYPE : cidcla_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'cidcla_ty')
+exec sp_droptype cidcla_ty
+exec sp_addtype cidcla_ty,'char(1)'
+go
+print "*** DATATYPE : cmtslcc_ty (NUMERO : 37)"
+if exists (select * from systypes where name = 'cmtslcc_ty')
+exec sp_droptype cmtslcc_ty
+exec sp_addtype cmtslcc_ty,'money'
+go
+print "*** DATATYPE : cllcla_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'cllcla_ty')
+exec sp_droptype cllcla_ty
+exec sp_addtype cllcla_ty,'varchar(30)'
+go
+print "*** DATATYPE : ccegcc_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'ccegcc_ty')
+exec sp_droptype ccegcc_ty
+exec sp_addtype ccegcc_ty,'char(3)'
+go
+print "*** DATATYPE : cllgcc_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'cllgcc_ty')
+exec sp_droptype cllgcc_ty
+exec sp_addtype cllgcc_ty,'varchar(32)'
+go
+print "*** DATATYPE : cidngc_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'cidngc_ty')
+exec sp_droptype cidngc_ty
+exec sp_addtype cidngc_ty,'char(3)'
+go
+print "*** DATATYPE : cllngc_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'cllngc_ty')
+exec sp_droptype cllngc_ty
+exec sp_addtype cllngc_ty,'varchar(30)'
+go
+print "*** DATATYPE : cnoent_ty (NUMERO : 27)"
+if exists (select * from systypes where name = 'cnoent_ty')
+exec sp_droptype cnoent_ty
+exec sp_addtype cnoent_ty,'char(1)'
+go
+print "*** DATATYPE : cllent_ty (NUMERO : 28)"
+if exists (select * from systypes where name = 'cllent_ty')
+exec sp_droptype cllent_ty
+exec sp_addtype cllent_ty,'varchar(30)'
+go
+print "*** DATATYPE : clcexe_ty (NUMERO : 29)"
+if exists (select * from systypes where name = 'clcexe_ty')
+exec sp_droptype clcexe_ty
+exec sp_addtype clcexe_ty,'char(15)'
+go
+print "*** DATATYPE : ccebhb_ty (NUMERO : 30)"
+if exists (select * from systypes where name = 'ccebhb_ty')
+exec sp_droptype ccebhb_ty
+exec sp_addtype ccebhb_ty,'char(1)'
+go
+print "*** DATATYPE : ccedevp_ty (NUMERO : 31)"
+if exists (select * from systypes where name = 'ccedevp_ty')
+exec sp_droptype ccedevp_ty
+exec sp_addtype ccedevp_ty,'char(3)'
+go
+print "*** DATATYPE : csclass_ty (NUMERO : 32)"
+if exists (select * from systypes where name = 'csclass_ty')
+exec sp_droptype csclass_ty
+exec sp_addtype csclass_ty,'char(2)'
+go
+print "*** DATATYPE : clcscla_ty (NUMERO : 33)"
+if exists (select * from systypes where name = 'clcscla_ty')
+exec sp_droptype clcscla_ty
+exec sp_addtype clcscla_ty,'char(18)'
+go
+print "*** DATATYPE : cllcom_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'cllcom_ty')
+exec sp_droptype cllcom_ty
+exec sp_addtype cllcom_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ae80 (NUMERO : 1)"
+create table ae80 (
+         aide80    aide80_ty      ,
+         cidcom    cidcom_ty      ,
+         cdtcpt    cdate_ty       ,
+         cnocpt    cnocpt_ty      ,
+         ccedev    ccedev_ty      ,
+         cllcom    cllcom_ty      ,
+         cidpla    cidpla_ty      ,
+         cllpla    cllpla_ty      ,
+         cllcpt    cllcpt_ty      ,
+         cidcla    cidcla_ty      ,
+         cllcla    cllcla_ty      ,
+         ccegcc    ccegcc_ty      ,
+         cllgcc    cllgcc_ty      ,
+         cidngc    cidngc_ty      ,
+         cllngc    cllngc_ty      ,
+         cmtcumd   cmtcumd_ty     ,
+         cmtcumc   cmtcumc_ty     ,
+         cmtsold   cmtsold_ty     ,
+         cmtsolc   cmtsolc_ty     ,
+         cmtcuad   cmtcuad_ty     ,
+         cmtcuac   cmtcuac_ty     ,
+         cmtsoad   cmtsoad_ty     ,
+         cmtsoac   cmtsoac_ty     ,
+         bidsc1    bidsc1_ty      ,
+         blgsc1    blgsc1_ty      ,
+         bidsoc    bidsoc_ty      ,
+         cnoent    cnoent_ty      ,
+         cllent    cllent_ty      ,
+         clcexe    clcexe_ty      ,
+         cdtdeb    cdate_ty       ,
+         cdtfin    cdate_ty       ,
+         ccebhb    ccebhb_ty      ,
+         ccedevp   ccedevp_ty     ,
+         csclass   csclass_ty     ,
+         clcscla   clcscla_ty     ,
+         ccedbc    ccedbc_ty      ,
+         cmtcumv   cmtcumv_ty     ,
+         cmtsldc   cmtsldc_ty     ,
+         cmtslcc   cmtslcc_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ae80 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae80' and sysobjects.type='U')
+        execute sp_dropkey primary, ae80
+execute sp_primarykey ae80, aide80
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae80 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae80' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae80 et 9630 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9630
+	and nom_tab = 'ae80'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae80 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

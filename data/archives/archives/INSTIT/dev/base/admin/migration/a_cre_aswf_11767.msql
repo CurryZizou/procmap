@@ -1,0 +1,78 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aswf_11767.msql-arc   1.0   16 Feb 2016 16:56:10   isbahrini  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..aswf en aswf_sav'
+print '*********************************'
+
+exec sp_rename aswf, aswf_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..aswf_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "aswf_upd_tg" and type = "TR")
+        drop trigger aswf_upd_tg
+go
+if exists (select * from sysobjects where name = "aswf_ins_tg" and type = "TR")
+        drop trigger aswf_ins_tg
+go
+if exists (select * from sysobjects where name = "aswf_del_tg" and type = "TR")
+        drop trigger aswf_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name='aswf' and type = 'U')
+                drop table aswf
+go
+create table aswf
+(
+    anuwfc   tinyint         null,
+    aidlot   char(7)         null,
+    aidtrtpc char(6)         null,
+    anucyclc tinyint         null,
+    adtdtrt  smalldatetime   null  /* DATE DEBUT TRAITEMENT */
+)
+create unique clustered index aswf_c on aswf (anuwfc,aidlot)
+go
+grant all on aswf to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aswf to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aswf' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aswf et 11767 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 11767
+	and nom_tab = 'aswf'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aswf non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

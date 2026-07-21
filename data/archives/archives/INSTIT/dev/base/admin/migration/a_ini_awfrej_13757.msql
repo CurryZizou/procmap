@@ -1,0 +1,27 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_ini_awfrej_13757.msql-arc   1.0   10 Apr 2019 10:07:40   itelachkhem  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='awfrej' and no_int_da = 13757 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..awfrej et 13757 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		13757,
+		'awfrej',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

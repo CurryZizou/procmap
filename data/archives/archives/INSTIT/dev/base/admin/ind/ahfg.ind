@@ -1,0 +1,13 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/ahfg.inv   1.1   16 Sep 2005 13:06:40   clx  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'ahfg_nc1')
+	drop index ahfg.ahfg_nc1
+go
+create unique index ahfg_nc1 on ahfg (azidhfg)
+go
+if exists (select * from sysindexes where name = 'ahfg_nc2')
+        drop index ahfg.ahfg_nc2
+go
+create index ahfg_nc2 on ahfg(aidprt,adtifg)
+go

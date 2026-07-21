@@ -1,0 +1,91 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_asrt_7537.msvl   1.2   03 Feb 2009 08:54:44   ihdo  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidsrt_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidsrt_ty')
+exec sp_droptype aidsrt_ty
+exec sp_addtype aidsrt_ty,'char(13)'
+go
+print "*** DATATYPE : anupar_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'anupar_ty')
+exec sp_droptype anupar_ty
+exec sp_addtype anupar_ty,'tinyint'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : asrt (NUMERO : 1)"
+create table asrt (
+         aidsrt    aidsrt_ty      ,
+         aidwfc    aidwfc_ty      ,
+         anupar    anupar_ty      ,
+         aidpar    aidpar_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : asrt (NUMERO : 1)"
+create unique clustered index asrt_c on asrt (aidsrt)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : asrt (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asrt' and sysobjects.type='U')
+        execute sp_dropkey primary, asrt
+execute sp_primarykey asrt, aidsrt
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on asrt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='asrt' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..asrt et 7537 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7537
+	and nom_tab = 'asrt'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : asrt non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,86 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_awfcm_8879.msvl   1.0   28 Jun 2011 11:03:12   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidwfcm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidwfcm_ty')
+exec sp_droptype aidwfcm_ty
+exec sp_addtype aidwfcm_ty,'char(15)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : awfcm (NUMERO : 1)"
+create table awfcm (
+         aidwfcm   aidwfcm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidwfc    aidwfc_ty      ,
+         allwfc    allwfc_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : awfcm (NUMERO : 1)"
+create unique clustered index awfcm_c on awfcm (aidwfcm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : awfcm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awfcm' and sysobjects.type='U')
+        execute sp_dropkey primary, awfcm
+execute sp_primarykey awfcm, aidwfcm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on awfcm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awfcm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awfcm et 8879 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8879
+	and nom_tab = 'awfcm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awfcm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

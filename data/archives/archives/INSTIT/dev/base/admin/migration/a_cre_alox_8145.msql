@@ -1,0 +1,100 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_alox_8145.msvl   1.0   21 Apr 2010 15:25:10   ihdo  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..alox en alox_sav'
+print '*********************************'
+
+exec sp_rename alox, alox_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..alox_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "alox_upd_tg" and type = "TR")
+        drop trigger alox_upd_tg
+go
+if exists (select * from sysobjects where name = "alox_ins_tg" and type = "TR")
+        drop trigger alox_ins_tg
+go
+if exists (select * from sysobjects where name = "alox_del_tg" and type = "TR")
+        drop trigger alox_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : alox (NUMERO : 1)"
+create table alox (
+         aidlox    aidlox_ty      ,
+         xidpar    xidpar_ty      ,
+         acdlox    acdlox_ty      ,
+         alllox    alllox_ty      ,
+         alclox    alclox_ty      ,
+         xciceur   xciceur_ty     ,
+         ridgso    ridgso_ty      ,
+         ridgson   ridgso_ty      ,
+         ridtne    ridtne_ty      ,
+         aidtgp    aidtgp_ty      ,
+         ridtgi    ridtgi_ty      ,
+         acdmopa   acdmopa_ty     ,
+         ridint    ridint_ty      ,
+         bidinc    bidinc_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : alox (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alox' and sysobjects.type='U')
+        execute sp_dropkey primary, alox
+execute sp_primarykey alox, aidlox
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on alox to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='alox' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..alox et 8145 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8145
+	and nom_tab = 'alox'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : alox non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,161 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ammg_14345.msql-arc   1.1   07 Jul 2020 15:14:28   mojardak  $ */
+use ADMIN
+go
+
+print "*******************"
+print "DESACTIVATION TRIGGER"
+print "*******************"
+alter table ammg disable trigger
+go
+print "*******************"
+print "SUPPRESSION INDEX"
+print "*******************"
+print "*** INDEX : ammg (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ammg_c')
+        drop index ammg.ammg_c
+go
+
+if exists (select * from sysindexes where name = 'ammg_nc2')
+    drop index ammg.ammg_nc2
+    
+if exists (select * from sysindexes where name = 'ammg_nc3')
+    drop index ammg.ammg_nc3
+go
+if exists (select * from sysindexes where name = 'ammg_nc4')
+    drop index ammg.ammg_nc4
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename aqt1coe_ty, aqt1coe_ty_sav
+go
+exec sp_rename aqt1ree_ty, aqt1ree_ty_sav
+go
+exec sp_rename aqt1ref_ty, aqt1ref_ty_sav
+go
+exec sp_rename aqtres1_ty, aqtres1_ty_sav
+go
+exec sp_rename aqtres2_ty, aqtres2_ty_sav
+go
+exec sp_rename aqtres3_ty, aqtres3_ty_sav
+go
+exec sp_rename aqtres4_ty, aqtres4_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqtres2_ty (NUMERO : 32)"
+if exists (select * from systypes where name = 'aqtres2_ty')
+exec sp_droptype aqtres2_ty
+exec sp_addtype aqtres2_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqtres3_ty (NUMERO : 35)"
+if exists (select * from systypes where name = 'aqtres3_ty')
+exec sp_droptype aqtres3_ty
+exec sp_addtype aqtres3_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqtres4_ty (NUMERO : 38)"
+if exists (select * from systypes where name = 'aqtres4_ty')
+exec sp_droptype aqtres4_ty
+exec sp_addtype aqtres4_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqt1coe_ty (NUMERO : 41)"
+if exists (select * from systypes where name = 'aqt1coe_ty')
+exec sp_droptype aqt1coe_ty
+exec sp_addtype aqt1coe_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqt1ree_ty (NUMERO : 42)"
+if exists (select * from systypes where name = 'aqt1ree_ty')
+exec sp_droptype aqt1ree_ty
+exec sp_addtype aqt1ree_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqt1ref_ty (NUMERO : 18)"
+if exists (select * from systypes where name = 'aqt1ref_ty')
+exec sp_droptype aqt1ref_ty
+exec sp_addtype aqt1ref_ty,'numeric(26,09)'
+go
+print "*** DATATYPE : aqtres1_ty (NUMERO : 29)"
+if exists (select * from systypes where name = 'aqtres1_ty')
+exec sp_droptype aqtres1_ty
+exec sp_addtype aqtres1_ty,'numeric(26,09)'
+go
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ammg modify aqt1cot	aqt1cot_ty	,
+                        aqt1ref	aqt1ref_ty	,
+			aqtres1 aqtres1_ty	,
+			aqtres2 aqtres2_ty	,
+			aqtres3 aqtres3_ty	,
+			aqtres4 aqtres4_ty	,
+			aqt1coe aqt1coe_ty	,
+                        aqt1ree aqt1ree_ty
+
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ammg (NUMERO : 1)"
+create unique clustered index ammg_c on ammg (aidmmg) with sorted_data
+go
+print "*******************"
+print "CREATE INDEX BIS"
+print "*******************"
+/*** 0 *** PVCS :  $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ammg_14345.msql-arc   1.1   07 Jul 2020 15:14:28   mojardak  $ ***/ 
+use ADMIN
+go
+go
+create nonclustered index ammg_nc2 on ammg (azmvtc)
+go
+
+go
+create nonclustered index ammg_nc3 on ammg (aidlig1,acismvt)
+go
+
+go
+create index ammg_nc4 on ammg (aidlig2)
+go
+print "*******************"
+print "ACTIVATION TRIGGER"
+print "*******************"
+alter table ammg enable trigger
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ammg to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ammg' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ammg et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'ammg'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ammg non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

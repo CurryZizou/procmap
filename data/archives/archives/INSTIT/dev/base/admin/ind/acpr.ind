@@ -1,0 +1,10 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/acpr.inv   1.0   01/27/98 16:34:36   opvcs  $ ***/ 
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'acpr_nc1')
+	drop index acpr.acpr_nc1
+go
+
+create index acpr_nc1 on acpr (aidrup)
+go

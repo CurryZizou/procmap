@@ -1,0 +1,85 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_apwt_10470.msvl   1.0   08 Sep 2014 14:03:08   ippe  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidpwt_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidpwt_ty')
+exec sp_droptype aidpwt_ty
+exec sp_addtype aidpwt_ty,'char(10)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : apwt (NUMERO : 1)"
+create table apwt (
+         aidpwt    aidpwt_ty      ,
+         aidpcv    aidpcv_ty      ,
+         aidlot    aidlot_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : apwt (NUMERO : 1)"
+create unique clustered index apwt_c on apwt (aidpwt)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : apwt (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apwt' and sysobjects.type='U')
+        execute sp_dropkey primary, apwt
+execute sp_primarykey apwt, aidpwt
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on apwt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='apwt' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..apwt et 10470 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10470
+	and nom_tab = 'apwt'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : apwt non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

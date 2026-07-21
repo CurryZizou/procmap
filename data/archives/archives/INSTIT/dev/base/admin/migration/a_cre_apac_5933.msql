@@ -1,0 +1,109 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_apac_5933.msvl   1.2   12 Apr 2006 16:59:46   gd  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='apac' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..apac'
+	print '*********************************'
+
+	drop table apac
+end
+go
+print "*******************"
+print "SP_RENAME"
+print "*******************"
+exec sp_rename aidpac_ty, aidpac_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aidpac_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidpac_ty')
+exec sp_droptype aidpac_ty
+exec sp_addtype aidpac_ty,'char(35)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : apac (NUMERO : 1)"
+create table apac (
+         aidpac    aidpac_ty      ,
+         acitrt    acitrt_ty      ,
+         azmvt     azmvt_ty       ,
+         azmvto    azmvto_ty      ,
+         aciom     aciom_ty       ,
+         azprtc    azprtc_ty      ,
+         acismvt   acismvt_ty     ,
+         acirmvt   acirmvt_ty     ,
+         aidprt    aidprt_ty      ,
+         azmvtc    azmvtc_ty      ,
+         azmvtoc   azmvtoc_ty     ,
+         aznpmad   aznpmad_ty     ,
+         aznpmac   aznpmac_ty     ,
+         adtddt    adate_ty       ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : apac (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'apac_c')
+    drop index apac.apac_c
+create unique clustered index apac_c on apac (aidpac)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : apac (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apac' and sysobjects.type='U')
+        execute sp_dropkey primary, apac
+execute sp_primarykey apac, aidpac
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on apac to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='apac' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..apac et 5933 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5933
+	and nom_tab = 'apac'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : apac non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

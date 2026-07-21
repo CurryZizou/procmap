@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_ahxc_7089.msvl   1.0   18 Feb 2008 17:42:30   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='ahxc' and no_int_da = 7089 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..ahxc et 7089 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		7089,
+		'ahxc',
+		'ADMIN',
+		'CRE',
+		'',
+		null,
+		0)
+end
+go

@@ -1,0 +1,91 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_actrm_13870.msql-arc   1.1   25 Jun 2019 11:40:16   mothabet  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidctrm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidctrm_ty')
+exec sp_droptype aidctrm_ty
+exec sp_addtype aidctrm_ty,'char(5)'
+go
+print "*** DATATYPE : allctr_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'allctr_ty')
+exec sp_droptype allctr_ty
+exec sp_addtype allctr_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : actrm (NUMERO : 1)"
+create table actrm (
+         aidctrm   aidctrm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidctr    aidctr_ty      ,
+         allctr    allctr_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : actrm (NUMERO : 1)"
+create unique clustered index actrm_c on actrm (aidctrm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : actrm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actrm' and sysobjects.type='U')
+        execute sp_dropkey primary, actrm
+execute sp_primarykey actrm, aidctrm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on actrm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='actrm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..actrm et 13870 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13870
+	and nom_tab = 'actrm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : actrm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

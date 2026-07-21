@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_ainw_6325.msvl   1.0   06 Mar 2007 13:28:48   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='ainw' and no_int_da = 6325 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..ainw et 6325 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		6325,
+		'ainw',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

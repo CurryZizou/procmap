@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_acr4_6676.msvl   1.3   08 Jun 2007 17:10:48   clx  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='acr4' and no_int_da = 6676 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..acr4 et 6676 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		6676,
+		'acr4',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

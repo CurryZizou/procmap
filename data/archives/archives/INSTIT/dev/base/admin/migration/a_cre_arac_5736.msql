@@ -1,0 +1,110 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_arac_5736.msvl   1.0   06 Jan 2006 17:54:12   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='arac' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..arac'
+	print '*********************************'
+
+	drop table arac
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : azlotp_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'azlotp_ty')
+exec sp_droptype azlotp_ty
+exec sp_addtype azlotp_ty,'char(7)'
+go
+print "*** DATATYPE : azloti_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'azloti_ty')
+exec sp_droptype azloti_ty
+exec sp_addtype azloti_ty,'char(7)'
+go
+print "*** DATATYPE : azlote_ty (NUMERO : 8)"
+if exists (select * from systypes where name = 'azlote_ty')
+exec sp_droptype azlote_ty
+exec sp_addtype azlote_ty,'char(7)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arac (NUMERO : 1)"
+create table arac (
+         aidrac    aidrac_ty      ,
+         aidprt    aidprt_ty      ,
+         aidnfr    aidnfr_ty      ,
+         ridval    ridval_ty      ,
+         aidcev    xidcev_ty      ,
+         aidcec    xidcec_ty      ,
+         amtfrac   amtfrac_ty     ,
+         azlote    azlote_ty      ,
+         azlotp    azlotp_ty      ,
+         azloti    azloti_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arac (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'arac_c')
+    drop index arac.arac_c
+create unique clustered index arac_c on arac (aidrac)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arac (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arac' and sysobjects.type='U')
+        execute sp_dropkey primary, arac
+execute sp_primarykey arac, aidrac
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arac to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arac' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arac et 5736 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5736
+	and nom_tab = 'arac'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arac non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_accp_7557.msvl   1.0   13 Feb 2009 17:29:50   emc  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='accp' and no_int_da = 7557 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..accp et 7557 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		7557,
+		'accp',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

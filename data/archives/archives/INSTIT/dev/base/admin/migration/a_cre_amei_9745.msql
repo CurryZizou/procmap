@@ -1,0 +1,123 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_amei_9745.msvl   1.0   13 Aug 2013 12:49:00   clx  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..amei en amei_sav'
+print '*********************************'
+
+exec sp_rename amei, amei_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..amei_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "amei_upd_tg" and type = "TR")
+        drop trigger amei_upd_tg
+go
+if exists (select * from sysobjects where name = "amei_ins_tg" and type = "TR")
+        drop trigger amei_ins_tg
+go
+if exists (select * from sysobjects where name = "amei_del_tg" and type = "TR")
+        drop trigger amei_del_tg
+go
+
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename azgrp_ty, azgrp_ty_sav
+go
+print "*** DATATYPE : azgrp_ty (NUMERO : 21)"
+if exists (select * from systypes where name = 'azgrp_ty')
+exec sp_droptype azgrp_ty
+exec sp_addtype azgrp_ty,'char(48)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amei (NUMERO : 1)"
+create table amei (
+         aidmei    aidmei_ty      ,
+         aidcri    aidcri_ty      ,
+         anocri    anocri_ty      ,
+         aidcma    aidcma_ty      ,
+         xidsft    xidsft_ty      ,
+         cdtcpt    cdate_ty       ,
+         adtexc    adate_ty       ,
+         aznpmad   aznpmad_ty     ,
+         amtcta1   amtcta1_ty     ,
+         amtcta2   amtcta2_ty     ,
+         acimt1    acimt1_ty      ,
+         acimt2    acimt2_ty      ,
+         bidatv1   bidatu_ty      ,
+         bidatv2   bidatu_ty      ,
+         bidatv3   bidatu_ty      ,
+         bidatv4   bidatu_ty      ,
+         bidatv5   bidatu_ty      ,
+         ridtinv   ridtin_ty      ,
+         ridtvlv   ridtvl_ty      ,
+         bidtcr    bidtcr_ty      ,
+         bidatj1   bidatu_ty      ,
+         bidatj2   bidatu_ty      ,
+         bidatj3   bidatu_ty      ,
+         bidatj4   bidatu_ty      ,
+         bidatj5   bidatu_ty      ,
+         ridtinj   ridtin_ty      ,
+         ridtvlj   ridtvl_ty      ,
+         xidcev    xidcev_ty      ,
+         rcevalv   rcevalv_ty     ,
+         ridoriv   ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         azgrp     azgrp_ty       ,
+         rcedev    rcedev_ty      ,
+         bidtie    bidtie_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amei (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amei' and sysobjects.type='U')
+        execute sp_dropkey primary, amei
+execute sp_primarykey amei, aidmei
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amei to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amei' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amei et 9745 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9745
+	and nom_tab = 'amei'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amei non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

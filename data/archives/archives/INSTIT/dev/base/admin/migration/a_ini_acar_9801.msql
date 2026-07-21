@@ -1,0 +1,27 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_ini_acar_9801.msvl   1.0   04 Sep 2013 16:42:16   wma  $ */
+use UTILS
+go
+if not exists ( select * from xins where nom_tab='acar' and no_int_da = 9801 and nom_base = 'ADMIN' )
+begin
+	print '*************************************************'
+	print '%1! - UTILS : insert xins pour ADMIN..acar et 9801 : flag_mig = 0', @@servername
+	print '*************************************************'
+	
+	insert xins  (
+		no_int_da,
+		nom_tab,
+		nom_base,
+		typmaj,
+		remarque,
+		dt_mig,
+		flag_mig)
+	values (
+		9801,
+		'acar',
+		'ADMIN',
+		'MOD',
+		'',
+		null,
+		0)
+end
+go

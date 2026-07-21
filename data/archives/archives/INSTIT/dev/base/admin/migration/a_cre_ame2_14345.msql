@@ -1,0 +1,73 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ame2_14345.msql-arc   1.1   07 Jul 2020 15:25:56   mojardak  $ */
+use ADMIN
+go
+
+print "*******************"
+print "DESACTIVATION TRIGGER"
+print "*******************"
+alter table ame2 disable trigger
+go
+print "*******************"
+print "SUPPRESSION INDEX"
+print "*******************"
+print "*** INDEX : ame2 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ame2_c')
+        drop index ame2.ame2_c
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ame2 modify	aqti2	aqti2_ty
+go 
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ame2 (NUMERO : 1)"
+create unique clustered index ame2_c on ame2 (aidme2) with sorted_data
+go
+print "*******************"
+print "ACTIVATION TRIGGER"
+print "*******************"
+alter table ame2 enable trigger
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ame2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ame2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ame2 et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'ame2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ame2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

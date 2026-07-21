@@ -1,0 +1,136 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_aino_12514.msql-arc   1.0   22 Mar 2017 00:08:52   colavoux  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..aino en aino_sav'
+print '*********************************'
+
+exec sp_rename aino, aino_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..aino_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "aino_upd_tg" and type = "TR")
+        drop trigger aino_upd_tg
+go
+if exists (select * from sysobjects where name = "aino_ins_tg" and type = "TR")
+        drop trigger aino_ins_tg
+go
+if exists (select * from sysobjects where name = "aino_del_tg" and type = "TR")
+        drop trigger aino_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select * from sysobjects where name='aino' and type='U')
+	drop table aino
+go
+create	table	aino	(
+			aidino	char(21)	NULL,
+			azdr2   binary(21)	NULL,		
+			riddevo	smallint    	NULL,
+			acpvbo	money    	NULL,
+			acpvboa	money    	NULL,
+			acpvbov	money    	NULL,
+			adereso	money    	NULL,
+			amtdeao	money    	NULL,
+			amtdeo 	money    	NULL,
+			amtdeoa	money    	NULL,
+			amtdeov	money    	NULL,
+			amtinco	money    	NULL,
+			amtpmoa	money    	NULL,
+			amtpruo	float    	NULL,
+			amtrvco	money    	NULL,
+			amtsudo	money    	NULL,
+			amtvbo	money    	NULL,
+			amtvboa	money    	NULL,
+			amtvbog	money    	NULL,
+			amtvbov	money    	NULL,
+			aprfoa	money    	NULL,
+			aprxao	money    	NULL,
+			aprxo	money    	NULL,
+			aprxoa	money    	NULL,
+			aprxvo	money    	NULL,
+			asureso	money    	NULL,
+			avbceo	money    	NULL,
+			avbcio	money    	NULL,
+			avbogce	money    	NULL,
+			avbogci	money    	NULL,
+			aprxog	money		NULL,
+			aprxoag money		NULL,
+                        amtpsno money           NULL,
+                        amtprno money           NULL,
+                        amtposo money           NULL,
+                        aprxnco money           NULL,
+                        amtdeno money           NULL,
+                        amtiendo money          NULL,
+			amtrbtuo float 		NULL,
+			amtrbto float		NULL,
+			asnireso money          NULL, 
+                        adnireso money          NULL,
+                        adfireso money          NULL,
+                        adfnreso money          NULL,
+                        amtpuno money           NULL,
+                        aprxuso money           NULL,
+                        amtpino money           NULL,
+                        aprxiaso money          NULL,
+			amtpoho	money    	NULL, /* POSITION TOTALE HORS AMORT    CSO.*/
+			amtpsho money           NULL, /* MONTANT SITU NETTE HORS AMORT CSO.*/
+			amtamno money           NULL, /* MONTANT AMORTISSEMENT         CSO.*/
+			amtavto money		NULL, /* VT CONSTATEE CSO */
+			amtvipo money		NULL, /* VI POSITIVE CONSTATEE CSO */
+			amtvino money		NULL, /* VI NEGATIVE CONSTATEE CSO */
+			amtifto money           NULL, /* MT AMORTISSEMENT CONST OPTION CSO*/
+			amtrpso money           NULL, /* MONTANT STOCK REPRISE PROV CSO***/
+                        asdcinio money          NULL, /* SURCOTE DECOTE INITIALE    CSO***/
+                        asucinio money          NULL, /* SURCOTE INITIALE           CSO***/
+                        adecinio money          NULL, /* DECOTE INITIALE            CSO***/
+                        amtdrco money           NULL, /* REPORT/DEPORT COURU CSO         */
+                        amtdrro money           NULL, /* REPORT/DEPORT RESTE A COURIR CSO*/
+			amttpso money           NULL, /* CUMULS PROVISIONS TPS CSO     ***/
+                        amtspso money           NULL, /* CUMULS PROVISIONS SPS CSO     ***/
+                        amtdpso money           NULL  /* differentiel cumul provision TPS . SPS CSO ***/
+			)
+go
+create unique clustered index aino_c on aino (aidino) with sorted_data
+go
+grant select on aino to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aino to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aino' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aino et 12514 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 12514
+	and nom_tab = 'aino'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aino non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

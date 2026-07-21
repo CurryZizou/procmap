@@ -1,0 +1,20 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/amtn.inv   1.1   22 Sep 2005 09:31:30   clx  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'amtn_nc1')
+	drop index amtn.amtn_nc1
+go
+create unique index amtn_nc1 on amtn (azidmtn)
+go
+
+if exists (select * from sysindexes where name = 'amtn_nc2')
+	drop index amtn.amtn_nc2
+go
+create index amtn_nc2 on amtn (aidprt,ridintz,riddevz,adtngz)
+go
+
+if exists (select * from sysindexes where name = 'amtn_nc3')
+        drop index amtn.amtn_nc3
+go
+create index amtn_nc3 on amtn (azmvt)
+go

@@ -1,0 +1,133 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arsf_14056.msql-arc   1.0   17 Sep 2019 09:54:18   rekribeche  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidrsf_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidrsf_ty')
+exec sp_droptype aidrsf_ty
+exec sp_addtype aidrsf_ty,'char(35)'
+go
+print "*** DATATYPE : allprts_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'allprts_ty')
+exec sp_droptype allprts_ty
+exec sp_addtype allprts_ty,'varchar(30)'
+go
+print "*** DATATYPE : allprtf_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'allprtf_ty')
+exec sp_droptype allprtf_ty
+exec sp_addtype allprtf_ty,'varchar(30)'
+go
+print "*** DATATYPE : aqtsocs_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'aqtsocs_ty')
+exec sp_droptype aqtsocs_ty
+exec sp_addtype aqtsocs_ty,'money'
+go
+print "*** DATATYPE : aqtsoc_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'aqtsoc_ty')
+exec sp_droptype aqtsoc_ty
+exec sp_addtype aqtsoc_ty,'money'
+go
+print "*** DATATYPE : aqtfis_ty (NUMERO : 16)"
+if exists (select * from systypes where name = 'aqtfis_ty')
+exec sp_droptype aqtfis_ty
+exec sp_addtype aqtfis_ty,'money'
+go
+print "*** DATATYPE : allcom_ty (NUMERO : 20)"
+if exists (select * from systypes where name = 'allcom_ty')
+exec sp_droptype allcom_ty
+exec sp_addtype allcom_ty,'varchar(60)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arsf (NUMERO : 1)"
+create table arsf (
+         aidrsf    aidrsf_ty      ,
+         adtclo    adate_ty       ,
+         aidtcn    aidtcn_ty      ,
+         rceval    rceval_ty      ,
+         aidprtf   aidprt_ty      ,
+         aidprts   aidprt_ty      ,
+         allprts   allprts_ty     ,
+         allprtf   allprtf_ty     ,
+         aidlot    aidlot_ty      ,
+         alllot    alllot_ty      ,
+         ridori    ridori_ty      ,
+         rcepla    rcepla_ty      ,
+         rcedevc   rcedevc_ty     ,
+         rllgvl    rllgvl_ty      ,
+         aqtsocs   aqtsocs_ty     ,
+         aqtsoc    aqtsoc_ty      ,
+         aqtfis    aqtfis_ty      ,
+         ridtin    ridtin_ty      ,
+         rlltin    rlltin_ty      ,
+         acetcn    acetcn_ty      ,
+         allcom    allcom_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arsf (NUMERO : 1)"
+create unique clustered index arsf_c on arsf (aidrsf)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arsf (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arsf' and sysobjects.type='U')
+        execute sp_dropkey primary, arsf
+execute sp_primarykey arsf, aidrsf
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arsf to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arsf' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arsf et 14056 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14056
+	and nom_tab = 'arsf'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arsf non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

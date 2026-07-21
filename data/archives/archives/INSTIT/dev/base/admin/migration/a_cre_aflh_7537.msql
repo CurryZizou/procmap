@@ -1,0 +1,97 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aflh_7537.msvl   1.3   12 Feb 2009 11:35:16   ihdo  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidflh_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidflh_ty')
+exec sp_droptype aidflh_ty
+exec sp_addtype aidflh_ty,'char(19)'
+go
+print "*** DATATYPE : aceflaf_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'aceflaf_ty')
+exec sp_droptype aceflaf_ty
+exec sp_addtype aceflaf_ty,'char(5)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aflh (NUMERO : 1)"
+create table aflh (
+         aidflh    aidflh_ty      ,
+         aidprt    aidprt_ty      ,
+         adtflg    adate_ty       ,
+         anuwfc    anuwfc_ty      ,
+         acetywf   acetywf_ty     ,
+         aidtrtp   aidtrt_ty      ,
+         aidflap   aidfla_ty      ,
+         aceflag   aceflag_ty     ,
+         aceflaf   aceflaf_ty     ,
+         aliflag   aliflag_ty     ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aflh (NUMERO : 1)"
+create unique clustered index aflh_c on aflh (aidflh)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aflh (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflh' and sysobjects.type='U')
+        execute sp_dropkey primary, aflh
+execute sp_primarykey aflh, aidflh
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aflh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aflh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aflh et 7537 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7537
+	and nom_tab = 'aflh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aflh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,76 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_ae31_14345.msql-arc   1.1   07 Jul 2020 15:31:34   mojardak  $ */
+use ADMIN
+go
+print "*******************"
+print "DESACTIVATION TRIGGER"
+print "*******************"
+alter table ae31 disable trigger
+go
+print "*******************"
+print "SUPPRESSION INDEX"
+print "*******************"
+print "*** INDEX : ae31 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'ae31_c')
+        drop index ae31.ae31_c
+go
+
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table ae31 modify aqtc	aqtc_ty
+go 
+
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ae31 (NUMERO : 1)"
+create unique clustered index ae31_c on ae31 (aide31)  with sorted_data
+go
+
+
+print "*******************"
+print "ACTIVATION TRIGGER"
+print "*******************"
+alter table ae31 enable trigger
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ae31 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ae31' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ae31 et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'ae31'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ae31 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

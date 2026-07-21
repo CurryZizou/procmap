@@ -1,0 +1,92 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_awv6_14192.msql-arc   1.0   31 Jan 2020 16:31:24   colavoux  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..awv6 en awv6_sav'
+print '*********************************'
+
+exec sp_rename awv6, awv6_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..awv6_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "awv6_upd_tg" and type = "TR")
+        drop trigger awv6_upd_tg
+go
+if exists (select * from sysobjects where name = "awv6_ins_tg" and type = "TR")
+        drop trigger awv6_ins_tg
+go
+if exists (select * from sysobjects where name = "awv6_del_tg" and type = "TR")
+        drop trigger awv6_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : awv6 (NUMERO : 1)"
+create table awv6 (
+         aidwv6    aidwv6_ty      ,
+         ridgvl    ridgvl_ty      ,
+         rdtech    rdtech_ty      ,
+         accpl     accpl_ty       ,
+         anovd     anovd_ty       ,
+         anoflu    anoflu_ty      ,
+         ridtch    ridtch_ty      ,
+         ridffi    ridffi_ty      ,
+         rcdsff    rcdsff_ty      ,
+         atx0cp    atx0cp_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : awv6 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv6' and sysobjects.type='U')
+        execute sp_dropkey primary, awv6
+execute sp_primarykey awv6, aidwv6
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on awv6 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awv6' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awv6 et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'awv6'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awv6 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

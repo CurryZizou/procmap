@@ -1,0 +1,197 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_amts_6773.msvl   1.1   30 Jul 2007 10:53:30   clx  $ */
+use ADMIN
+go
+if exists ( select * from ADMIN..sysobjects where name='amts' )
+begin
+	print '*********************************'
+	print 'DROP TABLE ADMIN..amts'
+	print '*********************************'
+
+	drop table amts
+end
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aiscls_ty (NUMERO : 57)"
+if exists (select * from systypes where name = 'aiscls_ty')
+exec sp_droptype aiscls_ty
+exec sp_addtype aiscls_ty,'char(2)'
+go
+print "*** DATATYPE : aisnsr_ty (NUMERO : 58)"
+if exists (select * from systypes where name = 'aisnsr_ty')
+exec sp_droptype aisnsr_ty
+exec sp_addtype aisnsr_ty,'char(2)'
+go
+print "*** DATATYPE : risintj_ty (NUMERO : 59)"
+if exists (select * from systypes where name = 'risintj_ty')
+exec sp_droptype risintj_ty
+exec sp_addtype risintj_ty,'char(4)'
+go
+print "*** DATATYPE : aiscedj_ty (NUMERO : 60)"
+if exists (select * from systypes where name = 'aiscedj_ty')
+exec sp_droptype aiscedj_ty
+exec sp_addtype aiscedj_ty,'char(1)'
+go
+print "*** DATATYPE : risdevj_ty (NUMERO : 61)"
+if exists (select * from systypes where name = 'risdevj_ty')
+exec sp_droptype risdevj_ty
+exec sp_addtype risdevj_ty,'char(3)'
+go
+print "*** DATATYPE : aismrej_ty (NUMERO : 62)"
+if exists (select * from systypes where name = 'aismrej_ty')
+exec sp_droptype aismrej_ty
+exec sp_addtype aismrej_ty,'char(1)'
+go
+print "*** DATATYPE : adsvalj_ty (NUMERO : 63)"
+if exists (select * from systypes where name = 'adsvalj_ty')
+exec sp_droptype adsvalj_ty
+exec sp_addtype adsvalj_ty,'char(10)'
+go
+print "*** DATATYPE : amsjpai_ty (NUMERO : 64)"
+if exists (select * from systypes where name = 'amsjpai_ty')
+exec sp_droptype amsjpai_ty
+exec sp_addtype amsjpai_ty,'char(20)'
+go
+print "*** DATATYPE : amsjref_ty (NUMERO : 65)"
+if exists (select * from systypes where name = 'amsjref_ty')
+exec sp_droptype amsjref_ty
+exec sp_addtype amsjref_ty,'char(20)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amts (NUMERO : 1)"
+create table amts (
+         aidmts    aidmts_ty      ,
+         xiduti    xiduti_ty      ,
+         aidprt    aidprt_ty      ,
+         adtmes    adate_ty       ,
+         anomes    anomes_ty      ,
+         aisord    aisord_ty      ,
+         xissft    xissft_ty      ,
+         adsvl     adsvl_ty       ,
+         aistsr    aistsr_ty      ,
+         aiscls    aiscls_ty      ,
+         aiscla    aiscla_ty      ,
+         risintc   risintc_ty     ,
+         aisinc    aisinc_ty      ,
+         adscta    adscta_ty      ,
+         risintf   risintf_ty     ,
+         aiscedf   aiscedf_ty     ,
+         risdevf   risdevf_ty     ,
+         amsfpai   amsfpai_ty     ,
+         amsfref   amsfref_ty     ,
+         anbpars   anbpars_ty     ,
+         aismref   aismref_ty     ,
+         adsvalf   adsvalf_ty     ,
+         amsarer   amsarer_ty     ,
+         risinth   risinth_ty     ,
+         aiscedh   aiscedh_ty     ,
+         risdevh   risdevh_ty     ,
+         amshpai   amshpai_ty     ,
+         amshref   amshref_ty     ,
+         aismreh   aismreh_ty     ,
+         adsvalh   adsvalh_ty     ,
+         risint3   risint3_ty     ,
+         aisced3   aisced3_ty     ,
+         risdev3   risdev3_ty     ,
+         amsr3pi   amsr3pi_ty     ,
+         amsr3rf   amsr3rf_ty     ,
+         aismre3   aismre3_ty     ,
+         adsval3   adsval3_ty     ,
+         risint4   risint4_ty     ,
+         aisced4   aisced4_ty     ,
+         risdev4   risdev4_ty     ,
+         amsr4pi   amsr4pi_ty     ,
+         amsr4rf   amsr4rf_ty     ,
+         aismre4   aismre4_ty     ,
+         adsval4   adsval4_ty     ,
+         risint5   risint5_ty     ,
+         aisced5   aisced5_ty     ,
+         risdev5   risdev5_ty     ,
+         amsr5pi   amsr5pi_ty     ,
+         amsr5rf   amsr5rf_ty     ,
+         aismre5   aismre5_ty     ,
+         adsval5   adsval5_ty     ,
+         risint7   risint7_ty     ,
+         aisced7   aisced7_ty     ,
+         risdev7   risdev7_ty     ,
+         amsr7pi   amsr7pi_ty     ,
+         amsr7rf   amsr7rf_ty     ,
+         aismre7   aismre7_ty     ,
+         adsval7   adsval7_ty     ,
+         aisnsr    aisnsr_ty      ,
+         risintj   risintj_ty     ,
+         aiscedj   aiscedj_ty     ,
+         risdevj   risdevj_ty     ,
+         aismrej   aismrej_ty     ,
+         adsvalj   adsvalj_ty     ,
+         amsjpai   amsjpai_ty     ,
+         amsjref   amsjref_ty     ,
+         azromad   azromad_ty     ,
+         aznpmad   aznpmad_ty     ,
+         azrpsr    azrpsr_ty      ,
+         azrpsro   azrpsro_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amts (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'amts_c')
+    drop index amts.amts_c
+create unique clustered index amts_c on amts (aidmts)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amts (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amts' and sysobjects.type='U')
+        execute sp_dropkey primary, amts
+execute sp_primarykey amts, aidmts
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amts to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amts' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amts et 6773 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6773
+	and nom_tab = 'amts'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amts non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

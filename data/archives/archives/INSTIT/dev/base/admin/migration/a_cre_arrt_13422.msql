@@ -1,0 +1,97 @@
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..arrt en arrt_sav'
+print '*********************************'
+
+exec sp_rename arrt, arrt_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..arrt_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "arrt_upd_tg" and type = "TR")
+        drop trigger arrt_upd_tg
+go
+if exists (select * from sysobjects where name = "arrt_ins_tg" and type = "TR")
+        drop trigger arrt_ins_tg
+go
+if exists (select * from sysobjects where name = "arrt_del_tg" and type = "TR")
+        drop trigger arrt_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aqtcdpa_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'aqtcdpa_ty')
+exec sp_droptype aqtcdpa_ty
+exec sp_addtype aqtcdpa_ty,'money'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : arrt (NUMERO : 1)"
+create table arrt (
+         aidrrt    aidrrt_ty      ,
+         aidpcd    aidpcd_ty      ,
+         adtrap    adate_ty       ,
+         anorrt    anorrt_ty      ,
+         acirej    acirej_ty      ,
+         ridval    ridval_ty      ,
+         aqtcdep   aqtcdep_ty     ,
+         ridgvl    ridgvl_ty      ,
+         aqtcar    aqtcar_ty      ,
+         amtvbar   amtvbar_ty     ,
+         aqtcdpa   aqtcdpa_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : arrt (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arrt' and sysobjects.type='U')
+        execute sp_dropkey primary, arrt
+execute sp_primarykey arrt, aidrrt
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arrt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arrt' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arrt et 13422 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 13422
+	and nom_tab = 'arrt'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arrt non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

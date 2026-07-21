@@ -1,0 +1,71 @@
+use ADMIN
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name= 'amteh' and type = 'U')
+        drop table amteh
+go
+
+/*** 0 ********************************************************************/
+/*** 0 *** PRODUIT  : CHORUS                                              */
+/*** 0 *** FONCTION : TABLE DE STOCKAGE  DES HISTO. DES ETAPES AMTE       */
+/*** 0 *** PROGRAMME: amteh.tpe                                           */
+/*** 0 *** DATE CRE : 09/03/2015                                          */
+/*** 0 ********************************************************************/
+
+create table amteh
+(
+        acdrep          char(29)        null,   /* COMPTE RENDU OU REJET          */
+        acdtrt          char(5)         null,   /* CODE DE TRAITEMENT             */
+        adttrt          smalldatetime   null,   /* DATE DE TRAITEMENT             */
+        aisprt          char(7)         null,   /* CODE PORTEFEUILLE              */
+        allprt          char(30)        null,   /* LIBELLE PORTEFEUILLE           */
+        acecev          char(15)        null,   /* CODE EXTERNE VALEUR            */
+        aisori          char(1)         null,   /* CODE ORIGINE                   */
+        acepla          char(5)         null,   /* CODE EXTERNE PLACE DE COTATION */
+        anomv1          int             null,   /* NUMERO DE MOUVEMENT            */
+        adtng           smalldatetime   null,   /* DATE DE NEGOCIATION            */
+        xlgmsg          char(60)        null    /* LIBELLE D'ERREUR               */
+)
+go
+
+grant all on amteh to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amteh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amteh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amteh et 10889 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10889
+	and nom_tab = 'amteh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amteh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

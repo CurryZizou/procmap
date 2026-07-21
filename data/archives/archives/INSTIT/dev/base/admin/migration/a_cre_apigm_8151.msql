@@ -1,0 +1,97 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_apigm_8151.msvl   1.0   26 Apr 2010 12:18:24   emc  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidpigm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidpigm_ty')
+exec sp_droptype aidpigm_ty
+exec sp_addtype aidpigm_ty,'char(4)'
+go
+print "*** DATATYPE : alcpig_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcpig_ty')
+exec sp_droptype alcpig_ty
+exec sp_addtype alcpig_ty,'char(15)'
+go
+print "*** DATATYPE : allpig_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'allpig_ty')
+exec sp_droptype allpig_ty
+exec sp_addtype allpig_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : apigm (NUMERO : 1)"
+create table apigm (
+         aidpigm   aidpigm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidpig    aidpig_ty      ,
+         alcpig    alcpig_ty      ,
+         allpig    allpig_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : apigm (NUMERO : 1)"
+create unique clustered index apigm_c on apigm (aidpigm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : apigm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apigm' and sysobjects.type='U')
+        execute sp_dropkey primary, apigm
+execute sp_primarykey apigm, aidpigm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on apigm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='apigm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..apigm et 8151 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8151
+	and nom_tab = 'apigm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : apigm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

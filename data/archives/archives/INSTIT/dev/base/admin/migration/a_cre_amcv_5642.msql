@@ -1,0 +1,897 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_amcv_5642.msvl   1.2   21 Nov 2005 10:36:22   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidmcv_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidmcv_ty')
+exec sp_droptype aidmcv_ty
+exec sp_addtype aidmcv_ty,'char(4)'
+go
+print "*** DATATYPE : allmcv_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'allmcv_ty')
+exec sp_droptype allmcv_ty
+exec sp_addtype allmcv_ty,'varchar(30)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amcv (NUMERO : 1)"
+create table amcv (
+         aidmcv    aidmcv_ty      ,
+         allmcv    allmcv_ty      ,
+         aidfva    aidfva_ty      ,
+         aidtfv    aidtfv_ty      ,
+         aidddv    aidddv_ty      ,
+         aidgvf    aidgvf_ty      ,
+         aid01j1   xid01_ty       ,
+         aid01j2   xid01_ty       ,
+         aid01j3   xid01_ty       ,
+         aid01j4   xid01_ty       ,
+         aid01j5   xid01_ty       ,
+         aid01j6   xid01_ty       ,
+         aid01j7   xid01_ty       ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amcv (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'amcv_c')
+    drop index amcv.amcv_c
+create unique clustered index amcv_c on amcv (aidmcv)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amcv (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amcv' and sysobjects.type='U')
+        execute sp_dropkey primary, amcv
+execute sp_primarykey amcv, aidmcv
+go
+print "*******************"
+print "CREATE PROC majins"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'amcv_ins' and type = 'P')
+drop proc amcv_ins
+go
+create proc amcv_ins
+    @aidmcv char(4) = null ,
+    @allmcv varchar(30) = '' ,
+    @aidfva char(1) = null out ,
+    @aidtfv char(1) = '' ,
+    @aidddv char(1) = '' ,
+    @aidgvf char(1) = '' ,
+    @aid01j1 char(1) = null out ,
+    @aid01j2 char(1) = null out ,
+    @aid01j3 char(1) = null out ,
+    @aid01j4 char(1) = null out ,
+    @aid01j5 char(1) = null out ,
+    @aid01j6 char(1) = null out ,
+    @aid01j7 char(1) = null out ,
+    @acefva char(1) = null ,
+    @ace01j1 char(1) = null ,
+    @ace01j2 char(1) = null ,
+    @ace01j3 char(1) = null ,
+    @ace01j4 char(1) = null ,
+    @ace01j5 char(1) = null ,
+    @ace01j6 char(1) = null ,
+    @ace01j7 char(1) = null ,
+    @insner tinyint = 0
+as
+declare @val char(60), @status int
+if @aidfva is null and @acefva is not null
+begin
+    select @aidfva = aidfva from afvam, UTILS..xuti
+        where aidfvam like UTILS..xuti.xidclg + '%' and acefva = @acefva
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'ins', 'amcv', 'acefva', @val, 'afvam', 'acefva'
+    return 5
+    end
+end
+if @aid01j1 is null and @ace01j1 is not null
+begin
+    select @aid01j1 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j1
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'ins', 'amcv', 'ace01j1', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j1 is null select @aid01j1 = '0'
+if @aid01j2 is null and @ace01j2 is not null
+begin
+    select @aid01j2 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j2
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'ins', 'amcv', 'ace01j2', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j2 is null select @aid01j2 = '0'
+if @aid01j3 is null and @ace01j3 is not null
+begin
+    select @aid01j3 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j3
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'ins', 'amcv', 'ace01j3', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j3 is null select @aid01j3 = '0'
+if @aid01j4 is null and @ace01j4 is not null
+begin
+    select @aid01j4 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j4
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'ins', 'amcv', 'ace01j4', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j4 is null select @aid01j4 = '0'
+if @aid01j5 is null and @ace01j5 is not null
+begin
+    select @aid01j5 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j5
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'ins', 'amcv', 'ace01j5', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j5 is null select @aid01j5 = '0'
+if @aid01j6 is null and @ace01j6 is not null
+begin
+    select @aid01j6 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j6
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'ins', 'amcv', 'ace01j6', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j6 is null select @aid01j6 = '0'
+if @aid01j7 is null and @ace01j7 is not null
+begin
+    select @aid01j7 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j7
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'ins', 'amcv', 'ace01j7', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j7 is null select @aid01j7 = '0'
+if exists (select * from amcv where aidmcv = @aidmcv)
+begin select @status = 2 goto finano end
+insert amcv (aidmcv ,
+        allmcv ,
+        aidfva ,
+        aidtfv ,
+        aidddv ,
+        aidgvf ,
+        aid01j1 ,
+        aid01j2 ,
+        aid01j3 ,
+        aid01j4 ,
+        aid01j5 ,
+        aid01j6 ,
+        aid01j7)
+    values (@aidmcv ,
+        @allmcv ,
+        @aidfva ,
+        @aidtfv ,
+        @aidddv ,
+        @aidgvf ,
+        @aid01j1 ,
+        @aid01j2 ,
+        @aid01j3 ,
+        @aid01j4 ,
+        @aid01j5 ,
+        @aid01j6 ,
+        @aid01j7)
+return
+finano:
+if not (@insner = 1 and @status = 2)
+begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err @status, 'ins', 'amcv', 'aidmcv', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majupd"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'amcv_upd' and type = 'P')
+drop proc amcv_upd
+go
+create proc amcv_upd
+    @ts char(24) = null ,
+    @aidmcv char(4) = null ,
+    @allmcv varchar(30) = null ,
+    @aidfva char(1) = null out ,
+    @aidtfv char(1) = null ,
+    @aidddv char(1) = null ,
+    @aidgvf char(1) = null ,
+    @aid01j1 char(1) = null out ,
+    @aid01j2 char(1) = null out ,
+    @aid01j3 char(1) = null out ,
+    @aid01j4 char(1) = null out ,
+    @aid01j5 char(1) = null out ,
+    @aid01j6 char(1) = null out ,
+    @aid01j7 char(1) = null out ,
+    @updint tinyint = 0 , @updner tinyint = 0 ,
+    @acefva char(1) = null ,
+    @ace01j1 char(1) = null ,
+    @ace01j2 char(1) = null ,
+    @ace01j3 char(1) = null ,
+    @ace01j4 char(1) = null ,
+    @ace01j5 char(1) = null ,
+    @ace01j6 char(1) = null ,
+    @ace01j7 char(1) = null ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8) ,
+        @status int ,
+        @allmcv_old varchar(30) ,
+        @aidfva_old char(1) ,
+        @aidtfv_old char(1) ,
+        @aidddv_old char(1) ,
+        @aidgvf_old char(1) ,
+        @aid01j1_old char(1) ,
+        @aid01j2_old char(1) ,
+        @aid01j3_old char(1) ,
+        @aid01j4_old char(1) ,
+        @aid01j5_old char(1) ,
+        @aid01j6_old char(1) ,
+        @aid01j7_old char(1) ,
+        @xidutim char(5) ,
+        @xdtmaj smalldatetime
+if @aidfva is null and @acefva is not null
+begin
+    select @aidfva = aidfva from afvam, UTILS..xuti
+        where aidfvam like UTILS..xuti.xidclg + '%' and acefva = @acefva
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'upd', 'amcv', 'acefva', @val, 'afvam', 'acefva'
+    return 5
+    end
+end
+if @aid01j1 is null and @ace01j1 is not null
+begin
+    select @aid01j1 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j1
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'upd', 'amcv', 'ace01j1', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j2 is null and @ace01j2 is not null
+begin
+    select @aid01j2 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j2
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'upd', 'amcv', 'ace01j2', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j3 is null and @ace01j3 is not null
+begin
+    select @aid01j3 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j3
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'upd', 'amcv', 'ace01j3', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j4 is null and @ace01j4 is not null
+begin
+    select @aid01j4 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j4
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'upd', 'amcv', 'ace01j4', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j5 is null and @ace01j5 is not null
+begin
+    select @aid01j5 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j5
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'upd', 'amcv', 'ace01j5', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j6 is null and @ace01j6 is not null
+begin
+    select @aid01j6 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j6
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'upd', 'amcv', 'ace01j6', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @aid01j7 is null and @ace01j7 is not null
+begin
+    select @aid01j7 = xid01 from UTILS..x01m, UTILS..xuti
+        where xid01m like UTILS..xuti.xidclg + '%' and xce01 = @ace01j7
+        and UTILS..xuti.xiduti=suser_name()
+    if @@rowcount = 0
+    begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err 5, 'upd', 'amcv', 'ace01j7', @val, 'x01m', 'xce01'
+    return 5
+    end
+end
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+select @timestamp_ctr=timestamp ,
+       @allmcv_old=allmcv ,
+       @aidfva_old=aidfva ,
+       @aidtfv_old=aidtfv ,
+       @aidddv_old=aidddv ,
+       @aidgvf_old=aidgvf ,
+       @aid01j1_old=aid01j1 ,
+       @aid01j2_old=aid01j2 ,
+       @aid01j3_old=aid01j3 ,
+       @aid01j4_old=aid01j4 ,
+       @aid01j5_old=aid01j5 ,
+       @aid01j6_old=aid01j6 ,
+       @aid01j7_old=aid01j7 ,
+       @xidutim=xidutim ,
+       @xdtmaj=xdtmaj
+    from amcv
+    where aidmcv = @aidmcv
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts = '' goto suit
+if @timestamp is null
+begin
+     exec @status = UTILS..timestamp_cv2 @ts, @timestamp out
+     if @status != 0 goto finano
+end
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+suit:
+if @allmcv is null select @allmcv = @allmcv_old
+if @aidfva is null select @aidfva = @aidfva_old
+if @aidtfv is null select @aidtfv = @aidtfv_old
+if @aidddv is null select @aidddv = @aidddv_old
+if @aidgvf is null select @aidgvf = @aidgvf_old
+if @aid01j1 is null select @aid01j1 = @aid01j1_old
+if @aid01j2 is null select @aid01j2 = @aid01j2_old
+if @aid01j3 is null select @aid01j3 = @aid01j3_old
+if @aid01j4 is null select @aid01j4 = @aid01j4_old
+if @aid01j5 is null select @aid01j5 = @aid01j5_old
+if @aid01j6 is null select @aid01j6 = @aid01j6_old
+if @aid01j7 is null select @aid01j7 = @aid01j7_old
+if @updint != 1
+begin
+    select @xidutim = suser_name() ,
+           @xdtmaj = getdate()
+end
+update amcv
+    set
+        allmcv = @allmcv ,
+        aidfva = @aidfva ,
+        aidtfv = @aidtfv ,
+        aidddv = @aidddv ,
+        aidgvf = @aidgvf ,
+        aid01j1 = @aid01j1 ,
+        aid01j2 = @aid01j2 ,
+        aid01j3 = @aid01j3 ,
+        aid01j4 = @aid01j4 ,
+        aid01j5 = @aid01j5 ,
+        aid01j6 = @aid01j6 ,
+        aid01j7 = @aid01j7 ,
+        xidutim = @xidutim ,
+        xdtmaj = @xdtmaj
+    where aidmcv = @aidmcv and timestamp = @timestamp_ctr
+if @@rowcount != 1 begin select @status = 3 goto finano end
+return
+finano:
+if not (@updner = 1 and @status = 3)
+begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err @status, 'upd', 'amcv', 'aidmcv', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC majdel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'amcv_del' and type = 'P')
+drop proc amcv_del
+go
+create proc amcv_del
+    @ts char(24) = null ,
+    @aidmcv char(4) = null ,
+    @timestamp varbinary(8) = null
+as
+declare @val char(60), @timestamp_ctr varbinary(8),
+        @ts_ctr char(24),
+        @status int
+if @ts is null and @timestamp is null begin select @status = 4 goto finano end
+select @timestamp_ctr=timestamp from amcv holdlock
+       where aidmcv = @aidmcv
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @ts='' goto suit
+if @timestamp is not null
+begin
+if (@timestamp != @timestamp_ctr)
+begin select @status = 3 goto finano end
+end
+else
+begin
+exec @status = UTILS..timestamp_cv @timestamp_ctr, @ts_ctr out
+if @status != 0 goto finano
+if (@ts != @ts_ctr)
+begin select @status = 3 goto finano end
+end
+suit:
+delete amcv where aidmcv = @aidmcv
+return
+finano:
+select @val=convert(char(60),@aidmcv)
+exec UTILS..xmaj_err @status, 'del', 'amcv', 'aidmcv', @val
+return @status
+go
+print "*******************"
+print "CREATE PROC sel"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'amcv_sel' and type = 'P')
+drop proc amcv_sel
+go
+create proc amcv_sel
+    @ts char(24) = null out ,
+    @aidmcv char(4) = null ,
+    @allmcv varchar(30) = null out ,
+    @aidfva char(1) = null out ,
+    @aidtfv char(1) = null out ,
+    @aidddv char(1) = null out ,
+    @aidgvf char(1) = null out ,
+    @aid01j1 char(1) = null out ,
+    @aid01j2 char(1) = null out ,
+    @aid01j3 char(1) = null out ,
+    @aid01j4 char(1) = null out ,
+    @aid01j5 char(1) = null out ,
+    @aid01j6 char(1) = null out ,
+    @aid01j7 char(1) = null out ,
+    @xidutim char(5) = null out ,
+    @xdtcre smalldatetime = null out ,
+    @xdtmaj smalldatetime = null out ,
+    @timestamp varbinary(8) = null out ,
+    @selint tinyint = 0 , @selner tinyint = 0 ,
+    @stdt int = 103 , @clg char(3) = 'FRF'
+as
+declare @val char(60) ,
+        @status int ,
+        @acefva char(1) ,
+        @ace01j1 char(1) ,
+        @ace01j2 char(1) ,
+        @ace01j3 char(1) ,
+        @ace01j4 char(1) ,
+        @ace01j5 char(1) ,
+        @ace01j6 char(1) ,
+        @ace01j7 char(1)
+select @timestamp=timestamp, @ts=null ,
+       @allmcv=allmcv ,
+       @aidfva=aidfva ,
+       @aidtfv=aidtfv ,
+       @aidddv=aidddv ,
+       @aidgvf=aidgvf ,
+       @aid01j1=aid01j1 ,
+       @aid01j2=aid01j2 ,
+       @aid01j3=aid01j3 ,
+       @aid01j4=aid01j4 ,
+       @aid01j5=aid01j5 ,
+       @aid01j6=aid01j6 ,
+       @aid01j7=aid01j7 ,
+       @xidutim=xidutim ,
+       @xdtcre=xdtcre ,
+       @xdtmaj=xdtmaj
+    from amcv
+    where aidmcv = @aidmcv
+if (@@rowcount != 1) begin select @status = 1 goto finano end
+if @selint != 1
+begin
+exec @status = UTILS..timestamp_cv @timestamp, @ts out
+if @status != 0 goto finano
+if @selint != 2
+begin
+if @stdt is null or @clg is null
+begin
+exec @status = UTILS..xzstdt_get @stdt out, @clg out
+if @status != 0 goto finano
+end
+    select @acefva = null
+    select @acefva = acefva from afvam
+        where aidfvam = @clg + @aidfva
+    select @ace01j1 = null
+    select @ace01j1 = xce01 from UTILS..x01m
+        where xid01m = @clg + @aid01j1
+    select @ace01j2 = null
+    select @ace01j2 = xce01 from UTILS..x01m
+        where xid01m = @clg + @aid01j2
+    select @ace01j3 = null
+    select @ace01j3 = xce01 from UTILS..x01m
+        where xid01m = @clg + @aid01j3
+    select @ace01j4 = null
+    select @ace01j4 = xce01 from UTILS..x01m
+        where xid01m = @clg + @aid01j4
+    select @ace01j5 = null
+    select @ace01j5 = xce01 from UTILS..x01m
+        where xid01m = @clg + @aid01j5
+    select @ace01j6 = null
+    select @ace01j6 = xce01 from UTILS..x01m
+        where xid01m = @clg + @aid01j6
+    select @ace01j7 = null
+    select @ace01j7 = xce01 from UTILS..x01m
+        where xid01m = @clg + @aid01j7
+select amcv_aidmcv = @aidmcv ,
+    amcv_allmcv = @allmcv ,
+    amcv_aidfva = @aidfva ,
+    amcv_aidtfv = @aidtfv ,
+    amcv_aidddv = @aidddv ,
+    amcv_aidgvf = @aidgvf ,
+    amcv_aid01j1 = @aid01j1 ,
+    amcv_aid01j2 = @aid01j2 ,
+    amcv_aid01j3 = @aid01j3 ,
+    amcv_aid01j4 = @aid01j4 ,
+    amcv_aid01j5 = @aid01j5 ,
+    amcv_aid01j6 = @aid01j6 ,
+    amcv_aid01j7 = @aid01j7 ,
+    amcv_xidutim = @xidutim ,
+    amcv_xdtcre = convert(char(10),@xdtcre,@stdt) ,
+    amcv_xdtmaj = convert(char(10),@xdtmaj,@stdt) ,
+    amcv_told = @ts ,
+    amcv_acefva = @acefva ,
+    amcv_ace01j1 = @ace01j1 ,
+    amcv_ace01j2 = @ace01j2 ,
+    amcv_ace01j3 = @ace01j3 ,
+    amcv_ace01j4 = @ace01j4 ,
+    amcv_ace01j5 = @ace01j5 ,
+    amcv_ace01j6 = @ace01j6 ,
+    amcv_ace01j7 = @ace01j7
+end
+end
+return
+finano:
+if not (@selner = 1 and @status = 1)
+begin
+    select @val=convert(char(60),@aidmcv)
+    exec UTILS..xmaj_err @status, 'sel', 'amcv', 'aidmcv', @val
+end
+return @status
+go
+print "*******************"
+print "CREATE PROC trs"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'amcv_trs' and type = 'P')
+drop proc amcv_trs
+go
+create proc amcv_trs
+    @sft char(1) = null ,
+    @ts char(24) = null ,
+    @aidmcv char(4) = null ,
+    @allmcv varchar(30) = null ,
+    @aidfva char(1) = null out ,
+    @aidtfv char(1) = null ,
+    @aidddv char(1) = null ,
+    @aidgvf char(1) = null ,
+    @aid01j1 char(1) = null out ,
+    @aid01j2 char(1) = null out ,
+    @aid01j3 char(1) = null out ,
+    @aid01j4 char(1) = null out ,
+    @aid01j5 char(1) = null out ,
+    @aid01j6 char(1) = null out ,
+    @aid01j7 char(1) = null out ,
+    @acefva char(1) = null ,
+    @ace01j1 char(1) = null ,
+    @ace01j2 char(1) = null ,
+    @ace01j3 char(1) = null ,
+    @ace01j4 char(1) = null ,
+    @ace01j5 char(1) = null ,
+    @ace01j6 char(1) = null ,
+    @ace01j7 char(1) = null
+as
+declare @status int
+begin tran
+if @sft = 'C'
+begin
+    exec @status = amcv_ins @aidmcv=@aidmcv ,
+        @allmcv=@allmcv ,
+        @aidfva=@aidfva ,
+        @aidtfv=@aidtfv ,
+        @aidddv=@aidddv ,
+        @aidgvf=@aidgvf ,
+        @aid01j1=@aid01j1 ,
+        @aid01j2=@aid01j2 ,
+        @aid01j3=@aid01j3 ,
+        @aid01j4=@aid01j4 ,
+        @aid01j5=@aid01j5 ,
+        @aid01j6=@aid01j6 ,
+        @aid01j7=@aid01j7 ,
+        @acefva=@acefva ,
+        @ace01j1=@ace01j1 ,
+        @ace01j2=@ace01j2 ,
+        @ace01j3=@ace01j3 ,
+        @ace01j4=@ace01j4 ,
+        @ace01j5=@ace01j5 ,
+        @ace01j6=@ace01j6 ,
+        @ace01j7=@ace01j7
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'M'
+begin
+    exec @status = amcv_upd @ts=@ts, @aidmcv=@aidmcv ,
+        @allmcv=@allmcv ,
+        @aidfva=@aidfva ,
+        @aidtfv=@aidtfv ,
+        @aidddv=@aidddv ,
+        @aidgvf=@aidgvf ,
+        @aid01j1=@aid01j1 ,
+        @aid01j2=@aid01j2 ,
+        @aid01j3=@aid01j3 ,
+        @aid01j4=@aid01j4 ,
+        @aid01j5=@aid01j5 ,
+        @aid01j6=@aid01j6 ,
+        @aid01j7=@aid01j7 ,
+        @acefva=@acefva ,
+        @ace01j1=@ace01j1 ,
+        @ace01j2=@ace01j2 ,
+        @ace01j3=@ace01j3 ,
+        @ace01j4=@ace01j4 ,
+        @ace01j5=@ace01j5 ,
+        @ace01j6=@ace01j6 ,
+        @ace01j7=@ace01j7
+    if @status != 0 goto finano
+    goto fin
+end
+if @sft = 'A'
+begin
+    exec @status = amcv_del @ts=@ts, @aidmcv=@aidmcv
+    if @status != 0 goto finano
+    goto fin
+end
+fin:
+commit tran
+return
+finano:
+rollback tran
+return @status
+go
+print "*******************"
+print "CREATE PROC vks"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'amcv_vks_apt' and type = 'P')
+drop proc amcv_vks_apt
+go
+create proc amcv_vks_apt
+@aidmcv aidmcv_ty = NULL,
+@debbla tinyint = 0,
+@majus tinyint = 1
+as
+if @majus = 1 select @aidmcv=upper(@aidmcv)
+if @debbla = 0
+begin
+select ' ' = aidmcv , '  ' = allmcv
+    from amcv
+where aidmcv like rtrim(@aidmcv) + '%'
+ and aidmcv != ' '
+end
+else
+begin
+select ' ' = aidmcv , '  ' = allmcv
+    from amcv
+where aidmcv like rtrim(@aidmcv) + '%'
+end
+return
+go
+print "*******************"
+print "CREATE PROC lss"
+print "*******************"
+use ADMIN
+go
+
+if exists (select * from sysobjects where name = 'amcv_lss_apt' and type = 'P')
+drop proc amcv_lss_apt
+go
+create proc amcv_lss_apt
+    @rowdeb int = 0 ,
+    @rowcount int = 0
+as
+declare @stdt int ,
+        @status int ,
+        @aidmcv char(4) ,
+        @aidmcv_w char(4) ,
+        @i int ,
+        @j int
+select @i = 0, @j = 0
+exec @status = UTILS..xzstdt_get @stdt out
+if @status != 0 goto finano
+select @aidmcv_w = ''
+if @rowdeb > 0
+begin
+    set rowcount 1
+    restart:
+    select @aidmcv=aidmcv from amcv where aidmcv > @aidmcv_w
+    if @@rowcount = 0 goto fin
+    select @i = @i + 1
+    select @aidmcv_w = @aidmcv
+    if @i < @rowdeb goto restart
+end
+if @rowcount = 20 begin set rowcount 20 goto suit end
+if @rowcount = 19 begin set rowcount 19 goto suit end
+if @rowcount = 18 begin set rowcount 18 goto suit end
+if @rowcount = 17 begin set rowcount 17 goto suit end
+if @rowcount = 16 begin set rowcount 16 goto suit end
+if @rowcount = 15 begin set rowcount 15 goto suit end
+if @rowcount = 14 begin set rowcount 14 goto suit end
+if @rowcount = 13 begin set rowcount 13 goto suit end
+if @rowcount = 12 begin set rowcount 12 goto suit end
+if @rowcount = 11 begin set rowcount 11 goto suit end
+if @rowcount = 10 begin set rowcount 10 goto suit end
+if @rowcount = 9 begin set rowcount 9 goto suit end
+if @rowcount = 8 begin set rowcount 8 goto suit end
+if @rowcount = 7 begin set rowcount 7 goto suit end
+if @rowcount = 6 begin set rowcount 6 goto suit end
+if @rowcount = 5 begin set rowcount 5 goto suit end
+if @rowcount = 4 begin set rowcount 4 goto suit end
+if @rowcount = 3 begin set rowcount 3 goto suit end
+if @rowcount = 2 begin set rowcount 2 goto suit end
+if @rowcount = 1 begin set rowcount 1 goto suit end
+if @rowcount = 0 begin set rowcount 0 goto suit end
+select @status = 4
+goto finano
+suit:
+select amcv_aidmcv = aidmcv ,
+    amcv_allmcv = allmcv ,
+    amcv_aidfva = aidfva ,
+    amcv_aidtfv = aidtfv ,
+    amcv_aidddv = aidddv ,
+    amcv_aidgvf = aidgvf ,
+    amcv_aid01j1 = aid01j1 ,
+    amcv_aid01j2 = aid01j2 ,
+    amcv_aid01j3 = aid01j3 ,
+    amcv_aid01j4 = aid01j4 ,
+    amcv_aid01j5 = aid01j5 ,
+    amcv_aid01j6 = aid01j6 ,
+    amcv_aid01j7 = aid01j7 ,
+    amcv_xidutim = xidutim ,
+    amcv_xdtcre = convert(char(10),xdtcre,@stdt) ,
+    amcv_xdtmaj = convert(char(10),xdtmaj,@stdt)
+    from amcv
+    where aidmcv > @aidmcv_w
+select @j = @@rowcount
+set rowcount 0
+fin:
+select amcv_rowcount = @j
+return
+finano:
+select amcv_rowcount = 0
+return @status
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amcv to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT EXEC'
+print '*********************************'
+
+grant exec on amcv_ins to public
+grant exec on amcv_upd to public
+grant exec on amcv_del to public
+grant exec on amcv_sel to public
+grant exec on amcv_trs to public
+grant exec on amcv_vks_apt to public
+grant exec on amcv_lss_apt to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amcv' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amcv et 5642 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 5642
+	and nom_tab = 'amcv'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amcv non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

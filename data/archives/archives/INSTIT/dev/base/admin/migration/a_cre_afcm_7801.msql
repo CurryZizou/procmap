@@ -1,0 +1,86 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_afcm_7801.msvl   1.0   19 Aug 2009 10:28:16   ihdo  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidfcm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidfcm_ty')
+exec sp_droptype aidfcm_ty
+exec sp_addtype aidfcm_ty,'char(5)'
+go
+print "*** DATATYPE : acdfcm_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'acdfcm_ty')
+exec sp_droptype acdfcm_ty
+exec sp_addtype acdfcm_ty,'char(5)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : afcm (NUMERO : 1)"
+create table afcm (
+         aidfcm    aidfcm_ty      ,
+         acdfcm    acdfcm_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : afcm (NUMERO : 1)"
+create unique clustered index afcm_c on afcm (aidfcm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : afcm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afcm' and sysobjects.type='U')
+        execute sp_dropkey primary, afcm
+execute sp_primarykey afcm, aidfcm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on afcm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='afcm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..afcm et 7801 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7801
+	and nom_tab = 'afcm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : afcm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

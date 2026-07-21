@@ -1,0 +1,91 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_auplh_14064.msql-arc   1.0   23 Sep 2019 10:51:26   rekribeche  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..auplh en auplh_sav'
+print '*********************************'
+
+exec sp_rename auplh, auplh_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..auplh_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "auplh_upd_tg" and type = "TR")
+        drop trigger auplh_upd_tg
+go
+if exists (select * from sysobjects where name = "auplh_ins_tg" and type = "TR")
+        drop trigger auplh_ins_tg
+go
+if exists (select * from sysobjects where name = "auplh_del_tg" and type = "TR")
+        drop trigger auplh_del_tg
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+if exists (select 1 from ADMIN..sysobjects where type ="U" and name = "auplh")
+drop table auplh
+go
+create table auplh (
+	adtclo		smalldatetime   null,	/* Date de cloture 		*/
+        aidprt          char(7)         null,	/* Code portefeuille		*/
+	ridval		int		null,	/* CI valeur			*/
+        allprt          varchar(30)     null,	/* Libelle portefeuille		*/
+        rceval          char(15)        null,	/* Code valeur			*/
+        ridori          char(1)         null,	/* Origine valeur		*/
+        rcepla          char(5)         null,	/* Place de cotation		*/
+        rllgvl          varchar(32)     null,	/* Libellé valeur		*/
+        rcevall         char(15)        null,	/* Code valeur référence	*/
+        ridoril         char(1)         null,	/* Origine valeur référence	*/
+        rceplal         char(5)         null,	/* Place de cotation référence	*/
+        rcedev          varchar(32)     null,	/* Devise de cotation valeur	*/
+        xlcomm          varchar(60)     null,	/* Commentaire Ecart		*/
+        rlltin          varchar(32)     null,	/* Libellé instrument		*/
+	aidtcn          char(2)         null,	/* Code type controle		*/
+        acetcn          char(32)        null,	/* Libellé code type controle	*/
+        acecon          char(32)        null,	/* Libellé code controle	*/
+        stactrpla       char(5)         null,	/* Statut du type de controle	*/
+	aidlot		char(7)		null,	/* Lot de portefeuille associe  */
+	anucycl		tinyint		null,	/* Num cycle workflow		*/
+	anuwfc		tinyint		null	/* Num workflow			*/
+)
+go
+grant all on auplh to public
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on auplh to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='auplh' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..auplh et 14064 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14064
+	and nom_tab = 'auplh'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : auplh non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

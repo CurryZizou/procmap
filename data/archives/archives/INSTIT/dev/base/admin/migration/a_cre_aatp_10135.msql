@@ -1,0 +1,83 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_aatp_10135.msvl   1.0   26 Feb 2014 11:42:34   kmg  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidatp_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidatp_ty')
+exec sp_droptype aidatp_ty
+exec sp_addtype aidatp_ty,'char(2)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aatp (NUMERO : 1)"
+create table aatp (
+         aidatp    aidatp_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aatp (NUMERO : 1)"
+create unique clustered index aatp_c on aatp (aidatp)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aatp (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aatp' and sysobjects.type='U')
+        execute sp_dropkey primary, aatp
+execute sp_primarykey aatp, aidatp
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aatp to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aatp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aatp et 10135 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10135
+	and nom_tab = 'aatp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aatp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

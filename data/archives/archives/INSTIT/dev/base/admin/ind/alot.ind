@@ -1,0 +1,10 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/alot.inv   1.0   25 Jul 2014 13:44:42   ihdo  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'alot_nc_01')
+        drop index alot.alot_nc_01
+go
+
+create nonclustered index alot_nc_01 on alot(aidlot,xdtmaj)
+go
+

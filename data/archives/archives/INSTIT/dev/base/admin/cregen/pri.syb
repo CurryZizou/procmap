@@ -1,0 +1,3861 @@
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aacim (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aacim' and sysobjects.type='U')
+        execute sp_dropkey primary, aacim
+execute sp_primarykey aacim, aidacim
+go
+print "*** CLE PRIMAIRE : aaci (NUMERO : 2)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aaci' and sysobjects.type='U')
+        execute sp_dropkey primary, aaci
+execute sp_primarykey aaci, aidaci
+go
+print "*** CLE PRIMAIRE : aactm (NUMERO : 3)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aactm' and sysobjects.type='U')
+        execute sp_dropkey primary, aactm
+execute sp_primarykey aactm, aidactm
+go
+print "*** CLE PRIMAIRE : aact (NUMERO : 4)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aact' and sysobjects.type='U')
+        execute sp_dropkey primary, aact
+execute sp_primarykey aact, aidact
+go
+print "*** CLE PRIMAIRE : aadg (NUMERO : 5)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aadg' and sysobjects.type='U')
+        execute sp_dropkey primary, aadg
+execute sp_primarykey aadg, aidadg
+go
+print "*** CLE PRIMAIRE : aaev (NUMERO : 6)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aaev' and sysobjects.type='U')
+        execute sp_dropkey primary, aaev
+execute sp_primarykey aaev, aidaev
+go
+print "*** CLE PRIMAIRE : aaff (NUMERO : 7)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aaff' and sysobjects.type='U')
+        execute sp_dropkey primary, aaff
+execute sp_primarykey aaff, aidaff
+go
+print "*** CLE PRIMAIRE : aafg (NUMERO : 8)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aafg' and sysobjects.type='U')
+        execute sp_dropkey primary, aafg
+execute sp_primarykey aafg, aidafg
+go
+print "*** CLE PRIMAIRE : aalgm (NUMERO : 9)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aalgm' and sysobjects.type='U')
+        execute sp_dropkey primary, aalgm
+execute sp_primarykey aalgm, aidalgm
+go
+print "*** CLE PRIMAIRE : aalg (NUMERO : 10)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aalg' and sysobjects.type='U')
+        execute sp_dropkey primary, aalg
+execute sp_primarykey aalg, aidalg
+go
+print "*** CLE PRIMAIRE : aama (NUMERO : 11)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aama' and sysobjects.type='U')
+        execute sp_dropkey primary, aama
+execute sp_primarykey aama, aidama
+go
+print "*** CLE PRIMAIRE : aarc (NUMERO : 12)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aarc' and sysobjects.type='U')
+        execute sp_dropkey primary, aarc
+execute sp_primarykey aarc, aidarc
+go
+print "*** CLE PRIMAIRE : aarrm (NUMERO : 13)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aarrm' and sysobjects.type='U')
+        execute sp_dropkey primary, aarrm
+execute sp_primarykey aarrm, aidarrm
+go
+print "*** CLE PRIMAIRE : aarr (NUMERO : 14)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aarr' and sysobjects.type='U')
+        execute sp_dropkey primary, aarr
+execute sp_primarykey aarr, aidarr
+go
+print "*** CLE PRIMAIRE : aatpm (NUMERO : 15)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aatpm' and sysobjects.type='U')
+        execute sp_dropkey primary, aatpm
+execute sp_primarykey aatpm, aidatpm
+go
+print "*** CLE PRIMAIRE : aatp (NUMERO : 16)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aatp' and sysobjects.type='U')
+        execute sp_dropkey primary, aatp
+execute sp_primarykey aatp, aidatp
+go
+print "*** CLE PRIMAIRE : aats (NUMERO : 17)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aats' and sysobjects.type='U')
+        execute sp_dropkey primary, aats
+execute sp_primarykey aats, aidats
+go
+print "*** CLE PRIMAIRE : aatv (NUMERO : 18)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aatv' and sysobjects.type='U')
+        execute sp_dropkey primary, aatv
+execute sp_primarykey aatv, aidatv
+go
+print "*** CLE PRIMAIRE : aatxm (NUMERO : 19)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aatxm' and sysobjects.type='U')
+        execute sp_dropkey primary, aatxm
+execute sp_primarykey aatxm, aidatxm
+go
+print "*** CLE PRIMAIRE : aatx (NUMERO : 20)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aatx' and sysobjects.type='U')
+        execute sp_dropkey primary, aatx
+execute sp_primarykey aatx, aidatx
+go
+print "*** CLE PRIMAIRE : abagm (NUMERO : 21)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='abagm' and sysobjects.type='U')
+        execute sp_dropkey primary, abagm
+execute sp_primarykey abagm, aidbagm
+go
+print "*** CLE PRIMAIRE : abag (NUMERO : 22)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='abag' and sysobjects.type='U')
+        execute sp_dropkey primary, abag
+execute sp_primarykey abag, aidbag
+go
+print "*** CLE PRIMAIRE : abmdm (NUMERO : 23)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='abmdm' and sysobjects.type='U')
+        execute sp_dropkey primary, abmdm
+execute sp_primarykey abmdm, aidbmdm
+go
+print "*** CLE PRIMAIRE : abmd (NUMERO : 24)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='abmd' and sysobjects.type='U')
+        execute sp_dropkey primary, abmd
+execute sp_primarykey abmd, aidbmd
+go
+print "*** CLE PRIMAIRE : abtxm (NUMERO : 25)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='abtxm' and sysobjects.type='U')
+        execute sp_dropkey primary, abtxm
+execute sp_primarykey abtxm, aidbtxm
+go
+print "*** CLE PRIMAIRE : abtx (NUMERO : 26)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='abtx' and sysobjects.type='U')
+        execute sp_dropkey primary, abtx
+execute sp_primarykey abtx, aidbtx
+go
+print "*** CLE PRIMAIRE : acafm (NUMERO : 27)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acafm' and sysobjects.type='U')
+        execute sp_dropkey primary, acafm
+execute sp_primarykey acafm, aidcafm
+go
+print "*** CLE PRIMAIRE : acaf (NUMERO : 28)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acaf' and sysobjects.type='U')
+        execute sp_dropkey primary, acaf
+execute sp_primarykey acaf, aidcaf
+go
+print "*** CLE PRIMAIRE : acarm (NUMERO : 29)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acarm' and sysobjects.type='U')
+        execute sp_dropkey primary, acarm
+execute sp_primarykey acarm, aidcarm
+go
+print "*** CLE PRIMAIRE : acar (NUMERO : 30)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acar' and sysobjects.type='U')
+        execute sp_dropkey primary, acar
+execute sp_primarykey acar, aidcar
+go
+print "*** CLE PRIMAIRE : acatm (NUMERO : 31)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acatm' and sysobjects.type='U')
+        execute sp_dropkey primary, acatm
+execute sp_primarykey acatm, aidcatm
+go
+print "*** CLE PRIMAIRE : acat (NUMERO : 32)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acat' and sysobjects.type='U')
+        execute sp_dropkey primary, acat
+execute sp_primarykey acat, aidcat
+go
+print "*** CLE PRIMAIRE : acav (NUMERO : 33)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acav' and sysobjects.type='U')
+        execute sp_dropkey primary, acav
+execute sp_primarykey acav, aidcav
+go
+print "*** CLE PRIMAIRE : accd (NUMERO : 34)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='accd' and sysobjects.type='U')
+        execute sp_dropkey primary, accd
+execute sp_primarykey accd, aidccd
+go
+print "*** CLE PRIMAIRE : acco (NUMERO : 35)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acco' and sysobjects.type='U')
+        execute sp_dropkey primary, acco
+execute sp_primarykey acco, aidcco
+go
+print "*** CLE PRIMAIRE : accp (NUMERO : 36)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='accp' and sysobjects.type='U')
+        execute sp_dropkey primary, accp
+execute sp_primarykey accp, aidccp
+go
+print "*** CLE PRIMAIRE : acct (NUMERO : 37)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acct' and sysobjects.type='U')
+        execute sp_dropkey primary, acct
+execute sp_primarykey acct, aidcct
+go
+print "*** CLE PRIMAIRE : accu (NUMERO : 38)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='accu' and sysobjects.type='U')
+        execute sp_dropkey primary, accu
+execute sp_primarykey accu, aidccu
+go
+print "*** CLE PRIMAIRE : accv (NUMERO : 39)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='accv' and sysobjects.type='U')
+        execute sp_dropkey primary, accv
+execute sp_primarykey accv, aidccv
+go
+print "*** CLE PRIMAIRE : acdr (NUMERO : 40)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acdr' and sysobjects.type='U')
+        execute sp_dropkey primary, acdr
+execute sp_primarykey acdr, aidcdr
+go
+print "*** CLE PRIMAIRE : acdt (NUMERO : 41)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acdt' and sysobjects.type='U')
+        execute sp_dropkey primary, acdt
+execute sp_primarykey acdt, aidcdt
+go
+print "*** CLE PRIMAIRE : acerm (NUMERO : 42)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acerm' and sysobjects.type='U')
+        execute sp_dropkey primary, acerm
+execute sp_primarykey acerm, aidcerm
+go
+print "*** CLE PRIMAIRE : acer (NUMERO : 43)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acer' and sysobjects.type='U')
+        execute sp_dropkey primary, acer
+execute sp_primarykey acer, aidcer
+go
+print "*** CLE PRIMAIRE : acfg (NUMERO : 44)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acfg' and sysobjects.type='U')
+        execute sp_dropkey primary, acfg
+execute sp_primarykey acfg, aidcfg
+go
+print "*** CLE PRIMAIRE : acfr (NUMERO : 45)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acfr' and sysobjects.type='U')
+        execute sp_dropkey primary, acfr
+execute sp_primarykey acfr, aidcfr
+go
+print "*** CLE PRIMAIRE : acgm (NUMERO : 46)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acgm' and sysobjects.type='U')
+        execute sp_dropkey primary, acgm
+execute sp_primarykey acgm, aidcgm
+go
+print "*** CLE PRIMAIRE : acgo (NUMERO : 47)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acgo' and sysobjects.type='U')
+        execute sp_dropkey primary, acgo
+execute sp_primarykey acgo, aidcgo
+go
+print "*** CLE PRIMAIRE : acim (NUMERO : 48)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acim' and sysobjects.type='U')
+        execute sp_dropkey primary, acim
+execute sp_primarykey acim, aidcim
+go
+print "*** CLE PRIMAIRE : acin (NUMERO : 49)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acin' and sysobjects.type='U')
+        execute sp_dropkey primary, acin
+execute sp_primarykey acin, aidcin
+go
+print "*** CLE PRIMAIRE : aclam (NUMERO : 50)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aclam' and sysobjects.type='U')
+        execute sp_dropkey primary, aclam
+execute sp_primarykey aclam, aidclam
+go
+print "*** CLE PRIMAIRE : acla (NUMERO : 51)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acla' and sysobjects.type='U')
+        execute sp_dropkey primary, acla
+execute sp_primarykey acla, aidcla
+go
+print "*** CLE PRIMAIRE : acla (NUMERO : 52)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acla' and sysobjects.type='U')
+        execute sp_dropkey primary, acla
+execute sp_primarykey acla, aidcla
+go
+print "*** CLE PRIMAIRE : aclo (NUMERO : 53)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aclo' and sysobjects.type='U')
+        execute sp_dropkey primary, aclo
+execute sp_primarykey aclo, aidclo
+go
+print "*** CLE PRIMAIRE : aclsm (NUMERO : 54)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aclsm' and sysobjects.type='U')
+        execute sp_dropkey primary, aclsm
+execute sp_primarykey aclsm, aidclsm
+go
+print "*** CLE PRIMAIRE : acls (NUMERO : 55)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acls' and sysobjects.type='U')
+        execute sp_dropkey primary, acls
+execute sp_primarykey acls, aidcls
+go
+print "*** CLE PRIMAIRE : acmam (NUMERO : 56)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acmam' and sysobjects.type='U')
+        execute sp_dropkey primary, acmam
+execute sp_primarykey acmam, aidcmam
+go
+print "*** CLE PRIMAIRE : acma (NUMERO : 57)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acma' and sysobjects.type='U')
+        execute sp_dropkey primary, acma
+execute sp_primarykey acma, aidcma
+go
+print "*** CLE PRIMAIRE : acmem (NUMERO : 58)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acmem' and sysobjects.type='U')
+        execute sp_dropkey primary, acmem
+execute sp_primarykey acmem, aidcmem
+go
+print "*** CLE PRIMAIRE : acme (NUMERO : 59)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acme' and sysobjects.type='U')
+        execute sp_dropkey primary, acme
+execute sp_primarykey acme, aidcme
+go
+print "*** CLE PRIMAIRE : acmi (NUMERO : 60)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acmi' and sysobjects.type='U')
+        execute sp_dropkey primary, acmi
+execute sp_primarykey acmi, aidcmi
+go
+print "*** CLE PRIMAIRE : acmo (NUMERO : 61)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acmo' and sysobjects.type='U')
+        execute sp_dropkey primary, acmo
+execute sp_primarykey acmo, aidcmo
+go
+print "*** CLE PRIMAIRE : acnrm (NUMERO : 62)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acnrm' and sysobjects.type='U')
+        execute sp_dropkey primary, acnrm
+execute sp_primarykey acnrm, aidcnrm
+go
+print "*** CLE PRIMAIRE : acnr (NUMERO : 63)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acnr' and sysobjects.type='U')
+        execute sp_dropkey primary, acnr
+execute sp_primarykey acnr, aidcnr
+go
+print "*** CLE PRIMAIRE : acoa (NUMERO : 64)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acoa' and sysobjects.type='U')
+        execute sp_dropkey primary, acoa
+execute sp_primarykey acoa, aidcoa
+go
+print "*** CLE PRIMAIRE : acod (NUMERO : 65)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acod' and sysobjects.type='U')
+        execute sp_dropkey primary, acod
+execute sp_primarykey acod, aidcod
+go
+print "*** CLE PRIMAIRE : acol (NUMERO : 66)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acol' and sysobjects.type='U')
+        execute sp_dropkey primary, acol
+execute sp_primarykey acol, aidcol
+go
+print "*** CLE PRIMAIRE : aconm (NUMERO : 67)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aconm' and sysobjects.type='U')
+        execute sp_dropkey primary, aconm
+execute sp_primarykey aconm, aidconm
+go
+print "*** CLE PRIMAIRE : acon (NUMERO : 68)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acon' and sysobjects.type='U')
+        execute sp_dropkey primary, acon
+execute sp_primarykey acon, aidcon
+go
+print "*** CLE PRIMAIRE : acopm (NUMERO : 69)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acopm' and sysobjects.type='U')
+        execute sp_dropkey primary, acopm
+execute sp_primarykey acopm, aidcopm
+go
+print "*** CLE PRIMAIRE : acop (NUMERO : 70)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acop' and sysobjects.type='U')
+        execute sp_dropkey primary, acop
+execute sp_primarykey acop, aidcop
+go
+print "*** CLE PRIMAIRE : acpr (NUMERO : 71)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acpr' and sysobjects.type='U')
+        execute sp_dropkey primary, acpr
+execute sp_primarykey acpr, aidcpr
+go
+print "*** CLE PRIMAIRE : acpt (NUMERO : 72)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acpt' and sysobjects.type='U')
+        execute sp_dropkey primary, acpt
+execute sp_primarykey acpt, aidcpt
+go
+print "*** CLE PRIMAIRE : acqmm (NUMERO : 73)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acqmm' and sysobjects.type='U')
+        execute sp_dropkey primary, acqmm
+execute sp_primarykey acqmm, aidcqmm
+go
+print "*** CLE PRIMAIRE : acqm (NUMERO : 74)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acqm' and sysobjects.type='U')
+        execute sp_dropkey primary, acqm
+execute sp_primarykey acqm, aidcqm
+go
+print "*** CLE PRIMAIRE : acr2 (NUMERO : 75)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr2' and sysobjects.type='U')
+        execute sp_dropkey primary, acr2
+execute sp_primarykey acr2, aidcr2
+go
+print "*** CLE PRIMAIRE : acr3 (NUMERO : 76)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr3' and sysobjects.type='U')
+        execute sp_dropkey primary, acr3
+execute sp_primarykey acr3, aidcr3
+go
+print "*** CLE PRIMAIRE : acr4 (NUMERO : 77)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr4' and sysobjects.type='U')
+        execute sp_dropkey primary, acr4
+execute sp_primarykey acr4, aidcr4
+go
+print "*** CLE PRIMAIRE : acr5 (NUMERO : 78)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr5' and sysobjects.type='U')
+        execute sp_dropkey primary, acr5
+execute sp_primarykey acr5, aidcr5
+go
+print "*** CLE PRIMAIRE : acr6 (NUMERO : 79)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr6' and sysobjects.type='U')
+        execute sp_dropkey primary, acr6
+execute sp_primarykey acr6, aidcr6
+go
+print "*** CLE PRIMAIRE : acra (NUMERO : 80)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acra' and sysobjects.type='U')
+        execute sp_dropkey primary, acra
+execute sp_primarykey acra, aidcra
+go
+print "*** CLE PRIMAIRE : acri (NUMERO : 81)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acri' and sysobjects.type='U')
+        execute sp_dropkey primary, acri
+execute sp_primarykey acri, aidcri
+go
+print "*** CLE PRIMAIRE : acrm (NUMERO : 82)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acrm' and sysobjects.type='U')
+        execute sp_dropkey primary, acrm
+execute sp_primarykey acrm, aidcrm
+go
+print "*** CLE PRIMAIRE : acrp (NUMERO : 83)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acrp' and sysobjects.type='U')
+        execute sp_dropkey primary, acrp
+execute sp_primarykey acrp, aidcrp
+go
+print "*** CLE PRIMAIRE : acrt (NUMERO : 84)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acrt' and sysobjects.type='U')
+        execute sp_dropkey primary, acrt
+execute sp_primarykey acrt, aidcrt
+go
+print "*** CLE PRIMAIRE : acrv (NUMERO : 85)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acrv' and sysobjects.type='U')
+        execute sp_dropkey primary, acrv
+execute sp_primarykey acrv, aidcrv
+go
+print "*** CLE PRIMAIRE : acrw (NUMERO : 86)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acrw' and sysobjects.type='U')
+        execute sp_dropkey primary, acrw
+execute sp_primarykey acrw, aidcrw
+go
+print "*** CLE PRIMAIRE : acsm (NUMERO : 87)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acsm' and sysobjects.type='U')
+        execute sp_dropkey primary, acsm
+execute sp_primarykey acsm, aidcsm
+go
+print "*** CLE PRIMAIRE : act1 (NUMERO : 88)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='act1' and sysobjects.type='U')
+        execute sp_dropkey primary, act1
+execute sp_primarykey act1, aidct1
+go
+print "*** CLE PRIMAIRE : act2 (NUMERO : 89)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='act2' and sysobjects.type='U')
+        execute sp_dropkey primary, act2
+execute sp_primarykey act2, aidct2
+go
+print "*** CLE PRIMAIRE : act3 (NUMERO : 90)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='act3' and sysobjects.type='U')
+        execute sp_dropkey primary, act3
+execute sp_primarykey act3, aidct3
+go
+print "*** CLE PRIMAIRE : acta (NUMERO : 91)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acta' and sysobjects.type='U')
+        execute sp_dropkey primary, acta
+execute sp_primarykey acta, aidcta
+go
+print "*** CLE PRIMAIRE : acte (NUMERO : 92)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acte' and sysobjects.type='U')
+        execute sp_dropkey primary, acte
+execute sp_primarykey acte, aidcte
+go
+print "*** CLE PRIMAIRE : actmm (NUMERO : 93)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actmm' and sysobjects.type='U')
+        execute sp_dropkey primary, actmm
+execute sp_primarykey actmm, aidctmm
+go
+print "*** CLE PRIMAIRE : actm (NUMERO : 94)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actm' and sysobjects.type='U')
+        execute sp_dropkey primary, actm
+execute sp_primarykey actm, aidctm
+go
+print "*** CLE PRIMAIRE : actn (NUMERO : 95)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actn' and sysobjects.type='U')
+        execute sp_dropkey primary, actn
+execute sp_primarykey actn, aidctn
+go
+print "*** CLE PRIMAIRE : actp (NUMERO : 96)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actp' and sysobjects.type='U')
+        execute sp_dropkey primary, actp
+execute sp_primarykey actp, aidctp
+go
+print "*** CLE PRIMAIRE : actrm (NUMERO : 97)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actrm' and sysobjects.type='U')
+        execute sp_dropkey primary, actrm
+execute sp_primarykey actrm, aidctrm
+go
+print "*** CLE PRIMAIRE : actr (NUMERO : 98)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actr' and sysobjects.type='U')
+        execute sp_dropkey primary, actr
+execute sp_primarykey actr, aidctr
+go
+print "*** CLE PRIMAIRE : actv (NUMERO : 99)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='actv' and sysobjects.type='U')
+        execute sp_dropkey primary, actv
+execute sp_primarykey actv, aidctv
+go
+print "*** CLE PRIMAIRE : acumm (NUMERO : 100)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acumm' and sysobjects.type='U')
+        execute sp_dropkey primary, acumm
+execute sp_primarykey acumm, aidcumm
+go
+print "*** CLE PRIMAIRE : acum (NUMERO : 101)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acum' and sysobjects.type='U')
+        execute sp_dropkey primary, acum
+execute sp_primarykey acum, aidcum
+go
+print "*** CLE PRIMAIRE : acvb (NUMERO : 102)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acvb' and sysobjects.type='U')
+        execute sp_dropkey primary, acvb
+execute sp_primarykey acvb, aidcvb
+go
+print "*** CLE PRIMAIRE : acvi (NUMERO : 103)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acvi' and sysobjects.type='U')
+        execute sp_dropkey primary, acvi
+execute sp_primarykey acvi, aidcvi
+go
+print "*** CLE PRIMAIRE : acvl (NUMERO : 104)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acvl' and sysobjects.type='U')
+        execute sp_dropkey primary, acvl
+execute sp_primarykey acvl, aidcvl
+go
+print "*** CLE PRIMAIRE : acvn (NUMERO : 105)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acvn' and sysobjects.type='U')
+        execute sp_dropkey primary, acvn
+execute sp_primarykey acvn, aidcvn
+go
+print "*** CLE PRIMAIRE : acvv (NUMERO : 106)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acvv' and sysobjects.type='U')
+        execute sp_dropkey primary, acvv
+execute sp_primarykey acvv, aidcvv
+go
+print "*** CLE PRIMAIRE : ad05 (NUMERO : 107)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad05' and sysobjects.type='U')
+        execute sp_dropkey primary, ad05
+execute sp_primarykey ad05, aidd05
+go
+print "*** CLE PRIMAIRE : ad08 (NUMERO : 108)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad08' and sysobjects.type='U')
+        execute sp_dropkey primary, ad08
+execute sp_primarykey ad08, aidd08
+go
+print "*** CLE PRIMAIRE : ad09 (NUMERO : 109)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad09' and sysobjects.type='U')
+        execute sp_dropkey primary, ad09
+execute sp_primarykey ad09, aidd09
+go
+print "*** CLE PRIMAIRE : ad10 (NUMERO : 110)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad10' and sysobjects.type='U')
+        execute sp_dropkey primary, ad10
+execute sp_primarykey ad10, aidd10
+go
+print "*** CLE PRIMAIRE : ad17 (NUMERO : 111)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad17' and sysobjects.type='U')
+        execute sp_dropkey primary, ad17
+execute sp_primarykey ad17, aidd17
+go
+print "*** CLE PRIMAIRE : ad18 (NUMERO : 112)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad18' and sysobjects.type='U')
+        execute sp_dropkey primary, ad18
+execute sp_primarykey ad18, aidd18
+go
+print "*** CLE PRIMAIRE : ad19 (NUMERO : 113)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad19' and sysobjects.type='U')
+        execute sp_dropkey primary, ad19
+execute sp_primarykey ad19, aidd19
+go
+print "*** CLE PRIMAIRE : ad20f (NUMERO : 114)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad20f' and sysobjects.type='U')
+        execute sp_dropkey primary, ad20f
+execute sp_primarykey ad20f, aidd20f
+go
+print "*** CLE PRIMAIRE : ad20 (NUMERO : 115)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad20' and sysobjects.type='U')
+        execute sp_dropkey primary, ad20
+execute sp_primarykey ad20, aidd20
+go
+print "*** CLE PRIMAIRE : ad21f (NUMERO : 116)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad21f' and sysobjects.type='U')
+        execute sp_dropkey primary, ad21f
+execute sp_primarykey ad21f, aidd21f
+go
+print "*** CLE PRIMAIRE : ad21 (NUMERO : 117)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad21' and sysobjects.type='U')
+        execute sp_dropkey primary, ad21
+execute sp_primarykey ad21, aidd21
+go
+print "*** CLE PRIMAIRE : ad22f (NUMERO : 118)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad22f' and sysobjects.type='U')
+        execute sp_dropkey primary, ad22f
+execute sp_primarykey ad22f, aidd22f
+go
+print "*** CLE PRIMAIRE : ad22 (NUMERO : 119)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad22' and sysobjects.type='U')
+        execute sp_dropkey primary, ad22
+execute sp_primarykey ad22, aidd22
+go
+print "*** CLE PRIMAIRE : ad23f (NUMERO : 120)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad23f' and sysobjects.type='U')
+        execute sp_dropkey primary, ad23f
+execute sp_primarykey ad23f, aidd23f
+go
+print "*** CLE PRIMAIRE : ad23 (NUMERO : 121)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad23' and sysobjects.type='U')
+        execute sp_dropkey primary, ad23
+execute sp_primarykey ad23, aidd23
+go
+print "*** CLE PRIMAIRE : ad26 (NUMERO : 122)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad26' and sysobjects.type='U')
+        execute sp_dropkey primary, ad26
+execute sp_primarykey ad26, aidd26
+go
+print "*** CLE PRIMAIRE : ad28f (NUMERO : 123)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad28f' and sysobjects.type='U')
+        execute sp_dropkey primary, ad28f
+execute sp_primarykey ad28f, aidd28f
+go
+print "*** CLE PRIMAIRE : ad28 (NUMERO : 124)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad28' and sysobjects.type='U')
+        execute sp_dropkey primary, ad28
+execute sp_primarykey ad28, aidd28
+go
+print "*** CLE PRIMAIRE : ad29f (NUMERO : 125)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad29f' and sysobjects.type='U')
+        execute sp_dropkey primary, ad29f
+execute sp_primarykey ad29f, aidd29f
+go
+print "*** CLE PRIMAIRE : ad29 (NUMERO : 126)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad29' and sysobjects.type='U')
+        execute sp_dropkey primary, ad29
+execute sp_primarykey ad29, aidd29
+go
+print "*** CLE PRIMAIRE : ad62 (NUMERO : 127)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad62' and sysobjects.type='U')
+        execute sp_dropkey primary, ad62
+execute sp_primarykey ad62, aidd62
+go
+print "*** CLE PRIMAIRE : adbsm (NUMERO : 128)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adbsm' and sysobjects.type='U')
+        execute sp_dropkey primary, adbsm
+execute sp_primarykey adbsm, aiddbsm
+go
+print "*** CLE PRIMAIRE : adbs (NUMERO : 129)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adbs' and sysobjects.type='U')
+        execute sp_dropkey primary, adbs
+execute sp_primarykey adbs, aiddbs
+go
+print "*** CLE PRIMAIRE : adco (NUMERO : 130)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adco' and sysobjects.type='U')
+        execute sp_dropkey primary, adco
+execute sp_primarykey adco, aiddco
+go
+print "*** CLE PRIMAIRE : adcp (NUMERO : 131)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adcp' and sysobjects.type='U')
+        execute sp_dropkey primary, adcp
+execute sp_primarykey adcp, aiddcp
+go
+print "*** CLE PRIMAIRE : addvm (NUMERO : 132)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='addvm' and sysobjects.type='U')
+        execute sp_dropkey primary, addvm
+execute sp_primarykey addvm, aidddvm
+go
+print "*** CLE PRIMAIRE : addv (NUMERO : 133)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='addv' and sysobjects.type='U')
+        execute sp_dropkey primary, addv
+execute sp_primarykey addv, aidddv
+go
+print "*** CLE PRIMAIRE : adec (NUMERO : 134)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adec' and sysobjects.type='U')
+        execute sp_dropkey primary, adec
+execute sp_primarykey adec, aiddec
+go
+print "*** CLE PRIMAIRE : adem (NUMERO : 135)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adem' and sysobjects.type='U')
+        execute sp_dropkey primary, adem
+execute sp_primarykey adem, aiddem
+go
+print "*** CLE PRIMAIRE : adep (NUMERO : 136)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adep' and sysobjects.type='U')
+        execute sp_dropkey primary, adep
+execute sp_primarykey adep, aiddep
+go
+print "*** CLE PRIMAIRE : ades (NUMERO : 137)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ades' and sysobjects.type='U')
+        execute sp_dropkey primary, ades
+execute sp_primarykey ades, aiddes
+go
+print "*** CLE PRIMAIRE : adif (NUMERO : 138)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adif' and sysobjects.type='U')
+        execute sp_dropkey primary, adif
+execute sp_primarykey adif, aiddif
+go
+print "*** CLE PRIMAIRE : ados (NUMERO : 139)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ados' and sysobjects.type='U')
+        execute sp_dropkey primary, ados
+execute sp_primarykey ados, aiddos
+go
+print "*** CLE PRIMAIRE : adrc (NUMERO : 140)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adrc' and sysobjects.type='U')
+        execute sp_dropkey primary, adrc
+execute sp_primarykey adrc, aiddrc
+go
+print "*** CLE PRIMAIRE : adtb (NUMERO : 141)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adtb' and sysobjects.type='U')
+        execute sp_dropkey primary, adtb
+execute sp_primarykey adtb, aiddtb
+go
+print "*** CLE PRIMAIRE : adtg (NUMERO : 142)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adtg' and sysobjects.type='U')
+        execute sp_dropkey primary, adtg
+execute sp_primarykey adtg, aiddtg
+go
+print "*** CLE PRIMAIRE : adtr (NUMERO : 143)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adtr' and sysobjects.type='U')
+        execute sp_dropkey primary, adtr
+execute sp_primarykey adtr, aiddtr
+go
+print "*** CLE PRIMAIRE : adty (NUMERO : 144)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adty' and sysobjects.type='U')
+        execute sp_dropkey primary, adty
+execute sp_primarykey adty, aiddty
+go
+print "*** CLE PRIMAIRE : adui (NUMERO : 145)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='adui' and sysobjects.type='U')
+        execute sp_dropkey primary, adui
+execute sp_primarykey adui, aiddui
+go
+print "*** CLE PRIMAIRE : advi (NUMERO : 146)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='advi' and sysobjects.type='U')
+        execute sp_dropkey primary, advi
+execute sp_primarykey advi, aiddvi
+go
+print "*** CLE PRIMAIRE : advl (NUMERO : 147)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='advl' and sysobjects.type='U')
+        execute sp_dropkey primary, advl
+execute sp_primarykey advl, aiddvl
+go
+print "*** CLE PRIMAIRE : advo (NUMERO : 148)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='advo' and sysobjects.type='U')
+        execute sp_dropkey primary, advo
+execute sp_primarykey advo, aiddvo
+go
+print "*** CLE PRIMAIRE : advp (NUMERO : 149)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='advp' and sysobjects.type='U')
+        execute sp_dropkey primary, advp
+execute sp_primarykey advp, aiddvp
+go
+print "*** CLE PRIMAIRE : advt (NUMERO : 150)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='advt' and sysobjects.type='U')
+        execute sp_dropkey primary, advt
+execute sp_primarykey advt, aiddvt
+go
+print "*** CLE PRIMAIRE : ae05f (NUMERO : 151)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae05f' and sysobjects.type='U')
+        execute sp_dropkey primary, ae05f
+execute sp_primarykey ae05f, aide05f
+go
+print "*** CLE PRIMAIRE : ae05 (NUMERO : 152)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae05' and sysobjects.type='U')
+        execute sp_dropkey primary, ae05
+execute sp_primarykey ae05, aide05
+go
+print "*** CLE PRIMAIRE : ae06f (NUMERO : 153)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae06f' and sysobjects.type='U')
+        execute sp_dropkey primary, ae06f
+execute sp_primarykey ae06f, aide06f
+go
+print "*** CLE PRIMAIRE : ae06 (NUMERO : 154)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae06' and sysobjects.type='U')
+        execute sp_dropkey primary, ae06
+execute sp_primarykey ae06, aide06
+go
+print "*** CLE PRIMAIRE : ae07f (NUMERO : 155)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae07f' and sysobjects.type='U')
+        execute sp_dropkey primary, ae07f
+execute sp_primarykey ae07f, aide07f
+go
+print "*** CLE PRIMAIRE : ae07 (NUMERO : 156)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae07' and sysobjects.type='U')
+        execute sp_dropkey primary, ae07
+execute sp_primarykey ae07, aide07
+go
+print "*** CLE PRIMAIRE : ae08 (NUMERO : 157)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae08' and sysobjects.type='U')
+        execute sp_dropkey primary, ae08
+execute sp_primarykey ae08, aide08
+go
+print "*** CLE PRIMAIRE : ae10 (NUMERO : 158)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae10' and sysobjects.type='U')
+        execute sp_dropkey primary, ae10
+execute sp_primarykey ae10, aide10
+go
+print "*** CLE PRIMAIRE : ae11 (NUMERO : 159)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae11' and sysobjects.type='U')
+        execute sp_dropkey primary, ae11
+execute sp_primarykey ae11, aide11
+go
+print "*** CLE PRIMAIRE : ae15f (NUMERO : 160)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae15f' and sysobjects.type='U')
+        execute sp_dropkey primary, ae15f
+execute sp_primarykey ae15f, aide15f
+go
+print "*** CLE PRIMAIRE : ae15 (NUMERO : 161)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae15' and sysobjects.type='U')
+        execute sp_dropkey primary, ae15
+execute sp_primarykey ae15, aide15
+go
+print "*** CLE PRIMAIRE : ae16 (NUMERO : 162)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae16' and sysobjects.type='U')
+        execute sp_dropkey primary, ae16
+execute sp_primarykey ae16, aide16
+go
+print "*** CLE PRIMAIRE : ae30 (NUMERO : 163)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae30' and sysobjects.type='U')
+        execute sp_dropkey primary, ae30
+execute sp_primarykey ae30, aide30
+go
+print "*** CLE PRIMAIRE : ae31 (NUMERO : 164)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae31' and sysobjects.type='U')
+        execute sp_dropkey primary, ae31
+execute sp_primarykey ae31, aide31
+go
+print "*** CLE PRIMAIRE : ae32 (NUMERO : 165)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae32' and sysobjects.type='U')
+        execute sp_dropkey primary, ae32
+execute sp_primarykey ae32, aide32
+go
+print "*** CLE PRIMAIRE : ae33 (NUMERO : 166)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae33' and sysobjects.type='U')
+        execute sp_dropkey primary, ae33
+execute sp_primarykey ae33, aide33
+go
+print "*** CLE PRIMAIRE : ae34 (NUMERO : 167)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae34' and sysobjects.type='U')
+        execute sp_dropkey primary, ae34
+execute sp_primarykey ae34, aide34
+go
+print "*** CLE PRIMAIRE : ae35 (NUMERO : 168)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae35' and sysobjects.type='U')
+        execute sp_dropkey primary, ae35
+execute sp_primarykey ae35, aide35
+go
+print "*** CLE PRIMAIRE : ae36 (NUMERO : 169)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae36' and sysobjects.type='U')
+        execute sp_dropkey primary, ae36
+execute sp_primarykey ae36, aide36
+go
+print "*** CLE PRIMAIRE : ae37 (NUMERO : 170)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae37' and sysobjects.type='U')
+        execute sp_dropkey primary, ae37
+execute sp_primarykey ae37, aide37
+go
+print "*** CLE PRIMAIRE : ae38 (NUMERO : 171)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae38' and sysobjects.type='U')
+        execute sp_dropkey primary, ae38
+execute sp_primarykey ae38, aide38
+go
+print "*** CLE PRIMAIRE : ae39 (NUMERO : 172)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae39' and sysobjects.type='U')
+        execute sp_dropkey primary, ae39
+execute sp_primarykey ae39, aide39
+go
+print "*** CLE PRIMAIRE : ae40 (NUMERO : 173)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae40' and sysobjects.type='U')
+        execute sp_dropkey primary, ae40
+execute sp_primarykey ae40, aide40
+go
+print "*** CLE PRIMAIRE : ae41 (NUMERO : 174)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae41' and sysobjects.type='U')
+        execute sp_dropkey primary, ae41
+execute sp_primarykey ae41, aide41
+go
+print "*** CLE PRIMAIRE : ae42 (NUMERO : 175)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae42' and sysobjects.type='U')
+        execute sp_dropkey primary, ae42
+execute sp_primarykey ae42, aide42
+go
+print "*** CLE PRIMAIRE : ae45 (NUMERO : 176)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae45' and sysobjects.type='U')
+        execute sp_dropkey primary, ae45
+execute sp_primarykey ae45, aide45
+go
+print "*** CLE PRIMAIRE : ae46 (NUMERO : 177)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae46' and sysobjects.type='U')
+        execute sp_dropkey primary, ae46
+execute sp_primarykey ae46, aide46
+go
+print "*** CLE PRIMAIRE : ae50 (NUMERO : 178)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae50' and sysobjects.type='U')
+        execute sp_dropkey primary, ae50
+execute sp_primarykey ae50, aide50
+go
+print "*** CLE PRIMAIRE : ae51 (NUMERO : 179)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae51' and sysobjects.type='U')
+        execute sp_dropkey primary, ae51
+execute sp_primarykey ae51, aide51
+go
+print "*** CLE PRIMAIRE : ae52 (NUMERO : 180)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae52' and sysobjects.type='U')
+        execute sp_dropkey primary, ae52
+execute sp_primarykey ae52, aide52
+go
+print "*** CLE PRIMAIRE : ae55 (NUMERO : 181)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae55' and sysobjects.type='U')
+        execute sp_dropkey primary, ae55
+execute sp_primarykey ae55, aide55
+go
+print "*** CLE PRIMAIRE : ae56 (NUMERO : 182)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae56' and sysobjects.type='U')
+        execute sp_dropkey primary, ae56
+execute sp_primarykey ae56, aide56
+go
+print "*** CLE PRIMAIRE : ae60 (NUMERO : 183)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae60' and sysobjects.type='U')
+        execute sp_dropkey primary, ae60
+execute sp_primarykey ae60, aide60
+go
+print "*** CLE PRIMAIRE : ae61 (NUMERO : 184)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae61' and sysobjects.type='U')
+        execute sp_dropkey primary, ae61
+execute sp_primarykey ae61, aide61
+go
+print "*** CLE PRIMAIRE : ae65 (NUMERO : 185)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae65' and sysobjects.type='U')
+        execute sp_dropkey primary, ae65
+execute sp_primarykey ae65, aide65
+go
+print "*** CLE PRIMAIRE : ae70 (NUMERO : 186)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae70' and sysobjects.type='U')
+        execute sp_dropkey primary, ae70
+execute sp_primarykey ae70, aide70
+go
+print "*** CLE PRIMAIRE : ae80 (NUMERO : 187)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae80' and sysobjects.type='U')
+        execute sp_dropkey primary, ae80
+execute sp_primarykey ae80, aide80
+go
+print "*** CLE PRIMAIRE : ae90 (NUMERO : 188)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae90' and sysobjects.type='U')
+        execute sp_dropkey primary, ae90
+execute sp_primarykey ae90, aide90
+go
+print "*** CLE PRIMAIRE : ae91 (NUMERO : 189)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae91' and sysobjects.type='U')
+        execute sp_dropkey primary, ae91
+execute sp_primarykey ae91, aide91
+go
+print "*** CLE PRIMAIRE : ae95 (NUMERO : 190)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae95' and sysobjects.type='U')
+        execute sp_dropkey primary, ae95
+execute sp_primarykey ae95, aide95
+go
+print "*** CLE PRIMAIRE : ae96 (NUMERO : 191)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ae96' and sysobjects.type='U')
+        execute sp_dropkey primary, ae96
+execute sp_primarykey ae96, aide96
+go
+print "*** CLE PRIMAIRE : aech (NUMERO : 192)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aech' and sysobjects.type='U')
+        execute sp_dropkey primary, aech
+execute sp_primarykey aech, aidech
+go
+print "*** CLE PRIMAIRE : aecw (NUMERO : 193)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aecw' and sysobjects.type='U')
+        execute sp_dropkey primary, aecw
+execute sp_primarykey aecw, aidecw
+go
+print "*** CLE PRIMAIRE : aedv (NUMERO : 194)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aedv' and sysobjects.type='U')
+        execute sp_dropkey primary, aedv
+execute sp_primarykey aedv, aidedv
+go
+print "*** CLE PRIMAIRE : aeim (NUMERO : 195)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aeim' and sysobjects.type='U')
+        execute sp_dropkey primary, aeim
+execute sp_primarykey aeim, aideim
+go
+print "*** CLE PRIMAIRE : aetbm (NUMERO : 196)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aetbm' and sysobjects.type='U')
+        execute sp_dropkey primary, aetbm
+execute sp_primarykey aetbm, aidetbm
+go
+print "*** CLE PRIMAIRE : aetb (NUMERO : 197)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aetb' and sysobjects.type='U')
+        execute sp_dropkey primary, aetb
+execute sp_primarykey aetb, aidetb
+go
+print "*** CLE PRIMAIRE : aetx (NUMERO : 198)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aetx' and sysobjects.type='U')
+        execute sp_dropkey primary, aetx
+execute sp_primarykey aetx, aidetx
+go
+print "*** CLE PRIMAIRE : aev2 (NUMERO : 199)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aev2' and sysobjects.type='U')
+        execute sp_dropkey primary, aev2
+execute sp_primarykey aev2, aidev2
+go
+print "*** CLE PRIMAIRE : aevi (NUMERO : 200)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevi' and sysobjects.type='U')
+        execute sp_dropkey primary, aevi
+execute sp_primarykey aevi, aidevi
+go
+print "*** CLE PRIMAIRE : aevnm (NUMERO : 201)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevnm' and sysobjects.type='U')
+        execute sp_dropkey primary, aevnm
+execute sp_primarykey aevnm, aidevnm
+go
+print "*** CLE PRIMAIRE : aevn (NUMERO : 202)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevn' and sysobjects.type='U')
+        execute sp_dropkey primary, aevn
+execute sp_primarykey aevn, aidevn
+go
+print "*** CLE PRIMAIRE : aevo (NUMERO : 203)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevo' and sysobjects.type='U')
+        execute sp_dropkey primary, aevo
+execute sp_primarykey aevo, aidevo
+go
+print "*** CLE PRIMAIRE : aevp (NUMERO : 204)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevp' and sysobjects.type='U')
+        execute sp_dropkey primary, aevp
+execute sp_primarykey aevp, aidevp
+go
+print "*** CLE PRIMAIRE : aevs (NUMERO : 205)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevs' and sysobjects.type='U')
+        execute sp_dropkey primary, aevs
+execute sp_primarykey aevs, aidevs
+go
+print "*** CLE PRIMAIRE : aevt (NUMERO : 206)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aevt' and sysobjects.type='U')
+        execute sp_dropkey primary, aevt
+execute sp_primarykey aevt, aidevt
+go
+print "*** CLE PRIMAIRE : aewg (NUMERO : 207)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aewg' and sysobjects.type='U')
+        execute sp_dropkey primary, aewg
+execute sp_primarykey aewg, aidewg
+go
+print "*** CLE PRIMAIRE : aexm (NUMERO : 208)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aexm' and sysobjects.type='U')
+        execute sp_dropkey primary, aexm
+execute sp_primarykey aexm, aidexm
+go
+print "*** CLE PRIMAIRE : aext (NUMERO : 209)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aext' and sysobjects.type='U')
+        execute sp_dropkey primary, aext
+execute sp_primarykey aext, aidext
+go
+print "*** CLE PRIMAIRE : aexv (NUMERO : 210)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aexv' and sysobjects.type='U')
+        execute sp_dropkey primary, aexv
+execute sp_primarykey aexv, aidexv
+go
+print "*** CLE PRIMAIRE : aexw (NUMERO : 211)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aexw' and sysobjects.type='U')
+        execute sp_dropkey primary, aexw
+execute sp_primarykey aexw, aidexw
+go
+print "*** CLE PRIMAIRE : afcd (NUMERO : 212)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afcd' and sysobjects.type='U')
+        execute sp_dropkey primary, afcd
+execute sp_primarykey afcd, aidfcd
+go
+print "*** CLE PRIMAIRE : afce (NUMERO : 213)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afce' and sysobjects.type='U')
+        execute sp_dropkey primary, afce
+execute sp_primarykey afce, aidfce
+go
+print "*** CLE PRIMAIRE : afch (NUMERO : 214)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afch' and sysobjects.type='U')
+        execute sp_dropkey primary, afch
+execute sp_primarykey afch, aidfch
+go
+print "*** CLE PRIMAIRE : afcm (NUMERO : 215)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afcm' and sysobjects.type='U')
+        execute sp_dropkey primary, afcm
+execute sp_primarykey afcm, aidfcm
+go
+print "*** CLE PRIMAIRE : afcp (NUMERO : 216)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afcp' and sysobjects.type='U')
+        execute sp_dropkey primary, afcp
+execute sp_primarykey afcp, aidfcp
+go
+print "*** CLE PRIMAIRE : afdm (NUMERO : 217)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afdm' and sysobjects.type='U')
+        execute sp_dropkey primary, afdm
+execute sp_primarykey afdm, aidfdm
+go
+print "*** CLE PRIMAIRE : afdp (NUMERO : 218)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afdp' and sysobjects.type='U')
+        execute sp_dropkey primary, afdp
+execute sp_primarykey afdp, aidfdp
+go
+print "*** CLE PRIMAIRE : afes (NUMERO : 219)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afes' and sysobjects.type='U')
+        execute sp_dropkey primary, afes
+execute sp_primarykey afes, aidfes
+go
+print "*** CLE PRIMAIRE : affv (NUMERO : 220)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='affv' and sysobjects.type='U')
+        execute sp_dropkey primary, affv
+execute sp_primarykey affv, aidffv
+go
+print "*** CLE PRIMAIRE : afgt (NUMERO : 221)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afgt' and sysobjects.type='U')
+        execute sp_dropkey primary, afgt
+execute sp_primarykey afgt, aidfgt
+go
+print "*** CLE PRIMAIRE : afjum (NUMERO : 222)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afjum' and sysobjects.type='U')
+        execute sp_dropkey primary, afjum
+execute sp_primarykey afjum, aidfjum
+go
+print "*** CLE PRIMAIRE : afju (NUMERO : 223)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afju' and sysobjects.type='U')
+        execute sp_dropkey primary, afju
+execute sp_primarykey afju, aidfju
+go
+print "*** CLE PRIMAIRE : aflam (NUMERO : 224)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflam' and sysobjects.type='U')
+        execute sp_dropkey primary, aflam
+execute sp_primarykey aflam, aidflam
+go
+print "*** CLE PRIMAIRE : afla (NUMERO : 225)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afla' and sysobjects.type='U')
+        execute sp_dropkey primary, afla
+execute sp_primarykey afla, aidfla
+go
+print "*** CLE PRIMAIRE : aflc (NUMERO : 226)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflc' and sysobjects.type='U')
+        execute sp_dropkey primary, aflc
+execute sp_primarykey aflc, aidflc
+go
+print "*** CLE PRIMAIRE : aflg (NUMERO : 227)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflg' and sysobjects.type='U')
+        execute sp_dropkey primary, aflg
+execute sp_primarykey aflg, aidflg
+go
+print "*** CLE PRIMAIRE : aflh (NUMERO : 228)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflh' and sysobjects.type='U')
+        execute sp_dropkey primary, aflh
+execute sp_primarykey aflh, aidflh
+go
+print "*** CLE PRIMAIRE : aflr (NUMERO : 229)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflr' and sysobjects.type='U')
+        execute sp_dropkey primary, aflr
+execute sp_primarykey aflr, aidflr
+go
+print "*** CLE PRIMAIRE : afmd (NUMERO : 230)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afmd' and sysobjects.type='U')
+        execute sp_dropkey primary, afmd
+execute sp_primarykey afmd, aidfmd
+go
+print "*** CLE PRIMAIRE : afme (NUMERO : 231)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afme' and sysobjects.type='U')
+        execute sp_dropkey primary, afme
+execute sp_primarykey afme, aidfme
+go
+print "*** CLE PRIMAIRE : afmg (NUMERO : 232)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afmg' and sysobjects.type='U')
+        execute sp_dropkey primary, afmg
+execute sp_primarykey afmg, aidfmg
+go
+print "*** CLE PRIMAIRE : afmp (NUMERO : 233)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afmp' and sysobjects.type='U')
+        execute sp_dropkey primary, afmp
+execute sp_primarykey afmp, aidfmp
+go
+print "*** CLE PRIMAIRE : afoa (NUMERO : 234)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afoa' and sysobjects.type='U')
+        execute sp_dropkey primary, afoa
+execute sp_primarykey afoa, aidfoa
+go
+print "*** CLE PRIMAIRE : afod (NUMERO : 235)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afod' and sysobjects.type='U')
+        execute sp_dropkey primary, afod
+execute sp_primarykey afod, aidfod
+go
+print "*** CLE PRIMAIRE : afoe (NUMERO : 236)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afoe' and sysobjects.type='U')
+        execute sp_dropkey primary, afoe
+execute sp_primarykey afoe, aidfoe
+go
+print "*** CLE PRIMAIRE : afog (NUMERO : 237)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afog' and sysobjects.type='U')
+        execute sp_dropkey primary, afog
+execute sp_primarykey afog, aidfog
+go
+print "*** CLE PRIMAIRE : afop (NUMERO : 238)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afop' and sysobjects.type='U')
+        execute sp_dropkey primary, afop
+execute sp_primarykey afop, aidfop
+go
+print "*** CLE PRIMAIRE : afor (NUMERO : 239)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afor' and sysobjects.type='U')
+        execute sp_dropkey primary, afor
+execute sp_primarykey afor, aidfor
+go
+print "*** CLE PRIMAIRE : afrc (NUMERO : 240)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afrc' and sysobjects.type='U')
+        execute sp_dropkey primary, afrc
+execute sp_primarykey afrc, aidfrc
+go
+print "*** CLE PRIMAIRE : afrem (NUMERO : 241)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afrem' and sysobjects.type='U')
+        execute sp_dropkey primary, afrem
+execute sp_primarykey afrem, aidfrem
+go
+print "*** CLE PRIMAIRE : afre (NUMERO : 242)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afre' and sysobjects.type='U')
+        execute sp_dropkey primary, afre
+execute sp_primarykey afre, aidfre
+go
+print "*** CLE PRIMAIRE : afrtm (NUMERO : 243)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afrtm' and sysobjects.type='U')
+        execute sp_dropkey primary, afrtm
+execute sp_primarykey afrtm, aidfrtm
+go
+print "*** CLE PRIMAIRE : afrt (NUMERO : 244)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afrt' and sysobjects.type='U')
+        execute sp_dropkey primary, afrt
+execute sp_primarykey afrt, aidfrt
+go
+print "*** CLE PRIMAIRE : afrv (NUMERO : 245)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afrv' and sysobjects.type='U')
+        execute sp_dropkey primary, afrv
+execute sp_primarykey afrv, aidfrv
+go
+print "*** CLE PRIMAIRE : afsw (NUMERO : 246)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afsw' and sysobjects.type='U')
+        execute sp_dropkey primary, afsw
+execute sp_primarykey afsw, aidfsw
+go
+print "*** CLE PRIMAIRE : afvam (NUMERO : 247)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afvam' and sysobjects.type='U')
+        execute sp_dropkey primary, afvam
+execute sp_primarykey afvam, aidfvam
+go
+print "*** CLE PRIMAIRE : afva (NUMERO : 248)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afva' and sysobjects.type='U')
+        execute sp_dropkey primary, afva
+execute sp_primarykey afva, aidfva
+go
+print "*** CLE PRIMAIRE : afvd (NUMERO : 249)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afvd' and sysobjects.type='U')
+        execute sp_dropkey primary, afvd
+execute sp_primarykey afvd, aidfvd
+go
+print "*** CLE PRIMAIRE : afve (NUMERO : 250)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afve' and sysobjects.type='U')
+        execute sp_dropkey primary, afve
+execute sp_primarykey afve, aidfve
+go
+print "*** CLE PRIMAIRE : afvg (NUMERO : 251)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afvg' and sysobjects.type='U')
+        execute sp_dropkey primary, afvg
+execute sp_primarykey afvg, aidfvg
+go
+print "*** CLE PRIMAIRE : afvl (NUMERO : 252)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afvl' and sysobjects.type='U')
+        execute sp_dropkey primary, afvl
+execute sp_primarykey afvl, aidfvl
+go
+print "*** CLE PRIMAIRE : afvp (NUMERO : 253)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afvp' and sysobjects.type='U')
+        execute sp_dropkey primary, afvp
+execute sp_primarykey afvp, aidfvp
+go
+print "*** CLE PRIMAIRE : agaf (NUMERO : 254)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agaf' and sysobjects.type='U')
+        execute sp_dropkey primary, agaf
+execute sp_primarykey agaf, aidgaf
+go
+print "*** CLE PRIMAIRE : agar (NUMERO : 255)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agar' and sysobjects.type='U')
+        execute sp_dropkey primary, agar
+execute sp_primarykey agar, aidgar
+go
+print "*** CLE PRIMAIRE : agcvm (NUMERO : 256)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agcvm' and sysobjects.type='U')
+        execute sp_dropkey primary, agcvm
+execute sp_primarykey agcvm, aidgcvm
+go
+print "*** CLE PRIMAIRE : agcv (NUMERO : 257)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agcv' and sysobjects.type='U')
+        execute sp_dropkey primary, agcv
+execute sp_primarykey agcv, aidgcv
+go
+print "*** CLE PRIMAIRE : ages (NUMERO : 258)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ages' and sysobjects.type='U')
+        execute sp_dropkey primary, ages
+execute sp_primarykey ages, aidges
+go
+print "*** CLE PRIMAIRE : agge (NUMERO : 259)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agge' and sysobjects.type='U')
+        execute sp_dropkey primary, agge
+execute sp_primarykey agge, aidgge
+go
+print "*** CLE PRIMAIRE : aginm (NUMERO : 260)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aginm' and sysobjects.type='U')
+        execute sp_dropkey primary, aginm
+execute sp_primarykey aginm, aidginm
+go
+print "*** CLE PRIMAIRE : agin (NUMERO : 261)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agin' and sysobjects.type='U')
+        execute sp_dropkey primary, agin
+execute sp_primarykey agin, aidgin
+go
+print "*** CLE PRIMAIRE : agmm (NUMERO : 262)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agmm' and sysobjects.type='U')
+        execute sp_dropkey primary, agmm
+execute sp_primarykey agmm, aidgmm
+go
+print "*** CLE PRIMAIRE : agmp (NUMERO : 263)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agmp' and sysobjects.type='U')
+        execute sp_dropkey primary, agmp
+execute sp_primarykey agmp, aidgmp
+go
+print "*** CLE PRIMAIRE : agrp (NUMERO : 264)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agrp' and sysobjects.type='U')
+        execute sp_dropkey primary, agrp
+execute sp_primarykey agrp, aidgrp
+go
+print "*** CLE PRIMAIRE : agvfm (NUMERO : 265)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agvfm' and sysobjects.type='U')
+        execute sp_dropkey primary, agvfm
+execute sp_primarykey agvfm, aidgvfm
+go
+print "*** CLE PRIMAIRE : agvf (NUMERO : 266)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agvf' and sysobjects.type='U')
+        execute sp_dropkey primary, agvf
+execute sp_primarykey agvf, aidgvf
+go
+print "*** CLE PRIMAIRE : agvl (NUMERO : 267)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agvl' and sysobjects.type='U')
+        execute sp_dropkey primary, agvl
+execute sp_primarykey agvl, aidgvl
+go
+print "*** CLE PRIMAIRE : agvp (NUMERO : 268)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='agvp' and sysobjects.type='U')
+        execute sp_dropkey primary, agvp
+execute sp_primarykey agvp, aidgvp
+go
+print "*** CLE PRIMAIRE : ahcp (NUMERO : 269)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahcp' and sysobjects.type='U')
+        execute sp_dropkey primary, ahcp
+execute sp_primarykey ahcp, aidhcp
+go
+print "*** CLE PRIMAIRE : ahcv (NUMERO : 270)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahcv' and sysobjects.type='U')
+        execute sp_dropkey primary, ahcv
+execute sp_primarykey ahcv, aidhcv
+go
+print "*** CLE PRIMAIRE : ahdm (NUMERO : 271)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahdm' and sysobjects.type='U')
+        execute sp_dropkey primary, ahdm
+execute sp_primarykey ahdm, aidhdm
+go
+print "*** CLE PRIMAIRE : ahfg (NUMERO : 272)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahfg' and sysobjects.type='U')
+        execute sp_dropkey primary, ahfg
+execute sp_primarykey ahfg, aidhfg
+go
+print "*** CLE PRIMAIRE : ahie (NUMERO : 273)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahie' and sysobjects.type='U')
+        execute sp_dropkey primary, ahie
+execute sp_primarykey ahie, aidhie
+go
+print "*** CLE PRIMAIRE : ahif (NUMERO : 274)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahif' and sysobjects.type='U')
+        execute sp_dropkey primary, ahif
+execute sp_primarykey ahif, aidhif
+go
+print "*** CLE PRIMAIRE : ahinm (NUMERO : 275)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahinm' and sysobjects.type='U')
+        execute sp_dropkey primary, ahinm
+execute sp_primarykey ahinm, aidhinm
+go
+print "*** CLE PRIMAIRE : ahin (NUMERO : 276)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahin' and sysobjects.type='U')
+        execute sp_dropkey primary, ahin
+execute sp_primarykey ahin, aidhin
+go
+print "*** CLE PRIMAIRE : ahlp (NUMERO : 277)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahlp' and sysobjects.type='U')
+        execute sp_dropkey primary, ahlp
+execute sp_primarykey ahlp, aidhlp
+go
+print "*** CLE PRIMAIRE : ahpf (NUMERO : 278)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahpf' and sysobjects.type='U')
+        execute sp_dropkey primary, ahpf
+execute sp_primarykey ahpf, aidhpf
+go
+print "*** CLE PRIMAIRE : ahpt (NUMERO : 279)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahpt' and sysobjects.type='U')
+        execute sp_dropkey primary, ahpt
+execute sp_primarykey ahpt, aidhpt
+go
+print "*** CLE PRIMAIRE : ahsp (NUMERO : 280)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahsp' and sysobjects.type='U')
+        execute sp_dropkey primary, ahsp
+execute sp_primarykey ahsp, aidhsp
+go
+print "*** CLE PRIMAIRE : ahtx (NUMERO : 281)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahtx' and sysobjects.type='U')
+        execute sp_dropkey primary, ahtx
+execute sp_primarykey ahtx, aidhtx
+go
+print "*** CLE PRIMAIRE : ahvb (NUMERO : 282)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahvb' and sysobjects.type='U')
+        execute sp_dropkey primary, ahvb
+execute sp_primarykey ahvb, aidhvb
+go
+print "*** CLE PRIMAIRE : ahvd (NUMERO : 283)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahvd' and sysobjects.type='U')
+        execute sp_dropkey primary, ahvd
+execute sp_primarykey ahvd, aidhvd
+go
+print "*** CLE PRIMAIRE : ahvi (NUMERO : 284)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahvi' and sysobjects.type='U')
+        execute sp_dropkey primary, ahvi
+execute sp_primarykey ahvi, aidhvi
+go
+print "*** CLE PRIMAIRE : ahvl (NUMERO : 285)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahvl' and sysobjects.type='U')
+        execute sp_dropkey primary, ahvl
+execute sp_primarykey ahvl, aidhvl
+go
+print "*** CLE PRIMAIRE : ahvm (NUMERO : 286)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahvm' and sysobjects.type='U')
+        execute sp_dropkey primary, ahvm
+execute sp_primarykey ahvm, aidhvm
+go
+print "*** CLE PRIMAIRE : ahvr (NUMERO : 287)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahvr' and sysobjects.type='U')
+        execute sp_dropkey primary, ahvr
+execute sp_primarykey ahvr, aidhvr
+go
+print "*** CLE PRIMAIRE : ahxc (NUMERO : 288)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahxc' and sysobjects.type='U')
+        execute sp_dropkey primary, ahxc
+execute sp_primarykey ahxc, aidhxc
+go
+print "*** CLE PRIMAIRE : ahxt (NUMERO : 289)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ahxt' and sysobjects.type='U')
+        execute sp_dropkey primary, ahxt
+execute sp_primarykey ahxt, aidhxt
+go
+print "*** CLE PRIMAIRE : aiau (NUMERO : 290)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aiau' and sysobjects.type='U')
+        execute sp_dropkey primary, aiau
+execute sp_primarykey aiau, aidiau
+go
+print "*** CLE PRIMAIRE : aibd (NUMERO : 291)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aibd' and sysobjects.type='U')
+        execute sp_dropkey primary, aibd
+execute sp_primarykey aibd, aidibd
+go
+print "*** CLE PRIMAIRE : aimb (NUMERO : 292)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aimb' and sysobjects.type='U')
+        execute sp_dropkey primary, aimb
+execute sp_primarykey aimb, aidimb
+go
+print "*** CLE PRIMAIRE : aindm (NUMERO : 293)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aindm' and sysobjects.type='U')
+        execute sp_dropkey primary, aindm
+execute sp_primarykey aindm, aidindm
+go
+print "*** CLE PRIMAIRE : aind (NUMERO : 294)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aind' and sysobjects.type='U')
+        execute sp_dropkey primary, aind
+execute sp_primarykey aind, aidind
+go
+print "*** CLE PRIMAIRE : airc (NUMERO : 295)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='airc' and sysobjects.type='U')
+        execute sp_dropkey primary, airc
+execute sp_primarykey airc, aidirc
+go
+print "*** CLE PRIMAIRE : aitc (NUMERO : 296)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aitc' and sysobjects.type='U')
+        execute sp_dropkey primary, aitc
+execute sp_primarykey aitc, aiditc
+go
+print "*** CLE PRIMAIRE : ajcp (NUMERO : 297)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ajcp' and sysobjects.type='U')
+        execute sp_dropkey primary, ajcp
+execute sp_primarykey ajcp, aidjcp
+go
+print "*** CLE PRIMAIRE : ajct (NUMERO : 298)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ajct' and sysobjects.type='U')
+        execute sp_dropkey primary, ajct
+execute sp_primarykey ajct, aidjct
+go
+print "*** CLE PRIMAIRE : ajcu (NUMERO : 299)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ajcu' and sysobjects.type='U')
+        execute sp_dropkey primary, ajcu
+execute sp_primarykey ajcu, aidjcu
+go
+print "*** CLE PRIMAIRE : ajmc (NUMERO : 300)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ajmc' and sysobjects.type='U')
+        execute sp_dropkey primary, ajmc
+execute sp_primarykey ajmc, aidjmc
+go
+print "*** CLE PRIMAIRE : ajtx (NUMERO : 301)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ajtx' and sysobjects.type='U')
+        execute sp_dropkey primary, ajtx
+execute sp_primarykey ajtx, aidjtx
+go
+print "*** CLE PRIMAIRE : alcp (NUMERO : 302)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alcp' and sysobjects.type='U')
+        execute sp_dropkey primary, alcp
+execute sp_primarykey alcp, aidlcp
+go
+print "*** CLE PRIMAIRE : alcr (NUMERO : 303)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alcr' and sysobjects.type='U')
+        execute sp_dropkey primary, alcr
+execute sp_primarykey alcr, aidlcr
+go
+print "*** CLE PRIMAIRE : alct (NUMERO : 304)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alct' and sysobjects.type='U')
+        execute sp_dropkey primary, alct
+execute sp_primarykey alct, aidlct
+go
+print "*** CLE PRIMAIRE : alfl (NUMERO : 305)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alfl' and sysobjects.type='U')
+        execute sp_dropkey primary, alfl
+execute sp_primarykey alfl, aidlfl
+go
+print "*** CLE PRIMAIRE : alib (NUMERO : 306)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alib' and sysobjects.type='U')
+        execute sp_dropkey primary, alib
+execute sp_primarykey alib, aidlib
+go
+print "*** CLE PRIMAIRE : alic (NUMERO : 307)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alic' and sysobjects.type='U')
+        execute sp_dropkey primary, alic
+execute sp_primarykey alic, aidlic
+go
+print "*** CLE PRIMAIRE : alif (NUMERO : 308)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alif' and sysobjects.type='U')
+        execute sp_dropkey primary, alif
+execute sp_primarykey alif, aidlif
+go
+print "*** CLE PRIMAIRE : alig (NUMERO : 309)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alig' and sysobjects.type='U')
+        execute sp_dropkey primary, alig
+execute sp_primarykey alig, aidlig
+go
+print "*** CLE PRIMAIRE : alio (NUMERO : 310)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alio' and sysobjects.type='U')
+        execute sp_dropkey primary, alio
+execute sp_primarykey alio, aidlio
+go
+print "*** CLE PRIMAIRE : alis (NUMERO : 311)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alis' and sysobjects.type='U')
+        execute sp_dropkey primary, alis
+execute sp_primarykey alis, aidlis
+go
+print "*** CLE PRIMAIRE : alit (NUMERO : 312)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alit' and sysobjects.type='U')
+        execute sp_dropkey primary, alit
+execute sp_primarykey alit, aidlit
+go
+print "*** CLE PRIMAIRE : aloc (NUMERO : 313)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aloc' and sysobjects.type='U')
+        execute sp_dropkey primary, aloc
+execute sp_primarykey aloc, aidloc
+go
+print "*** CLE PRIMAIRE : alod (NUMERO : 314)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alod' and sysobjects.type='U')
+        execute sp_dropkey primary, alod
+execute sp_primarykey alod, aidlod
+go
+print "*** CLE PRIMAIRE : alol (NUMERO : 315)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alol' and sysobjects.type='U')
+        execute sp_dropkey primary, alol
+execute sp_primarykey alol, aidlol
+go
+print "*** CLE PRIMAIRE : alor (NUMERO : 316)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alor' and sysobjects.type='U')
+        execute sp_dropkey primary, alor
+execute sp_primarykey alor, aidlor
+go
+print "*** CLE PRIMAIRE : alot (NUMERO : 317)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alot' and sysobjects.type='U')
+        execute sp_dropkey primary, alot
+execute sp_primarykey alot, aidlot
+go
+print "*** CLE PRIMAIRE : alou (NUMERO : 318)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alou' and sysobjects.type='U')
+        execute sp_dropkey primary, alou
+execute sp_primarykey alou, aidlou
+go
+print "*** CLE PRIMAIRE : alox (NUMERO : 319)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alox' and sysobjects.type='U')
+        execute sp_dropkey primary, alox
+execute sp_primarykey alox, aidlox
+go
+print "*** CLE PRIMAIRE : alpa (NUMERO : 320)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alpa' and sysobjects.type='U')
+        execute sp_dropkey primary, alpa
+execute sp_primarykey alpa, aidlpa
+go
+print "*** CLE PRIMAIRE : alpc (NUMERO : 321)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alpc' and sysobjects.type='U')
+        execute sp_dropkey primary, alpc
+execute sp_primarykey alpc, aidlpc
+go
+print "*** CLE PRIMAIRE : alpe (NUMERO : 322)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alpe' and sysobjects.type='U')
+        execute sp_dropkey primary, alpe
+execute sp_primarykey alpe, aidlpe
+go
+print "*** CLE PRIMAIRE : alpm (NUMERO : 323)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alpm' and sysobjects.type='U')
+        execute sp_dropkey primary, alpm
+execute sp_primarykey alpm, aidlpm
+go
+print "*** CLE PRIMAIRE : alrc (NUMERO : 324)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alrc' and sysobjects.type='U')
+        execute sp_dropkey primary, alrc
+execute sp_primarykey alrc, aidlrc
+go
+print "*** CLE PRIMAIRE : alri (NUMERO : 325)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alri' and sysobjects.type='U')
+        execute sp_dropkey primary, alri
+execute sp_primarykey alri, aidlri
+go
+print "*** CLE PRIMAIRE : alrl (NUMERO : 326)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alrl' and sysobjects.type='U')
+        execute sp_dropkey primary, alrl
+execute sp_primarykey alrl, aidlrl
+go
+print "*** CLE PRIMAIRE : alrv (NUMERO : 327)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alrv' and sysobjects.type='U')
+        execute sp_dropkey primary, alrv
+execute sp_primarykey alrv, aidlrv
+go
+print "*** CLE PRIMAIRE : also (NUMERO : 328)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='also' and sysobjects.type='U')
+        execute sp_dropkey primary, also
+execute sp_primarykey also, aidlso
+go
+print "*** CLE PRIMAIRE : alsr (NUMERO : 329)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alsr' and sysobjects.type='U')
+        execute sp_dropkey primary, alsr
+execute sp_primarykey alsr, aidlsr
+go
+print "*** CLE PRIMAIRE : altem (NUMERO : 330)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='altem' and sysobjects.type='U')
+        execute sp_dropkey primary, altem
+execute sp_primarykey altem, aidltem
+go
+print "*** CLE PRIMAIRE : alte (NUMERO : 331)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alte' and sysobjects.type='U')
+        execute sp_dropkey primary, alte
+execute sp_primarykey alte, aidlte
+go
+print "*** CLE PRIMAIRE : altv (NUMERO : 332)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='altv' and sysobjects.type='U')
+        execute sp_dropkey primary, altv
+execute sp_primarykey altv, aidltv
+go
+print "*** CLE PRIMAIRE : alvc (NUMERO : 333)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alvc' and sysobjects.type='U')
+        execute sp_dropkey primary, alvc
+execute sp_primarykey alvc, aidlvc
+go
+print "*** CLE PRIMAIRE : alvd (NUMERO : 334)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='alvd' and sysobjects.type='U')
+        execute sp_dropkey primary, alvd
+execute sp_primarykey alvd, aidlvd
+go
+print "*** CLE PRIMAIRE : ama1 (NUMERO : 335)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama1' and sysobjects.type='U')
+        execute sp_dropkey primary, ama1
+execute sp_primarykey ama1, aidma1
+go
+print "*** CLE PRIMAIRE : ama2 (NUMERO : 336)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama2' and sysobjects.type='U')
+        execute sp_dropkey primary, ama2
+execute sp_primarykey ama2, aidma2
+go
+print "*** CLE PRIMAIRE : ama3 (NUMERO : 337)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama3' and sysobjects.type='U')
+        execute sp_dropkey primary, ama3
+execute sp_primarykey ama3, aidma3
+go
+print "*** CLE PRIMAIRE : ama4 (NUMERO : 338)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama4' and sysobjects.type='U')
+        execute sp_dropkey primary, ama4
+execute sp_primarykey ama4, aidma4
+go
+print "*** CLE PRIMAIRE : ama5 (NUMERO : 339)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama5' and sysobjects.type='U')
+        execute sp_dropkey primary, ama5
+execute sp_primarykey ama5, aidma5
+go
+print "*** CLE PRIMAIRE : ama6 (NUMERO : 340)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama6' and sysobjects.type='U')
+        execute sp_dropkey primary, ama6
+execute sp_primarykey ama6, aidma6
+go
+print "*** CLE PRIMAIRE : ama7 (NUMERO : 341)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama7' and sysobjects.type='U')
+        execute sp_dropkey primary, ama7
+execute sp_primarykey ama7, aidma7
+go
+print "*** CLE PRIMAIRE : ama8 (NUMERO : 342)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama8' and sysobjects.type='U')
+        execute sp_dropkey primary, ama8
+execute sp_primarykey ama8, aidma8
+go
+print "*** CLE PRIMAIRE : ama9 (NUMERO : 343)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ama9' and sysobjects.type='U')
+        execute sp_dropkey primary, ama9
+execute sp_primarykey ama9, aidma9
+go
+print "*** CLE PRIMAIRE : amaa (NUMERO : 344)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amaa' and sysobjects.type='U')
+        execute sp_dropkey primary, amaa
+execute sp_primarykey amaa, aidmaa
+go
+print "*** CLE PRIMAIRE : amac (NUMERO : 345)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amac' and sysobjects.type='U')
+        execute sp_dropkey primary, amac
+execute sp_primarykey amac, aidmac
+go
+print "*** CLE PRIMAIRE : amad (NUMERO : 346)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amad' and sysobjects.type='U')
+        execute sp_dropkey primary, amad
+execute sp_primarykey amad, aidmad
+go
+print "*** CLE PRIMAIRE : amae (NUMERO : 347)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amae' and sysobjects.type='U')
+        execute sp_dropkey primary, amae
+execute sp_primarykey amae, aidmae
+go
+print "*** CLE PRIMAIRE : amaf (NUMERO : 348)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amaf' and sysobjects.type='U')
+        execute sp_dropkey primary, amaf
+execute sp_primarykey amaf, aidmaf
+go
+print "*** CLE PRIMAIRE : amai (NUMERO : 349)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amai' and sysobjects.type='U')
+        execute sp_dropkey primary, amai
+execute sp_primarykey amai, aidmai
+go
+print "*** CLE PRIMAIRE : amao (NUMERO : 350)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amao' and sysobjects.type='U')
+        execute sp_dropkey primary, amao
+execute sp_primarykey amao, aidmao
+go
+print "*** CLE PRIMAIRE : amap (NUMERO : 351)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amap' and sysobjects.type='U')
+        execute sp_dropkey primary, amap
+execute sp_primarykey amap, aidmap
+go
+print "*** CLE PRIMAIRE : amas (NUMERO : 352)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amas' and sysobjects.type='U')
+        execute sp_dropkey primary, amas
+execute sp_primarykey amas, aidmas
+go
+print "*** CLE PRIMAIRE : amav (NUMERO : 353)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amav' and sysobjects.type='U')
+        execute sp_dropkey primary, amav
+execute sp_primarykey amav, aidmav
+go
+print "*** CLE PRIMAIRE : amch (NUMERO : 354)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amch' and sysobjects.type='U')
+        execute sp_dropkey primary, amch
+execute sp_primarykey amch, aidmch
+go
+print "*** CLE PRIMAIRE : amcpm (NUMERO : 355)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amcpm' and sysobjects.type='U')
+        execute sp_dropkey primary, amcpm
+execute sp_primarykey amcpm, aidmcpm
+go
+print "*** CLE PRIMAIRE : amcp (NUMERO : 356)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amcp' and sysobjects.type='U')
+        execute sp_dropkey primary, amcp
+execute sp_primarykey amcp, aidmcp
+go
+print "*** CLE PRIMAIRE : amcr (NUMERO : 357)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amcr' and sysobjects.type='U')
+        execute sp_dropkey primary, amcr
+execute sp_primarykey amcr, aidmcr
+go
+print "*** CLE PRIMAIRE : amcv (NUMERO : 358)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amcv' and sysobjects.type='U')
+        execute sp_dropkey primary, amcv
+execute sp_primarykey amcv, aidmcv
+go
+print "*** CLE PRIMAIRE : amdf (NUMERO : 359)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amdf' and sysobjects.type='U')
+        execute sp_dropkey primary, amdf
+execute sp_primarykey amdf, aidmdf
+go
+print "*** CLE PRIMAIRE : amdp (NUMERO : 360)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amdp' and sysobjects.type='U')
+        execute sp_dropkey primary, amdp
+execute sp_primarykey amdp, aidmdp
+go
+print "*** CLE PRIMAIRE : ame2 (NUMERO : 361)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ame2' and sysobjects.type='U')
+        execute sp_dropkey primary, ame2
+execute sp_primarykey ame2, aidme2
+go
+print "*** CLE PRIMAIRE : ame3 (NUMERO : 362)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ame3' and sysobjects.type='U')
+        execute sp_dropkey primary, ame3
+execute sp_primarykey ame3, aidme3
+go
+print "*** CLE PRIMAIRE : ame4 (NUMERO : 363)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ame4' and sysobjects.type='U')
+        execute sp_dropkey primary, ame4
+execute sp_primarykey ame4, aidme4
+go
+print "*** CLE PRIMAIRE : amea (NUMERO : 364)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amea' and sysobjects.type='U')
+        execute sp_dropkey primary, amea
+execute sp_primarykey amea, aidmea
+go
+print "*** CLE PRIMAIRE : amed (NUMERO : 365)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amed' and sysobjects.type='U')
+        execute sp_dropkey primary, amed
+execute sp_primarykey amed, aidmed
+go
+print "*** CLE PRIMAIRE : amee (NUMERO : 366)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amee' and sysobjects.type='U')
+        execute sp_dropkey primary, amee
+execute sp_primarykey amee, aidmee
+go
+print "*** CLE PRIMAIRE : amefm (NUMERO : 367)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amefm' and sysobjects.type='U')
+        execute sp_dropkey primary, amefm
+execute sp_primarykey amefm, aidmefm
+go
+print "*** CLE PRIMAIRE : amef (NUMERO : 368)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amef' and sysobjects.type='U')
+        execute sp_dropkey primary, amef
+execute sp_primarykey amef, aidmef
+go
+print "*** CLE PRIMAIRE : amei (NUMERO : 369)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amei' and sysobjects.type='U')
+        execute sp_dropkey primary, amei
+execute sp_primarykey amei, aidmei
+go
+print "*** CLE PRIMAIRE : amel (NUMERO : 370)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amel' and sysobjects.type='U')
+        execute sp_dropkey primary, amel
+execute sp_primarykey amel, aidmel
+go
+print "*** CLE PRIMAIRE : ameo (NUMERO : 371)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ameo' and sysobjects.type='U')
+        execute sp_dropkey primary, ameo
+execute sp_primarykey ameo, aidmeo
+go
+print "*** CLE PRIMAIRE : amep (NUMERO : 372)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amep' and sysobjects.type='U')
+        execute sp_dropkey primary, amep
+execute sp_primarykey amep, aidmep
+go
+print "*** CLE PRIMAIRE : ames (NUMERO : 373)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ames' and sysobjects.type='U')
+        execute sp_dropkey primary, ames
+execute sp_primarykey ames, aidmes
+go
+print "*** CLE PRIMAIRE : amet (NUMERO : 374)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amet' and sysobjects.type='U')
+        execute sp_dropkey primary, amet
+execute sp_primarykey amet, aidmet
+go
+print "*** CLE PRIMAIRE : amgm (NUMERO : 375)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amgm' and sysobjects.type='U')
+        execute sp_dropkey primary, amgm
+execute sp_primarykey amgm, aidmgm
+go
+print "*** CLE PRIMAIRE : amit (NUMERO : 376)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amit' and sysobjects.type='U')
+        execute sp_dropkey primary, amit
+execute sp_primarykey amit, aidmit
+go
+print "*** CLE PRIMAIRE : ammg (NUMERO : 377)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ammg' and sysobjects.type='U')
+        execute sp_dropkey primary, ammg
+execute sp_primarykey ammg, aidmmg
+go
+print "*** CLE PRIMAIRE : amoa (NUMERO : 378)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amoa' and sysobjects.type='U')
+        execute sp_dropkey primary, amoa
+execute sp_primarykey amoa, aidmoa
+go
+print "*** CLE PRIMAIRE : amocm (NUMERO : 379)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amocm' and sysobjects.type='U')
+        execute sp_dropkey primary, amocm
+execute sp_primarykey amocm, aidmocm
+go
+print "*** CLE PRIMAIRE : amoc (NUMERO : 380)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amoc' and sysobjects.type='U')
+        execute sp_dropkey primary, amoc
+execute sp_primarykey amoc, aidmoc
+go
+print "*** CLE PRIMAIRE : amodm (NUMERO : 381)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amodm' and sysobjects.type='U')
+        execute sp_dropkey primary, amodm
+execute sp_primarykey amodm, aidmodm
+go
+print "*** CLE PRIMAIRE : amod (NUMERO : 382)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amod' and sysobjects.type='U')
+        execute sp_dropkey primary, amod
+execute sp_primarykey amod, aidmod
+go
+print "*** CLE PRIMAIRE : amoim (NUMERO : 383)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amoim' and sysobjects.type='U')
+        execute sp_dropkey primary, amoim
+execute sp_primarykey amoim, aidmoim
+go
+print "*** CLE PRIMAIRE : amoi (NUMERO : 384)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amoi' and sysobjects.type='U')
+        execute sp_dropkey primary, amoi
+execute sp_primarykey amoi, aidmoi
+go
+print "*** CLE PRIMAIRE : amopm (NUMERO : 385)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amopm' and sysobjects.type='U')
+        execute sp_dropkey primary, amopm
+execute sp_primarykey amopm, aidmopm
+go
+print "*** CLE PRIMAIRE : amop (NUMERO : 386)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amop' and sysobjects.type='U')
+        execute sp_dropkey primary, amop
+execute sp_primarykey amop, aidmop
+go
+print "*** CLE PRIMAIRE : amoym (NUMERO : 387)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amoym' and sysobjects.type='U')
+        execute sp_dropkey primary, amoym
+execute sp_primarykey amoym, aidmoym
+go
+print "*** CLE PRIMAIRE : amoy (NUMERO : 388)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amoy' and sysobjects.type='U')
+        execute sp_dropkey primary, amoy
+execute sp_primarykey amoy, aidmoy
+go
+print "*** CLE PRIMAIRE : ampr (NUMERO : 389)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ampr' and sysobjects.type='U')
+        execute sp_dropkey primary, ampr
+execute sp_primarykey ampr, aidmpr
+go
+print "*** CLE PRIMAIRE : amrem (NUMERO : 390)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amrem' and sysobjects.type='U')
+        execute sp_dropkey primary, amrem
+execute sp_primarykey amrem, aidmrem
+go
+print "*** CLE PRIMAIRE : amre (NUMERO : 391)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amre' and sysobjects.type='U')
+        execute sp_dropkey primary, amre
+execute sp_primarykey amre, aidmre
+go
+print "*** CLE PRIMAIRE : amsr (NUMERO : 392)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amsr' and sysobjects.type='U')
+        execute sp_dropkey primary, amsr
+execute sp_primarykey amsr, aidmsr
+go
+print "*** CLE PRIMAIRE : amswm (NUMERO : 393)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amswm' and sysobjects.type='U')
+        execute sp_dropkey primary, amswm
+execute sp_primarykey amswm, aidmswm
+go
+print "*** CLE PRIMAIRE : amsw (NUMERO : 394)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amsw' and sysobjects.type='U')
+        execute sp_dropkey primary, amsw
+execute sp_primarykey amsw, aidmsw
+go
+print "*** CLE PRIMAIRE : amt1 (NUMERO : 395)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amt1' and sysobjects.type='U')
+        execute sp_dropkey primary, amt1
+execute sp_primarykey amt1, aidmt1
+go
+print "*** CLE PRIMAIRE : amt2 (NUMERO : 396)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amt2' and sysobjects.type='U')
+        execute sp_dropkey primary, amt2
+execute sp_primarykey amt2, aidmt2
+go
+print "*** CLE PRIMAIRE : amt3 (NUMERO : 397)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amt3' and sysobjects.type='U')
+        execute sp_dropkey primary, amt3
+execute sp_primarykey amt3, aidmt3
+go
+print "*** CLE PRIMAIRE : amt4 (NUMERO : 398)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amt4' and sysobjects.type='U')
+        execute sp_dropkey primary, amt4
+execute sp_primarykey amt4, aidmt4
+go
+print "*** CLE PRIMAIRE : amtc (NUMERO : 399)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amtc' and sysobjects.type='U')
+        execute sp_dropkey primary, amtc
+execute sp_primarykey amtc, aidmtc
+go
+print "*** CLE PRIMAIRE : amte (NUMERO : 400)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amte' and sysobjects.type='U')
+        execute sp_dropkey primary, amte
+execute sp_primarykey amte, aidmte
+go
+print "*** CLE PRIMAIRE : amtn (NUMERO : 401)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amtn' and sysobjects.type='U')
+        execute sp_dropkey primary, amtn
+execute sp_primarykey amtn, aidmtn
+go
+print "*** CLE PRIMAIRE : amto (NUMERO : 402)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amto' and sysobjects.type='U')
+        execute sp_dropkey primary, amto
+execute sp_primarykey amto, aidmto
+go
+print "*** CLE PRIMAIRE : amtrm (NUMERO : 403)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amtrm' and sysobjects.type='U')
+        execute sp_dropkey primary, amtrm
+execute sp_primarykey amtrm, aidmtrm
+go
+print "*** CLE PRIMAIRE : amtr (NUMERO : 404)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amtr' and sysobjects.type='U')
+        execute sp_dropkey primary, amtr
+execute sp_primarykey amtr, aidmtr
+go
+print "*** CLE PRIMAIRE : amts (NUMERO : 405)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amts' and sysobjects.type='U')
+        execute sp_dropkey primary, amts
+execute sp_primarykey amts, aidmts
+go
+print "*** CLE PRIMAIRE : amttm (NUMERO : 406)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amttm' and sysobjects.type='U')
+        execute sp_dropkey primary, amttm
+execute sp_primarykey amttm, aidmttm
+go
+print "*** CLE PRIMAIRE : amtt (NUMERO : 407)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amtt' and sysobjects.type='U')
+        execute sp_dropkey primary, amtt
+execute sp_primarykey amtt, aidmtt
+go
+print "*** CLE PRIMAIRE : amva (NUMERO : 408)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amva' and sysobjects.type='U')
+        execute sp_dropkey primary, amva
+execute sp_primarykey amva, aidmva
+go
+print "*** CLE PRIMAIRE : amvc (NUMERO : 409)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amvc' and sysobjects.type='U')
+        execute sp_dropkey primary, amvc
+execute sp_primarykey amvc, aidmvc
+go
+print "*** CLE PRIMAIRE : amvg (NUMERO : 410)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amvg' and sysobjects.type='U')
+        execute sp_dropkey primary, amvg
+execute sp_primarykey amvg, aidmvg
+go
+print "*** CLE PRIMAIRE : amvl (NUMERO : 411)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amvl' and sysobjects.type='U')
+        execute sp_dropkey primary, amvl
+execute sp_primarykey amvl, aidmvl
+go
+print "*** CLE PRIMAIRE : amvo (NUMERO : 412)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amvo' and sysobjects.type='U')
+        execute sp_dropkey primary, amvo
+execute sp_primarykey amvo, aidmvo
+go
+print "*** CLE PRIMAIRE : amvr (NUMERO : 413)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amvr' and sysobjects.type='U')
+        execute sp_dropkey primary, amvr
+execute sp_primarykey amvr, aidmvr
+go
+print "*** CLE PRIMAIRE : amvum (NUMERO : 414)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amvum' and sysobjects.type='U')
+        execute sp_dropkey primary, amvum
+execute sp_primarykey amvum, aidmvum
+go
+print "*** CLE PRIMAIRE : amvu (NUMERO : 415)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amvu' and sysobjects.type='U')
+        execute sp_dropkey primary, amvu
+execute sp_primarykey amvu, aidmvu
+go
+print "*** CLE PRIMAIRE : anacm (NUMERO : 416)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='anacm' and sysobjects.type='U')
+        execute sp_dropkey primary, anacm
+execute sp_primarykey anacm, aidnacm
+go
+print "*** CLE PRIMAIRE : anac (NUMERO : 417)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='anac' and sysobjects.type='U')
+        execute sp_dropkey primary, anac
+execute sp_primarykey anac, aidnac
+go
+print "*** CLE PRIMAIRE : anarm (NUMERO : 418)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='anarm' and sysobjects.type='U')
+        execute sp_dropkey primary, anarm
+execute sp_primarykey anarm, aidnarm
+go
+print "*** CLE PRIMAIRE : anar (NUMERO : 419)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='anar' and sysobjects.type='U')
+        execute sp_dropkey primary, anar
+execute sp_primarykey anar, aidnar
+go
+print "*** CLE PRIMAIRE : anatm (NUMERO : 420)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='anatm' and sysobjects.type='U')
+        execute sp_dropkey primary, anatm
+execute sp_primarykey anatm, aidnatm
+go
+print "*** CLE PRIMAIRE : anat (NUMERO : 421)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='anat' and sysobjects.type='U')
+        execute sp_dropkey primary, anat
+execute sp_primarykey anat, aidnat
+go
+print "*** CLE PRIMAIRE : anfrm (NUMERO : 422)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='anfrm' and sysobjects.type='U')
+        execute sp_dropkey primary, anfrm
+execute sp_primarykey anfrm, aidnfrm
+go
+print "*** CLE PRIMAIRE : anfr (NUMERO : 423)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='anfr' and sysobjects.type='U')
+        execute sp_dropkey primary, anfr
+execute sp_primarykey anfr, aidnfr
+go
+print "*** CLE PRIMAIRE : ansrm (NUMERO : 424)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ansrm' and sysobjects.type='U')
+        execute sp_dropkey primary, ansrm
+execute sp_primarykey ansrm, aidnsrm
+go
+print "*** CLE PRIMAIRE : ansr (NUMERO : 425)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ansr' and sysobjects.type='U')
+        execute sp_dropkey primary, ansr
+execute sp_primarykey ansr, aidnsr
+go
+print "*** CLE PRIMAIRE : aocfm (NUMERO : 426)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aocfm' and sysobjects.type='U')
+        execute sp_dropkey primary, aocfm
+execute sp_primarykey aocfm, aidocfm
+go
+print "*** CLE PRIMAIRE : aocf (NUMERO : 427)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aocf' and sysobjects.type='U')
+        execute sp_dropkey primary, aocf
+execute sp_primarykey aocf, aidocf
+go
+print "*** CLE PRIMAIRE : aocom (NUMERO : 428)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aocom' and sysobjects.type='U')
+        execute sp_dropkey primary, aocom
+execute sp_primarykey aocom, aidocom
+go
+print "*** CLE PRIMAIRE : aoco (NUMERO : 429)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aoco' and sysobjects.type='U')
+        execute sp_dropkey primary, aoco
+execute sp_primarykey aoco, aidoco
+go
+print "*** CLE PRIMAIRE : aocpm (NUMERO : 430)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aocpm' and sysobjects.type='U')
+        execute sp_dropkey primary, aocpm
+execute sp_primarykey aocpm, aidocpm
+go
+print "*** CLE PRIMAIRE : aocp (NUMERO : 431)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aocp' and sysobjects.type='U')
+        execute sp_dropkey primary, aocp
+execute sp_primarykey aocp, aidocp
+go
+print "*** CLE PRIMAIRE : aocrm (NUMERO : 432)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aocrm' and sysobjects.type='U')
+        execute sp_dropkey primary, aocrm
+execute sp_primarykey aocrm, aidocrm
+go
+print "*** CLE PRIMAIRE : aocr (NUMERO : 433)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aocr' and sysobjects.type='U')
+        execute sp_dropkey primary, aocr
+execute sp_primarykey aocr, aidocr
+go
+print "*** CLE PRIMAIRE : aoffm (NUMERO : 434)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aoffm' and sysobjects.type='U')
+        execute sp_dropkey primary, aoffm
+execute sp_primarykey aoffm, aidoffm
+go
+print "*** CLE PRIMAIRE : aoff (NUMERO : 435)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aoff' and sysobjects.type='U')
+        execute sp_dropkey primary, aoff
+execute sp_primarykey aoff, aidoff
+go
+print "*** CLE PRIMAIRE : aopd (NUMERO : 436)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aopd' and sysobjects.type='U')
+        execute sp_dropkey primary, aopd
+execute sp_primarykey aopd, aidopd
+go
+print "*** CLE PRIMAIRE : aope (NUMERO : 437)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aope' and sysobjects.type='U')
+        execute sp_dropkey primary, aope
+execute sp_primarykey aope, aidope
+go
+print "*** CLE PRIMAIRE : aopi (NUMERO : 438)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aopi' and sysobjects.type='U')
+        execute sp_dropkey primary, aopi
+execute sp_primarykey aopi, aidopi
+go
+print "*** CLE PRIMAIRE : aopp (NUMERO : 439)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aopp' and sysobjects.type='U')
+        execute sp_dropkey primary, aopp
+execute sp_primarykey aopp, aidopp
+go
+print "*** CLE PRIMAIRE : aordm (NUMERO : 440)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aordm' and sysobjects.type='U')
+        execute sp_dropkey primary, aordm
+execute sp_primarykey aordm, aidordm
+go
+print "*** CLE PRIMAIRE : aord (NUMERO : 441)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aord' and sysobjects.type='U')
+        execute sp_dropkey primary, aord
+execute sp_primarykey aord, aidord
+go
+print "*** CLE PRIMAIRE : aosdm (NUMERO : 442)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aosdm' and sysobjects.type='U')
+        execute sp_dropkey primary, aosdm
+execute sp_primarykey aosdm, aidosdm
+go
+print "*** CLE PRIMAIRE : aosd (NUMERO : 443)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aosd' and sysobjects.type='U')
+        execute sp_dropkey primary, aosd
+execute sp_primarykey aosd, aidosd
+go
+print "*** CLE PRIMAIRE : apac (NUMERO : 444)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apac' and sysobjects.type='U')
+        execute sp_dropkey primary, apac
+execute sp_primarykey apac, aidpac
+go
+print "*** CLE PRIMAIRE : apar (NUMERO : 445)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apar' and sysobjects.type='U')
+        execute sp_dropkey primary, apar
+execute sp_primarykey apar, aidpar
+go
+print "*** CLE PRIMAIRE : apat (NUMERO : 446)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apat' and sysobjects.type='U')
+        execute sp_dropkey primary, apat
+execute sp_primarykey apat, aidpat
+go
+print "*** CLE PRIMAIRE : apcb (NUMERO : 447)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apcb' and sysobjects.type='U')
+        execute sp_dropkey primary, apcb
+execute sp_primarykey apcb, aidpcb
+go
+print "*** CLE PRIMAIRE : apcd (NUMERO : 448)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apcd' and sysobjects.type='U')
+        execute sp_dropkey primary, apcd
+execute sp_primarykey apcd, aidpcd
+go
+print "*** CLE PRIMAIRE : apcv (NUMERO : 449)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apcv' and sysobjects.type='U')
+        execute sp_dropkey primary, apcv
+execute sp_primarykey apcv, aidpcv
+go
+print "*** CLE PRIMAIRE : aperm (NUMERO : 450)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aperm' and sysobjects.type='U')
+        execute sp_dropkey primary, aperm
+execute sp_primarykey aperm, aidperm
+go
+print "*** CLE PRIMAIRE : aper (NUMERO : 451)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aper' and sysobjects.type='U')
+        execute sp_dropkey primary, aper
+execute sp_primarykey aper, aidper
+go
+print "*** CLE PRIMAIRE : apfg (NUMERO : 452)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apfg' and sysobjects.type='U')
+        execute sp_dropkey primary, apfg
+execute sp_primarykey apfg, aidpfg
+go
+print "*** CLE PRIMAIRE : apib (NUMERO : 453)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apib' and sysobjects.type='U')
+        execute sp_dropkey primary, apib
+execute sp_primarykey apib, aidpib
+go
+print "*** CLE PRIMAIRE : apigm (NUMERO : 454)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apigm' and sysobjects.type='U')
+        execute sp_dropkey primary, apigm
+execute sp_primarykey apigm, aidpigm
+go
+print "*** CLE PRIMAIRE : apig (NUMERO : 455)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apig' and sysobjects.type='U')
+        execute sp_dropkey primary, apig
+execute sp_primarykey apig, aidpig
+go
+print "*** CLE PRIMAIRE : apmd (NUMERO : 456)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apmd' and sysobjects.type='U')
+        execute sp_dropkey primary, apmd
+execute sp_primarykey apmd, aidpmd
+go
+print "*** CLE PRIMAIRE : apml (NUMERO : 457)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apml' and sysobjects.type='U')
+        execute sp_dropkey primary, apml
+execute sp_primarykey apml, aidpml
+go
+print "*** CLE PRIMAIRE : apmt (NUMERO : 458)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apmt' and sysobjects.type='U')
+        execute sp_dropkey primary, apmt
+execute sp_primarykey apmt, aidpmt
+go
+print "*** CLE PRIMAIRE : aporm (NUMERO : 459)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aporm' and sysobjects.type='U')
+        execute sp_dropkey primary, aporm
+execute sp_primarykey aporm, aidporm
+go
+print "*** CLE PRIMAIRE : apor (NUMERO : 460)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apor' and sysobjects.type='U')
+        execute sp_dropkey primary, apor
+execute sp_primarykey apor, aidpor
+go
+print "*** CLE PRIMAIRE : aposm (NUMERO : 461)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aposm' and sysobjects.type='U')
+        execute sp_dropkey primary, aposm
+execute sp_primarykey aposm, aidposm
+go
+print "*** CLE PRIMAIRE : apos (NUMERO : 462)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apos' and sysobjects.type='U')
+        execute sp_dropkey primary, apos
+execute sp_primarykey apos, aidpos
+go
+print "*** CLE PRIMAIRE : appe (NUMERO : 463)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='appe' and sysobjects.type='U')
+        execute sp_dropkey primary, appe
+execute sp_primarykey appe, aidppe
+go
+print "*** CLE PRIMAIRE : appg (NUMERO : 464)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='appg' and sysobjects.type='U')
+        execute sp_dropkey primary, appg
+execute sp_primarykey appg, aidppg
+go
+print "*** CLE PRIMAIRE : apprm (NUMERO : 465)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apprm' and sysobjects.type='U')
+        execute sp_dropkey primary, apprm
+execute sp_primarykey apprm, aidpprm
+go
+print "*** CLE PRIMAIRE : appr (NUMERO : 466)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='appr' and sysobjects.type='U')
+        execute sp_dropkey primary, appr
+execute sp_primarykey appr, aidppr
+go
+print "*** CLE PRIMAIRE : apra (NUMERO : 467)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apra' and sysobjects.type='U')
+        execute sp_dropkey primary, apra
+execute sp_primarykey apra, aidpra
+go
+print "*** CLE PRIMAIRE : aprb (NUMERO : 468)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aprb' and sysobjects.type='U')
+        execute sp_dropkey primary, aprb
+execute sp_primarykey aprb, aidprb
+go
+print "*** CLE PRIMAIRE : aprd (NUMERO : 469)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aprd' and sysobjects.type='U')
+        execute sp_dropkey primary, aprd
+execute sp_primarykey aprd, aidprd
+go
+print "*** CLE PRIMAIRE : aprem (NUMERO : 470)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aprem' and sysobjects.type='U')
+        execute sp_dropkey primary, aprem
+execute sp_primarykey aprem, aidprem
+go
+print "*** CLE PRIMAIRE : apre (NUMERO : 471)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apre' and sysobjects.type='U')
+        execute sp_dropkey primary, apre
+execute sp_primarykey apre, aidpre
+go
+print "*** CLE PRIMAIRE : apri (NUMERO : 472)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apri' and sysobjects.type='U')
+        execute sp_dropkey primary, apri
+execute sp_primarykey apri, aidpri
+go
+print "*** CLE PRIMAIRE : aprs (NUMERO : 473)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aprs' and sysobjects.type='U')
+        execute sp_dropkey primary, aprs
+execute sp_primarykey aprs, aidprs
+go
+print "*** CLE PRIMAIRE : aprt (NUMERO : 474)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aprt' and sysobjects.type='U')
+        execute sp_dropkey primary, aprt
+execute sp_primarykey aprt, aidprt
+go
+print "*** CLE PRIMAIRE : aprv (NUMERO : 475)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aprv' and sysobjects.type='U')
+        execute sp_dropkey primary, aprv
+execute sp_primarykey aprv, aidprv
+go
+print "*** CLE PRIMAIRE : apsc (NUMERO : 476)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apsc' and sysobjects.type='U')
+        execute sp_dropkey primary, apsc
+execute sp_primarykey apsc, aidpsc
+go
+print "*** CLE PRIMAIRE : apst (NUMERO : 477)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apst' and sysobjects.type='U')
+        execute sp_dropkey primary, apst
+execute sp_primarykey apst, aidpst
+go
+print "*** CLE PRIMAIRE : apsx (NUMERO : 478)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apsx' and sysobjects.type='U')
+        execute sp_dropkey primary, apsx
+execute sp_primarykey apsx, aidpsx
+go
+print "*** CLE PRIMAIRE : aptf (NUMERO : 479)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aptf' and sysobjects.type='U')
+        execute sp_dropkey primary, aptf
+execute sp_primarykey aptf, aidptf
+go
+print "*** CLE PRIMAIRE : aptr (NUMERO : 480)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aptr' and sysobjects.type='U')
+        execute sp_dropkey primary, aptr
+execute sp_primarykey aptr, aidptr
+go
+print "*** CLE PRIMAIRE : apvem (NUMERO : 481)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apvem' and sysobjects.type='U')
+        execute sp_dropkey primary, apvem
+execute sp_primarykey apvem, aidpvem
+go
+print "*** CLE PRIMAIRE : apve (NUMERO : 482)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apve' and sysobjects.type='U')
+        execute sp_dropkey primary, apve
+execute sp_primarykey apve, aidpve
+go
+print "*** CLE PRIMAIRE : apwf (NUMERO : 483)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apwf' and sysobjects.type='U')
+        execute sp_dropkey primary, apwf
+execute sp_primarykey apwf, aidpwf
+go
+print "*** CLE PRIMAIRE : apwg (NUMERO : 484)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apwg' and sysobjects.type='U')
+        execute sp_dropkey primary, apwg
+execute sp_primarykey apwg, aidpwg
+go
+print "*** CLE PRIMAIRE : apwt (NUMERO : 485)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='apwt' and sysobjects.type='U')
+        execute sp_dropkey primary, apwt
+execute sp_primarykey apwt, aidpwt
+go
+print "*** CLE PRIMAIRE : arac (NUMERO : 486)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arac' and sysobjects.type='U')
+        execute sp_dropkey primary, arac
+execute sp_primarykey arac, aidrac
+go
+print "*** CLE PRIMAIRE : arat (NUMERO : 487)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arat' and sysobjects.type='U')
+        execute sp_dropkey primary, arat
+execute sp_primarykey arat, aidrat
+go
+print "*** CLE PRIMAIRE : arca (NUMERO : 488)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arca' and sysobjects.type='U')
+        execute sp_dropkey primary, arca
+execute sp_primarykey arca, aidrca
+go
+print "*** CLE PRIMAIRE : arcnm (NUMERO : 489)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arcnm' and sysobjects.type='U')
+        execute sp_dropkey primary, arcnm
+execute sp_primarykey arcnm, aidrcnm
+go
+print "*** CLE PRIMAIRE : arcn (NUMERO : 490)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arcn' and sysobjects.type='U')
+        execute sp_dropkey primary, arcn
+execute sp_primarykey arcn, aidrcn
+go
+print "*** CLE PRIMAIRE : arcp (NUMERO : 491)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arcp' and sysobjects.type='U')
+        execute sp_dropkey primary, arcp
+execute sp_primarykey arcp, aidrcp
+go
+print "*** CLE PRIMAIRE : arcr (NUMERO : 492)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arcr' and sysobjects.type='U')
+        execute sp_dropkey primary, arcr
+execute sp_primarykey arcr, aidrcr
+go
+print "*** CLE PRIMAIRE : arecm (NUMERO : 493)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arecm' and sysobjects.type='U')
+        execute sp_dropkey primary, arecm
+execute sp_primarykey arecm, aidrecm
+go
+print "*** CLE PRIMAIRE : arec (NUMERO : 494)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arec' and sysobjects.type='U')
+        execute sp_dropkey primary, arec
+execute sp_primarykey arec, aidrec
+go
+print "*** CLE PRIMAIRE : areg (NUMERO : 495)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='areg' and sysobjects.type='U')
+        execute sp_dropkey primary, areg
+execute sp_primarykey areg, aidreg
+go
+print "*** CLE PRIMAIRE : arer (NUMERO : 496)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arer' and sysobjects.type='U')
+        execute sp_dropkey primary, arer
+execute sp_primarykey arer, aidrer
+go
+print "*** CLE PRIMAIRE : ares (NUMERO : 497)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ares' and sysobjects.type='U')
+        execute sp_dropkey primary, ares
+execute sp_primarykey ares, aidres
+go
+print "*** CLE PRIMAIRE : argum (NUMERO : 498)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='argum' and sysobjects.type='U')
+        execute sp_dropkey primary, argum
+execute sp_primarykey argum, aidrgum
+go
+print "*** CLE PRIMAIRE : argu (NUMERO : 499)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='argu' and sysobjects.type='U')
+        execute sp_dropkey primary, argu
+execute sp_primarykey argu, aidrgu
+go
+print "*** CLE PRIMAIRE : arms (NUMERO : 500)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arms' and sysobjects.type='U')
+        execute sp_dropkey primary, arms
+execute sp_primarykey arms, aidrms
+go
+print "*** CLE PRIMAIRE : arnc (NUMERO : 501)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arnc' and sysobjects.type='U')
+        execute sp_dropkey primary, arnc
+execute sp_primarykey arnc, aidrnc
+go
+print "*** CLE PRIMAIRE : arnp (NUMERO : 502)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arnp' and sysobjects.type='U')
+        execute sp_dropkey primary, arnp
+execute sp_primarykey arnp, aidrnp
+go
+print "*** CLE PRIMAIRE : arpr (NUMERO : 503)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arpr' and sysobjects.type='U')
+        execute sp_dropkey primary, arpr
+execute sp_primarykey arpr, aidrpr
+go
+print "*** CLE PRIMAIRE : arrb (NUMERO : 504)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arrb' and sysobjects.type='U')
+        execute sp_dropkey primary, arrb
+execute sp_primarykey arrb, aidrrb
+go
+print "*** CLE PRIMAIRE : arrd (NUMERO : 505)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arrd' and sysobjects.type='U')
+        execute sp_dropkey primary, arrd
+execute sp_primarykey arrd, aidrrd
+go
+print "*** CLE PRIMAIRE : arre (NUMERO : 506)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arre' and sysobjects.type='U')
+        execute sp_dropkey primary, arre
+execute sp_primarykey arre, aidrre
+go
+print "*** CLE PRIMAIRE : arrt (NUMERO : 507)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arrt' and sysobjects.type='U')
+        execute sp_dropkey primary, arrt
+execute sp_primarykey arrt, aidrrt
+go
+print "*** CLE PRIMAIRE : arsd (NUMERO : 508)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arsd' and sysobjects.type='U')
+        execute sp_dropkey primary, arsd
+execute sp_primarykey arsd, aidrsd
+go
+print "*** CLE PRIMAIRE : arsf (NUMERO : 509)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arsf' and sysobjects.type='U')
+        execute sp_dropkey primary, arsf
+execute sp_primarykey arsf, aidrsf
+go
+print "*** CLE PRIMAIRE : artp (NUMERO : 510)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='artp' and sysobjects.type='U')
+        execute sp_dropkey primary, artp
+execute sp_primarykey artp, aidrtp
+go
+print "*** CLE PRIMAIRE : arup (NUMERO : 511)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arup' and sysobjects.type='U')
+        execute sp_dropkey primary, arup
+execute sp_primarykey arup, aidrup
+go
+print "*** CLE PRIMAIRE : arvb (NUMERO : 512)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arvb' and sysobjects.type='U')
+        execute sp_dropkey primary, arvb
+execute sp_primarykey arvb, aidrvb
+go
+print "*** CLE PRIMAIRE : arvd (NUMERO : 513)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='arvd' and sysobjects.type='U')
+        execute sp_dropkey primary, arvd
+execute sp_primarykey arvd, aidrvd
+go
+print "*** CLE PRIMAIRE : asafm (NUMERO : 514)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asafm' and sysobjects.type='U')
+        execute sp_dropkey primary, asafm
+execute sp_primarykey asafm, aidsafm
+go
+print "*** CLE PRIMAIRE : asaf (NUMERO : 515)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asaf' and sysobjects.type='U')
+        execute sp_dropkey primary, asaf
+execute sp_primarykey asaf, aidsaf
+go
+print "*** CLE PRIMAIRE : ascb (NUMERO : 516)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ascb' and sysobjects.type='U')
+        execute sp_dropkey primary, ascb
+execute sp_primarykey ascb, aidscb
+go
+print "*** CLE PRIMAIRE : asde (NUMERO : 517)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asde' and sysobjects.type='U')
+        execute sp_dropkey primary, asde
+execute sp_primarykey asde, aidsde
+go
+print "*** CLE PRIMAIRE : asdt (NUMERO : 518)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asdt' and sysobjects.type='U')
+        execute sp_dropkey primary, asdt
+execute sp_primarykey asdt, aidsdt
+go
+print "*** CLE PRIMAIRE : asfl (NUMERO : 519)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asfl' and sysobjects.type='U')
+        execute sp_dropkey primary, asfl
+execute sp_primarykey asfl, aidsfl
+go
+print "*** CLE PRIMAIRE : asfrm (NUMERO : 520)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asfrm' and sysobjects.type='U')
+        execute sp_dropkey primary, asfrm
+execute sp_primarykey asfrm, aidsfrm
+go
+print "*** CLE PRIMAIRE : asfr (NUMERO : 521)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asfr' and sysobjects.type='U')
+        execute sp_dropkey primary, asfr
+execute sp_primarykey asfr, aidsfr
+go
+print "*** CLE PRIMAIRE : asge (NUMERO : 522)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asge' and sysobjects.type='U')
+        execute sp_dropkey primary, asge
+execute sp_primarykey asge, aidsge
+go
+print "*** CLE PRIMAIRE : asli (NUMERO : 523)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asli' and sysobjects.type='U')
+        execute sp_dropkey primary, asli
+execute sp_primarykey asli, aidsli
+go
+print "*** CLE PRIMAIRE : asmo (NUMERO : 524)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asmo' and sysobjects.type='U')
+        execute sp_dropkey primary, asmo
+execute sp_primarykey asmo, aidsmo
+go
+print "*** CLE PRIMAIRE : aspf (NUMERO : 525)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aspf' and sysobjects.type='U')
+        execute sp_dropkey primary, aspf
+execute sp_primarykey aspf, aidspf
+go
+print "*** CLE PRIMAIRE : aspr (NUMERO : 526)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aspr' and sysobjects.type='U')
+        execute sp_dropkey primary, aspr
+execute sp_primarykey aspr, aidspr
+go
+print "*** CLE PRIMAIRE : aspt (NUMERO : 527)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aspt' and sysobjects.type='U')
+        execute sp_dropkey primary, aspt
+execute sp_primarykey aspt, aidspt
+go
+print "*** CLE PRIMAIRE : asqp (NUMERO : 528)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asqp' and sysobjects.type='U')
+        execute sp_dropkey primary, asqp
+execute sp_primarykey asqp, aidsqp
+go
+print "*** CLE PRIMAIRE : asram (NUMERO : 529)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asram' and sysobjects.type='U')
+        execute sp_dropkey primary, asram
+execute sp_primarykey asram, aidsram
+go
+print "*** CLE PRIMAIRE : asra (NUMERO : 530)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asra' and sysobjects.type='U')
+        execute sp_dropkey primary, asra
+execute sp_primarykey asra, aidsra
+go
+print "*** CLE PRIMAIRE : asrb (NUMERO : 531)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asrb' and sysobjects.type='U')
+        execute sp_dropkey primary, asrb
+execute sp_primarykey asrb, aidsrb
+go
+print "*** CLE PRIMAIRE : asrdm (NUMERO : 532)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asrdm' and sysobjects.type='U')
+        execute sp_dropkey primary, asrdm
+execute sp_primarykey asrdm, aidsrdm
+go
+print "*** CLE PRIMAIRE : asrd (NUMERO : 533)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asrd' and sysobjects.type='U')
+        execute sp_dropkey primary, asrd
+execute sp_primarykey asrd, aidsrd
+go
+print "*** CLE PRIMAIRE : asrt (NUMERO : 534)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asrt' and sysobjects.type='U')
+        execute sp_dropkey primary, asrt
+execute sp_primarykey asrt, aidsrt
+go
+print "*** CLE PRIMAIRE : astam (NUMERO : 535)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='astam' and sysobjects.type='U')
+        execute sp_dropkey primary, astam
+execute sp_primarykey astam, aidstam
+go
+print "*** CLE PRIMAIRE : asta (NUMERO : 536)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asta' and sysobjects.type='U')
+        execute sp_dropkey primary, asta
+execute sp_primarykey asta, aidsta
+go
+print "*** CLE PRIMAIRE : asutm (NUMERO : 537)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asutm' and sysobjects.type='U')
+        execute sp_dropkey primary, asutm
+execute sp_primarykey asutm, aidsutm
+go
+print "*** CLE PRIMAIRE : asut (NUMERO : 538)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asut' and sysobjects.type='U')
+        execute sp_dropkey primary, asut
+execute sp_primarykey asut, aidsut
+go
+print "*** CLE PRIMAIRE : atafm (NUMERO : 539)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atafm' and sysobjects.type='U')
+        execute sp_dropkey primary, atafm
+execute sp_primarykey atafm, aidtafm
+go
+print "*** CLE PRIMAIRE : ataf (NUMERO : 540)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ataf' and sysobjects.type='U')
+        execute sp_dropkey primary, ataf
+execute sp_primarykey ataf, aidtaf
+go
+print "*** CLE PRIMAIRE : atapm (NUMERO : 541)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atapm' and sysobjects.type='U')
+        execute sp_dropkey primary, atapm
+execute sp_primarykey atapm, aidtapm
+go
+print "*** CLE PRIMAIRE : atap (NUMERO : 542)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atap' and sysobjects.type='U')
+        execute sp_dropkey primary, atap
+execute sp_primarykey atap, aidtap
+go
+print "*** CLE PRIMAIRE : atbdm (NUMERO : 543)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atbdm' and sysobjects.type='U')
+        execute sp_dropkey primary, atbdm
+execute sp_primarykey atbdm, aidtbdm
+go
+print "*** CLE PRIMAIRE : atbd (NUMERO : 544)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atbd' and sysobjects.type='U')
+        execute sp_dropkey primary, atbd
+execute sp_primarykey atbd, aidtbd
+go
+print "*** CLE PRIMAIRE : atbi (NUMERO : 545)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atbi' and sysobjects.type='U')
+        execute sp_dropkey primary, atbi
+execute sp_primarykey atbi, aidtbi
+go
+print "*** CLE PRIMAIRE : atcam (NUMERO : 546)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcam' and sysobjects.type='U')
+        execute sp_dropkey primary, atcam
+execute sp_primarykey atcam, aidtcam
+go
+print "*** CLE PRIMAIRE : atca (NUMERO : 547)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atca' and sysobjects.type='U')
+        execute sp_dropkey primary, atca
+execute sp_primarykey atca, aidtca
+go
+print "*** CLE PRIMAIRE : atcgm (NUMERO : 548)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcgm' and sysobjects.type='U')
+        execute sp_dropkey primary, atcgm
+execute sp_primarykey atcgm, aidtcgm
+go
+print "*** CLE PRIMAIRE : atcg (NUMERO : 549)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcg' and sysobjects.type='U')
+        execute sp_dropkey primary, atcg
+execute sp_primarykey atcg, aidtcg
+go
+print "*** CLE PRIMAIRE : atcim (NUMERO : 550)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcim' and sysobjects.type='U')
+        execute sp_dropkey primary, atcim
+execute sp_primarykey atcim, aidtcim
+go
+print "*** CLE PRIMAIRE : atci (NUMERO : 551)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atci' and sysobjects.type='U')
+        execute sp_dropkey primary, atci
+execute sp_primarykey atci, aidtci
+go
+print "*** CLE PRIMAIRE : atcnm (NUMERO : 552)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcnm' and sysobjects.type='U')
+        execute sp_dropkey primary, atcnm
+execute sp_primarykey atcnm, aidtcnm
+go
+print "*** CLE PRIMAIRE : atcn (NUMERO : 553)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcn' and sysobjects.type='U')
+        execute sp_dropkey primary, atcn
+execute sp_primarykey atcn, aidtcn
+go
+print "*** CLE PRIMAIRE : atcpm (NUMERO : 554)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcpm' and sysobjects.type='U')
+        execute sp_dropkey primary, atcpm
+execute sp_primarykey atcpm, aidtcpm
+go
+print "*** CLE PRIMAIRE : atcp (NUMERO : 555)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcp' and sysobjects.type='U')
+        execute sp_dropkey primary, atcp
+execute sp_primarykey atcp, aidtcp
+go
+print "*** CLE PRIMAIRE : atcrm (NUMERO : 556)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcrm' and sysobjects.type='U')
+        execute sp_dropkey primary, atcrm
+execute sp_primarykey atcrm, aidtcrm
+go
+print "*** CLE PRIMAIRE : atcr (NUMERO : 557)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcr' and sysobjects.type='U')
+        execute sp_dropkey primary, atcr
+execute sp_primarykey atcr, aidtcr
+go
+print "*** CLE PRIMAIRE : atcum (NUMERO : 558)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcum' and sysobjects.type='U')
+        execute sp_dropkey primary, atcum
+execute sp_primarykey atcum, aidtcum
+go
+print "*** CLE PRIMAIRE : atcu (NUMERO : 559)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atcu' and sysobjects.type='U')
+        execute sp_dropkey primary, atcu
+execute sp_primarykey atcu, aidtcu
+go
+print "*** CLE PRIMAIRE : atepm (NUMERO : 560)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atepm' and sysobjects.type='U')
+        execute sp_dropkey primary, atepm
+execute sp_primarykey atepm, aidtepm
+go
+print "*** CLE PRIMAIRE : atep (NUMERO : 561)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atep' and sysobjects.type='U')
+        execute sp_dropkey primary, atep
+execute sp_primarykey atep, aidtep
+go
+print "*** CLE PRIMAIRE : atev (NUMERO : 562)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atev' and sysobjects.type='U')
+        execute sp_dropkey primary, atev
+execute sp_primarykey atev, aidtev
+go
+print "*** CLE PRIMAIRE : atfgm (NUMERO : 563)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atfgm' and sysobjects.type='U')
+        execute sp_dropkey primary, atfgm
+execute sp_primarykey atfgm, aidtfgm
+go
+print "*** CLE PRIMAIRE : atfg (NUMERO : 564)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atfg' and sysobjects.type='U')
+        execute sp_dropkey primary, atfg
+execute sp_primarykey atfg, aidtfg
+go
+print "*** CLE PRIMAIRE : atfvm (NUMERO : 565)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atfvm' and sysobjects.type='U')
+        execute sp_dropkey primary, atfvm
+execute sp_primarykey atfvm, aidtfvm
+go
+print "*** CLE PRIMAIRE : atfv (NUMERO : 566)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atfv' and sysobjects.type='U')
+        execute sp_dropkey primary, atfv
+execute sp_primarykey atfv, aidtfv
+go
+print "*** CLE PRIMAIRE : atgpm (NUMERO : 567)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atgpm' and sysobjects.type='U')
+        execute sp_dropkey primary, atgpm
+execute sp_primarykey atgpm, aidtgpm
+go
+print "*** CLE PRIMAIRE : atgp (NUMERO : 568)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atgp' and sysobjects.type='U')
+        execute sp_dropkey primary, atgp
+execute sp_primarykey atgp, aidtgp
+go
+print "*** CLE PRIMAIRE : atpam (NUMERO : 569)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpam' and sysobjects.type='U')
+        execute sp_dropkey primary, atpam
+execute sp_primarykey atpam, aidtpam
+go
+print "*** CLE PRIMAIRE : atpa (NUMERO : 570)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpa' and sysobjects.type='U')
+        execute sp_dropkey primary, atpa
+execute sp_primarykey atpa, aidtpa
+go
+print "*** CLE PRIMAIRE : atpcm (NUMERO : 571)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpcm' and sysobjects.type='U')
+        execute sp_dropkey primary, atpcm
+execute sp_primarykey atpcm, aidtpcm
+go
+print "*** CLE PRIMAIRE : atpc (NUMERO : 572)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpc' and sysobjects.type='U')
+        execute sp_dropkey primary, atpc
+execute sp_primarykey atpc, aidtpc
+go
+print "*** CLE PRIMAIRE : atpfm (NUMERO : 573)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpfm' and sysobjects.type='U')
+        execute sp_dropkey primary, atpfm
+execute sp_primarykey atpfm, aidtpfm
+go
+print "*** CLE PRIMAIRE : atpf (NUMERO : 574)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpf' and sysobjects.type='U')
+        execute sp_dropkey primary, atpf
+execute sp_primarykey atpf, aidtpf
+go
+print "*** CLE PRIMAIRE : atpom (NUMERO : 575)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpom' and sysobjects.type='U')
+        execute sp_dropkey primary, atpom
+execute sp_primarykey atpom, aidtpom
+go
+print "*** CLE PRIMAIRE : atpo (NUMERO : 576)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpo' and sysobjects.type='U')
+        execute sp_dropkey primary, atpo
+execute sp_primarykey atpo, aidtpo
+go
+print "*** CLE PRIMAIRE : atprm (NUMERO : 577)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atprm' and sysobjects.type='U')
+        execute sp_dropkey primary, atprm
+execute sp_primarykey atprm, aidtprm
+go
+print "*** CLE PRIMAIRE : atpr (NUMERO : 578)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atpr' and sysobjects.type='U')
+        execute sp_dropkey primary, atpr
+execute sp_primarykey atpr, aidtpr
+go
+print "*** CLE PRIMAIRE : atqpm (NUMERO : 579)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atqpm' and sysobjects.type='U')
+        execute sp_dropkey primary, atqpm
+execute sp_primarykey atqpm, aidtqpm
+go
+print "*** CLE PRIMAIRE : atqp (NUMERO : 580)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atqp' and sysobjects.type='U')
+        execute sp_dropkey primary, atqp
+execute sp_primarykey atqp, aidtqp
+go
+print "*** CLE PRIMAIRE : atrcm (NUMERO : 581)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrcm' and sysobjects.type='U')
+        execute sp_dropkey primary, atrcm
+execute sp_primarykey atrcm, aidtrcm
+go
+print "*** CLE PRIMAIRE : atrc (NUMERO : 582)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrc' and sysobjects.type='U')
+        execute sp_dropkey primary, atrc
+execute sp_primarykey atrc, aidtrc
+go
+print "*** CLE PRIMAIRE : atrem (NUMERO : 583)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrem' and sysobjects.type='U')
+        execute sp_dropkey primary, atrem
+execute sp_primarykey atrem, aidtrem
+go
+print "*** CLE PRIMAIRE : atre (NUMERO : 584)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atre' and sysobjects.type='U')
+        execute sp_dropkey primary, atre
+execute sp_primarykey atre, aidtre
+go
+print "*** CLE PRIMAIRE : atrgm (NUMERO : 585)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrgm' and sysobjects.type='U')
+        execute sp_dropkey primary, atrgm
+execute sp_primarykey atrgm, aidtrgm
+go
+print "*** CLE PRIMAIRE : atrg (NUMERO : 586)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrg' and sysobjects.type='U')
+        execute sp_dropkey primary, atrg
+execute sp_primarykey atrg, aidtrg
+go
+print "*** CLE PRIMAIRE : atri (NUMERO : 587)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atri' and sysobjects.type='U')
+        execute sp_dropkey primary, atri
+execute sp_primarykey atri, aidtri
+go
+print "*** CLE PRIMAIRE : atrpm (NUMERO : 588)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrpm' and sysobjects.type='U')
+        execute sp_dropkey primary, atrpm
+execute sp_primarykey atrpm, aidtrpm
+go
+print "*** CLE PRIMAIRE : atrp (NUMERO : 589)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrp' and sysobjects.type='U')
+        execute sp_dropkey primary, atrp
+execute sp_primarykey atrp, aidtrp
+go
+print "*** CLE PRIMAIRE : atrsm (NUMERO : 590)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrsm' and sysobjects.type='U')
+        execute sp_dropkey primary, atrsm
+execute sp_primarykey atrsm, aidtrsm
+go
+print "*** CLE PRIMAIRE : atrs (NUMERO : 591)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrs' and sysobjects.type='U')
+        execute sp_dropkey primary, atrs
+execute sp_primarykey atrs, aidtrs
+go
+print "*** CLE PRIMAIRE : atrtm (NUMERO : 592)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrtm' and sysobjects.type='U')
+        execute sp_dropkey primary, atrtm
+execute sp_primarykey atrtm, aidtrtm
+go
+print "*** CLE PRIMAIRE : atrt (NUMERO : 593)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atrt' and sysobjects.type='U')
+        execute sp_dropkey primary, atrt
+execute sp_primarykey atrt, aidtrt
+go
+print "*** CLE PRIMAIRE : atsrm (NUMERO : 594)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atsrm' and sysobjects.type='U')
+        execute sp_dropkey primary, atsrm
+execute sp_primarykey atsrm, aidtsrm
+go
+print "*** CLE PRIMAIRE : atsr (NUMERO : 595)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atsr' and sysobjects.type='U')
+        execute sp_dropkey primary, atsr
+execute sp_primarykey atsr, aidtsr
+go
+print "*** CLE PRIMAIRE : atstm (NUMERO : 596)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atstm' and sysobjects.type='U')
+        execute sp_dropkey primary, atstm
+execute sp_primarykey atstm, aidtstm
+go
+print "*** CLE PRIMAIRE : atst (NUMERO : 597)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atst' and sysobjects.type='U')
+        execute sp_dropkey primary, atst
+execute sp_primarykey atst, aidtst
+go
+print "*** CLE PRIMAIRE : atta (NUMERO : 598)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atta' and sysobjects.type='U')
+        execute sp_dropkey primary, atta
+execute sp_primarykey atta, aidtta
+go
+print "*** CLE PRIMAIRE : attxm (NUMERO : 599)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='attxm' and sysobjects.type='U')
+        execute sp_dropkey primary, attxm
+execute sp_primarykey attxm, aidttxm
+go
+print "*** CLE PRIMAIRE : attx (NUMERO : 600)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='attx' and sysobjects.type='U')
+        execute sp_dropkey primary, attx
+execute sp_primarykey attx, aidttx
+go
+print "*** CLE PRIMAIRE : atwf (NUMERO : 601)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atwf' and sysobjects.type='U')
+        execute sp_dropkey primary, atwf
+execute sp_primarykey atwf, aidtwf
+go
+print "*** CLE PRIMAIRE : atyp (NUMERO : 602)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='atyp' and sysobjects.type='U')
+        execute sp_dropkey primary, atyp
+execute sp_primarykey atyp, aidtyp
+go
+print "*** CLE PRIMAIRE : aunc (NUMERO : 603)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aunc' and sysobjects.type='U')
+        execute sp_dropkey primary, aunc
+execute sp_primarykey aunc, aidunc
+go
+print "*** CLE PRIMAIRE : aupl (NUMERO : 604)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aupl' and sysobjects.type='U')
+        execute sp_dropkey primary, aupl
+execute sp_primarykey aupl, aidupl
+go
+print "*** CLE PRIMAIRE : ava1m (NUMERO : 605)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ava1m' and sysobjects.type='U')
+        execute sp_dropkey primary, ava1m
+execute sp_primarykey ava1m, aidva1m
+go
+print "*** CLE PRIMAIRE : ava1 (NUMERO : 606)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ava1' and sysobjects.type='U')
+        execute sp_dropkey primary, ava1
+execute sp_primarykey ava1, aidva1
+go
+print "*** CLE PRIMAIRE : ava2m (NUMERO : 607)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ava2m' and sysobjects.type='U')
+        execute sp_dropkey primary, ava2m
+execute sp_primarykey ava2m, aidva2m
+go
+print "*** CLE PRIMAIRE : ava2 (NUMERO : 608)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ava2' and sysobjects.type='U')
+        execute sp_dropkey primary, ava2
+execute sp_primarykey ava2, aidva2
+go
+print "*** CLE PRIMAIRE : ava3m (NUMERO : 609)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ava3m' and sysobjects.type='U')
+        execute sp_dropkey primary, ava3m
+execute sp_primarykey ava3m, aidva3m
+go
+print "*** CLE PRIMAIRE : ava3 (NUMERO : 610)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ava3' and sysobjects.type='U')
+        execute sp_dropkey primary, ava3
+execute sp_primarykey ava3, aidva3
+go
+print "*** CLE PRIMAIRE : avar (NUMERO : 611)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avar' and sysobjects.type='U')
+        execute sp_dropkey primary, avar
+execute sp_primarykey avar, aidvar
+go
+print "*** CLE PRIMAIRE : avnvm (NUMERO : 612)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avnvm' and sysobjects.type='U')
+        execute sp_dropkey primary, avnvm
+execute sp_primarykey avnvm, aidvnvm
+go
+print "*** CLE PRIMAIRE : avnv (NUMERO : 613)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avnv' and sysobjects.type='U')
+        execute sp_dropkey primary, avnv
+execute sp_primarykey avnv, aidvnv
+go
+print "*** CLE PRIMAIRE : avot (NUMERO : 614)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avot' and sysobjects.type='U')
+        execute sp_dropkey primary, avot
+execute sp_primarykey avot, aidvot
+go
+print "*** CLE PRIMAIRE : avrd (NUMERO : 615)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avrd' and sysobjects.type='U')
+        execute sp_dropkey primary, avrd
+execute sp_primarykey avrd, aidvrd
+go
+print "*** CLE PRIMAIRE : avrl (NUMERO : 616)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avrl' and sysobjects.type='U')
+        execute sp_dropkey primary, avrl
+execute sp_primarykey avrl, aidvrl
+go
+print "*** CLE PRIMAIRE : avsd (NUMERO : 617)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avsd' and sysobjects.type='U')
+        execute sp_dropkey primary, avsd
+execute sp_primarykey avsd, aidvsd
+go
+print "*** CLE PRIMAIRE : avsl (NUMERO : 618)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avsl' and sysobjects.type='U')
+        execute sp_dropkey primary, avsl
+execute sp_primarykey avsl, aidvsl
+go
+print "*** CLE PRIMAIRE : avvlm (NUMERO : 619)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avvlm' and sysobjects.type='U')
+        execute sp_dropkey primary, avvlm
+execute sp_primarykey avvlm, aidvvlm
+go
+print "*** CLE PRIMAIRE : avvl (NUMERO : 620)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='avvl' and sysobjects.type='U')
+        execute sp_dropkey primary, avvl
+execute sp_primarykey avvl, aidvvl
+go
+print "*** CLE PRIMAIRE : awa2 (NUMERO : 621)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awa2' and sysobjects.type='U')
+        execute sp_dropkey primary, awa2
+execute sp_primarykey awa2, aidwa2
+go
+print "*** CLE PRIMAIRE : awcr (NUMERO : 622)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awcr' and sysobjects.type='U')
+        execute sp_dropkey primary, awcr
+execute sp_primarykey awcr, aidwcr
+go
+print "*** CLE PRIMAIRE : awdi (NUMERO : 623)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awdi' and sysobjects.type='U')
+        execute sp_dropkey primary, awdi
+execute sp_primarykey awdi, aidwdi
+go
+print "*** CLE PRIMAIRE : awds (NUMERO : 624)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awds' and sysobjects.type='U')
+        execute sp_dropkey primary, awds
+execute sp_primarykey awds, aidwds
+go
+print "*** CLE PRIMAIRE : awfcm (NUMERO : 625)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awfcm' and sysobjects.type='U')
+        execute sp_dropkey primary, awfcm
+execute sp_primarykey awfcm, aidwfcm
+go
+print "*** CLE PRIMAIRE : awfc (NUMERO : 626)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awfc' and sysobjects.type='U')
+        execute sp_dropkey primary, awfc
+execute sp_primarykey awfc, aidwfc
+go
+print "*** CLE PRIMAIRE : awma (NUMERO : 627)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awma' and sysobjects.type='U')
+        execute sp_dropkey primary, awma
+execute sp_primarykey awma, aidwma
+go
+print "*** CLE PRIMAIRE : awme (NUMERO : 628)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awme' and sysobjects.type='U')
+        execute sp_dropkey primary, awme
+execute sp_primarykey awme, aidwme
+go
+print "*** CLE PRIMAIRE : awms (NUMERO : 629)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awms' and sysobjects.type='U')
+        execute sp_dropkey primary, awms
+execute sp_primarykey awms, aidwms
+go
+print "*** CLE PRIMAIRE : awqr (NUMERO : 630)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awqr' and sysobjects.type='U')
+        execute sp_dropkey primary, awqr
+execute sp_primarykey awqr, aidwqr
+go
+print "*** CLE PRIMAIRE : awqt (NUMERO : 631)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awqt' and sysobjects.type='U')
+        execute sp_dropkey primary, awqt
+execute sp_primarykey awqt, aidwqt
+go
+print "*** CLE PRIMAIRE : awsd (NUMERO : 632)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awsd' and sysobjects.type='U')
+        execute sp_dropkey primary, awsd
+execute sp_primarykey awsd, aidwsd
+go
+print "*** CLE PRIMAIRE : awsl (NUMERO : 633)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awsl' and sysobjects.type='U')
+        execute sp_dropkey primary, awsl
+execute sp_primarykey awsl, aidwsl
+go
+print "*** CLE PRIMAIRE : awv1 (NUMERO : 634)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv1' and sysobjects.type='U')
+        execute sp_dropkey primary, awv1
+execute sp_primarykey awv1, aidwv1
+go
+print "*** CLE PRIMAIRE : awv2 (NUMERO : 635)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv2' and sysobjects.type='U')
+        execute sp_dropkey primary, awv2
+execute sp_primarykey awv2, aidwv2
+go
+print "*** CLE PRIMAIRE : awv3 (NUMERO : 636)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv3' and sysobjects.type='U')
+        execute sp_dropkey primary, awv3
+execute sp_primarykey awv3, aidwv3
+go
+print "*** CLE PRIMAIRE : awv4 (NUMERO : 637)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv4' and sysobjects.type='U')
+        execute sp_dropkey primary, awv4
+execute sp_primarykey awv4, aidwv4
+go
+print "*** CLE PRIMAIRE : awv5 (NUMERO : 638)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv5' and sysobjects.type='U')
+        execute sp_dropkey primary, awv5
+execute sp_primarykey awv5, aidwv5
+go
+print "*** CLE PRIMAIRE : awv6 (NUMERO : 639)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awv6' and sysobjects.type='U')
+        execute sp_dropkey primary, awv6
+execute sp_primarykey awv6, aidwv6
+go
+print "*** CLE PRIMAIRE : awva (NUMERO : 640)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='awva' and sysobjects.type='U')
+        execute sp_dropkey primary, awva
+execute sp_primarykey awva, aidwva
+go
+print "*** CLE PRIMAIRE : axpp (NUMERO : 641)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='axpp' and sysobjects.type='U')
+        execute sp_dropkey primary, axpp
+execute sp_primarykey axpp, aidxpp
+go
+print "*** CLE PRIMAIRE : axpv (NUMERO : 642)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='axpv' and sysobjects.type='U')
+        execute sp_dropkey primary, axpv
+execute sp_primarykey axpv, aidxpv
+go
+print "*** CLE PRIMAIRE : azou (NUMERO : 643)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='azou' and sysobjects.type='U')
+        execute sp_dropkey primary, azou
+execute sp_primarykey azou, aidzou
+go

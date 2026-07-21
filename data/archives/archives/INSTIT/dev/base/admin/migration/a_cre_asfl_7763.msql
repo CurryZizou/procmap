@@ -1,0 +1,104 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_asfl_7763.msvl   1.0   17 Jul 2009 14:20:26   emc  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..asfl en asfl_sav'
+print '*********************************'
+
+exec sp_rename asfl, asfl_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..asfl_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "asfl_upd_tg" and type = "TR")
+        drop trigger asfl_upd_tg
+go
+if exists (select * from sysobjects where name = "asfl_ins_tg" and type = "TR")
+        drop trigger asfl_ins_tg
+go
+if exists (select * from sysobjects where name = "asfl_del_tg" and type = "TR")
+        drop trigger asfl_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : azaestf_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'azaestf_ty')
+exec sp_droptype azaestf_ty
+exec sp_addtype azaestf_ty,'char(1)'
+go
+print "*** DATATYPE : azaestc_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'azaestc_ty')
+exec sp_droptype azaestc_ty
+exec sp_addtype azaestc_ty,'int'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : asfl (NUMERO : 1)"
+create table asfl (
+         aidsfl    aidsfl_ty      ,
+         aidprt    aidprt_ty      ,
+         azarpbc   azarpbc_ty     ,
+         azarpbf   azarpbf_ty     ,
+         azarpdc   azarpdc_ty     ,
+         azarpdf   azarpdf_ty     ,
+         azarvbc   azarvbc_ty     ,
+         azarvbf   azarvbf_ty     ,
+         azaccvc   azaccvc_ty     ,
+         azaccvf   azaccvf_ty     ,
+         azaestc   azaestc_ty     ,
+         azaestf   azaestf_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : asfl (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asfl' and sysobjects.type='U')
+        execute sp_dropkey primary, asfl
+execute sp_primarykey asfl, aidsfl
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on asfl to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='asfl' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..asfl et 7763 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7763
+	and nom_tab = 'asfl'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : asfl non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

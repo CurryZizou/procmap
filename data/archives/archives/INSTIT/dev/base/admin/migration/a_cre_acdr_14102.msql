@@ -1,0 +1,91 @@
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidcdr_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidcdr_ty')
+exec sp_droptype aidcdr_ty
+exec sp_addtype aidcdr_ty,'char(5)'
+go
+print "*** DATATYPE : anuctr_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'anuctr_ty')
+exec sp_droptype anuctr_ty
+exec sp_addtype anuctr_ty,'tinyint'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acdr (NUMERO : 1)"
+create table acdr (
+         aidcdr    aidcdr_ty      ,
+         aidtcn    aidtcn_ty      ,
+         aidctr    aidctr_ty      ,
+         anuctr    anuctr_ty      ,
+         aidind    aidind_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acdr (NUMERO : 1)"
+create unique clustered index acdr_c on acdr (aidcdr)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acdr (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acdr' and sysobjects.type='U')
+        execute sp_dropkey primary, acdr
+execute sp_primarykey acdr, aidcdr
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acdr to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acdr' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acdr et 14102 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14102
+	and nom_tab = 'acdr'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acdr non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

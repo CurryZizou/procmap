@@ -1,0 +1,100 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_awv5_14192.msql-arc   1.0   31 Jan 2020 16:05:50   colavoux  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+if exists (select * from systypes where name = 'anone_ty')
+exec sp_rename anone_ty, anone_ty_sav
+go
+if exists (select * from systypes where name = 'anonv_ty')
+exec sp_rename anonv_ty, anonv_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : anonv_ty (NUMERO : 16)"
+if exists (select * from systypes where name = 'anonv_ty')
+exec sp_droptype anonv_ty
+exec sp_addtype anonv_ty,'int'
+go
+print "*** DATATYPE : anone_ty (NUMERO : 17)"
+if exists (select * from systypes where name = 'anone_ty')
+exec sp_droptype anone_ty
+exec sp_addtype anone_ty,'int'
+go
+
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table awv5 disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+
+use ADMIN
+go
+
+print "*** INDEX : awv5 (NUMERO : 1)"
+if  exists (select * from sysindexes where name = 'awv5_c')
+        drop index awv5.awv5_c 
+go
+
+print "*******************"
+print "ALTER TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : awv5 (NUMERO : 1)"
+
+alter table awv5 modify anone anone_ty, anonv anonv_ty
+go
+print "*******************"
+print "ENABLE TRIGGER TABLE"
+print "*******************"
+use ADMIN
+go
+alter table awv5 enable trigger
+go
+
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : awv5 (NUMERO : 1)"
+if not exists (select * from sysindexes where name = 'awv5_c')
+	create unique clustered index awv5_c on awv5 (aidwv5) with sorted_data
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='awv5' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..awv5 et 14192 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14192
+	and nom_tab = 'awv5'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : awv5 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

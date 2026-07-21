@@ -1,0 +1,112 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad62_10153.msvl   1.0   10 Mar 2014 18:33:04   khm  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..ad62 en ad62_sav'
+print '*********************************'
+
+exec sp_rename ad62, ad62_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..ad62_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "ad62_upd_tg" and type = "TR")
+        drop trigger ad62_upd_tg
+go
+if exists (select * from sysobjects where name = "ad62_ins_tg" and type = "TR")
+        drop trigger ad62_ins_tg
+go
+if exists (select * from sysobjects where name = "ad62_del_tg" and type = "TR")
+        drop trigger ad62_del_tg
+go
+
+print "*******************"
+print "SP_RENAME TYPE(S)"
+print "*******************"
+exec sp_rename amtpctu_ty, amtpctu_ty_sav
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : amtpctu_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'amtpctu_ty')
+exec sp_droptype amtpctu_ty
+exec sp_addtype amtpctu_ty,'numeric(34,16)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad62 (NUMERO : 1)"
+create table ad62 (
+         aidd62    aidd62_ty      ,
+         aidhif    aidhif_ty      ,
+         bidetr    bidetr_ty      ,
+         biddtr1   biddtr_ty      ,
+         adtfin    adate_ty       ,
+         bmtvlb1   bmtvlb1_ty     ,
+         bmtexp1   bmtexp1_ty     ,
+         biddtr2   biddtr_ty      ,
+         bmtvlb2   bmtvlb2_ty     ,
+         bmtexp2   bmtexp2_ty     ,
+         biddtr3   biddtr_ty      ,
+         bmtvlb3   bmtvlb3_ty     ,
+         bmtexp3   bmtexp3_ty     ,
+         biddtru   biddtr_ty      ,
+         bmtvlbu   bmtvlbu_ty     ,
+         bmtexpu   bmtexpu_ty     ,
+         amtpctu   amtpctu_ty     ,
+         bcded4    bcded4_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad62 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad62' and sysobjects.type='U')
+        execute sp_dropkey primary, ad62
+execute sp_primarykey ad62, aidd62
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad62 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad62' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad62 et 10153 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10153
+	and nom_tab = 'ad62'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad62 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

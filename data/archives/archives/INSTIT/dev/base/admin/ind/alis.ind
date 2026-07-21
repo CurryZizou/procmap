@@ -1,0 +1,9 @@
+/* PVCS : $Header:   /inst/arch/base/admin/ind/alis.inv   1.0   13 Apr 2011 10:38:26   gd  $ */
+use ADMIN
+go
+if exists (select * from sysindexes where name = 'alis_nc2')
+	drop index alis.alis_nc2
+go
+
+create index alis_nc2 on alis(aidlig)
+go

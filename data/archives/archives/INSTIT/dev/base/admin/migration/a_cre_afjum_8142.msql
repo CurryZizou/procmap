@@ -1,0 +1,103 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_afjum_8142.msvl   1.0   19 Apr 2010 17:33:58   emc  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidfjum_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidfjum_ty')
+exec sp_droptype aidfjum_ty
+exec sp_addtype aidfjum_ty,'char(5)'
+go
+print "*** DATATYPE : alcfju_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcfju_ty')
+exec sp_droptype alcfju_ty
+exec sp_addtype alcfju_ty,'char(15)'
+go
+print "*** DATATYPE : allfju_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'allfju_ty')
+exec sp_droptype allfju_ty
+exec sp_addtype allfju_ty,'varchar(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : afjum (NUMERO : 1)"
+create table afjum (
+         aidfjum   aidfjum_ty     ,
+         xidclg    xidclg_ty      ,
+         aidfju    aidfju_ty      ,
+         alcfju    alcfju_ty      ,
+         allfju    allfju_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : afjum (NUMERO : 1)"
+create unique clustered index afjum_c on afjum (aidfjum)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : afjum (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='afjum' and sysobjects.type='U')
+        execute sp_dropkey primary, afjum
+execute sp_primarykey afjum, aidfjum
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on afjum to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='afjum' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..afjum et 8142 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 8142
+	and nom_tab = 'afjum'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : afjum non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+
+insert into ADMIN..afjum (aidfjum, xidclg, aidfju, alcfju, allfju)
+values  ('FRF  ', 'FRF', '  ', '', '')
+
+insert into ADMIN..afjum (aidfjum, xidclg, aidfju, alcfju, allfju)
+values  ('ENG  ', 'ENG', '  ', '', '')
+go

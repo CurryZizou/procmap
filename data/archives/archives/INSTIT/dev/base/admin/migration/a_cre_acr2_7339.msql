@@ -1,0 +1,525 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acr2_7339.msvl   1.1   05 Sep 2008 16:45:02   gd  $ */
+use ADMIN
+go
+print '*********************************'
+print 'RENAME TABLE ADMIN..acr2 en acr2_sav'
+print '*********************************'
+
+exec sp_rename acr2, acr2_sav
+go
+print '*********************************'
+print 'DROP TRIGGERS ADMIN..acr2_[del,ins,upd]_tg'
+print '*********************************'
+go
+if exists (select * from sysobjects where name = "acr2_upd_tg" and type = "TR")
+        drop trigger acr2_upd_tg
+go
+if exists (select * from sysobjects where name = "acr2_ins_tg" and type = "TR")
+        drop trigger acr2_ins_tg
+go
+if exists (select * from sysobjects where name = "acr2_del_tg" and type = "TR")
+        drop trigger acr2_del_tg
+go
+
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+print "*** DATATYPE : aprxto_ty (NUMERO : 107)"
+if exists (select * from systypes where name = 'aprxto_ty')
+exec sp_droptype aprxto_ty
+exec sp_addtype aprxto_ty,'money'
+go
+print "*** DATATYPE : aneoa_ty (NUMERO : 70)"
+if exists (select * from systypes where name = 'aneoa_ty')
+exec sp_droptype aneoa_ty
+exec sp_addtype aneoa_ty,'money'
+go
+print "*** DATATYPE : acdmopm_ty (NUMERO : 50)"
+if exists (select * from systypes where name = 'acdmopm_ty')
+exec sp_droptype acdmopm_ty
+exec sp_addtype acdmopm_ty,'char(3)'
+go
+print "*** DATATYPE : apvpatv_ty (NUMERO : 71)"
+if exists (select * from systypes where name = 'apvpatv_ty')
+exec sp_droptype apvpatv_ty
+exec sp_addtype apvpatv_ty,'money'
+go
+print "*** DATATYPE : apexvcc_ty (NUMERO : 51)"
+if exists (select * from systypes where name = 'apexvcc_ty')
+exec sp_droptype apexvcc_ty
+exec sp_addtype apexvcc_ty,'money'
+go
+print "*** DATATYPE : apvpvtv_ty (NUMERO : 72)"
+if exists (select * from systypes where name = 'apvpvtv_ty')
+exec sp_droptype apvpvtv_ty
+exec sp_addtype apvpvtv_ty,'money'
+go
+print "*** DATATYPE : apexvcl_ty (NUMERO : 52)"
+if exists (select * from systypes where name = 'apexvcl_ty')
+exec sp_droptype apexvcl_ty
+exec sp_addtype apexvcl_ty,'money'
+go
+print "*** DATATYPE : amvpatv_ty (NUMERO : 73)"
+if exists (select * from systypes where name = 'amvpatv_ty')
+exec sp_droptype amvpatv_ty
+exec sp_addtype amvpatv_ty,'money'
+go
+print "*** DATATYPE : anexvcc_ty (NUMERO : 53)"
+if exists (select * from systypes where name = 'anexvcc_ty')
+exec sp_droptype anexvcc_ty
+exec sp_addtype anexvcc_ty,'money'
+go
+print "*** DATATYPE : amvpvtv_ty (NUMERO : 74)"
+if exists (select * from systypes where name = 'amvpvtv_ty')
+exec sp_droptype amvpvtv_ty
+exec sp_addtype amvpvtv_ty,'money'
+go
+print "*** DATATYPE : anexvcl_ty (NUMERO : 54)"
+if exists (select * from systypes where name = 'anexvcl_ty')
+exec sp_droptype anexvcl_ty
+exec sp_addtype anexvcl_ty,'money'
+go
+print "*** DATATYPE : amtvbtv_ty (NUMERO : 75)"
+if exists (select * from systypes where name = 'amtvbtv_ty')
+exec sp_droptype amtvbtv_ty
+exec sp_addtype amtvbtv_ty,'money'
+go
+print "*** DATATYPE : apexacc_ty (NUMERO : 55)"
+if exists (select * from systypes where name = 'apexacc_ty')
+exec sp_droptype apexacc_ty
+exec sp_addtype apexacc_ty,'money'
+go
+print "*** DATATYPE : amtdetv_ty (NUMERO : 76)"
+if exists (select * from systypes where name = 'amtdetv_ty')
+exec sp_droptype amtdetv_ty
+exec sp_addtype amtdetv_ty,'money'
+go
+print "*** DATATYPE : apexacl_ty (NUMERO : 56)"
+if exists (select * from systypes where name = 'apexacl_ty')
+exec sp_droptype apexacl_ty
+exec sp_addtype apexacl_ty,'money'
+go
+print "*** DATATYPE : aprxtv_ty (NUMERO : 77)"
+if exists (select * from systypes where name = 'aprxtv_ty')
+exec sp_droptype aprxtv_ty
+exec sp_addtype aprxtv_ty,'money'
+go
+print "*** DATATYPE : anexacc_ty (NUMERO : 57)"
+if exists (select * from systypes where name = 'anexacc_ty')
+exec sp_droptype anexacc_ty
+exec sp_addtype anexacc_ty,'money'
+go
+print "*** DATATYPE : amvclo_ty (NUMERO : 88)"
+if exists (select * from systypes where name = 'amvclo_ty')
+exec sp_droptype amvclo_ty
+exec sp_addtype amvclo_ty,'money'
+go
+print "*** DATATYPE : apvccoa_ty (NUMERO : 89)"
+if exists (select * from systypes where name = 'apvccoa_ty')
+exec sp_droptype apvccoa_ty
+exec sp_addtype apvccoa_ty,'money'
+go
+print "*** DATATYPE : apvcloa_ty (NUMERO : 90)"
+if exists (select * from systypes where name = 'apvcloa_ty')
+exec sp_droptype apvcloa_ty
+exec sp_addtype apvcloa_ty,'money'
+go
+print "*** DATATYPE : amvccoa_ty (NUMERO : 91)"
+if exists (select * from systypes where name = 'amvccoa_ty')
+exec sp_droptype amvccoa_ty
+exec sp_addtype amvccoa_ty,'money'
+go
+print "*** DATATYPE : amvcloa_ty (NUMERO : 92)"
+if exists (select * from systypes where name = 'amvcloa_ty')
+exec sp_droptype amvcloa_ty
+exec sp_addtype amvcloa_ty,'money'
+go
+print "*** DATATYPE : apvccs_ty (NUMERO : 93)"
+if exists (select * from systypes where name = 'apvccs_ty')
+exec sp_droptype apvccs_ty
+exec sp_addtype apvccs_ty,'money'
+go
+print "*** DATATYPE : apvcls_ty (NUMERO : 94)"
+if exists (select * from systypes where name = 'apvcls_ty')
+exec sp_droptype apvcls_ty
+exec sp_addtype apvcls_ty,'money'
+go
+print "*** DATATYPE : amvccs_ty (NUMERO : 95)"
+if exists (select * from systypes where name = 'amvccs_ty')
+exec sp_droptype amvccs_ty
+exec sp_addtype amvccs_ty,'money'
+go
+print "*** DATATYPE : anexacl_ty (NUMERO : 58)"
+if exists (select * from systypes where name = 'anexacl_ty')
+exec sp_droptype anexacl_ty
+exec sp_addtype anexacl_ty,'money'
+go
+print "*** DATATYPE : amvcls_ty (NUMERO : 96)"
+if exists (select * from systypes where name = 'amvcls_ty')
+exec sp_droptype amvcls_ty
+exec sp_addtype amvcls_ty,'money'
+go
+print "*** DATATYPE : apeoc_ty (NUMERO : 59)"
+if exists (select * from systypes where name = 'apeoc_ty')
+exec sp_droptype apeoc_ty
+exec sp_addtype apeoc_ty,'money'
+go
+print "*** DATATYPE : apvccsa_ty (NUMERO : 97)"
+if exists (select * from systypes where name = 'apvccsa_ty')
+exec sp_droptype apvccsa_ty
+exec sp_addtype apvccsa_ty,'money'
+go
+print "*** DATATYPE : aneoc_ty (NUMERO : 60)"
+if exists (select * from systypes where name = 'aneoc_ty')
+exec sp_droptype aneoc_ty
+exec sp_addtype aneoc_ty,'money'
+go
+print "*** DATATYPE : apexvca_ty (NUMERO : 61)"
+if exists (select * from systypes where name = 'apexvca_ty')
+exec sp_droptype apexvca_ty
+exec sp_addtype apexvca_ty,'money'
+go
+print "*** DATATYPE : apexvla_ty (NUMERO : 62)"
+if exists (select * from systypes where name = 'apexvla_ty')
+exec sp_droptype apexvla_ty
+exec sp_addtype apexvla_ty,'money'
+go
+print "*** DATATYPE : apvpats_ty (NUMERO : 108)"
+if exists (select * from systypes where name = 'apvpats_ty')
+exec sp_droptype apvpats_ty
+exec sp_addtype apvpats_ty,'money'
+go
+print "*** DATATYPE : anexvca_ty (NUMERO : 63)"
+if exists (select * from systypes where name = 'anexvca_ty')
+exec sp_droptype anexvca_ty
+exec sp_addtype anexvca_ty,'money'
+go
+print "*** DATATYPE : apvpvts_ty (NUMERO : 109)"
+if exists (select * from systypes where name = 'apvpvts_ty')
+exec sp_droptype apvpvts_ty
+exec sp_addtype apvpvts_ty,'money'
+go
+print "*** DATATYPE : anexvla_ty (NUMERO : 64)"
+if exists (select * from systypes where name = 'anexvla_ty')
+exec sp_droptype anexvla_ty
+exec sp_addtype anexvla_ty,'money'
+go
+print "*** DATATYPE : amvpats_ty (NUMERO : 110)"
+if exists (select * from systypes where name = 'amvpats_ty')
+exec sp_droptype amvpats_ty
+exec sp_addtype amvpats_ty,'money'
+go
+print "*** DATATYPE : apexaca_ty (NUMERO : 65)"
+if exists (select * from systypes where name = 'apexaca_ty')
+exec sp_droptype apexaca_ty
+exec sp_addtype apexaca_ty,'money'
+go
+print "*** DATATYPE : amvpvts_ty (NUMERO : 111)"
+if exists (select * from systypes where name = 'amvpvts_ty')
+exec sp_droptype amvpvts_ty
+exec sp_addtype amvpvts_ty,'money'
+go
+print "*** DATATYPE : apexala_ty (NUMERO : 66)"
+if exists (select * from systypes where name = 'apexala_ty')
+exec sp_droptype apexala_ty
+exec sp_addtype apexala_ty,'money'
+go
+print "*** DATATYPE : amtvbts_ty (NUMERO : 112)"
+if exists (select * from systypes where name = 'amtvbts_ty')
+exec sp_droptype amtvbts_ty
+exec sp_addtype amtvbts_ty,'money'
+go
+print "*** DATATYPE : anexaca_ty (NUMERO : 67)"
+if exists (select * from systypes where name = 'anexaca_ty')
+exec sp_droptype anexaca_ty
+exec sp_addtype anexaca_ty,'money'
+go
+print "*** DATATYPE : amtdets_ty (NUMERO : 113)"
+if exists (select * from systypes where name = 'amtdets_ty')
+exec sp_droptype amtdets_ty
+exec sp_addtype amtdets_ty,'money'
+go
+print "*** DATATYPE : aprxts_ty (NUMERO : 114)"
+if exists (select * from systypes where name = 'aprxts_ty')
+exec sp_droptype aprxts_ty
+exec sp_addtype aprxts_ty,'money'
+go
+print "*** DATATYPE : apvpata_ty (NUMERO : 78)"
+if exists (select * from systypes where name = 'apvpata_ty')
+exec sp_droptype apvpata_ty
+exec sp_addtype apvpata_ty,'money'
+go
+print "*** DATATYPE : apvpvta_ty (NUMERO : 79)"
+if exists (select * from systypes where name = 'apvpvta_ty')
+exec sp_droptype apvpvta_ty
+exec sp_addtype apvpvta_ty,'money'
+go
+print "*** DATATYPE : amvpata_ty (NUMERO : 80)"
+if exists (select * from systypes where name = 'amvpata_ty')
+exec sp_droptype amvpata_ty
+exec sp_addtype amvpata_ty,'money'
+go
+print "*** DATATYPE : amvpvta_ty (NUMERO : 81)"
+if exists (select * from systypes where name = 'amvpvta_ty')
+exec sp_droptype amvpvta_ty
+exec sp_addtype amvpvta_ty,'money'
+go
+print "*** DATATYPE : amtvbta_ty (NUMERO : 82)"
+if exists (select * from systypes where name = 'amtvbta_ty')
+exec sp_droptype amtvbta_ty
+exec sp_addtype amtvbta_ty,'money'
+go
+print "*** DATATYPE : amtdeta_ty (NUMERO : 83)"
+if exists (select * from systypes where name = 'amtdeta_ty')
+exec sp_droptype amtdeta_ty
+exec sp_addtype amtdeta_ty,'money'
+go
+print "*** DATATYPE : aprxta_ty (NUMERO : 84)"
+if exists (select * from systypes where name = 'aprxta_ty')
+exec sp_droptype aprxta_ty
+exec sp_addtype aprxta_ty,'money'
+go
+print "*** DATATYPE : apvcco_ty (NUMERO : 85)"
+if exists (select * from systypes where name = 'apvcco_ty')
+exec sp_droptype apvcco_ty
+exec sp_addtype apvcco_ty,'money'
+go
+print "*** DATATYPE : apvclo_ty (NUMERO : 86)"
+if exists (select * from systypes where name = 'apvclo_ty')
+exec sp_droptype apvclo_ty
+exec sp_addtype apvclo_ty,'money'
+go
+print "*** DATATYPE : amvcco_ty (NUMERO : 87)"
+if exists (select * from systypes where name = 'amvcco_ty')
+exec sp_droptype amvcco_ty
+exec sp_addtype amvcco_ty,'money'
+go
+print "*** DATATYPE : apvclsa_ty (NUMERO : 98)"
+if exists (select * from systypes where name = 'apvclsa_ty')
+exec sp_droptype apvclsa_ty
+exec sp_addtype apvclsa_ty,'money'
+go
+print "*** DATATYPE : amvccsa_ty (NUMERO : 99)"
+if exists (select * from systypes where name = 'amvccsa_ty')
+exec sp_droptype amvccsa_ty
+exec sp_addtype amvccsa_ty,'money'
+go
+print "*** DATATYPE : amvclsa_ty (NUMERO : 100)"
+if exists (select * from systypes where name = 'amvclsa_ty')
+exec sp_droptype amvclsa_ty
+exec sp_addtype amvclsa_ty,'money'
+go
+print "*** DATATYPE : apvpato_ty (NUMERO : 101)"
+if exists (select * from systypes where name = 'apvpato_ty')
+exec sp_droptype apvpato_ty
+exec sp_addtype apvpato_ty,'money'
+go
+print "*** DATATYPE : apvpvto_ty (NUMERO : 102)"
+if exists (select * from systypes where name = 'apvpvto_ty')
+exec sp_droptype apvpvto_ty
+exec sp_addtype apvpvto_ty,'money'
+go
+print "*** DATATYPE : amvpato_ty (NUMERO : 103)"
+if exists (select * from systypes where name = 'amvpato_ty')
+exec sp_droptype amvpato_ty
+exec sp_addtype amvpato_ty,'money'
+go
+print "*** DATATYPE : amvpvto_ty (NUMERO : 104)"
+if exists (select * from systypes where name = 'amvpvto_ty')
+exec sp_droptype amvpvto_ty
+exec sp_addtype amvpvto_ty,'money'
+go
+print "*** DATATYPE : amtvbto_ty (NUMERO : 105)"
+if exists (select * from systypes where name = 'amtvbto_ty')
+exec sp_droptype amtvbto_ty
+exec sp_addtype amtvbto_ty,'money'
+go
+print "*** DATATYPE : anexala_ty (NUMERO : 68)"
+if exists (select * from systypes where name = 'anexala_ty')
+exec sp_droptype anexala_ty
+exec sp_addtype anexala_ty,'money'
+go
+print "*** DATATYPE : amtdeto_ty (NUMERO : 106)"
+if exists (select * from systypes where name = 'amtdeto_ty')
+exec sp_droptype amtdeto_ty
+exec sp_addtype amtdeto_ty,'money'
+go
+print "*** DATATYPE : apeoa_ty (NUMERO : 69)"
+if exists (select * from systypes where name = 'apeoa_ty')
+exec sp_droptype apeoa_ty
+exec sp_addtype apeoa_ty,'money'
+go
+print "*** DATATYPE : aidaci_ty (NUMERO : 49)"
+if exists (select * from systypes where name = 'aidaci_ty')
+exec sp_droptype aidaci_ty
+exec sp_addtype aidaci_ty,'char(1)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acr2 (NUMERO : 1)"
+create table acr2 (
+         aidcr2    aidcri_ty      ,
+         azdurct   azdurct_ty     ,
+         aprajc1   aprajc1_ty     ,
+         aprajc2   aprajc2_ty     ,
+         aprajc3   aprajc3_ty     ,
+         aprajc4   aprajc4_ty     ,
+         aprapc1   aprapc1_ty     ,
+         aprapc2   aprapc2_ty     ,
+         aprapc3   aprapc3_ty     ,
+         amtcaec   amtcaec_ty     ,
+         amtcasc   amtcasc_ty     ,
+         apvlc1    apvlc1_ty      ,
+         apvlc2    apvlc2_ty      ,
+         amvlc1    amvlc1_ty      ,
+         amvlc2    amvlc2_ty      ,
+         apvcc1    apvcc1_ty      ,
+         apvcc2    apvcc2_ty      ,
+         amvcc1    amvcc1_ty      ,
+         amvcc2    amvcc2_ty      ,
+         asuc1     asuc1_ty       ,
+         asuc2     asuc2_ty       ,
+         asuc3     asuc3_ty       ,
+         adec1     adec1_ty       ,
+         adec2     adec2_ty       ,
+         adec3     adec3_ty       ,
+         arcpc     arcpc_ty       ,
+         arcdc     arcdc_ty       ,
+         amnefc6   amnefc6_ty     ,
+         amnefc7   amnefc7_ty     ,
+         amnsfc7   amnsfc7_ty     ,
+         aprefc7   aprefc7_ty     ,
+         aprsfc7   aprsfc7_ty     ,
+         aprefcd   aprefcd_ty     ,
+         aprsfcd   aprsfcd_ty     ,
+         aprefct   aprefct_ty     ,
+         aprsfct   aprsfct_ty     ,
+         amtjint   amtjint_ty     ,
+         asuresf   asuresf_ty     ,
+         aderesf   aderesf_ty     ,
+         acpvbf    acpvbf_ty      ,
+         amtincf   amtincf_ty     ,
+         acdmopt   acdmopt_ty     ,
+         bid01rc   xid01_ty       ,
+         amtinec   amtinec_ty     ,
+         aprxs     aprxs_ty       ,
+         adfic     adfic_ty       ,
+         adfinc    adfinc_ty      ,
+         aidaci    aidaci_ty      ,
+         acdmopm   acdmopm_ty     ,
+         apexvcc   apexvcc_ty     ,
+         apexvcl   apexvcl_ty     ,
+         anexvcc   anexvcc_ty     ,
+         anexvcl   anexvcl_ty     ,
+         apexacc   apexacc_ty     ,
+         apexacl   apexacl_ty     ,
+         anexacc   anexacc_ty     ,
+         anexacl   anexacl_ty     ,
+         apeoc     apeoc_ty       ,
+         aneoc     aneoc_ty       ,
+         apexvca   apexvca_ty     ,
+         apexvla   apexvla_ty     ,
+         anexvca   anexvca_ty     ,
+         anexvla   anexvla_ty     ,
+         apexaca   apexaca_ty     ,
+         apexala   apexala_ty     ,
+         anexaca   anexaca_ty     ,
+         anexala   anexala_ty     ,
+         apeoa     apeoa_ty       ,
+         aneoa     aneoa_ty       ,
+         apvpatv   apvpatv_ty     ,
+         apvpvtv   apvpvtv_ty     ,
+         amvpatv   amvpatv_ty     ,
+         amvpvtv   amvpvtv_ty     ,
+         amtvbtv   amtvbtv_ty     ,
+         amtdetv   amtdetv_ty     ,
+         aprxtv    aprxtv_ty      ,
+         apvpata   apvpata_ty     ,
+         apvpvta   apvpvta_ty     ,
+         amvpata   amvpata_ty     ,
+         amvpvta   amvpvta_ty     ,
+         amtvbta   amtvbta_ty     ,
+         amtdeta   amtdeta_ty     ,
+         aprxta    aprxta_ty      ,
+         apvcco    apvcco_ty      ,
+         apvclo    apvclo_ty      ,
+         amvcco    amvcco_ty      ,
+         amvclo    amvclo_ty      ,
+         apvccoa   apvccoa_ty     ,
+         apvcloa   apvcloa_ty     ,
+         amvccoa   amvccoa_ty     ,
+         amvcloa   amvcloa_ty     ,
+         apvccs    apvccs_ty      ,
+         apvcls    apvcls_ty      ,
+         amvccs    amvccs_ty      ,
+         amvcls    amvcls_ty      ,
+         apvccsa   apvccsa_ty     ,
+         apvclsa   apvclsa_ty     ,
+         amvccsa   amvccsa_ty     ,
+         amvclsa   amvclsa_ty     ,
+         apvpato   apvpato_ty     ,
+         apvpvto   apvpvto_ty     ,
+         amvpato   amvpato_ty     ,
+         amvpvto   amvpvto_ty     ,
+         amtvbto   amtvbto_ty     ,
+         amtdeto   amtdeto_ty     ,
+         aprxto    aprxto_ty      ,
+         apvpats   apvpats_ty     ,
+         apvpvts   apvpvts_ty     ,
+         amvpats   amvpats_ty     ,
+         amvpvts   amvpvts_ty     ,
+         amtvbts   amtvbts_ty     ,
+         amtdets   amtdets_ty     ,
+         aprxts    aprxts_ty      ,
+         timestamp                )
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acr2 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acr2' and sysobjects.type='U')
+        execute sp_dropkey primary, acr2
+execute sp_primarykey acr2, aidcr2
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acr2 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acr2' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acr2 et 7339 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7339
+	and nom_tab = 'acr2'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acr2 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

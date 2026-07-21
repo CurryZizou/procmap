@@ -1,0 +1,148 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_amt3_6126.msvl   1.0   26 Sep 2006 13:45:00   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : acsscot_ty (NUMERO : 2)"
+if exists (select * from systypes where name = 'acsscot_ty')
+exec sp_droptype acsscot_ty
+exec sp_addtype acsscot_ty,'char(20)'
+go
+print "*** DATATYPE : rismexs_ty (NUMERO : 3)"
+if exists (select * from systypes where name = 'rismexs_ty')
+exec sp_droptype rismexs_ty
+exec sp_addtype rismexs_ty,'char(3)'
+go
+print "*** DATATYPE : amspric_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'amspric_ty')
+exec sp_droptype amspric_ty
+exec sp_addtype amspric_ty,'char(20)'
+go
+print "*** DATATYPE : amsprir_ty (NUMERO : 10)"
+if exists (select * from systypes where name = 'amsprir_ty')
+exec sp_droptype amsprir_ty
+exec sp_addtype amsprir_ty,'char(20)'
+go
+print "*** DATATYPE : amsprip_ty (NUMERO : 11)"
+if exists (select * from systypes where name = 'amsprip_ty')
+exec sp_droptype amsprip_ty
+exec sp_addtype amsprip_ty,'char(20)'
+go
+print "*** DATATYPE : amspvic_ty (NUMERO : 12)"
+if exists (select * from systypes where name = 'amspvic_ty')
+exec sp_droptype amspvic_ty
+exec sp_addtype amspvic_ty,'char(20)'
+go
+print "*** DATATYPE : amspvir_ty (NUMERO : 13)"
+if exists (select * from systypes where name = 'amspvir_ty')
+exec sp_droptype amspvir_ty
+exec sp_addtype amspvir_ty,'char(20)'
+go
+print "*** DATATYPE : amspvip_ty (NUMERO : 14)"
+if exists (select * from systypes where name = 'amspvip_ty')
+exec sp_droptype amspvip_ty
+exec sp_addtype amspvip_ty,'char(20)'
+go
+print "*** DATATYPE : amspvtc_ty (NUMERO : 15)"
+if exists (select * from systypes where name = 'amspvtc_ty')
+exec sp_droptype amspvtc_ty
+exec sp_addtype amspvtc_ty,'char(20)'
+go
+print "*** DATATYPE : amspvtr_ty (NUMERO : 16)"
+if exists (select * from systypes where name = 'amspvtr_ty')
+exec sp_droptype amspvtr_ty
+exec sp_addtype amspvtr_ty,'char(20)'
+go
+print "*** DATATYPE : amspvtp_ty (NUMERO : 17)"
+if exists (select * from systypes where name = 'amspvtp_ty')
+exec sp_droptype amspvtp_ty
+exec sp_addtype amspvtp_ty,'char(20)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : amt3 (NUMERO : 1)"
+create table amt3 (
+         aidmt3    aidmte_ty      ,
+         acsscot   acsscot_ty     ,
+         rismexs   rismexs_ty     ,
+         amsncot   amsncot_ty     ,
+         amsnpai   amsnpai_ty     ,
+         amsnref   amsnref_ty     ,
+         apsecot   apsecot_ty     ,
+         apseref   apseref_ty     ,
+         amspric   amspric_ty     ,
+         amsprir   amsprir_ty     ,
+         amsprip   amsprip_ty     ,
+         amspvic   amspvic_ty     ,
+         amspvir   amspvir_ty     ,
+         amspvip   amspvip_ty     ,
+         amspvtc   amspvtc_ty     ,
+         amspvtr   amspvtr_ty     ,
+         amspvtp   amspvtp_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : amt3 (NUMERO : 1)"
+if exists (select * from sysindexes where name = 'amt3_c')
+    drop index amt3.amt3_c
+create unique clustered index amt3_c on amt3 (aidmt3)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : amt3 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='amt3' and sysobjects.type='U')
+        execute sp_dropkey primary, amt3
+execute sp_primarykey amt3, aidmt3
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on amt3 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='amt3' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..amt3 et 6126 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 6126
+	and nom_tab = 'amt3'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : amt3 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

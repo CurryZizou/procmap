@@ -1,0 +1,97 @@
+/* PVCS : $Header$ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidflr_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidflr_ty')
+exec sp_droptype aidflr_ty
+exec sp_addtype aidflr_ty,'char(23)'
+go
+print "*** DATATYPE : atypcrs_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'atypcrs_ty')
+exec sp_droptype atypcrs_ty
+exec sp_addtype atypcrs_ty,'char(1)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : aflr (NUMERO : 1)"
+create table aflr (
+         aidflr    aidflr_ty      ,
+         aidprt    aidprt_ty      ,
+         adtflg    adate_ty       ,
+         anuwfc    anuwfc_ty      ,
+         acetywf   acetywf_ty     ,
+         aidtrtp   aidtrt_ty      ,
+         adtvl     adate_ty       ,
+         atypcrs   atypcrs_ty     ,
+         aceflag   aceflag_ty     ,
+         aidflap   aidfla_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : aflr (NUMERO : 1)"
+create unique clustered index aflr_c on aflr (aidflr)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : aflr (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='aflr' and sysobjects.type='U')
+        execute sp_dropkey primary, aflr
+execute sp_primarykey aflr, aidflr
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on aflr to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='aflr' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..aflr et 10894 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 10894
+	and nom_tab = 'aflr'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : aflr non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

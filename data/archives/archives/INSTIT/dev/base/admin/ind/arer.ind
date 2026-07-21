@@ -1,0 +1,10 @@
+/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/arer.inv   1.0   01/27/98 16:56:18   opvcs  $ ***/ 
+use ADMIN
+go
+
+if exists (select * from sysindexes where name = 'arer_nc1')
+	drop index arer.arer_nc1
+go
+
+create index arer_nc1 on arer (aidrpr)
+go

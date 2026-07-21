@@ -1,0 +1,78 @@
+/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_cre_arcp_14345.msql-arc   1.2   30 Jun 2020 10:18:06   mojardak  $ */
+use ADMIN
+go
+print "********************"
+print "DISABLE TRIGGER TABLE"
+print "********************"
+alter table arcp disable trigger
+go
+
+print "*******************"
+print "DROPINDEX"
+print "*******************"
+use ADMIN
+go
+
+if  exists (select * from sysindexes where name = 'arcp_c')
+        drop index arcp.arcp_c
+go
+
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+alter table arcp modify aqtaff  aqtaff_ty     
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : arcp (NUMERO : 1)"
+create unique clustered index arcp_c on arcp (aidrcp) with sorted_data
+go
+print "********************"
+print "ENABLE TRIGGER TABLE"
+print "********************"
+use ADMIN
+go
+alter table arcp enable trigger
+go
+
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on arcp to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='arcp' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..arcp et 14345 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 14345
+	and nom_tab = 'arcp'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : arcp non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

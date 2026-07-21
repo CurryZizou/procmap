@@ -1,0 +1,116 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_acvi_7792.msvl   1.0   01 Sep 2009 12:17:24   clx  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidcvi_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidcvi_ty')
+exec sp_droptype aidcvi_ty
+exec sp_addtype aidcvi_ty,'char(15)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : acvi (NUMERO : 1)"
+create table acvi (
+         aidcvi    aidcvi_ty      ,
+         aidprt    aidprt_ty      ,
+         adtcri    adate_ty       ,
+         aidcls    aidcls_ty      ,
+         aidcla    aidcla_ty      ,
+         acinsit   acinsit_ty     ,
+         aidvvlp   aidvvl_ty      ,
+         adtvls    adtvls_ty      ,
+         adtvalx   adate_ty       ,
+         xidutiv   xiduti_ty      ,
+         anbpart   anbpart_ty     ,
+         anbdecp   anbdecp_ty     ,
+         amtvln    amtvln_ty      ,
+         amtvlr    amtvlr_ty      ,
+         amtvls    amtvls_ty      ,
+         amtvlra   amtvlra_ty     ,
+         amtvlsa   amtvlsa_ty     ,
+         amtvlbc   amtvlbc_ty     ,
+         amtvldn   amtvldn_ty     ,
+         amtvari   amtvari_ty     ,
+         amtfixe   amtfixe_ty     ,
+         amtimmo   amtimmo_ty     ,
+         amtactn   amtactn_ty     ,
+         amtactq   amtactq_ty     ,
+         amtvlnr   amtvlnr_ty     ,
+         amtvlrr   amtvlrr_ty     ,
+         amtvlsr   amtvlsr_ty     ,
+         amtvlrf   amtvlrf_ty     ,
+         amtvlsf   amtvlsf_ty     ,
+         amtvlbr   amtvlbr_ty     ,
+         amtvldr   amtvldr_ty     ,
+         amtvarr   amtvarr_ty     ,
+         amtfixr   amtfixr_ty     ,
+         amtimmr   amtimmr_ty     ,
+         amtactr   amtactr_ty     ,
+         amtactg   amtactg_ty     ,
+         amtfrdj   amtfrdj_ty     ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : acvi (NUMERO : 1)"
+create unique clustered index acvi_c on acvi (aidcvi)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : acvi (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='acvi' and sysobjects.type='U')
+        execute sp_dropkey primary, acvi
+execute sp_primarykey acvi, aidcvi
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on acvi to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='acvi' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..acvi et 7792 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 7792
+	and nom_tab = 'acvi'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : acvi non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

@@ -1,0 +1,103 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_asutm_9575.msvl   1.0   07 Feb 2013 16:34:46   prei2  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidsutm_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidsutm_ty')
+exec sp_droptype aidsutm_ty
+exec sp_addtype aidsutm_ty,'char(6)'
+go
+print "*** DATATYPE : alcsut_ty (NUMERO : 4)"
+if exists (select * from systypes where name = 'alcsut_ty')
+exec sp_droptype alcsut_ty
+exec sp_addtype alcsut_ty,'char(15)'
+go
+print "*** DATATYPE : allsut_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'allsut_ty')
+exec sp_droptype allsut_ty
+exec sp_addtype allsut_ty,'varchar(30)'
+go
+print "*** DATATYPE : algsut_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'algsut_ty')
+exec sp_droptype algsut_ty
+exec sp_addtype algsut_ty,'varchar(150)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : asutm (NUMERO : 1)"
+create table asutm (
+         aidsutm   aidsutm_ty     ,
+         xidclg    xidclg_ty      ,
+         aidsut    aidsut_ty      ,
+         alcsut    alcsut_ty      ,
+         allsut    allsut_ty      ,
+         algsut    algsut_ty      ,
+         xidutim   xiduti_ty      ,
+         xdtcre    xdate_ty       ,
+         xdtmaj    xdate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : asutm (NUMERO : 1)"
+create unique clustered index asutm_c on asutm (aidsutm)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : asutm (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='asutm' and sysobjects.type='U')
+        execute sp_dropkey primary, asutm
+execute sp_primarykey asutm, aidsutm
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on asutm to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='asutm' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..asutm et 9575 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9575
+	and nom_tab = 'asutm'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : asutm non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+

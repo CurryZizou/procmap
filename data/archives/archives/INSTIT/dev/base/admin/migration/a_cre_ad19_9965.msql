@@ -1,0 +1,114 @@
+/* PVCS : $Header:   /inst/arch/base/admin/migration/a_cre_ad19_9965.msvl   1.1   09 Dec 2013 14:15:48   bli  $ */
+use ADMIN
+go
+print "*******************"
+print "SP_ADDTYPE"
+print "*******************"
+use ADMIN
+go
+
+print "*** DATATYPE : aidd19_ty (NUMERO : 1)"
+if exists (select * from systypes where name = 'aidd19_ty')
+exec sp_droptype aidd19_ty
+exec sp_addtype aidd19_ty,'char(26)'
+go
+print "*** DATATYPE : rcedvra_ty (NUMERO : 5)"
+if exists (select * from systypes where name = 'rcedvra_ty')
+exec sp_droptype rcedvra_ty
+exec sp_addtype rcedvra_ty,'char(3)'
+go
+print "*** DATATYPE : rlltofa_ty (NUMERO : 6)"
+if exists (select * from systypes where name = 'rlltofa_ty')
+exec sp_droptype rlltofa_ty
+exec sp_addtype rlltofa_ty,'varchar(32)'
+go
+print "*** DATATYPE : rmtrbta_ty (NUMERO : 7)"
+if exists (select * from systypes where name = 'rmtrbta_ty')
+exec sp_droptype rmtrbta_ty
+exec sp_addtype rmtrbta_ty,'numeric(25,09)'
+go
+print "*** DATATYPE : rllmxra_ty (NUMERO : 9)"
+if exists (select * from systypes where name = 'rllmxra_ty')
+exec sp_droptype rllmxra_ty
+exec sp_addtype rllmxra_ty,'varchar(32)'
+go
+print "*******************"
+print "CREATE TABLE"
+print "*******************"
+use ADMIN
+go
+
+print "*** TABLE : ad19 (NUMERO : 1)"
+create table ad19 (
+         aidd19    aidd19_ty      ,
+         aide05    aide05_ty      ,
+         ridtof    ridtof_ty      ,
+         rdtrbta   rdate_ty       ,
+         rcedvra   rcedvra_ty     ,
+         rlltofa   rlltofa_ty     ,
+         rmtrbta   rmtrbta_ty     ,
+         ridmxra   ridmex_ty      ,
+         rllmxra   rllmxra_ty     ,
+         rdtopda   rdate_ty       ,
+         rdtopfa   rdate_ty       ,
+         xidutig   xiduti_ty      ,
+         xdtcreg   xdate_ty       ,
+         xdtmajg   xdate_ty       ,
+         adtpal    adate_ty       ,
+         timestamp                )
+go
+print "*******************"
+print "CREATE INDEX"
+print "*******************"
+use ADMIN
+go
+
+print "*** INDEX : ad19 (NUMERO : 1)"
+create unique clustered index ad19_c on ad19 (aidd19)
+go
+print "*******************"
+print "SP_PRIMARYKEY"
+print "*******************"
+use ADMIN
+go
+
+print "*** CLE PRIMAIRE : ad19 (NUMERO : 1)"
+if exists (select * from syskeys, sysobjects
+    where syskeys.id=sysobjects.id and sysobjects.name='ad19' and sysobjects.type='U')
+        execute sp_dropkey primary, ad19
+execute sp_primarykey ad19, aidd19
+go
+use ADMIN
+go
+print '*********************************'
+print 'GRANT SELECT'
+print '*********************************'
+
+grant select on ad19 to public
+go
+use ADMIN
+go
+if exists ( select * from sysobjects where name='ad19' )
+begin
+        print '*************************************************'
+        print '%1! - UTILS : update xins pour ADMIN..ad19 et 9965 : flag_mig = 2',@@servername
+        print '*************************************************'
+
+	update UTILS..xins
+	set flag_mig = 2
+	where no_int_da = 9965
+	and nom_tab = 'ad19'
+	and nom_base = 'ADMIN'
+end
+else
+begin
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+        print 'ERREUR : %1! - ADMIN : ad19 non creee',@@servername
+        print '*********************************'
+        print '*********************************'
+        print '*********************************'
+end
+go
+
