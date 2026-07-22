@@ -1,6 +1,6 @@
 package com.linedata.procmap.model;
 import java.util.List;
-public class Procedurerequest {
+public class ProcedureRequest {
     private String database;
     private String name;
     private List<ParametreDto> inputs;
@@ -8,7 +8,7 @@ public class Procedurerequest {
     private List<String> includes;
     private String rawbody ;
     private List<String> launchertracer;
-    public Procedurerequest(){}
+    public ProcedureRequest(){}
 
     public String getDatabase() {return database;}
     public void setDatabase(String database) {this.database=database;}

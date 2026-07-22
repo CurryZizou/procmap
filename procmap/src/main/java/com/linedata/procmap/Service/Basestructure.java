@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 @Service
-public class serviceee {
+public class Basestructure {
     private static final String DIRECTORY_PATH = "C:\\Users\\YShili\\Downloads\\procmap\\data\\archives\\archives\\INSTIT\\dev\\base\\admin\\wk1";
     public List<String> getAllAvailableTables(){
         List<String>  tables = new ArrayList<>();

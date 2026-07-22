@@ -2,7 +2,6 @@ package com.linedata.procmap.Service;
 
 import com.linedata.procmap.model.Reponse;
 import com.linedata.procmap.model.StructureDto;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.http.HttpEntity;
@@ -12,26 +11,21 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.core.ParameterizedTypeReference;
 import java.net.URI;
 import javax.net.ssl.*;
-import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.Map;
 @Service
-public class servicennlocal {
+public class StructureBaseNonLocal {
     private static final String GITHUB_USERNAME = "CurryZizou";
     private static final String REPO_NAME = "procmap";
     private static final String BRANCH = "master";
     private static final String GITHUB_FOLDER_PATH = "data/archives/archives/INSTIT/dev/base/admin/wk1";
     private final RestTemplate restTemplate ;
-    public servicennlocal(){
+    public StructureBaseNonLocal(){
         disableSSLVerification();
         this.restTemplate = new RestTemplate();
     }
