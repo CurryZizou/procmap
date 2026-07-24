@@ -81,13 +81,10 @@ public class ServiceGitLab {
 
                     if ("blob".equals(type)) {
                         String lowerName = name.toLowerCase();
-
                         boolean isPatchScript = lowerName.contains("_da") || path.contains("/sql/") || path.contains("/migration/");
-
                         boolean isRealTable = lowerName.endsWith(".tab")
                                 || lowerName.matches(".*\\.wk[0-9]?$")
                                 || path.matches(".*/wk[0-9]?/.*");
-
                         if (isRealTable && !isPatchScript) {
                             tables.add(name);
                         }
@@ -208,7 +205,7 @@ public class ServiceGitLab {
                             if (val == 1) {
                                 pkOrder = "1 pk";
                             } else {
-                                pkOrder = val + " fk"; // e.g., "2:fk", "3:fk"
+                                pkOrder = val + " fk";
                             }
                         } catch (NumberFormatException ignored) {}
                     }
@@ -236,9 +233,7 @@ public class ServiceGitLab {
         String[] lines = fileContent.split("\r?\n");
         boolean hasCreateTable = fileContent.toUpperCase().contains("CREATE TABLE");
         boolean insideTable = !hasCreateTable;
-
         Pattern typePattern = Pattern.compile("(?i)^([a-zA-Z0-9_]+)(?:\\((\\d+)(?:,\\d+)?\\))?");
-
         for (String line : lines) {
             String trimmed = line.trim();
             if (trimmed.isEmpty() || trimmed.startsWith("--") || trimmed.startsWith("//") || trimmed.startsWith("/*"))
