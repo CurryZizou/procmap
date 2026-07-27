@@ -26,4 +26,14 @@ public class GlobalException {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(Map.of("error", e.getMessage()));
     }
+    @ExceptionHandler(org.springframework.web.client.HttpClientErrorException.NotFound.class)
+    public ResponseEntity<?> handleGitLabNotFound(org.springframework.web.client.HttpClientErrorException.NotFound e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", "The requested include directory or .inc file was not found in GitLab."));
+    }
+    @ExceptionHandler(IncludeNotFound.class)
+    public ResponseEntity<?> handleIncludeNotFound(IncludeNotFound e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", e.getMessage()));
+    }
 }
