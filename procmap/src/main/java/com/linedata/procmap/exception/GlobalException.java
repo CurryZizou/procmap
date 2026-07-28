@@ -36,4 +36,9 @@ public class GlobalException {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(Map.of("error", e.getMessage()));
     }
+    @ExceptionHandler(ProcedureNotFound.class)
+    public ResponseEntity<?> handleProcedureNotFound(ProcedureNotFound e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", e.getMessage()));
+    }
 }

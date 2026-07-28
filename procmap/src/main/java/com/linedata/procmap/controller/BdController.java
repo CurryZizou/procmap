@@ -1,28 +1,22 @@
 package com.linedata.procmap.controller;
 
-import com.linedata.procmap.Service.ServiceGitLab;
-import org.springframework.http.ResponseEntity;
+import com.linedata.procmap.Service.DatabaseService;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @RestController
-@RequestMapping("/api/sybase")
-@CrossOrigin(origins = "*")
+@RequestMapping("/api/databases")
 public class BdController {
-
-    private final ServiceGitLab serviceGitLab;
-
-    public BdController(ServiceGitLab serviceGitLab) {
-        this.serviceGitLab = serviceGitLab;
+    private final DatabaseService databaseService;
+    public BdController(DatabaseService databaseService) {
+        this.databaseService = databaseService;
     }
-
-    @GetMapping("/databases")
-    public ResponseEntity<?> getDatabases() throws Exception {
-        return ResponseEntity.ok(serviceGitLab.getDatabasesFromGitlab());
+    @GetMapping
+    public List<String> getDatabases() {
+        return databaseService.getDatabases();
     }
-
-    @GetMapping("/databases/{namedb}/tables")
-    public ResponseEntity<?> getTables(@PathVariable String namedb) throws Exception {
-        return ResponseEntity.ok(serviceGitLab.getTablesFromGitlab(namedb));
+    @GetMapping("/tables/{dbName}")
+    public List<String> getTables(@PathVariable String dbName) {
+        return databaseService.getTables(dbName);
     }
-
 }

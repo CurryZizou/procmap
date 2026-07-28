@@ -1,43 +1,24 @@
 package com.linedata.procmap.controller;
 
+import com.linedata.procmap.Service.DatabaseService;
 import com.linedata.procmap.model.ColumnInfoDto;
-import com.linedata.procmap.Service.ServiceGitLab;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
-import java.util.Map; // 👈 1. Added import
+import java.util.Map;
 
 @RestController
-@RequestMapping("/api/sybase")
-@CrossOrigin(origins = "*")
+@RequestMapping("/api/columns")
 public class ColumnController {
-    private final ServiceGitLab serviceGitLab;
-    public ColumnController(ServiceGitLab serviceGitLab) {
-        this.serviceGitLab = serviceGitLab;
+    private final DatabaseService databaseService;
+    public ColumnController(DatabaseService databaseService) {
+        this.databaseService = databaseService;
     }
-
-    @GetMapping("/databases/{namedb}/tables/{nameTable}/columns")
-    public ResponseEntity<List<ColumnInfoDto>> getColumns(
-            @PathVariable String namedb,
-            @PathVariable String nameTable) throws Exception {
-
-        List<ColumnInfoDto> columns = serviceGitLab.getColumnsFromGitlab(namedb, nameTable);
-
-        if (columns == null || columns.isEmpty()) {
-            throw new RuntimeException("Table introuvable ou aucune colonne extraite.");
-        }
-
-        return ResponseEntity.ok(columns);
+    @GetMapping
+    public List<ColumnInfoDto> getColumns(@RequestParam String dbName, @RequestParam String tableName) {
+        return databaseService.getColumns(dbName, tableName);
     }
-
-    @GetMapping("/databases/{dbName}/structure")
-    public ResponseEntity<Map<String, List<ColumnInfoDto>>> getDatabaseStructure(
-            @PathVariable String dbName) throws Exception {
-        Map<String, List<ColumnInfoDto>> structure = serviceGitLab.getFullDatabaseStructure(dbName);
-        if (structure.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
-        return ResponseEntity.ok(structure);
+    @GetMapping("/structure")
+    public Map<String, List<ColumnInfoDto>> getDatabaseStructure(@RequestParam String dbName) {
+        return databaseService.getDatabaseStructure(dbName);
     }
 }
