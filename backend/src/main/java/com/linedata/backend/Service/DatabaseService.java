@@ -1,6 +1,6 @@
-package com.linedata.procmap.backend.Service;
+package com.linedata.backend.Service;
 
-import com.linedata.procmap.backend.model.ColumnInfoDto;
+import com.linedata.backend.model.ColumnInfoDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.jdbc.core.JdbcTemplate;

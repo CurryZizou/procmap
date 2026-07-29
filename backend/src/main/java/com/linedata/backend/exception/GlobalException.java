@@ -1,4 +1,4 @@
-package com.linedata.procmap.backend.exception;
+package com.linedata.backend.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

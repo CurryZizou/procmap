@@ -1,4 +1,4 @@
-package com.linedata.procmap.backend.exception;
+package com.linedata.backend.exception;
 
 public class IncludeNotFound extends RuntimeException {
     public IncludeNotFound(String message) {

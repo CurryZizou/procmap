@@ -1,6 +1,6 @@
-package com.linedata.procmap.backend.controller;
+package com.linedata.backend.controller;
 
-import com.linedata.procmap.backend.Service.DatabaseService;
+import com.linedata.backend.Service.DatabaseService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

@@ -1,6 +1,6 @@
-package com.linedata.procmap.backend.controller;
+package com.linedata.backend.controller;
 
-import com.linedata.procmap.backend.Service.ServiceGitLab;
+import com.linedata.backend.Service.ServiceGitLab;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 

@@ -1,7 +1,7 @@
-package com.linedata.procmap.backend.controller;
+package com.linedata.backend.controller;
 
-import com.linedata.procmap.backend.Service.DatabaseService;
-import com.linedata.procmap.backend.model.ColumnInfoDto;
+import com.linedata.backend.Service.DatabaseService;
+import com.linedata.backend.model.ColumnInfoDto;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;

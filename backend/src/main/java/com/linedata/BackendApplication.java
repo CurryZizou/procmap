@@ -1,4 +1,4 @@
-package com.linedata.procmap;
+package com.linedata;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -9,10 +9,10 @@ import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
 @EnableCaching
-public class ProcmapApplication {
+public class BackendApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ProcmapApplication.class, args);
+		SpringApplication.run(BackendApplication.class, args);
 	}
 
 	@Bean

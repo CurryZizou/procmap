@@ -1,4 +1,4 @@
-package com.linedata.procmap.backend.model;
+package com.linedata.backend.model;
 
 import java.util.List;
 public class TableReponseDto {

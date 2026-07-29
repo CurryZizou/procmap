@@ -1,8 +1,8 @@
-package com.linedata.procmap.backend.Service;
+package com.linedata.backend.Service;
 
 import com.jcraft.jsch.*;
-import com.linedata.procmap.backend.model.CompilationDto;
-import com.linedata.procmap.backend.model.TableReponseDto;
+import com.linedata.backend.model.CompilationDto;
+import com.linedata.backend.model.TableReponseDto;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;

@@ -1,4 +1,4 @@
-package com.linedata.procmap.backend.exception;
+package com.linedata.backend.exception;
 
 public class BaseNotFound extends RuntimeException{
     public BaseNotFound(String message){

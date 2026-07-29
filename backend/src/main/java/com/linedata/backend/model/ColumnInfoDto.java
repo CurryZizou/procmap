@@ -1,4 +1,4 @@
-package com.linedata.procmap.backend.model;
+package com.linedata.backend.model;
 
 public class ColumnInfoDto {
     private String colName;

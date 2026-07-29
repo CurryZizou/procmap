@@ -1,4 +1,4 @@
-package com.linedata.procmap.backend.exception;
+package com.linedata.backend.exception;
 
 public class ProcedureNotFound extends RuntimeException {
     public ProcedureNotFound(String message) {

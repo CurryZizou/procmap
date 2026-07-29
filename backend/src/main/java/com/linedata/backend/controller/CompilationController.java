@@ -1,7 +1,7 @@
-package com.linedata.procmap.backend.controller;
-import com.linedata.procmap.backend.Service.CompilationService;
-import com.linedata.procmap.backend.model.TableReponseDto;
-import com.linedata.procmap.backend.model.CompilationDto;
+package com.linedata.backend.controller;
+import com.linedata.backend.Service.CompilationService;
+import com.linedata.backend.model.TableReponseDto;
+import com.linedata.backend.model.CompilationDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;

@@ -1,4 +1,4 @@
-package com.linedata.procmap.backend.model;
+package com.linedata.backend.model;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @JsonPropertyOrder({"isPrimaryKey","columname","type","size","description"})
