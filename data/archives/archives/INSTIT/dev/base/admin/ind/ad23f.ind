@@ -1,8 +1,0 @@
-/* PVCS : $Header:   /inst/arch/base/admin/ind/ad23f.inv   1.0   20 Jun 2014 14:49:48   oc  $ */
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'ad23f_nc1')
-	drop index ad23f.ad23f_nc1
-go
-create unique index ad23f_nc1 on ad23f ( ridgso )
-go

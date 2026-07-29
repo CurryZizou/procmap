@@ -1,8 +1,0 @@
-/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/apcb.ind-arc   1.1   20 Jul 2015 10:51:52   isbahrini  $ */
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'apcb_nc2')
-	drop index apcb.apcb_nc2
-go
-create unique index apcb_nc2 on apcb (riddevz,azcptbq,azcdbqe)
-go

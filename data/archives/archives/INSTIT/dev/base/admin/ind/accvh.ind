@@ -1,9 +1,0 @@
-/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/accvh.ind-arc   1.0   25 May 2016 10:03:16   wabensmida  $ */
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'accvh_nc1')
-        drop index accvh.accvh_nc1
-go
-create index accvh_nc1 on accvh (adttrt,acdtrt,anuwfc,aidprt)
-go
-

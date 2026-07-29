@@ -1,9 +1,0 @@
-/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/ind/atri.ind-arc   1.0   05 Dec 2019 15:49:40   rekribeche  $ */
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'atri_nc_01')
-        drop index atri.atri_nc_01
-go
-create index atri_nc_01 on atri (aidtcn)
-go
-

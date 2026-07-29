@@ -1,5 +1,0 @@
-/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_indx_aevs_parallel_14345.msql-arc   1.0   18 Sep 2020 10:57:58   sallorente  $ */
-create unique clustered index aevs_c on aevs (aidevs)  with sorted_data
-go
-create index aevs_nc2 on aevs (aidmad,aidsli1)
-go

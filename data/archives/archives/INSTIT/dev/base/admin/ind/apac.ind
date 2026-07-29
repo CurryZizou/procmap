@@ -1,8 +1,0 @@
-/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/apac.inv   1.0   01/27/98 16:52:26   opvcs  $ ***/ 
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'apac_nc2')
-	drop index apac.apac_nc2
-go
-create index apac_nc2 on apac (aidprt,acismvt)
-go

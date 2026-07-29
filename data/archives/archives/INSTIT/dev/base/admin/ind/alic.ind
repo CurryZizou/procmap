@@ -1,9 +1,0 @@
-/* PVCS : $Header:   /inst/arch/base/admin/ind/alic.inv   1.0   05 Sep 2011 12:59:16   clx  $ */
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'alic_nc1')
-	drop index alic.alic_nc1
-go
-
-create index alic_nc1 on alic(aidlib)
-go

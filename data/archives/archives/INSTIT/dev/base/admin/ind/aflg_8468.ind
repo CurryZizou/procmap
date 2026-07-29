@@ -1,8 +1,0 @@
-/* PVCS : $Header:   /inst/arch/base/admin/ind/aflg_8468.inv   1.0   04 Oct 2010 09:47:34   ippe  $ */
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'aflg_nc2')
-	drop index aflg.aflg_nc2
-go
-create index aflg_nc2 on aflg ( adttrfl )
-go

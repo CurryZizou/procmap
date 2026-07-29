@@ -1,9 +1,0 @@
-/* PVCS : $Header:   //chorusprod/INSTIT/archives/base/admin/migration/a_indx_amel_parallel_14345.msql-arc   1.0   18 Sep 2020 10:58:08   sallorente  $ */
-create unique clustered index amel_c on amel (aidmel)  with sorted_data
-go
-create unique index amel_nc1 on amel (azidmel)
-go
-create index amel_nc_04 on amel (aidmad, aidmel, acinmel)
-go
-create nonclustered index amel_nc_05 on amel ( aidmel, adtng )
-go

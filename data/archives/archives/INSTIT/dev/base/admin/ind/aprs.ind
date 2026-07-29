@@ -1,9 +1,0 @@
-/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/aprs.inv   1.0   25 Jan 2005 16:02:48   emc  $ ***/ 
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'aprs_nc1')
-	drop index aprs.aprs_nc1
-go
-
-create index aprs_nc1 on aprs(azidprs)
-go

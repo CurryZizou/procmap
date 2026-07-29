@@ -1,7 +1,0 @@
-apsc *------------------------*TABLE LIBELLE SCENARIOS       *
-     *1*aidpsc *int       *   *CLE SCENARIO                  *
-     * *acepst *char      * 12*SCENARIO                      *
-     * *allpst *char      * 64*LIBELLE SCENARIO              *
-     * *xidutim*char      *  5*CODE UTILISATEUR CREATION/MAJ *
-     * *xdtcre *smalldate *   *DATE DE CREATION              *
-     * *xdtmaj *smalldate *   *DATE DE MISE A JOUR           *

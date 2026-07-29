@@ -1,8 +1,0 @@
-/* PVCS : $Header:   /inst/arch/base/admin/ind/alod.inv   1.1   22 May 2014 10:19:26   ippe  $ */
-use ADMIN
-go
-if exists( select * from sysindexes where name = 'alod_nc' )
-	drop index alod.alod_nc
-go
-create index alod_nc on alod ( aidlot )
-go

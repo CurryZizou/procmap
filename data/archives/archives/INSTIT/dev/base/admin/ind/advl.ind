@@ -1,8 +1,0 @@
-/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/advl.inv   1.0   01/27/98 01:29:20   opvcs  $ ***/ 
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'advl_nc1')
-	drop index advl.advl_nc1
-go
-create unique index advl_nc1 on advl (aziddvl)
-go

@@ -1,8 +1,0 @@
-/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/acrp.inv   1.0   19 Dec 2001 11:40:06   gd  $ ***/ 
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'acrp_nc2')
-        drop index acrp.acrp_nc2
-go
-create index acrp_nc2 on acrp(aidcrpo)
-go

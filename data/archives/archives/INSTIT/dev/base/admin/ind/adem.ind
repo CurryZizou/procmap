@@ -1,9 +1,0 @@
-/*** 0 *** PVCS :  $Header:   /inst/arch/base/admin/ind/adem.inv   1.0   30 Apr 2003 17:56:50   gd  $ ***/ 
-use ADMIN
-go
-if exists (select * from sysindexes where name = 'adem_nc1')
-        drop index adem.adem_nc1
-go
-
-create index adem_nc1 on adem (aidmela)
-go
