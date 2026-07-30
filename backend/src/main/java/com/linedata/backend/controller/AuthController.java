@@ -1,7 +1,7 @@
 package com.linedata.backend.controller;
 
 import com.linedata.backend.util.JwtUtil;
-import com.linedata.backend.service.SshAuthSevice;
+import com.linedata.backend.service.SshAuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -14,7 +14,7 @@ import java.util.Map;
 @RequestMapping("/api/auth")
 public class AuthController {
     @Autowired
-    private SshAuthSevice sshAuthService;
+    private SshAuthService sshAuthService;
 
     @Autowired
     private JwtUtil jwtUtil;
