@@ -1,4 +1,4 @@
-package com.linedata.backend.exception;
+package com.linedata.backend.exceptions;
 
 public class BaseNotFound extends RuntimeException{
     public BaseNotFound(String message){

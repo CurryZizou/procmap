@@ -1,6 +1,6 @@
 package com.linedata.backend.controller;
 
-import com.linedata.backend.Service.DatabaseService;
+import com.linedata.backend.service.DatabaseService;
 import com.linedata.backend.model.ColumnInfoDto;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;

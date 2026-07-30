@@ -1,4 +1,4 @@
-package com.linedata.backend.Service;
+package com.linedata.backend.service;
 
 import com.jcraft.jsch.*;
 import com.linedata.backend.model.CompilationDto;
@@ -9,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -16,27 +17,96 @@ import java.util.regex.Pattern;
 
 @Service
 public class CompilationService {
-    @Value("${ssh.host}")
+
+    @Value("${ssh.host:VAPP00049.asp.linedata.com}")
     private String sshHost;
 
-    @Value("${ssh.username}")
+    @Value("${ssh.username:}")
     private String sshUsername;
 
-    @Value("${ssh.password}")
+    @Value("${ssh.password:}")
     private String sshPassword;
 
-    @Value("${ssh.target-dir}")
+    @Value("${ssh.target-dir:procCompile}")
     private String targetDir;
 
     private static final String DEFAULT_SERVER = "VAPP00049.asp.linedata.com";
     private static final int SSH_PORT = 22;
-    private static final String TARGET_DIR = "procCompile";
+
+    private String sanitizeAndValidateFileName(String originalFilename) {
+        if (originalFilename == null || originalFilename.isBlank()) {
+            throw new IllegalArgumentException("Le nom du fichier est invalide.");
+        }
+
+        String cleanName = Paths.get(originalFilename).getFileName().toString();
+
+        if (!cleanName.matches("^[a-zA-Z0-9_.-]+$")) {
+            throw new IllegalArgumentException("Nom de fichier invalide ou suspect : " + cleanName);
+        }
+
+        return cleanName;
+    }
+
+    private String getEffectiveTargetDir() {
+        return (targetDir != null && !targetDir.isBlank()) ? targetDir.trim() : "procCompile";
+    }
 
     public CompilationDto uploadAndCompile(MultipartFile file, String host, String username, String password) throws Exception {
+        String safeFileName = sanitizeAndValidateFileName(file.getOriginalFilename());
         String targetHost = (host == null || host.isBlank()) ? DEFAULT_SERVER : host;
-        String fileName = file.getOriginalFilename();
+        String effectiveTargetDir = getEffectiveTargetDir();
+
+        Session session = null;
+        try {
+            session = createSshSession(username, targetHost, password);
+
+            executeRemoteCommand(session, "mkdir -p " + effectiveTargetDir);
+            uploadFileViaSftp(session, file, effectiveTargetDir, safeFileName, true);
+            String command = "if ( -e ~/.login ) source ~/.login; if ( -e ~/.cshrc ) source ~/.cshrc; cd "
+                    + effectiveTargetDir + " && ig " + safeFileName;
+
+            SshExecutionResult result = executeRemoteCommand(session, command);
+            boolean isSuccess = (result.exitCode() == 0) && !result.output().toLowerCase().contains("error");
+            return new CompilationDto(isSuccess, safeFileName, targetHost, username, result.output(), result.exitCode());
+        } finally {
+            if (session != null && session.isConnected()) {
+                session.disconnect();
+            }
+        }
+    }
+
+    public TableReponseDto extractTables(MultipartFile file) throws Exception {
+        String safeFilename = sanitizeAndValidateFileName(file.getOriginalFilename());
+        String effectiveTargetDir = getEffectiveTargetDir();
+        String targetHost = (sshHost != null && !sshHost.isBlank()) ? sshHost.trim() : DEFAULT_SERVER;
+
+        Session session = null;
+        try {
+            session = createSshSession(sshUsername.trim(), targetHost, sshPassword.trim());
+
+            executeRemoteCommand(session, "mkdir -p " + effectiveTargetDir);
+            uploadFileViaSftp(session, file, effectiveTargetDir, safeFilename, false);
+
+            String command = "if ( -e ~/.login ) source ~/.login; if ( -e ~/.cshrc ) source ~/.cshrc; cd "
+                    + effectiveTargetDir + " && ig -i " + safeFilename;
+
+            SshExecutionResult result = executeRemoteCommand(session, command);
+
+            String logs = result.output();
+            List<String> tempTables = extractTabFilesFromLogs(logs);
+            boolean success = logs.contains("OK Resolution") || result.exitCode() == 0;
+            return new TableReponseDto(safeFilename, success, tempTables, logs);
+        } finally {
+            if (session != null && session.isConnected()) {
+                session.disconnect();
+            }
+        }
+    }
+
+    private Session createSshSession(String username, String host, String password) throws JSchException {
         JSch jsch = new JSch();
-        Session session = jsch.getSession(username, targetHost, SSH_PORT);
+        jsch.removeAllIdentity();
+        Session session = jsch.getSession(username, host, SSH_PORT);
         session.setPassword(password);
 
         java.util.Properties config = new java.util.Properties();
@@ -47,142 +117,74 @@ public class CompilationService {
         session.setConfig(config);
 
         session.connect(10000);
-        ChannelExec mkdirchannel = (ChannelExec) session.openChannel("exec");
-        mkdirchannel.setCommand("mkdir -p " + TARGET_DIR); // Added space after -p
-        InputStream mkdirIn = mkdirchannel.getInputStream();
-        mkdirchannel.connect();
-
-        byte[] tmpBuffer = new byte[1024];
-        while (mkdirIn.read(tmpBuffer) != -1) {}
-        mkdirchannel.disconnect();
-
-        ChannelSftp channelSftp = (ChannelSftp) session.openChannel("sftp");
-        channelSftp.connect();
-        channelSftp.cd(TARGET_DIR);
-        @SuppressWarnings("unchecked")
-        java.util.Vector<ChannelSftp.LsEntry> fileList = channelSftp.ls(".");
-        boolean fileExists = false;
-        for (ChannelSftp.LsEntry entry : fileList) {
-            if (entry.getFilename().equals(fileName)) {
-                fileExists = true;
-                break;
-            }
-        }
-        if (fileExists) {
-            InputStream existingStream = channelSftp.get(fileName);
-            byte[] existingBytes = existingStream.readAllBytes();
-            existingStream.close();
-            String backupName = fileName + ".bak_" + System.currentTimeMillis();
-            channelSftp.rename(fileName, backupName);
-        }
-        channelSftp.put(file.getInputStream(), fileName, ChannelSftp.OVERWRITE);
-        channelSftp.disconnect();
-
-        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
-        String command = "if ( -e ~/.login ) source ~/.login; if ( -e ~/.cshrc ) source ~/.cshrc; cd " + TARGET_DIR + " && ig " + fileName;
-        channelExec.setCommand(command);
-        channelExec.setPty(true);
-        InputStream in = channelExec.getInputStream();
-        InputStream err = channelExec.getErrStream();
-        channelExec.connect();
-
-        StringBuilder logOutput = new StringBuilder();
-        byte[] tmp = new byte[1024];
-
-        while (true) {
-            while (in.available() > 0) {
-                int i = in.read(tmp, 0, 1024);
-                if (i < 0) break;
-                logOutput.append(new String(tmp, 0, i, StandardCharsets.UTF_8));
-            }
-            while (err.available() > 0) {
-                int i = err.read(tmp, 0, 1024);
-                if (i < 0) break;
-                logOutput.append(new String(tmp, 0, i, StandardCharsets.UTF_8));
-            }
-            if (channelExec.isClosed()) {
-                if (in.available() > 0 || err.available() > 0) continue;
-                break;
-            }
-            Thread.sleep(100);
-        }
-
-        int exitCode = channelExec.getExitStatus();
-        channelExec.disconnect();
-        session.disconnect();
-        boolean isSuccess = (exitCode == 0) && !logOutput.toString().toLowerCase().contains("error");
-        return new CompilationDto(isSuccess, fileName, targetHost, username, logOutput.toString(), exitCode);
+        return session;
     }
 
-    public TableReponseDto ExtractTables(MultipartFile file) throws Exception {
-        System.out.println("DEBUG - SSH User: " + sshUsername);
-        System.out.println("DEBUG - SSH Host: " + sshHost);
-        System.out.println("DEBUG - SSH Pass Loaded: " + (sshPassword != null && !sshPassword.isBlank()));
-        String filename = file.getOriginalFilename();
-
-        JSch jsch = new JSch();
-        jsch.removeAllIdentity();
-        Session session = jsch.getSession(sshUsername.trim(), sshHost.trim(), SSH_PORT);
-        session.setPassword(sshPassword.trim());
-        session.setUserInfo(new UserInfo() {
-            @Override public String getPassword() { return sshPassword; }
-            @Override public boolean promptPassword(String m) { return true; }
-            @Override public boolean promptPassphrase(String m) { return true; }
-            @Override public boolean promptYesNo(String m) { return true; }
-            @Override public void showMessage(String m) {}
-            @Override public String getPassphrase() { return null; }
-        });
-
-        java.util.Properties config = new java.util.Properties();
-        config.put("StrictHostKeyChecking", "no");
-        config.put("server_host_key", "ssh-rsa,ssh-dss");
-        config.put("PubkeyAcceptedAlgorithms", "ssh-rsa,ssh-dss");
-        config.put("PreferredAuthentications", "password");
-        session.setConfig(config);
-        session.connect();
-
-        ChannelExec mkdirchannel = (ChannelExec) session.openChannel("exec");
-        mkdirchannel.setCommand("mkdir -p " + targetDir.trim());
-        InputStream mkdirIn = mkdirchannel.getInputStream();
-        mkdirchannel.connect();
-        byte[] tmpBuffer = new byte[1024];
-        while (mkdirIn.read(tmpBuffer) != -1) {}
-        mkdirchannel.disconnect();
-
+    private void uploadFileViaSftp(Session session, MultipartFile file, String targetDir, String fileName, boolean createBackup) throws Exception {
         ChannelSftp channelSftp = (ChannelSftp) session.openChannel("sftp");
-        channelSftp.connect();
-        channelSftp.cd(targetDir.trim());
-        channelSftp.put(file.getInputStream(), filename, ChannelSftp.OVERWRITE);
-        channelSftp.disconnect();
-        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
-        String command = "if ( -e ~/.login ) source ~/.login; if ( -e ~/.cshrc ) source ~/.cshrc; cd " + targetDir + " && ig -i " + filename;
-        channelExec.setCommand(command);
-        channelExec.setPty(true);
-        InputStream in = channelExec.getInputStream();
-        channelExec.connect();
+        try {
+            channelSftp.connect();
+            channelSftp.cd(targetDir);
 
-        StringBuilder logOutput = new StringBuilder();
-        byte[] buffer = new byte[1024];
-        while (true) {
-            while (in.available() > 0) {
-                int i = in.read(buffer, 0, 1024);
-                if (i < 0) break;
-                logOutput.append(new String(buffer, 0, i, java.nio.charset.StandardCharsets.ISO_8859_1));
+            if (createBackup) {
+                try {
+                    java.util.Vector<ChannelSftp.LsEntry> fileList = channelSftp.ls(".");
+                    for (ChannelSftp.LsEntry entry : fileList) {
+                        if (entry.getFilename().equals(fileName)) {
+                            String backupName = fileName + ".bak_" + System.currentTimeMillis();
+                            channelSftp.rename(fileName, backupName);
+                            break;
+                        }
+                    }
+                } catch (Exception ignored) {}
             }
-            if (channelExec.isClosed()) {
-                break;
+
+            channelSftp.put(file.getInputStream(), fileName, ChannelSftp.OVERWRITE);
+        } finally {
+            if (channelSftp != null && channelSftp.isConnected()) {
+                channelSftp.disconnect();
             }
-            Thread.sleep(100);
         }
-        channelExec.disconnect();
-        session.disconnect();
-
-        String logs = logOutput.toString();
-        List<String> tempTables = extractTabFilesFromLogs(logs);
-        boolean success = logs.contains("OK Resolution") || channelExec.getExitStatus() == 0;
-        return new TableReponseDto(filename, success, tempTables, logs);
     }
 
+    private SshExecutionResult executeRemoteCommand(Session session, String command) throws Exception {
+        ChannelExec channelExec = (ChannelExec) session.openChannel("exec");
+        try {
+            channelExec.setCommand(command);
+            channelExec.setPty(true);
+
+            InputStream in = channelExec.getInputStream();
+            InputStream err = channelExec.getErrStream();
+            channelExec.connect();
+
+            StringBuilder logOutput = new StringBuilder();
+            byte[] tmp = new byte[1024];
+            while (true) {
+                while (in.available() > 0) {
+                    int i = in.read(tmp, 0, 1024);
+                    if (i < 0) break;
+                    logOutput.append(new String(tmp, 0, i, StandardCharsets.UTF_8));
+                }
+                while (err.available() > 0) {
+                    int i = err.read(tmp, 0, 1024);
+                    if (i < 0) break;
+                    logOutput.append(new String(tmp, 0, i, StandardCharsets.UTF_8));
+                }
+                if (channelExec.isClosed()) {
+                    if (in.available() > 0 || err.available() > 0) continue;
+                    break;
+                }
+                Thread.sleep(100);
+            }
+            return new SshExecutionResult(logOutput.toString(), channelExec.getExitStatus());
+        } finally {
+            if (channelExec != null && channelExec.isConnected()) {
+                channelExec.disconnect();
+            }
+        }
+    }
+
+    private record SshExecutionResult(String output, int exitCode) {}
     private List<String> extractTabFilesFromLogs(String logs) {
         List<String> tables = new ArrayList<>();
         Pattern pattern = Pattern.compile("([a-zA-Z0-9_-]+\\.tab)");

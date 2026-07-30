@@ -1,6 +1,7 @@
-package com.linedata.backend.Service;
+package com.linedata.backend.service;
 
 import com.linedata.backend.model.ColumnInfoDto;
+import com.linedata.backend.util.SqlValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,11 +23,14 @@ public class DatabaseService {
         return jdbcTemplate.queryForList(sql, String.class);
     }
     public List<String> getTables(String dbName) {
-        validateIdentifier(dbName);
-        String sql = "SELECT name FROM " + dbName + "..sysobjects WHERE type = 'U' ORDER BY name";
+        String safeDbName = SqlValidator.validate(dbName);
+        String sql = "SELECT name FROM " + safeDbName + "..sysobjects WHERE type = 'U' ORDER BY name";
         return jdbcTemplate.queryForList(sql, String.class);
     }
     public List<ColumnInfoDto> getColumns(String dbName, String tableName) {
+        String safeDbName = SqlValidator.validate(dbName);
+        SqlValidator.validate(tableName);
+
         String sql = "SELECT " +
                 "  c.name AS colName, " +
                 "  t.name AS typeCol, " +
@@ -40,11 +44,11 @@ public class DatabaseService {
                 "      WHEN k.key1 = c.colid THEN 1 WHEN k.key2 = c.colid THEN 2 WHEN k.key3 = c.colid THEN 3 WHEN k.key4 = c.colid THEN 4 " +
                 "      WHEN k.key5 = c.colid THEN 5 WHEN k.key6 = c.colid THEN 6 WHEN k.key7 = c.colid THEN 7 WHEN k.key8 = c.colid THEN 8 END) + ' fk' " +
                 "  END AS pkOrder " +
-                "FROM " + dbName + "..sysobjects o " +
-                "INNER JOIN " + dbName + "..syscolumns c ON o.id = c.id " +
-                "INNER JOIN " + dbName + "..systypes t ON c.usertype = t.usertype " +
-                "LEFT JOIN " + dbName + "..systypes b ON b.type = c.type AND b.usertype = (SELECT MIN(s.usertype) FROM " + dbName + "..systypes s WHERE s.type = c.type) " +
-                "LEFT JOIN " + dbName + "..syskeys k ON k.id = o.id AND c.colid IN (k.key1, k.key2, k.key3, k.key4, k.key5, k.key6, k.key7, k.key8) " +
+                "FROM " + safeDbName + "..sysobjects o " +
+                "INNER JOIN " + safeDbName + "..syscolumns c ON o.id = c.id " +
+                "INNER JOIN " + safeDbName + "..systypes t ON c.usertype = t.usertype " +
+                "LEFT JOIN " + safeDbName + "..systypes b ON b.type = c.type AND b.usertype = (SELECT MIN(s.usertype) FROM " + safeDbName + "..systypes s WHERE s.type = c.type) " +
+                "LEFT JOIN " + safeDbName + "..syskeys k ON k.id = o.id AND c.colid IN (k.key1, k.key2, k.key3, k.key4, k.key5, k.key6, k.key7, k.key8) " +
                 "WHERE o.name = ? AND o.type = 'U' " +
                 "ORDER BY c.colid";
 
@@ -57,9 +61,10 @@ public class DatabaseService {
                 null
         ), tableName);
     }
+
     @Cacheable(value = "databaseStructure", key = "#dbName")
     public Map<String, List<ColumnInfoDto>> getDatabaseStructure(String dbName) {
-        validateIdentifier(dbName);
+        String safeDbName = SqlValidator.validate(dbName);
         String sql = "SELECT " +
                 "  o.name AS tableName, " +
                 "  c.name AS colName, " +
@@ -74,11 +79,11 @@ public class DatabaseService {
                 "      WHEN k.key1 = c.colid THEN 1 WHEN k.key2 = c.colid THEN 2 WHEN k.key3 = c.colid THEN 3 WHEN k.key4 = c.colid THEN 4 " +
                 "      WHEN k.key5 = c.colid THEN 5 WHEN k.key6 = c.colid THEN 6 WHEN k.key7 = c.colid THEN 7 WHEN k.key8 = c.colid THEN 8 END) + ' fk' " +
                 "  END AS pkOrder " +
-                "FROM " + dbName + "..sysobjects o " +
-                "INNER JOIN " + dbName + "..syscolumns c ON o.id = c.id " +
-                "INNER JOIN " + dbName + "..systypes t ON c.usertype = t.usertype " +
-                "LEFT JOIN " + dbName + "..systypes b ON b.type = c.type AND b.usertype = (SELECT MIN(s.usertype) FROM " + dbName + "..systypes s WHERE s.type = c.type) " +
-                "LEFT JOIN " + dbName + "..syskeys k ON k.id = o.id AND c.colid IN (k.key1, k.key2, k.key3, k.key4, k.key5, k.key6, k.key7, k.key8) " +
+                "FROM " + safeDbName + "..sysobjects o " +
+                "INNER JOIN " + safeDbName + "..syscolumns c ON o.id = c.id " +
+                "INNER JOIN " + safeDbName + "..systypes t ON c.usertype = t.usertype " +
+                "LEFT JOIN " + safeDbName + "..systypes b ON b.type = c.type AND b.usertype = (SELECT MIN(s.usertype) FROM " + safeDbName + "..systypes s WHERE s.type = c.type) " +
+                "LEFT JOIN " + safeDbName + "..syskeys k ON k.id = o.id AND c.colid IN (k.key1, k.key2, k.key3, k.key4, k.key5, k.key6, k.key7, k.key8) " +
                 "WHERE o.type = 'U' " +
                 "ORDER BY o.name, c.colid";
         Map<String, List<ColumnInfoDto>> fullStructure = new LinkedHashMap<>();
@@ -98,8 +103,8 @@ public class DatabaseService {
         return fullStructure;
     }
     public boolean checkProcedureExists(String dbName, String procName) {
-        validateIdentifier(dbName);
-        String sql = "SELECT COUNT(*) FROM " + dbName + "..sysobjects WHERE name = ? AND type = 'P'";
+        String safeDbName = SqlValidator.validate(dbName);
+        String sql = "SELECT COUNT(*) FROM " + safeDbName + "..sysobjects WHERE name = ? AND type = 'P'";
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, procName);
         return count != null && count > 0;
     }

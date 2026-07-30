@@ -1,4 +1,4 @@
-package com.linedata.backend.exception;
+package com.linedata.backend.exceptions;
 
 public class IncludeNotFound extends RuntimeException {
     public IncludeNotFound(String message) {

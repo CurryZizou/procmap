@@ -1,7 +1,8 @@
 package com.linedata.backend.controller;
-import com.linedata.backend.Service.CompilationService;
-import com.linedata.backend.model.TableReponseDto;
+
 import com.linedata.backend.model.CompilationDto;
+import com.linedata.backend.model.TableReponseDto;
+import com.linedata.backend.service.CompilationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -9,10 +10,13 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/compilation")
 public class CompilationController {
+
     private final CompilationService compilationService;
+
     public CompilationController(CompilationService compilationService) {
         this.compilationService = compilationService;
     }
+
     @PostMapping("/remote")
     public ResponseEntity<CompilationDto> compileProcedure(
             @RequestParam("file") MultipartFile file,
@@ -23,15 +27,10 @@ public class CompilationController {
         CompilationDto result = compilationService.uploadAndCompile(file, host, username, password);
         return ResponseEntity.ok(result);
     }
+
     @PostMapping("/inspect_tables")
-    public ResponseEntity<TableReponseDto> ExtractTables (@RequestParam("file") MultipartFile file) throws Exception{
-        TableReponseDto result = compilationService.ExtractTables(file);
+    public ResponseEntity<TableReponseDto> extractTables(@RequestParam("file") MultipartFile file) throws Exception {
+        TableReponseDto result = compilationService.extractTables(file);
         return ResponseEntity.ok(result);
     }
-
-
-
-
-
-
 }
